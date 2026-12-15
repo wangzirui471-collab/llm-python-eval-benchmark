@@ -1,17 +1,17 @@
 {
   "is_demo": false,
-  "generated_at": "2026-12-15 11:45:25",
+  "generated_at": "2026-12-15 21:46:56",
   "has_real_results": false,
-  "total_questions": 30,
+  "total_questions": 40,
   "categories": [
     "Algorithm",
     "BugFix",
-    "Engineering"
+    "Engineering",
+    "Adversarial"
   ],
   "difficulties": [
-    "Easy",
-    "Medium",
-    "Hard"
+    "Hard",
+    "Extreme"
   ],
   "models": [
     {
@@ -20,7 +20,7 @@
       "mode": "api",
       "model_ref": "gpt-6.3-astra",
       "effort": "max",
-      "total": 30,
+      "total": 40,
       "completed": 0,
       "passed": 0,
       "pass_rate": 0.0,
@@ -33,12 +33,12 @@
       "by_category": {
         "Algorithm": 0.0,
         "BugFix": 0.0,
-        "Engineering": 0.0
+        "Engineering": 0.0,
+        "Adversarial": 0.0
       },
       "by_difficulty": {
-        "Easy": 0.0,
-        "Medium": 0.0,
-        "Hard": 0.0
+        "Hard": 0.0,
+        "Extreme": 0.0
       },
       "error_counts": {
         "syntax_error": 0,
@@ -56,7 +56,7 @@
       "mode": "api",
       "model_ref": "deepseek-flash",
       "effort": "max",
-      "total": 30,
+      "total": 40,
       "completed": 0,
       "passed": 0,
       "pass_rate": 0.0,
@@ -69,12 +69,12 @@
       "by_category": {
         "Algorithm": 0.0,
         "BugFix": 0.0,
-        "Engineering": 0.0
+        "Engineering": 0.0,
+        "Adversarial": 0.0
       },
       "by_difficulty": {
-        "Easy": 0.0,
-        "Medium": 0.0,
-        "Hard": 0.0
+        "Hard": 0.0,
+        "Extreme": 0.0
       },
       "error_counts": {
         "syntax_error": 0,
@@ -92,7 +92,7 @@
       "mode": "api",
       "model_ref": "MiniMax-M4",
       "effort": "max",
-      "total": 30,
+      "total": 40,
       "completed": 0,
       "passed": 0,
       "pass_rate": 0.0,
@@ -105,12 +105,12 @@
       "by_category": {
         "Algorithm": 0.0,
         "BugFix": 0.0,
-        "Engineering": 0.0
+        "Engineering": 0.0,
+        "Adversarial": 0.0
       },
       "by_difficulty": {
-        "Easy": 0.0,
-        "Medium": 0.0,
-        "Hard": 0.0
+        "Hard": 0.0,
+        "Extreme": 0.0
       },
       "error_counts": {
         "syntax_error": 0,
@@ -128,7 +128,7 @@
       "mode": "cli",
       "model_ref": "gemini-4-neon",
       "effort": "高（命令行默认）",
-      "total": 30,
+      "total": 40,
       "completed": 0,
       "passed": 0,
       "pass_rate": 0.0,
@@ -141,12 +141,12 @@
       "by_category": {
         "Algorithm": 0.0,
         "BugFix": 0.0,
-        "Engineering": 0.0
+        "Engineering": 0.0,
+        "Adversarial": 0.0
       },
       "by_difficulty": {
-        "Easy": 0.0,
-        "Medium": 0.0,
-        "Hard": 0.0
+        "Hard": 0.0,
+        "Extreme": 0.0
       },
       "error_counts": {
         "syntax_error": 0,
@@ -162,213 +162,283 @@
   "questions": [
     {
       "id": "ALG_01",
-      "title": "区间合并与空闲统计",
+      "title": "冷却与奇偶反转区间调度",
       "category": "Algorithm",
-      "difficulty": "Easy",
-      "entry_point": "calc_idle_time"
+      "difficulty": "Hard",
+      "entry_point": "schedule_cooling_jobs"
     },
     {
       "id": "ALG_02",
-      "title": "和为目标的数对计数",
+      "title": "周期计费与重置通行最短路",
       "category": "Algorithm",
-      "difficulty": "Easy",
-      "entry_point": "count_pairs_with_sum"
+      "difficulty": "Hard",
+      "entry_point": "min_cost_toll_path"
     },
     {
       "id": "ALG_03",
-      "title": "最长无重复子串窗口",
+      "title": "带事务与审计的栈式解释器",
       "category": "Algorithm",
-      "difficulty": "Easy",
-      "entry_point": "longest_unique_window"
+      "difficulty": "Hard",
+      "entry_point": "eval_stack_dsl"
     },
     {
       "id": "ALG_04",
-      "title": "高频词前K名",
+      "title": "禁长与奇偶变号序列分段",
       "category": "Algorithm",
-      "difficulty": "Medium",
-      "entry_point": "top_k_frequent"
+      "difficulty": "Hard",
+      "entry_point": "min_partition_cost"
     },
     {
       "id": "ALG_05",
-      "title": "最少会议室数量",
+      "title": "环区清算与跨区变税收益",
       "category": "Algorithm",
-      "difficulty": "Medium",
-      "entry_point": "min_rooms"
+      "difficulty": "Extreme",
+      "entry_point": "max_cycle_tax_profit"
     },
     {
       "id": "ALG_06",
-      "title": "可破一墙的最短路径",
+      "title": "湮灭异或与奇偶偏序计分",
       "category": "Algorithm",
-      "difficulty": "Medium",
-      "entry_point": "shortest_path_grid"
+      "difficulty": "Extreme",
+      "entry_point": "solve_window_dominance"
     },
     {
       "id": "ALG_07",
-      "title": "硬币组合数取模",
+      "title": "阵营屏蔽多模式共振切分",
       "category": "Algorithm",
-      "difficulty": "Medium",
-      "entry_point": "coin_change_ways"
+      "difficulty": "Extreme",
+      "entry_point": "max_token_harvest"
     },
     {
       "id": "ALG_08",
-      "title": "最长递增子序列计数",
+      "title": "三态异斥与度数反演树规划",
       "category": "Algorithm",
-      "difficulty": "Hard",
-      "entry_point": "count_lis"
+      "difficulty": "Extreme",
+      "entry_point": "max_tree_beacon_value"
     },
     {
       "id": "ALG_09",
-      "title": "滑动窗口中位数",
+      "title": "偶极惩罚与字典序开关网络",
       "category": "Algorithm",
-      "difficulty": "Hard",
-      "entry_point": "sliding_window_median"
+      "difficulty": "Extreme",
+      "entry_point": "solve_switch_network"
     },
     {
       "id": "ALG_10",
-      "title": "最多K笔交易的最大利润",
+      "title": "极值定位与奇偶加权子段和",
       "category": "Algorithm",
-      "difficulty": "Hard",
-      "entry_point": "max_profit_k"
+      "difficulty": "Extreme",
+      "entry_point": "sum_weird_subarray_scores"
     },
     {
       "id": "BUG_01",
-      "title": "滑动平均漏算末窗口",
+      "title": "多币种分账账本静默舍入",
       "category": "BugFix",
-      "difficulty": "Easy",
-      "entry_point": "moving_average"
+      "difficulty": "Hard",
+      "entry_point": "settle_billing_ledger"
     },
     {
       "id": "BUG_02",
-      "title": "二分查找最左位置",
+      "title": "批次库存先到期先出静默污染",
       "category": "BugFix",
-      "difficulty": "Easy",
-      "entry_point": "binary_search_left"
+      "difficulty": "Hard",
+      "entry_point": "reconcile_inventory_batches"
     },
     {
       "id": "BUG_03",
-      "title": "分数归一化除零",
+      "title": "灰度规则引擎状态泄露与假值",
       "category": "BugFix",
-      "difficulty": "Easy",
-      "entry_point": "normalize_scores"
+      "difficulty": "Hard",
+      "entry_point": "evaluate_feature_flags"
     },
     {
       "id": "BUG_04",
-      "title": "按长度分组状态污染",
+      "title": "传感器时序清洗与分桶偏移",
       "category": "BugFix",
-      "difficulty": "Medium",
-      "entry_point": "group_by_length"
+      "difficulty": "Hard",
+      "entry_point": "merge_sensor_timeseries"
     },
     {
       "id": "BUG_05",
-      "title": "区间合并终点错误",
+      "title": "限价撮合与冰山单静默错序",
       "category": "BugFix",
-      "difficulty": "Medium",
-      "entry_point": "merge_intervals"
+      "difficulty": "Extreme",
+      "entry_point": "route_order_matching"
     },
     {
       "id": "BUG_06",
-      "title": "分页总页数错误",
+      "title": "多角色权限策略与路径鉴权修复",
       "category": "BugFix",
-      "difficulty": "Medium",
-      "entry_point": "paginate"
+      "difficulty": "Extreme",
+      "entry_point": "compile_access_policy"
     },
     {
       "id": "BUG_07",
-      "title": "时长字符串解析",
+      "title": "离线多副本文档状态合并修复",
       "category": "BugFix",
-      "difficulty": "Medium",
-      "entry_point": "parse_duration"
+      "difficulty": "Extreme",
+      "entry_point": "sync_crdt_document"
     },
     {
       "id": "BUG_08",
-      "title": "最短路径距离计算",
+      "title": "嵌套工作流依赖与重试编排修复",
       "category": "BugFix",
-      "difficulty": "Hard",
-      "entry_point": "shortest_distances"
+      "difficulty": "Extreme",
+      "entry_point": "schedule_cron_jobs_legacy"
     },
     {
       "id": "BUG_09",
-      "title": "带过期的LRU缓存",
+      "title": "冷链装箱温区交集与运费分摊修复",
       "category": "BugFix",
-      "difficulty": "Hard",
-      "entry_point": "simulate_ttl_lru"
+      "difficulty": "Extreme",
+      "entry_point": "pack_shipping_containers"
     },
     {
       "id": "BUG_10",
-      "title": "字典序最小拓扑排序",
+      "title": "事件溯源快照恢复与幂等重放修复",
       "category": "BugFix",
-      "difficulty": "Hard",
-      "entry_point": "lexi_topo_order"
+      "difficulty": "Extreme",
+      "entry_point": "replay_event_store"
     },
     {
       "id": "ENG_01",
-      "title": "键值配置文件解析",
+      "title": "流式多行堆栈日志解析与脱敏",
       "category": "Engineering",
-      "difficulty": "Easy",
-      "entry_point": "parse_kv_config"
+      "difficulty": "Hard",
+      "entry_point": "parse_multiline_logs"
     },
     {
       "id": "ENG_02",
-      "title": "字节数人性化显示",
+      "title": "TOML子集解析与模式校验",
       "category": "Engineering",
-      "difficulty": "Easy",
-      "entry_point": "format_bytes"
+      "difficulty": "Hard",
+      "entry_point": "validate_toml_schema"
     },
     {
       "id": "ENG_03",
-      "title": "敏感信息脱敏",
+      "title": "订单多状态幂等事务状态机",
       "category": "Engineering",
-      "difficulty": "Easy",
-      "entry_point": "mask_sensitive"
+      "difficulty": "Hard",
+      "entry_point": "run_order_fsm"
     },
     {
       "id": "ENG_04",
-      "title": "日志服务错误率统计",
+      "title": "分层滑窗与全局熔断限流器",
       "category": "Engineering",
-      "difficulty": "Medium",
-      "entry_point": "summarize_logs"
+      "difficulty": "Hard",
+      "entry_point": "simulate_distributed_limiter"
     },
     {
       "id": "ENG_05",
-      "title": "滑动窗口限流",
+      "title": "分片LRU-TTL缓存模拟器",
       "category": "Engineering",
-      "difficulty": "Medium",
-      "entry_point": "rate_limit_decisions"
+      "difficulty": "Extreme",
+      "entry_point": "run_sharded_lru_ttl_cache"
     },
     {
       "id": "ENG_06",
-      "title": "语义化版本排序",
+      "title": "跨时区夏令时Cron推算引擎",
       "category": "Engineering",
-      "difficulty": "Medium",
-      "entry_point": "semver_sort"
+      "difficulty": "Extreme",
+      "entry_point": "next_cron_occurrences"
     },
     {
       "id": "ENG_07",
-      "title": "依赖安装顺序解析",
+      "title": "三路CSV主键对齐合并引擎",
       "category": "Engineering",
-      "difficulty": "Medium",
-      "entry_point": "resolve_dependencies"
+      "difficulty": "Extreme",
+      "entry_point": "diff_and_patch_csv_streams"
     },
     {
       "id": "ENG_08",
-      "title": "四则运算表达式求值",
+      "title": "沙箱配置模板依赖图解析求值",
       "category": "Engineering",
-      "difficulty": "Hard",
-      "entry_point": "evaluate_expression"
+      "difficulty": "Extreme",
+      "entry_point": "resolve_template_graph"
     },
     {
       "id": "ENG_09",
-      "title": "JSON补丁应用",
+      "title": "布尔查询与BM25检索引擎",
       "category": "Engineering",
-      "difficulty": "Hard",
-      "entry_point": "apply_json_patch"
+      "difficulty": "Extreme",
+      "entry_point": "build_inverted_query_engine"
     },
     {
       "id": "ENG_10",
-      "title": "带依赖的任务调度模拟",
+      "title": "WAL日志校验和恢复与压缩重建",
       "category": "Engineering",
+      "difficulty": "Extreme",
+      "entry_point": "compact_wal_segments"
+    },
+    {
+      "id": "ADV_01",
+      "title": "异步单飞去重与并发上限",
+      "category": "Adversarial",
       "difficulty": "Hard",
-      "entry_point": "simulate_scheduler"
+      "entry_point": "run_singleflight_batch"
+    },
+    {
+      "id": "ADV_02",
+      "title": "并发转账原子账本",
+      "category": "Adversarial",
+      "difficulty": "Hard",
+      "entry_point": "run_parallel_transfers"
+    },
+    {
+      "id": "ADV_03",
+      "title": "异步公平读写锁",
+      "category": "Adversarial",
+      "difficulty": "Extreme",
+      "entry_point": "create_fair_rwlock"
+    },
+    {
+      "id": "ADV_04",
+      "title": "位流遥测帧解码器",
+      "category": "Adversarial",
+      "difficulty": "Hard",
+      "entry_point": "decode_telemetry_frames"
+    },
+    {
+      "id": "ADV_05",
+      "title": "IPv4分片重组与校验",
+      "category": "Adversarial",
+      "difficulty": "Extreme",
+      "entry_point": "reassemble_ipv4_packets"
+    },
+    {
+      "id": "ADV_06",
+      "title": "bfloat16批量舍入转码",
+      "category": "Adversarial",
+      "difficulty": "Extreme",
+      "entry_point": "encode_bfloat16_stream"
+    },
+    {
+      "id": "ADV_07",
+      "title": "归档清单路径穿越校验",
+      "category": "Adversarial",
+      "difficulty": "Hard",
+      "entry_point": "validate_archive_manifest"
+    },
+    {
+      "id": "ADV_08",
+      "title": "抗回溯灾难扩展通配匹配器",
+      "category": "Adversarial",
+      "difficulty": "Extreme",
+      "entry_point": "safe_glob_match"
+    },
+    {
+      "id": "ADV_09",
+      "title": "弱引用观察者事件总线",
+      "category": "Adversarial",
+      "difficulty": "Extreme",
+      "entry_point": "create_weak_event_bus"
+    },
+    {
+      "id": "ADV_10",
+      "title": "循环引用回收与复活终结",
+      "category": "Adversarial",
+      "difficulty": "Extreme",
+      "entry_point": "simulate_gc_cycle"
     }
   ],
   "matrix": {
@@ -1707,6 +1777,466 @@
       }
     },
     "ENG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_02": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_08": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ADV_10": {
       "gpt_6_3_astra_max": {
         "status": "pending",
         "syntax_ok": null,

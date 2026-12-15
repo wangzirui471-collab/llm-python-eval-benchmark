@@ -275,7 +275,7 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
             "id": q["id"],
             "title": q.get("title", q["id"]),
             "category": q.get("category", "Algorithm"),
-            "difficulty": q.get("difficulty", "Medium"),
+            "difficulty": q.get("difficulty", "Hard"),
             "entry_point": q.get("entry_point", ""),
         }
         for q in questions_raw
@@ -331,7 +331,7 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
         for q in questions_raw:
             qid = q["id"]
             cat = q.get("category", "Algorithm")
-            diff = q.get("difficulty", "Medium")
+            diff = q.get("difficulty", "Hard")
             cat_stats[cat]["total"] += 1
             diff_stats[diff]["total"] += 1
 
