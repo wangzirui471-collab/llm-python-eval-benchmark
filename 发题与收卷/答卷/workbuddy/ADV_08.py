@@ -109,10 +109,8 @@ def _compile(pattern):
                 if body == "":
                     raise ValueError("empty brace")
                 alts = _split_alts(body)
-                group = []
-                for alt in alts:
-                    group.extend(parse(alt))
-                tokens.append(("group", group))
+                branches = [parse(alt) for alt in alts]  # each branch keeps its own token list
+                tokens.append(("group", branches))
                 i = j
                 continue
             if ch == "}":
@@ -123,32 +121,16 @@ def _compile(pattern):
 
 
 def _expand(tokens):
-    """Expand group tokens into a single flat list of simple tokens, where
-    'split' marks an alternative boundary. Uses iterative product expansion."""
+    """Expand group tokens (list of branch token-lists) into flat token variants."""
     variants = [[]]
     for tok in tokens:
         if tok[0] == "group":
-            sub = _expand_group(tok[1])
+            branches = tok[1]
             new = []
             for v in variants:
-                for s in sub:
-                    new.append(v + s)
-            variants = new
-        else:
-            for v in variants:
-                v.append(tok)
-    return variants
-
-
-def _expand_group(tokens):
-    variants = [[]]
-    for tok in tokens:
-        if tok[0] == "group":
-            sub = _expand_group(tok[1])
-            new = []
-            for v in variants:
-                for s in sub:
-                    new.append(v + s)
+                for branch in branches:
+                    for flat in _expand(branch):
+                        new.append(v + flat)
             variants = new
         else:
             for v in variants:

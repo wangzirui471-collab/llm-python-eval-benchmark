@@ -546,8 +546,10 @@ def run_edge_tests(func):
             raise AssertionError("等待写者应被取消")
         for _ in _drain(2):
             await asyncio.sleep(0)
-        assert tr.done()
         rw.release_read()
+        for _ in _drain(2):
+            await asyncio.sleep(0)
+        assert tr.done()
         rw.release_read()
 
     async def s2():

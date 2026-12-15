@@ -129,6 +129,7 @@ MODEL_DISPLAY_NAMES = {
     "gemini_4_neon_xhigh": "Gemini 4 Neon（极高推理）",
     "gemini_neon": "Gemini Neon",
     "hunyuan_4": "Hunyuan 4（WorkBuddy）",
+    "kimi_k3_8_pro": "Kimi K3.8-pro（WorkBuddy）",
 }
 
 

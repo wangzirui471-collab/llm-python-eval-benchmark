@@ -1,5 +1,7 @@
-_INT_RE = __import__("re").compile(r"^[+-]?[0-9][0-9_]*$")
-_FLOAT_RE = __import__("re").compile(r"^[+-]?(?:[0-9][0-9_]*)?\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?$")
+import re
+
+_INT_RE = re.compile(r"^[+-]?[0-9][0-9_]*$")
+_FLOAT_RE = re.compile(r"^[+-]?(?:[0-9][0-9_]*)?\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?$")
 
 
 def _strip_comment(line: str) -> str:
