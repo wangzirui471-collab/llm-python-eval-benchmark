@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-static="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>主流大语言模型编程能力多维自动化评测研究</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">模型编程能力评测</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主视图导航">
+        <button class="nav-tab is-active" data-view="overview">实验总览</button>
+        <button class="nav-tab" data-view="analysis">多维剖析</button>
+        <button class="nav-tab" data-view="matrix">逐题矩阵</button>
+        <button class="nav-tab" data-view="review">代码审阅</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="数据来源切换">
+          <button class="seg-btn" id="btnModeReal" data-mode="real">真实数据</button>
+          <button class="seg-btn" id="btnModeDemo" data-mode="demo">演示样例</button>
+        </div>
+        <button class="action-btn" id="btnRescore" title="重新运行本地自动化判分">重新评测</button>
+        <button class="action-btn action-btn-subtle" id="btnPrint" title="打印或另存为学术文档">打印页</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-bar is-hidden" id="demoBanner" role="status">
+    <div class="container notice-inner">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <span id="demoBannerText">当前展示的是基于现有真实题库生成的演示样例数据，仅供论文版式与图表效果预览。运行评测后，请切换至「真实数据」并点击「重新评测」。</span>
+      <button class="link-btn" id="btnSwitchRealFromBanner">查看真实数据</button>
+    </div>
+  </div>
+
+  <main class="container page-main">
+    <!-- 研究标题与核心摘要区 -->
+    <section class="paper-hero">
+      <div class="hero-top">
+        <div>
+          <h1 class="paper-title">主流大语言模型编程能力多维自动化评测研究</h1>
+          <p class="paper-subtitle" id="heroSubtitle">
+            基于统一指令约束与隔离沙箱测试，从算法推理、缺陷修复与工程实践三个维度开展定量对比分析。
+          </p>
+        </div>
+        <div class="hero-meta" id="heroMeta">数据更新时间：加载中</div>
+      </div>
+
+      <div class="kpi-strip" id="kpiStrip">
+        <div class="kpi-cell">
+          <div class="kpi-label">评测题库规模</div>
+          <div class="kpi-value" id="kpiTotal">--</div>
+          <div class="kpi-note" id="kpiTotalNote">覆盖多个核心维度</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">综合表现领先</div>
+          <div class="kpi-value kpi-value-text" id="kpiLeader">--</div>
+          <div class="kpi-note" id="kpiLeaderNote">按全部用例通过率排序</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">最高综合通过率</div>
+          <div class="kpi-value" id="kpiBestRate">--</div>
+          <div class="kpi-note" id="kpiBestNote">基础、边界与性能全部达标</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">全模型平均耗时</div>
+          <div class="kpi-value" id="kpiAvgLatency">--</div>
+          <div class="kpi-note" id="kpiLatencyNote">单题端到端平均响应时长</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图一：实验总览（论文三线表 + 分维度对比 + 能力雷达） -->
+    <section class="view-section is-active" id="view-overview">
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">表 1　各模型综合评测结果对比（论文标准三线表）</h2>
+            <p class="block-desc">表中粗体数值表示该项指标的最优表现，综合通过率要求单题同时通过基础用例、边界用例与性能压力测试。</p>
+          </div>
+          <div class="block-tools">
+            <button class="mini-btn" id="btnCopyTableMd">复制表格文本</button>
+            <button class="mini-btn" id="btnCopyTableTex">复制排版源码</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="three-line-table" id="summaryTable">
+            <thead>
+              <tr>
+                <th class="col-left">受测模型</th>
+                <th>调用方式</th>
+                <th>完成题数</th>
+                <th>综合通过率</th>
+                <th>基础通过率</th>
+                <th>边界通过率</th>
+                <th>性能达标率</th>
+                <th>语法正确率</th>
+                <th>平均耗时（秒）</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chart-grid-two">
+        <figure class="figure-box">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">图 1　各维度综合通过率对比</h3>
+              <p class="figure-caption">展示各模型在总体与不同题型类别上的一次性通过比例（单位：百分比）。</p>
+            </div>
+            <div class="figure-actions">
+              <button class="mini-btn" data-export-png="chartCategory" data-filename="图1_各维度通过率对比">高清图</button>
+              <button class="mini-btn" data-export-svg="chartCategory" data-filename="图1_各维度通过率对比">矢量图</button>
+            </div>
+          </div>
+          <div class="chart-canvas" id="chartCategory"></div>
+        </figure>
+
+        <figure class="figure-box">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">图 2　六维编程能力结构雷达图</h3>
+              <p class="figure-caption">从题型表现、边界鲁棒性、性能达标与语法规范六个维度刻画能力均衡度。</p>
+            </div>
+            <div class="figure-actions">
+              <button class="mini-btn" data-export-png="chartRadar" data-filename="图2_六维能力雷达图">高清图</button>
+              <button class="mini-btn" data-export-svg="chartRadar" data-filename="图2_六维能力雷达图">矢量图</button>
+            </div>
+          </div>
+          <div class="chart-canvas" id="chartRadar"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 视图二：多维剖析（难度衰减 + 耗时效率前沿 + 错误归因） -->
+    <section class="view-section" id="view-analysis">
+      <div class="chart-grid-two">
+        <figure class="figure-box">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">图 3　不同难度梯度通过率变化曲线</h3>
+              <p class="figure-caption">检验题目难度递增时各模型的推理稳定性与高难场景区分度。</p>
+            </div>
+            <div class="figure-actions">
+              <button class="mini-btn" data-export-png="chartDifficulty" data-filename="图3_难度梯度变化曲线">高清图</button>
+              <button class="mini-btn" data-export-svg="chartDifficulty" data-filename="图3_难度梯度变化曲线">矢量图</button>
+            </div>
+          </div>
+          <div class="chart-canvas" id="chartDifficulty"></div>
+        </figure>
+
+        <figure class="figure-box">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">图 4　响应耗时与通过率效率前沿</h3>
+              <p class="figure-caption">越靠近左上角代表在更短响应时间内取得更高的综合通过率。</p>
+            </div>
+            <div class="figure-actions">
+              <button class="mini-btn" data-export-png="chartScatter" data-filename="图4_耗时与通过率散点图">高清图</button>
+              <button class="mini-btn" data-export-svg="chartScatter" data-filename="图4_耗时与通过率散点图">矢量图</button>
+            </div>
+          </div>
+          <div class="chart-canvas" id="chartScatter"></div>
+        </figure>
+      </div>
+
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 5　未通过用例的错误类型归因分布</h3>
+            <p class="figure-caption">统计各模型未满分题目中各类失效原因的占比，用于定位模型短板。</p>
+          </div>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartErrors" data-filename="图5_错误归因分布图">高清图</button>
+            <button class="mini-btn" data-export-svg="chartErrors" data-filename="图5_错误归因分布图">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas chart-canvas-short" id="chartErrors"></div>
+      </figure>
+    </section>
+
+    <!-- 视图三：逐题热力矩阵 -->
+    <section class="view-section" id="view-matrix">
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">逐题通过状态矩阵</h2>
+            <p class="block-desc">点击任意一行或单元格，即可打开该题的题目说明、参考实现与各模型生成代码对照。</p>
+          </div>
+          <div class="matrix-legend">
+            <span class="legend-item"><i class="swatch swatch-pass"></i>全部通过</span>
+            <span class="legend-item"><i class="swatch swatch-partial"></i>部分通过</span>
+            <span class="legend-item"><i class="swatch swatch-fail"></i>未通过</span>
+            <span class="legend-item"><i class="swatch swatch-pending"></i>待评测</span>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <label class="filter-field">
+            <span>题目类别</span>
+            <select id="filterCategory">
+              <option value="all">全部类别</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>难度等级</span>
+            <select id="filterDifficulty">
+              <option value="all">全部难度</option>
+            </select>
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" id="filterDivergent" />
+            <span>仅看存在结果分歧的题目</span>
+          </label>
+          <span class="filter-count" id="matrixCount">共 0 题</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="matrix-table" id="matrixTable">
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图四：代码与题库审阅 -->
+    <section class="view-section" id="view-review">
+      <div class="review-layout">
+        <aside class="review-sidebar">
+          <div class="review-sidebar-head">
+            <h2 class="sidebar-title">评测题库清单</h2>
+            <input type="search" id="reviewSearch" class="search-input" placeholder="按编号或题名筛选" />
+          </div>
+          <ul class="question-list" id="reviewList"></ul>
+        </aside>
+
+        <section class="review-main" id="reviewMain">
+          <div class="empty-hint">请从左侧列表选择一道题目查看详细规约与各模型代码对比。</div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- 逐题代码审阅右侧抽屉 -->
+  <div class="drawer-backdrop is-hidden" id="drawerBackdrop"></div>
+  <aside class="drawer is-hidden" id="detailDrawer" aria-label="单题详情审阅">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-qid" id="drawerQid">题号</div>
+        <h3 class="drawer-title" id="drawerTitle">题目名称</h3>
+      </div>
+      <button class="close-btn" id="btnCloseDrawer" aria-label="关闭抽屉">关闭</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- 全局轻提示与悬浮信息框 -->
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+  <div class="tooltip is-hidden" id="chartTooltip"></div>
+
+  <footer class="page-footer">
+    <div class="container footer-inner">
+      <span>主流大语言模型编程能力多维自动化评测系统</span>
+      <span>实验数据本地隔离运行，支持直接导出论文三线表与高清矢量插图</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

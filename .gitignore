@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+outputs/
+harness.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

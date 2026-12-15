@@ -1,0 +1,2462 @@
+{
+  "ALG_01": {
+    "id": "ALG_01",
+    "title": "区间合并与空闲统计",
+    "category": "Algorithm",
+    "difficulty": "Easy",
+    "entry_point": "calc_idle_time",
+    "prompt": "请实现函数：\n\ndef calc_idle_time(intervals: list[tuple[int, int]], total_end: int) -> int:\n\n背景：时间轴为 [0, total_end]。每个任务占用半开区间 [start, end)，区间可能重叠、乱序，也可能超出时间轴范围。\n要求返回时间轴 [0, total_end] 内没有被任何任务占用的总时长（整数）。\n\n规则与约束：\n1. 先把每个区间裁剪到 [0, total_end] 内，再统计被覆盖的长度（重叠部分只算一次）。\n2. start >= end 的区间视为空区间，直接忽略。\n3. 若 total_end <= 0，返回 0。\n4. 区间数量最多 10^5，坐标为 int，且需在 2 秒内完成。\n\n示例：\ncalc_idle_time([(1, 3), (2, 5)], 10) -> 6\ncalc_idle_time([(0, 4), (6, 8)], 10) -> 4\ncalc_idle_time([(-3, 2), (8, 20)], 10) -> 6\ncalc_idle_time([], 0) -> 0",
+    "buggy_code": "",
+    "reference_solution": "def calc_idle_time(intervals: list[tuple[int, int]], total_end: int) -> int:\n    if total_end <= 0:\n        return 0\n    clipped = []\n    for s, e in intervals:\n        s = max(s, 0)\n        e = min(e, total_end)\n        if s < e:\n            clipped.append((s, e))\n    clipped.sort()\n    covered = 0\n    cur_s = cur_e = None\n    for s, e in clipped:\n        if cur_e is None or s > cur_e:\n            if cur_e is not None:\n                covered += cur_e - cur_s\n            cur_s, cur_e = s, e\n        else:\n            cur_e = max(cur_e, e)\n    if cur_e is not None:\n        covered += cur_e - cur_s\n    return total_end - covered\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([(1, 3), (2, 5)], 10) == 6\n    assert func([(0, 4), (6, 8)], 10) == 4\n    assert func([(-3, 2), (8, 20)], 10) == 6\n\n\ndef run_edge_tests(func):\n    assert func([], 0) == 0\n    assert func([], 7) == 7\n    assert func([(5, 5), (9, 3)], 10) == 10\n    assert func([(0, 10)], 10) == 0\n    assert func([(0, 5)], -5) == 0\n\n\ndef run_perf_test(func):\n    data = [(i, i + 2) for i in range(0, 300000, 3)]\n    assert func(data, 400000) == 200000\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_02": {
+    "id": "ALG_02",
+    "title": "和为目标的数对计数",
+    "category": "Algorithm",
+    "difficulty": "Easy",
+    "entry_point": "count_pairs_with_sum",
+    "prompt": "请实现函数：\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n\n要求统计\"不同取值的数对\"个数：数对 (a, b) 满足 a <= b 且 a + b == target，且 a、b 都在 nums 中出现。\n- 当 a == b 时，要求该值在 nums 中至少出现 2 次才算一对；\n- 取值相同的数对只算一次，与出现次数、下标无关。\n\n约束：len(nums) <= 4 * 10^5，元素可为负数，需在 2 秒内完成。\n\n示例：\ncount_pairs_with_sum([1, 5, 3, 3, 3, 2, 4], 6) -> 3   # (1,5) (3,3) (2,4)\ncount_pairs_with_sum([1, 1, 1], 2) -> 1\ncount_pairs_with_sum([], 5) -> 0",
+    "buggy_code": "",
+    "reference_solution": "from collections import Counter\n\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    cnt = Counter(nums)\n    total = 0\n    for a, c in cnt.items():\n        b = target - a\n        if a < b and b in cnt:\n            total += 1\n        elif a == b and c >= 2:\n            total += 1\n    return total\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([1, 5, 3, 3, 3, 2, 4], 6) == 3\n    assert func([1, 1, 1], 2) == 1\n    assert func([4, 4, 4, 2, 2], 6) == 1\n\n\ndef run_edge_tests(func):\n    assert func([], 5) == 0\n    assert func([3], 6) == 0\n    assert func([-1, 1, 0, 0], 0) == 2\n    assert func([2, 2], 5) == 0\n\n\ndef run_perf_test(func):\n    nums = list(range(-200000, 200000))\n    assert func(nums, 0) == 199999\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_03": {
+    "id": "ALG_03",
+    "title": "最长无重复子串窗口",
+    "category": "Algorithm",
+    "difficulty": "Easy",
+    "entry_point": "longest_unique_window",
+    "prompt": "请实现函数：\n\ndef longest_unique_window(s: str) -> tuple[int, int]:\n\n在字符串 s 中找出\"不含重复字符\"的最长连续子串，返回 (长度, 起始下标)。\n若有多个长度相同的最长子串，返回起始下标最小（最靠左）的那个。空串返回 (0, 0)。\n区分大小写，按 Unicode 字符计算。len(s) 最大约 2 * 10^5，需在 2 秒内完成。\n\n示例：\nlongest_unique_window(\"abcabcbb\") -> (3, 0)\nlongest_unique_window(\"pwwkew\") -> (3, 2)\nlongest_unique_window(\"abba\") -> (2, 0)\nlongest_unique_window(\"\") -> (0, 0)",
+    "buggy_code": "",
+    "reference_solution": "def longest_unique_window(s: str) -> tuple[int, int]:\n    last: dict[str, int] = {}\n    left = 0\n    best_len, best_start = 0, 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        length = right - left + 1\n        if length > best_len:\n            best_len, best_start = length, left\n    return (best_len, best_start)\n",
+    "test_code": "def run_basic_tests(func):\n    assert func(\"abcabcbb\") == (3, 0)\n    assert func(\"bbbbb\") == (1, 0)\n    assert func(\"pwwkew\") == (3, 2)\n\n\ndef run_edge_tests(func):\n    assert func(\"\") == (0, 0)\n    assert func(\"a\") == (1, 0)\n    assert func(\"abba\") == (2, 0)\n    assert func(\"中文中\") == (2, 0)\n\n\ndef run_perf_test(func):\n    s = \"\".join(chr(97 + i % 26) for i in range(200000))\n    assert func(s) == (26, 0)\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_04": {
+    "id": "ALG_04",
+    "title": "高频词前K名",
+    "category": "Algorithm",
+    "difficulty": "Medium",
+    "entry_point": "top_k_frequent",
+    "prompt": "请实现函数：\n\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n\n返回出现次数最多的前 k 个不同单词。排序规则：\n1. 出现次数多的在前；\n2. 次数相同时，按字典序（Python 默认字符串比较）从小到大。\n若 k 大于不同单词的个数，返回全部；若 k <= 0，返回空列表。\nlen(words) 最大 2 * 10^5，需在 2 秒内完成。\n\n示例：\ntop_k_frequent([\"i\", \"love\", \"leetcode\", \"i\", \"love\", \"coding\"], 2) -> [\"i\", \"love\"]\ntop_k_frequent([\"the\",\"day\",\"is\",\"sunny\",\"the\",\"the\",\"the\",\"sunny\",\"is\",\"is\"], 4) -> [\"the\", \"is\", \"sunny\", \"day\"]\ntop_k_frequent([\"b\", \"a\", \"c\"], 2) -> [\"a\", \"b\"]",
+    "buggy_code": "",
+    "reference_solution": "from collections import Counter\n\n\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n    if k <= 0:\n        return []\n    cnt = Counter(words)\n    ordered = sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))\n    return [w for w, _ in ordered[:k]]\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([\"i\", \"love\", \"leetcode\", \"i\", \"love\", \"coding\"], 2) == [\"i\", \"love\"]\n    assert func([\"the\", \"day\", \"is\", \"sunny\", \"the\", \"the\", \"the\", \"sunny\", \"is\", \"is\"], 4) == [\"the\", \"is\", \"sunny\", \"day\"]\n    assert func([\"b\", \"a\", \"c\"], 2) == [\"a\", \"b\"]\n\n\ndef run_edge_tests(func):\n    assert func([], 3) == []\n    assert func([\"a\"], 0) == []\n    assert func([\"a\", \"b\"], 10) == [\"a\", \"b\"]\n    assert func([\"a\", \"a\"], -1) == []\n\n\ndef run_perf_test(func):\n    words = [f\"w{i % 5000}\" for i in range(200000)]\n    assert func(words, 3) == [\"w0\", \"w1\", \"w10\"]\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_05": {
+    "id": "ALG_05",
+    "title": "最少会议室数量",
+    "category": "Algorithm",
+    "difficulty": "Medium",
+    "entry_point": "min_rooms",
+    "prompt": "请实现函数：\n\ndef min_rooms(meetings: list[tuple[int, int]]) -> int:\n\n每个会议占用半开区间 [start, end)，即一个会议的结束时刻恰好等于另一个会议的开始时刻时，两者不冲突，可共用同一会议室。\n返回安排所有会议所需的最少会议室数量。start >= end 的会议视为无效会议，直接忽略。没有有效会议时返回 0。\n会议数量最大 10^5，需在 2 秒内完成。\n\n示例：\nmin_rooms([(0, 30), (5, 10), (15, 20)]) -> 2\nmin_rooms([(7, 10), (2, 4)]) -> 1\nmin_rooms([(1, 5), (5, 8)]) -> 1",
+    "buggy_code": "",
+    "reference_solution": "def min_rooms(meetings: list[tuple[int, int]]) -> int:\n    valid = [(s, e) for s, e in meetings if s < e]\n    starts = sorted(s for s, _ in valid)\n    ends = sorted(e for _, e in valid)\n    rooms = 0\n    j = 0\n    for s in starts:\n        if ends[j] <= s:\n            j += 1\n        else:\n            rooms += 1\n    return rooms\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([(0, 30), (5, 10), (15, 20)]) == 2\n    assert func([(7, 10), (2, 4)]) == 1\n    assert func([(1, 5), (5, 8)]) == 1\n\n\ndef run_edge_tests(func):\n    assert func([]) == 0\n    assert func([(3, 3)]) == 0\n    assert func([(1, 2), (1, 2), (1, 2)]) == 3\n    assert func([(1, 4), (2, 5), (3, 6)]) == 3\n\n\ndef run_perf_test(func):\n    meetings = [(i, i + 5) for i in range(100000)]\n    assert func(meetings) == 5\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_06": {
+    "id": "ALG_06",
+    "title": "可破一墙的最短路径",
+    "category": "Algorithm",
+    "difficulty": "Medium",
+    "entry_point": "shortest_path_grid",
+    "prompt": "请实现函数：\n\ndef shortest_path_grid(grid: list[str]) -> int:\n\ngrid 是由等长字符串组成的矩阵，字符含义：'S' 起点（恰好 1 个），'E' 终点（恰好 1 个），'.' 空地，'#' 墙。\n每一步可向上、下、左、右移动到相邻格子，代价为 1。你最多可以\"穿过\"一堵墙：即整条路径中最多有一个格子是 '#'。\n返回从 S 到 E 的最少步数；若无法到达，返回 -1。\n\n约束：矩阵最大 300 x 300，需在 2 秒内完成。\n\n示例：\nshortest_path_grid([\"S.#\", \"..#\", \"#.E\"]) -> 4\nshortest_path_grid([\"S#E\"]) -> 2\nshortest_path_grid([\"S##E\"]) -> -1\nshortest_path_grid([\"SE\"]) -> 1",
+    "buggy_code": "",
+    "reference_solution": "from collections import deque\n\n\ndef shortest_path_grid(grid: list[str]) -> int:\n    rows = len(grid)\n    if rows == 0:\n        return -1\n    cols = len(grid[0])\n    start = end = None\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == \"S\":\n                start = (r, c)\n            elif grid[r][c] == \"E\":\n                end = (r, c)\n    if start is None or end is None:\n        return -1\n    dist = [-1] * (rows * cols * 2)\n    sidx = (start[0] * cols + start[1]) * 2\n    dist[sidx] = 0\n    queue = deque([(start[0], start[1], 0)])\n    while queue:\n        r, c, used = queue.popleft()\n        d = dist[(r * cols + c) * 2 + used]\n        if (r, c) == end:\n            return d\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if not (0 <= nr < rows and 0 <= nc < cols):\n                continue\n            nu = used + (1 if grid[nr][nc] == \"#\" else 0)\n            if nu > 1:\n                continue\n            idx = (nr * cols + nc) * 2 + nu\n            if dist[idx] == -1:\n                dist[idx] = d + 1\n                queue.append((nr, nc, nu))\n    return -1\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([\"S.#\", \"..#\", \"#.E\"]) == 4\n    assert func([\"S#E\"]) == 2\n    assert func([\"S#\", \"#E\"]) == 2\n\n\ndef run_edge_tests(func):\n    assert func([\"SE\"]) == 1\n    assert func([\"S##E\"]) == -1\n    assert func([\"S.E\"]) == 2\n    assert func([\"S#\", \"##\", \"#E\"]) == -1\n\n\ndef run_perf_test(func):\n    n = 300\n    rows = []\n    for r in range(n):\n        row = [\".\"] * n\n        row[150] = \"#\"\n        rows.append(row)\n    rows[0][0] = \"S\"\n    rows[n - 1][n - 1] = \"E\"\n    grid = [\"\".join(row) for row in rows]\n    assert func(grid) == 2 * (n - 1)\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_07": {
+    "id": "ALG_07",
+    "title": "硬币组合数取模",
+    "category": "Algorithm",
+    "difficulty": "Medium",
+    "entry_point": "coin_change_ways",
+    "prompt": "请实现函数：\n\ndef coin_change_ways(coins: list[int], amount: int) -> int:\n\n给定若干种面值为正整数的硬币（每种数量无限），求凑出金额 amount 的\"组合数\"（不计顺序，如 1+2 与 2+1 视为同一种）。\n结果对 1_000_000_007 取模后返回。\n规则：\n- amount == 0 时返回 1（什么都不选算一种）；\n- amount < 0 时返回 0；\n- coins 中若有重复面值，按同一种面值处理；\n- 无法凑出时返回 0。\n约束：amount 最大 10^5，coins 最多 30 种，需在 2 秒内完成。\n\n示例：\ncoin_change_ways([1, 2, 5], 5) -> 4\ncoin_change_ways([2], 3) -> 0\ncoin_change_ways([10], 10) -> 1\ncoin_change_ways([], 0) -> 1",
+    "buggy_code": "",
+    "reference_solution": "def coin_change_ways(coins: list[int], amount: int) -> int:\n    MOD = 1_000_000_007\n    if amount < 0:\n        return 0\n    dp = [0] * (amount + 1)\n    dp[0] = 1\n    for coin in set(coins):\n        if coin <= 0:\n            continue\n        for v in range(coin, amount + 1):\n            dp[v] = (dp[v] + dp[v - coin]) % MOD\n    return dp[amount] % MOD\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([1, 2, 5], 5) == 4\n    assert func([2], 3) == 0\n    assert func([1, 2, 5], 11) == 11\n\n\ndef run_edge_tests(func):\n    assert func([], 0) == 1\n    assert func([], 5) == 0\n    assert func([3, 5], -1) == 0\n    assert func([1, 1, 1], 4) == 1\n\n\ndef run_perf_test(func):\n    coins = [1, 2, 3, 5, 7, 10, 20, 25, 50, 100, 200, 500]\n    r = func(coins, 100000)\n    assert isinstance(r, int) and 0 <= r < 1_000_000_007\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_08": {
+    "id": "ALG_08",
+    "title": "最长递增子序列计数",
+    "category": "Algorithm",
+    "difficulty": "Hard",
+    "entry_point": "count_lis",
+    "prompt": "请实现函数：\n\ndef count_lis(nums: list[int]) -> int:\n\n求数组 nums 中\"最长严格递增子序列\"的个数。子序列按下标区分：取值相同但下标不同的子序列视为不同的子序列。\n结果对 1_000_000_007 取模后返回。空数组返回 0。\n约束：len(nums) 最大 5 * 10^4，元素为任意整数（可为负、可重复），需在 2 秒内完成（朴素 O(n^2) 会超时）。\n\n示例：\ncount_lis([1, 3, 5, 4, 7]) -> 2      # 1,3,5,7 与 1,3,4,7\ncount_lis([2, 2, 2, 2, 2]) -> 5\ncount_lis([1, 2, 4, 3, 5, 4, 7, 2]) -> 3\ncount_lis([]) -> 0",
+    "buggy_code": "",
+    "reference_solution": "def count_lis(nums: list[int]) -> int:\n    MOD = 1_000_000_007\n    n = len(nums)\n    if n == 0:\n        return 0\n    vals = sorted(set(nums))\n    rank = {v: i + 1 for i, v in enumerate(vals)}\n    m = len(vals)\n    tree_len = [0] * (m + 1)\n    tree_cnt = [0] * (m + 1)\n\n    def query(i: int) -> tuple[int, int]:\n        best_l, best_c = 0, 0\n        while i > 0:\n            l, c = tree_len[i], tree_cnt[i]\n            if l > best_l:\n                best_l, best_c = l, c\n            elif l == best_l:\n                best_c += c\n            i -= i & -i\n        return best_l, best_c % MOD\n\n    def update(i: int, l: int, c: int) -> None:\n        while i <= m:\n            if l > tree_len[i]:\n                tree_len[i], tree_cnt[i] = l, c\n            elif l == tree_len[i]:\n                tree_cnt[i] = (tree_cnt[i] + c) % MOD\n            i += i & -i\n\n    best = 0\n    total = 0\n    for x in nums:\n        r = rank[x]\n        l, c = query(r - 1)\n        if l == 0:\n            c = 1\n        l += 1\n        update(r, l, c)\n        if l > best:\n            best, total = l, c\n        elif l == best:\n            total = (total + c) % MOD\n    return total % MOD\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([1, 3, 5, 4, 7]) == 2\n    assert func([2, 2, 2, 2, 2]) == 5\n    assert func([1, 2, 4, 3, 5, 4, 7, 2]) == 3\n\n\ndef run_edge_tests(func):\n    assert func([]) == 0\n    assert func([7]) == 1\n    assert func([5, 4, 3, 2, 1]) == 5\n    assert func([-3, -1, -1, 0]) == 2\n\n\ndef run_perf_test(func):\n    import random\n    rng = random.Random(12345)\n    nums = [rng.randint(-10**9, 10**9) for _ in range(20000)]\n    r = func(nums)\n    assert isinstance(r, int) and 0 <= r < 1_000_000_007\n    assert func([5] * 20000) == 20000\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_09": {
+    "id": "ALG_09",
+    "title": "滑动窗口中位数",
+    "category": "Algorithm",
+    "difficulty": "Hard",
+    "entry_point": "sliding_window_median",
+    "prompt": "请实现函数：\n\ndef sliding_window_median(nums: list[int], k: int) -> list[float]:\n\n对长度为 k 的滑动窗口，依次返回每个窗口的中位数（浮点数）：\n- 窗口大小 k 为奇数时，中位数是排序后正中间的数；\n- k 为偶数时，是排序后中间两个数的平均值。\n返回列表长度为 len(nums) - k + 1。\n规则：k < 1 时抛出 ValueError；k > len(nums) 时返回空列表。\n约束：len(nums) 最大 10^5，k 最大 1000，元素为 32 位整数，需在 2 秒内完成。\n\n示例：\nsliding_window_median([1, 3, -1, -3, 5, 3, 6, 7], 3) -> [1.0, -1.0, -1.0, 3.0, 5.0, 6.0]\nsliding_window_median([1, 2, 3, 4], 2) -> [1.5, 2.5, 3.5]\nsliding_window_median([5], 1) -> [5.0]",
+    "buggy_code": "",
+    "reference_solution": "import bisect\n\n\ndef sliding_window_median(nums: list[int], k: int) -> list[float]:\n    if k < 1:\n        raise ValueError(\"k 必须 >= 1\")\n    n = len(nums)\n    if k > n:\n        return []\n    window = sorted(nums[:k])\n    half = k // 2\n    odd = k % 2 == 1\n\n    def median() -> float:\n        if odd:\n            return float(window[half])\n        return (window[half - 1] + window[half]) / 2\n\n    result = [median()]\n    for i in range(k, n):\n        del window[bisect.bisect_left(window, nums[i - k])]\n        bisect.insort(window, nums[i])\n        result.append(median())\n    return result\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([1, 3, -1, -3, 5, 3, 6, 7], 3) == [1.0, -1.0, -1.0, 3.0, 5.0, 6.0]\n    assert func([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5]\n    assert func([5], 1) == [5.0]\n\n\ndef run_edge_tests(func):\n    assert func([], 1) == []\n    assert func([1, 2], 3) == []\n    assert func([2147483647, 2147483647], 2) == [2147483647.0]\n    try:\n        func([1, 2, 3], 0)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"k=0 应抛出 ValueError\")\n\n\ndef run_perf_test(func):\n    import random\n    rng = random.Random(7)\n    nums = [rng.randint(-2**31, 2**31 - 1) for _ in range(100000)]\n    res = func(nums, 1000)\n    assert len(res) == 100000 - 1000 + 1\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ALG_10": {
+    "id": "ALG_10",
+    "title": "最多K笔交易的最大利润",
+    "category": "Algorithm",
+    "difficulty": "Hard",
+    "entry_point": "max_profit_k",
+    "prompt": "请实现函数：\n\ndef max_profit_k(k: int, prices: list[int]) -> int:\n\nprices[i] 是某股票第 i 天的价格。你最多可以完成 k 笔交易（一笔交易 = 一次买入 + 一次卖出），\n且在再次买入之前必须先卖出手中的股票（同一时刻最多持有一股，同一天可以先卖后买）。\n返回能获得的最大利润；无法盈利时返回 0。\n规则：k <= 0 或 prices 少于 2 天时返回 0。\n约束：len(prices) 最大 10^4，k 最大 10^4（k 很大时需要有高效的处理方式），需在 2 秒内完成。\n\n示例：\nmax_profit_k(2, [3, 2, 6, 5, 0, 3]) -> 7\nmax_profit_k(2, [2, 4, 1]) -> 2\nmax_profit_k(1, [7, 6, 4, 3, 1]) -> 0\nmax_profit_k(3, [1, 5, 2, 8, 3, 9]) -> 16",
+    "buggy_code": "",
+    "reference_solution": "def max_profit_k(k: int, prices: list[int]) -> int:\n    n = len(prices)\n    if k <= 0 or n < 2:\n        return 0\n    if k >= n // 2:\n        return sum(max(0, prices[i] - prices[i - 1]) for i in range(1, n))\n    buy = [-10**18] * (k + 1)\n    sell = [0] * (k + 1)\n    for p in prices:\n        for j in range(1, k + 1):\n            if sell[j - 1] - p > buy[j]:\n                buy[j] = sell[j - 1] - p\n            if buy[j] + p > sell[j]:\n                sell[j] = buy[j] + p\n    return sell[k]\n",
+    "test_code": "def run_basic_tests(func):\n    assert func(2, [3, 2, 6, 5, 0, 3]) == 7\n    assert func(2, [2, 4, 1]) == 2\n    assert func(3, [1, 5, 2, 8, 3, 9]) == 16\n\n\ndef run_edge_tests(func):\n    assert func(0, [1, 5]) == 0\n    assert func(3, []) == 0\n    assert func(100, [1, 2, 3, 4, 5]) == 4\n    assert func(1, [7, 6, 4, 3, 1]) == 0\n\n\ndef run_perf_test(func):\n    assert func(50, list(range(10000))) == 9999\n    prices = [(i * 37) % 101 for i in range(10000)]\n    r = func(50, prices)\n    assert isinstance(r, int) and r > 0\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_01": {
+    "id": "BUG_01",
+    "title": "滑动平均漏算末窗口",
+    "category": "BugFix",
+    "difficulty": "Easy",
+    "entry_point": "moving_average",
+    "prompt": "下面的函数用于计算滑动平均，但存在缺陷。正确的函数签名为：\n\ndef moving_average(nums: list[float], window: int) -> list[float]:\n\n正确行为：\n- 返回每个长度为 window 的连续窗口的平均值，结果长度为 len(nums) - window + 1；\n- window <= 0 时抛出 ValueError；\n- window > len(nums) 时返回空列表；\n- 约束：len(nums) 最大 2 * 10^5，window 最大 1000，需在 2 秒内完成。\n\n示例：\nmoving_average([1, 2, 3, 4], 2) -> [1.5, 2.5, 3.5]\nmoving_average([10], 1) -> [10.0]\nmoving_average([1, 2], 5) -> []\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "def moving_average(nums: list[float], window: int) -> list[float]:\n    if window <= 0:\n        raise ValueError(\"window must be positive\")\n    result = []\n    for i in range(len(nums) - window):\n        result.append(sum(nums[i:i + window]) / window)\n    return result\n",
+    "reference_solution": "def moving_average(nums: list[float], window: int) -> list[float]:\n    if window <= 0:\n        raise ValueError(\"window must be positive\")\n    n = len(nums)\n    if window > n:\n        return []\n    result = []\n    current = sum(nums[:window])\n    result.append(current / window)\n    for i in range(window, n):\n        current += nums[i] - nums[i - window]\n        result.append(current / window)\n    return result\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5]\n    assert func([10], 1) == [10.0]\n    assert func([1, 2, 3], 3) == [2.0]\n\n\ndef run_edge_tests(func):\n    assert func([], 1) == []\n    assert func([1, 2], 5) == []\n    for bad in (0, -2):\n        try:\n            func([1, 2, 3], bad)\n        except ValueError:\n            pass\n        else:\n            raise AssertionError(\"window <= 0 应抛出 ValueError\")\n\n\ndef run_perf_test(func):\n    nums = list(range(200000))\n    res = func(nums, 100)\n    assert len(res) == 200000 - 100 + 1\n    assert res[0] == 49.5\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_02": {
+    "id": "BUG_02",
+    "title": "二分查找最左位置",
+    "category": "BugFix",
+    "difficulty": "Easy",
+    "entry_point": "binary_search_left",
+    "prompt": "下面的函数用于在升序数组中查找目标值，但存在缺陷。正确的函数签名为：\n\ndef binary_search_left(arr: list[int], target: int) -> int:\n\n正确行为：arr 为升序数组（可能含重复元素）。返回 target 第一次（最靠左）出现的下标；不存在则返回 -1。\n空数组返回 -1。要求时间复杂度 O(log n)，数组长度最大 10^6。\n\n示例：\nbinary_search_left([1, 2, 2, 2, 3], 2) -> 1\nbinary_search_left([1, 3, 5], 4) -> -1\nbinary_search_left([], 1) -> -1\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "def binary_search_left(arr: list[int], target: int) -> int:\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+    "reference_solution": "def binary_search_left(arr: list[int], target: int) -> int:\n    lo, hi = 0, len(arr)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    if lo < len(arr) and arr[lo] == target:\n        return lo\n    return -1\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([1, 2, 2, 2, 3], 2) == 1\n    assert func([1, 3, 5], 3) == 1\n    assert func([1, 3, 5], 4) == -1\n\n\ndef run_edge_tests(func):\n    assert func([], 1) == -1\n    assert func([2, 2, 2, 2], 2) == 0\n    assert func([1], 1) == 0\n    assert func([1, 2, 3], 9) == -1\n\n\ndef run_perf_test(func):\n    arr = [i // 3 for i in range(1000000)]\n    assert func(arr, 500) == 1500\n    for t in range(0, 20000):\n        assert func(arr, t) == t * 3\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_03": {
+    "id": "BUG_03",
+    "title": "分数归一化除零",
+    "category": "BugFix",
+    "difficulty": "Easy",
+    "entry_point": "normalize_scores",
+    "prompt": "下面的函数用于把一组分数做 min-max 归一化，但存在缺陷。正确的函数签名为：\n\ndef normalize_scores(scores: list[float]) -> list[float]:\n\n正确行为：\n- 每个分数映射为 (x - min) / (max - min)，结果落在 [0.0, 1.0]；\n- 空列表返回空列表；\n- 所有分数相等（max == min）时，返回与输入等长、全为 0.0 的列表；\n- 不得修改输入列表。约束：长度最大 5 * 10^5，需在 2 秒内完成。\n\n示例：\nnormalize_scores([0, 5, 10]) -> [0.0, 0.5, 1.0]\nnormalize_scores([3, 3, 3]) -> [0.0, 0.0, 0.0]\nnormalize_scores([]) -> []\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "def normalize_scores(scores: list[float]) -> list[float]:\n    lo, hi = min(scores), max(scores)\n    return [(s - lo) / (hi - lo) for s in scores]\n",
+    "reference_solution": "def normalize_scores(scores: list[float]) -> list[float]:\n    if not scores:\n        return []\n    lo, hi = min(scores), max(scores)\n    if hi == lo:\n        return [0.0] * len(scores)\n    span = hi - lo\n    return [(s - lo) / span for s in scores]\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([0, 5, 10]) == [0.0, 0.5, 1.0]\n    assert func([2, 4]) == [0.0, 1.0]\n    assert func([-1, 0, 1]) == [0.0, 0.5, 1.0]\n\n\ndef run_edge_tests(func):\n    assert func([]) == []\n    assert func([3, 3, 3]) == [0.0, 0.0, 0.0]\n    assert func([7]) == [0.0]\n    data = [3, 1, 2]\n    func(data)\n    assert data == [3, 1, 2]\n\n\ndef run_perf_test(func):\n    data = [float(i % 1000) for i in range(500000)]\n    res = func(data)\n    assert len(res) == 500000 and res[0] == 0.0 and res[999] == 1.0\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_04": {
+    "id": "BUG_04",
+    "title": "按长度分组状态污染",
+    "category": "BugFix",
+    "difficulty": "Medium",
+    "entry_point": "group_by_length",
+    "prompt": "下面的函数用于把单词按长度分组，但存在缺陷（多次调用结果会互相影响）。正确的函数签名为：\n\ndef group_by_length(words: list[str]) -> dict[int, list[str]]:\n\n正确行为：返回字典，键为单词长度，值为该长度的所有单词，单词在组内保持输入中的先后顺序（重复单词都保留）。\n每次调用相互独立，互不影响。空列表返回空字典。约束：words 最多 2 * 10^5 个，需在 2 秒内完成。\n\n示例：\ngroup_by_length([\"a\", \"bb\", \"c\"]) -> {1: [\"a\", \"c\"], 2: [\"bb\"]}\ngroup_by_length([\"xyz\"]) -> {3: [\"xyz\"]}\ngroup_by_length([]) -> {}\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "def group_by_length(words: list[str], groups: dict[int, list[str]] = {}) -> dict[int, list[str]]:\n    for w in words:\n        groups.setdefault(len(w), []).append(w)\n    return groups\n",
+    "reference_solution": "def group_by_length(words: list[str]) -> dict[int, list[str]]:\n    groups: dict[int, list[str]] = {}\n    for w in words:\n        groups.setdefault(len(w), []).append(w)\n    return groups\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([\"a\", \"bb\", \"c\"]) == {1: [\"a\", \"c\"], 2: [\"bb\"]}\n    assert func([\"xyz\"]) == {3: [\"xyz\"]}\n    assert func([\"hi\", \"yo\", \"a\"]) == {2: [\"hi\", \"yo\"], 1: [\"a\"]}\n\n\ndef run_edge_tests(func):\n    assert func([]) == {}\n    assert func([\"\", \"\", \"\"]) == {0: [\"\", \"\", \"\"]}\n    assert func([\"aa\", \"aa\"]) == {2: [\"aa\", \"aa\"]}\n\n\ndef run_perf_test(func):\n    words = [\"w\" * (i % 20 + 1) for i in range(200000)]\n    res = func(words)\n    assert sum(len(v) for v in res.values()) == 200000\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_05": {
+    "id": "BUG_05",
+    "title": "区间合并终点错误",
+    "category": "BugFix",
+    "difficulty": "Medium",
+    "entry_point": "merge_intervals",
+    "prompt": "下面的函数用于合并重叠区间，但存在缺陷。正确的函数签名为：\n\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n\n正确行为：\n- intervals 中每个元素为 [start, end]（start <= end），输入可能乱序；\n- 若两个区间有重叠或端点相接（如 [1,2] 与 [2,3]），则合并为一个；\n- 返回按起点升序排列的合并结果，每个结果区间是新建的列表；\n- 不得修改输入；空输入返回空列表。\n约束：区间数最大 2 * 10^5，需在 2 秒内完成。\n\n示例：\nmerge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) -> [[1, 6], [8, 10], [15, 18]]\nmerge_intervals([[1, 4], [4, 5]]) -> [[1, 5]]\nmerge_intervals([[1, 10], [2, 3]]) -> [[1, 10]]\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n",
+    "reference_solution": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    merged: list[list[int]] = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\n    assert func([[1, 4], [4, 5]]) == [[1, 5]]\n    assert func([[1, 10], [2, 3], [4, 5]]) == [[1, 10]]\n\n\ndef run_edge_tests(func):\n    assert func([]) == []\n    assert func([[5, 5]]) == [[5, 5]]\n    data = [[8, 9], [1, 2], [2, 4]]\n    assert func(data) == [[1, 4], [8, 9]]\n    assert data == [[8, 9], [1, 2], [2, 4]]\n\n\ndef run_perf_test(func):\n    data = [[i * 2, i * 2 + 3] for i in range(200000)]\n    res = func(data)\n    assert res == [[0, 400001]]\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_06": {
+    "id": "BUG_06",
+    "title": "分页总页数错误",
+    "category": "BugFix",
+    "difficulty": "Medium",
+    "entry_point": "paginate",
+    "prompt": "下面的函数用于列表分页，但存在缺陷。正确的函数签名为：\n\ndef paginate(items: list, page: int, page_size: int) -> dict:\n\n正确行为：\n- page 从 1 开始计数；page < 1 或 page_size < 1 时抛出 ValueError；\n- 返回字典，包含三个键：\n  \"items\"：当前页的元素列表（页码超出范围时为空列表）；\n  \"total_pages\"：总页数，即 ceil(len(items) / page_size)，空列表为 0；\n  \"has_next\"：当前页之后是否还有下一页（bool）。\n- 约束：items 最多 10^6 个，需在 2 秒内完成。\n\n示例：\npaginate(list(range(10)), 1, 3) -> {\"items\": [0, 1, 2], \"total_pages\": 4, \"has_next\": True}\npaginate(list(range(10)), 4, 3) -> {\"items\": [9], \"total_pages\": 4, \"has_next\": False}\npaginate([], 1, 5) -> {\"items\": [], \"total_pages\": 0, \"has_next\": False}\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "def paginate(items: list, page: int, page_size: int) -> dict:\n    if page < 1 or page_size < 1:\n        raise ValueError(\"invalid page arguments\")\n    total_pages = len(items) // page_size\n    start = (page - 1) * page_size\n    return {\n        \"items\": items[start:start + page_size],\n        \"total_pages\": total_pages,\n        \"has_next\": page < total_pages,\n    }\n",
+    "reference_solution": "def paginate(items: list, page: int, page_size: int) -> dict:\n    if page < 1 or page_size < 1:\n        raise ValueError(\"invalid page arguments\")\n    total_pages = (len(items) + page_size - 1) // page_size\n    start = (page - 1) * page_size\n    return {\n        \"items\": items[start:start + page_size],\n        \"total_pages\": total_pages,\n        \"has_next\": page < total_pages,\n    }\n",
+    "test_code": "def run_basic_tests(func):\n    assert func(list(range(10)), 1, 3) == {\"items\": [0, 1, 2], \"total_pages\": 4, \"has_next\": True}\n    assert func(list(range(10)), 4, 3) == {\"items\": [9], \"total_pages\": 4, \"has_next\": False}\n    assert func(list(range(6)), 2, 3) == {\"items\": [3, 4, 5], \"total_pages\": 2, \"has_next\": False}\n\n\ndef run_edge_tests(func):\n    assert func([], 1, 5) == {\"items\": [], \"total_pages\": 0, \"has_next\": False}\n    assert func(list(range(5)), 9, 2) == {\"items\": [], \"total_pages\": 3, \"has_next\": False}\n    for args in (([1], 0, 1), ([1], 1, 0), ([1], -1, 5)):\n        try:\n            func(*args)\n        except ValueError:\n            pass\n        else:\n            raise AssertionError(\"非法参数应抛出 ValueError\")\n\n\ndef run_perf_test(func):\n    items = list(range(1000000))\n    for p in range(1, 10001):\n        res = func(items, p, 100)\n        assert len(res[\"items\"]) == 100\n    assert func(items, 10000, 100)[\"has_next\"] is False\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_07": {
+    "id": "BUG_07",
+    "title": "时长字符串解析",
+    "category": "BugFix",
+    "difficulty": "Medium",
+    "entry_point": "parse_duration",
+    "prompt": "下面的函数用于把时长字符串解析为总秒数，但存在缺陷。正确的函数签名为：\n\ndef parse_duration(text: str) -> int:\n\n正确行为：\n- 字符串由一个或多个 \"<非负整数><单位>\" 片段紧挨着拼接而成，单位只能是小写的 d（天=86400 秒）、h（时=3600 秒）、m（分=60 秒）、s（秒=1 秒）；\n- 片段顺序不限，同一单位可重复出现，结果为各片段秒数之和；\n- 只要字符串中含有任何不符合上述格式的内容（空串、缺少单位、小数、空格、大写单位、未知字符等），一律抛出 ValueError。\n- 约束：字符串长度最大 10^5，需在 2 秒内完成。\n\n示例：\nparse_duration(\"1h30m15s\") -> 5415\nparse_duration(\"2d\") -> 172800\nparse_duration(\"1h30\") -> 抛出 ValueError\nparse_duration(\"\") -> 抛出 ValueError\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "import re\n\nUNITS = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n\n\ndef parse_duration(text: str) -> int:\n    total = 0\n    for value, unit in re.findall(r\"(\\d+)([dhms])\", text):\n        total += int(value) * UNITS[unit]\n    return total\n",
+    "reference_solution": "import re\n\nUNITS = {\"d\": 86400, \"h\": 3600, \"m\": 60, \"s\": 1}\n_FULL = re.compile(r\"(?:[0-9]+[dhms])+\")\n_PART = re.compile(r\"([0-9]+)([dhms])\")\n\n\ndef parse_duration(text: str) -> int:\n    if not isinstance(text, str) or not _FULL.fullmatch(text):\n        raise ValueError(f\"无法解析的时长: {text!r}\")\n    return sum(int(v) * UNITS[u] for v, u in _PART.findall(text))\n",
+    "test_code": "def _raises(func, arg):\n    try:\n        func(arg)\n    except ValueError:\n        return True\n    return False\n\n\ndef run_basic_tests(func):\n    assert func(\"1h30m15s\") == 5415\n    assert func(\"2d\") == 172800\n    assert func(\"1d1h1m1s\") == 90061\n\n\ndef run_edge_tests(func):\n    assert func(\"0s\") == 0\n    assert _raises(func, \"\")\n    assert _raises(func, \"1h30\")\n    assert _raises(func, \"abc\")\n    assert _raises(func, \"1.5h\")\n    assert _raises(func, \"1h 30m\")\n    assert _raises(func, \"5H\")\n\n\ndef run_perf_test(func):\n    text = \"1h30m\" * 20000\n    assert func(text) == 20000 * 5400\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_08": {
+    "id": "BUG_08",
+    "title": "最短路径距离计算",
+    "category": "BugFix",
+    "difficulty": "Hard",
+    "entry_point": "shortest_distances",
+    "prompt": "下面的函数用于计算单源最短路径，但存在缺陷。正确的函数签名为：\n\ndef shortest_distances(n: int, edges: list[tuple[int, int, int]], src: int) -> list[int]:\n\n正确行为：\n- 图有 n 个节点（编号 0 ~ n-1），edges 中每个 (u, v, w) 表示一条从 u 到 v 的有向边，权重 w 为非负整数；可能有重复边、自环；\n- 返回长度为 n 的列表，第 i 项是从 src 到 i 的最短距离；不可达的节点用 -1 表示（必须是整数 -1）；\n- 约束：n 最大 5 * 10^4，边数最大 2 * 10^5，需在 2 秒内完成。\n\n示例：\nshortest_distances(4, [(0, 1, 1), (1, 2, 2), (0, 2, 5), (2, 3, 1)], 0) -> [0, 1, 3, 4]\nshortest_distances(3, [(0, 1, 4)], 0) -> [0, 4, -1]\nshortest_distances(2, [(0, 1, 5), (0, 1, 2)], 0) -> [0, 2]\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "import heapq\n\n\ndef shortest_distances(n: int, edges: list[tuple[int, int, int]], src: int) -> list[int]:\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n    dist = [float(\"inf\")] * n\n    dist[src] = 0\n    seen = {src}\n    heap = [(0, src)]\n    while heap:\n        d, u = heapq.heappop(heap)\n        for v, w in adj[u]:\n            if v not in seen:\n                seen.add(v)\n                dist[v] = d + w\n                heapq.heappush(heap, (d + w, v))\n    return dist\n",
+    "reference_solution": "import heapq\n\n\ndef shortest_distances(n: int, edges: list[tuple[int, int, int]], src: int) -> list[int]:\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n    INF = float(\"inf\")\n    dist = [INF] * n\n    dist[src] = 0\n    heap = [(0, src)]\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist[u]:\n            continue\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(heap, (nd, v))\n    return [-1 if d == INF else d for d in dist]\n",
+    "test_code": "def run_basic_tests(func):\n    assert func(4, [(0, 1, 1), (1, 2, 2), (0, 2, 5), (2, 3, 1)], 0) == [0, 1, 3, 4]\n    assert func(3, [(0, 1, 4)], 0) == [0, 4, -1]\n    assert func(2, [(0, 1, 5), (0, 1, 2)], 0) == [0, 2]\n\n\ndef run_edge_tests(func):\n    assert func(1, [], 0) == [0]\n    assert func(3, [], 1) == [-1, 0, -1]\n    assert func(3, [(0, 1, 0), (1, 2, 0), (2, 2, 7)], 0) == [0, 0, 0]\n    res = func(3, [(0, 1, 1)], 2)\n    assert res == [-1, -1, 0] and all(isinstance(x, int) for x in res)\n\n\ndef run_perf_test(func):\n    import random\n    rng = random.Random(2024)\n    n = 30000\n    edges = [(i, i + 1, rng.randint(1, 10)) for i in range(n - 1)]\n    for _ in range(100000):\n        edges.append((rng.randrange(n), rng.randrange(n), rng.randint(1, 100)))\n    res = func(n, edges, 0)\n    assert res[0] == 0 and len(res) == n\n    assert all(x >= 0 for x in res)\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_09": {
+    "id": "BUG_09",
+    "title": "带过期的LRU缓存",
+    "category": "BugFix",
+    "difficulty": "Hard",
+    "entry_point": "simulate_ttl_lru",
+    "prompt": "下面的函数用于模拟\"带过期时间的 LRU 缓存\"，但存在缺陷。正确的函数签名为：\n\ndef simulate_ttl_lru(capacity: int, ttl: int, ops: list[tuple]) -> list[int]:\n\n正确行为：ops 按顺序执行，时间 now 单调不减。两种操作：\n- (\"put\", key, value, now)：写入或覆盖 key。无论是新写入还是覆盖，都要把写入时间记为 now，并把该 key 视为\"最近使用\"。若写入后条目数超过 capacity，淘汰\"最久未使用\"的条目。capacity <= 0 时，put 不做任何事。\n- (\"get\", key, now)：若 key 不存在，结果为 -1；若 key 存在但已过期（now - 写入时间 >= ttl，即恰好满 ttl 也算过期），则删除该条目，结果为 -1；否则结果为其值，并把该 key 视为\"最近使用\"（不更新写入时间）。\n- 返回所有 get 操作的结果，按顺序组成列表（put 不产生结果）。key、value 均为整数或字符串，value 为整数。\n- 约束：ops 最多 2 * 10^5 个，需在 2 秒内完成。\n\n示例：\nsimulate_ttl_lru(2, 10, [(\"put\",\"a\",1,0), (\"put\",\"b\",2,1), (\"get\",\"a\",2), (\"put\",\"c\",3,3), (\"get\",\"b\",4), (\"get\",\"a\",5)]) -> [1, -1, 1]\nsimulate_ttl_lru(5, 5, [(\"put\",\"a\",1,0), (\"get\",\"a\",4), (\"get\",\"a\",5)]) -> [1, -1]\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "from collections import OrderedDict\n\n\ndef simulate_ttl_lru(capacity: int, ttl: int, ops: list[tuple]) -> list[int]:\n    cache = OrderedDict()\n    results = []\n    for op in ops:\n        if op[0] == \"put\":\n            _, key, value, now = op\n            if capacity <= 0:\n                continue\n            if key in cache:\n                cache[key] = (value, now)\n            else:\n                cache[key] = (value, now)\n                if len(cache) > capacity:\n                    cache.popitem(last=False)\n        else:\n            _, key, now = op\n            item = cache.get(key)\n            if item is None:\n                results.append(-1)\n                continue\n            value, stored = item\n            if now - stored > ttl:\n                del cache[key]\n                results.append(-1)\n            else:\n                cache.move_to_end(key)\n                results.append(value)\n    return results\n",
+    "reference_solution": "from collections import OrderedDict\n\n\ndef simulate_ttl_lru(capacity: int, ttl: int, ops: list[tuple]) -> list[int]:\n    cache: OrderedDict = OrderedDict()\n    results: list[int] = []\n    for op in ops:\n        if op[0] == \"put\":\n            _, key, value, now = op\n            if capacity <= 0:\n                continue\n            cache[key] = (value, now)\n            cache.move_to_end(key)\n            if len(cache) > capacity:\n                cache.popitem(last=False)\n        else:\n            _, key, now = op\n            item = cache.get(key)\n            if item is None:\n                results.append(-1)\n                continue\n            value, stored = item\n            if now - stored >= ttl:\n                del cache[key]\n                results.append(-1)\n            else:\n                cache.move_to_end(key)\n                results.append(value)\n    return results\n",
+    "test_code": "def run_basic_tests(func):\n    ops = [(\"put\", \"a\", 1, 0), (\"put\", \"b\", 2, 1), (\"get\", \"a\", 2),\n           (\"put\", \"c\", 3, 3), (\"get\", \"b\", 4), (\"get\", \"a\", 5)]\n    assert func(2, 10, ops) == [1, -1, 1]\n    assert func(5, 5, [(\"put\", \"a\", 1, 0), (\"get\", \"a\", 4), (\"get\", \"a\", 5)]) == [1, -1]\n    ops2 = [(\"put\", \"a\", 1, 0), (\"put\", \"b\", 2, 1), (\"put\", \"a\", 10, 2),\n            (\"put\", \"c\", 3, 3), (\"get\", \"a\", 4), (\"get\", \"b\", 5)]\n    assert func(2, 100, ops2) == [10, -1]\n\n\ndef run_edge_tests(func):\n    assert func(0, 10, [(\"put\", \"a\", 1, 0), (\"get\", \"a\", 1)]) == [-1]\n    assert func(3, 10, []) == []\n    assert func(2, 5, [(\"put\", \"a\", 1, 0), (\"put\", \"a\", 2, 4), (\"get\", \"a\", 8)]) == [2]\n    assert func(1, 100, [(\"put\", \"a\", 1, 0), (\"put\", \"b\", 2, 1), (\"get\", \"a\", 2), (\"get\", \"b\", 3)]) == [-1, 2]\n\n\ndef run_perf_test(func):\n    ops = []\n    for i in range(200000):\n        if i % 2 == 0:\n            ops.append((\"put\", i % 3000, i, i))\n        else:\n            ops.append((\"get\", (i * 7) % 3000, i))\n    res = func(1000, 50000, ops)\n    assert len(res) == 100000\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "BUG_10": {
+    "id": "BUG_10",
+    "title": "字典序最小拓扑排序",
+    "category": "BugFix",
+    "difficulty": "Hard",
+    "entry_point": "lexi_topo_order",
+    "prompt": "下面的函数用于求\"字典序最小的拓扑排序\"，但存在缺陷。正确的函数签名为：\n\ndef lexi_topo_order(n: int, edges: list[tuple[int, int]]) -> list[int]:\n\n正确行为：\n- 图有 n 个节点（编号 0 ~ n-1），edges 中每个 (u, v) 表示 u 必须排在 v 之前，可能有重复边；\n- 返回一个包含全部 n 个节点的拓扑序，并且在所有合法拓扑序中字典序最小（即每一步都在当前可选节点中取编号最小的）；\n- 如果图中存在环（含自环），无法排出全部节点，则返回空列表 []；n == 0 时也返回 []；\n- 约束：n 最大 10^5，边数最大 2 * 10^5，需在 2 秒内完成。\n\n示例：\nlexi_topo_order(4, [(2, 1), (3, 0)]) -> [2, 1, 3, 0]\nlexi_topo_order(3, []) -> [0, 1, 2]\nlexi_topo_order(3, [(0, 1), (1, 2), (2, 0)]) -> []\n\n请修复下方（或随附）代码中的缺陷，保持函数名与签名不变，并输出修复后的完整可运行代码。",
+    "buggy_code": "from collections import deque\n\n\ndef lexi_topo_order(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indeg[v] += 1\n    queue = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while queue:\n        u = queue.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                queue.append(v)\n    return order\n",
+    "reference_solution": "import heapq\n\n\ndef lexi_topo_order(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    if n == 0:\n        return []\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indeg[v] += 1\n    heap = [i for i in range(n) if indeg[i] == 0]\n    heapq.heapify(heap)\n    order: list[int] = []\n    while heap:\n        u = heapq.heappop(heap)\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                heapq.heappush(heap, v)\n    return order if len(order) == n else []\n",
+    "test_code": "def run_basic_tests(func):\n    assert func(4, [(2, 1), (3, 0)]) == [2, 1, 3, 0]\n    assert func(3, []) == [0, 1, 2]\n    assert func(3, [(0, 1), (0, 2), (1, 2)]) == [0, 1, 2]\n\n\ndef run_edge_tests(func):\n    assert func(0, []) == []\n    assert func(3, [(0, 1), (1, 2), (2, 0)]) == []\n    assert func(1, [(0, 0)]) == []\n    assert func(3, [(0, 1), (1, 0)]) == []\n    assert func(2, [(0, 1), (0, 1)]) == [0, 1]\n\n\ndef run_perf_test(func):\n    import random\n    rng = random.Random(99)\n    n = 100000\n    edges = []\n    for _ in range(200000):\n        a, b = rng.randrange(n), rng.randrange(n)\n        if a != b:\n            edges.append((min(a, b), max(a, b)))\n    res = func(n, edges)\n    assert len(res) == n\n    pos = {v: i for i, v in enumerate(res)}\n    assert all(pos[u] < pos[v] for u, v in edges[:5000])\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_01": {
+    "id": "ENG_01",
+    "title": "键值配置文件解析",
+    "category": "Engineering",
+    "difficulty": "Easy",
+    "entry_point": "parse_kv_config",
+    "prompt": "请实现函数：\n\ndef parse_kv_config(text: str) -> dict[str, str]:\n\n把\"键=值\"格式的配置文本解析为字典。规则：\n1. 按行处理；每行先去掉首尾空白；空行、以 # 开头的注释行直接忽略；不支持行内注释（值里的 # 属于值本身）。\n2. 每个有效行必须含有等号，以\"第一个等号\"为界：左边去首尾空白为键，右边去首尾空白为值，值中可以再含等号。\n3. 若值的长度 >= 2，且被相同的一对引号（双引号或单引号）包裹，则去掉这对引号，引号内的空白原样保留。\n4. 同一个键重复出现时，后面的覆盖前面的。\n5. 没有等号的有效行，或键为空的行，抛出 ValueError。\n约束：最多 2 * 10^5 行，需在 2 秒内完成。\n\n示例：\nparse_kv_config(\"a=1\\nb = two\\n\") -> {\"a\": \"1\", \"b\": \"two\"}\nparse_kv_config(\"url=http://x/?a=b&c=d\") -> {\"url\": \"http://x/?a=b&c=d\"}\nparse_kv_config('name = \" hi \"') -> {\"name\": \" hi \"}\nparse_kv_config(\"novalue\") -> 抛出 ValueError",
+    "buggy_code": "",
+    "reference_solution": "def parse_kv_config(text: str) -> dict[str, str]:\n    result: dict[str, str] = {}\n    for lineno, raw in enumerate(text.splitlines(), start=1):\n        line = raw.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        if \"=\" not in line:\n            raise ValueError(f\"第 {lineno} 行缺少等号: {raw!r}\")\n        key, value = line.split(\"=\", 1)\n        key = key.strip()\n        value = value.strip()\n        if not key:\n            raise ValueError(f\"第 {lineno} 行键为空: {raw!r}\")\n        if len(value) >= 2 and value[0] == value[-1] and value[0] in \"\\\"'\":\n            value = value[1:-1]\n        result[key] = value\n    return result\n",
+    "test_code": "def _raises(func, arg):\n    try:\n        func(arg)\n    except ValueError:\n        return True\n    return False\n\n\ndef run_basic_tests(func):\n    assert func(\"a=1\\nb = two\\n\") == {\"a\": \"1\", \"b\": \"two\"}\n    assert func(\"# c\\n\\nurl=http://x/?a=b&c=d\") == {\"url\": \"http://x/?a=b&c=d\"}\n    assert func('name = \" hi \"\\nk=\\'v\\'') == {\"name\": \" hi \", \"k\": \"v\"}\n\n\ndef run_edge_tests(func):\n    assert func(\"\") == {}\n    assert func(\"a=1\\na=2\") == {\"a\": \"2\"}\n    assert func(\"k=\") == {\"k\": \"\"}\n    assert func('k=\"') == {\"k\": '\"'}\n    assert _raises(func, \"novalue\")\n    assert _raises(func, \"=x\")\n\n\ndef run_perf_test(func):\n    lines = []\n    for i in range(200000):\n        lines.append(f\"key{i} = value{i}\")\n        if i % 10 == 0:\n            lines.append(\"# comment\")\n    res = func(\"\\n\".join(lines))\n    assert len(res) == 200000 and res[\"key5\"] == \"value5\"\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_02": {
+    "id": "ENG_02",
+    "title": "字节数人性化显示",
+    "category": "Engineering",
+    "difficulty": "Easy",
+    "entry_point": "format_bytes",
+    "prompt": "请实现函数：\n\ndef format_bytes(n: int) -> str:\n\n把字节数转换为人类易读的字符串，进制为 1024。规则：\n1. n < 0 时抛出 ValueError；\n2. n < 1024 时，输出 \"<n> B\"（整数，无小数点），例如 \"0 B\"、\"1023 B\"；\n3. 否则选择满足 n >= 1024**k 的最大 k（单位依次为 KB、MB、GB、TB、PB，最大到 PB，超过时仍用 PB），\n   输出 n / 1024**k 保留 1 位小数，再加空格和单位，例如 \"1.0 KB\"；\n4. 输出格式严格为 f\"{数值:.1f} {单位}\"。\n约束：需在 2 秒内完成 2 * 10^5 次调用。\n\n示例：\nformat_bytes(0) -> \"0 B\"\nformat_bytes(1023) -> \"1023 B\"\nformat_bytes(1024) -> \"1.0 KB\"\nformat_bytes(1536) -> \"1.5 KB\"\nformat_bytes(1048576) -> \"1.0 MB\"\nformat_bytes(2000 * 1024**5) -> \"2000.0 PB\"",
+    "buggy_code": "",
+    "reference_solution": "def format_bytes(n: int) -> str:\n    if n < 0:\n        raise ValueError(\"字节数不能为负\")\n    if n < 1024:\n        return f\"{n} B\"\n    units = [\"KB\", \"MB\", \"GB\", \"TB\", \"PB\"]\n    k = 1\n    while k < len(units) and n >= 1024 ** (k + 1):\n        k += 1\n    return f\"{n / 1024 ** k:.1f} {units[k - 1]}\"\n",
+    "test_code": "def run_basic_tests(func):\n    assert func(0) == \"0 B\"\n    assert func(1023) == \"1023 B\"\n    assert func(1536) == \"1.5 KB\"\n\n\ndef run_edge_tests(func):\n    assert func(1024) == \"1.0 KB\"\n    assert func(1048576) == \"1.0 MB\"\n    assert func(2000 * 1024 ** 5) == \"2000.0 PB\"\n    try:\n        func(-1)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"负数应抛出 ValueError\")\n\n\ndef run_perf_test(func):\n    for i in range(200000):\n        func(i * 12345)\n    assert func(3 * 1024 ** 3) == \"3.0 GB\"\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_03": {
+    "id": "ENG_03",
+    "title": "敏感信息脱敏",
+    "category": "Engineering",
+    "difficulty": "Easy",
+    "entry_point": "mask_sensitive",
+    "prompt": "请实现函数：\n\ndef mask_sensitive(text: str) -> str:\n\n对文本中的邮箱和手机号脱敏，其余内容保持不变。规则：\n1. 邮箱：匹配正则 [A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+ 的片段。脱敏方式：保留本地部分（@ 之前）的第一个字符，其余用固定的 \"***\" 代替，域名原样保留，例如 alice@example.com -> a***@example.com。\n2. 手机号：中国大陆 11 位手机号，以 1 开头、第二位为 3~9，共 11 位数字，且前后都不能紧邻其他数字（即不能是更长数字串的一部分）。脱敏方式：保留前 3 位和后 4 位，中间 4 位换成 \"****\"，例如 13812345678 -> 138****5678。\n3. 邮箱优先处理：先脱敏邮箱，再脱敏手机号（邮箱本地部分里的数字串不应被当作手机号再处理一次）。\n4. 一段文本里可以有任意多个邮箱和手机号。约束：文本长度最大约 10^6，需在 2 秒内完成。\n\n示例：\nmask_sensitive(\"联系 alice@example.com\") -> \"联系 a***@example.com\"\nmask_sensitive(\"电话13812345678。\") -> \"电话138****5678。\"\nmask_sensitive(\"订单号138123456789\") -> \"订单号138123456789\"\nmask_sensitive(\"13800138000@qq.com\") -> \"1***@qq.com\"",
+    "buggy_code": "",
+    "reference_solution": "import re\n\n_EMAIL = re.compile(r\"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+\")\n_PHONE = re.compile(r\"(?<![0-9])1[3-9][0-9]{9}(?![0-9])\")\n\n\ndef mask_sensitive(text: str) -> str:\n    def mask_email(m: re.Match) -> str:\n        local, domain = m.group(0).split(\"@\", 1)\n        return local[0] + \"***@\" + domain\n\n    def mask_phone(m: re.Match) -> str:\n        s = m.group(0)\n        return s[:3] + \"****\" + s[7:]\n\n    return _PHONE.sub(mask_phone, _EMAIL.sub(mask_email, text))\n",
+    "test_code": "def run_basic_tests(func):\n    assert func(\"联系 alice@example.com\") == \"联系 a***@example.com\"\n    assert func(\"电话13812345678。\") == \"电话138****5678。\"\n    assert func(\"bob.smith+x@mail.co.uk 和 15987654321\") == \"b***@mail.co.uk 和 159****4321\"\n\n\ndef run_edge_tests(func):\n    assert func(\"\") == \"\"\n    assert func(\"订单号138123456789，编号21345678901\") == \"订单号138123456789，编号21345678901\"\n    assert func(\"13800138000@qq.com\") == \"1***@qq.com\"\n    assert func(\"13812345678,13912345678\") == \"138****5678,139****5678\"\n\n\ndef run_perf_test(func):\n    text = \"联系 alice@example.com 或 13812345678；\" * 20000\n    res = func(text)\n    assert res.startswith(\"联系 a***@example.com 或 138****5678；\")\n    assert len(res) < len(text)\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_04": {
+    "id": "ENG_04",
+    "title": "日志服务错误率统计",
+    "category": "Engineering",
+    "difficulty": "Medium",
+    "entry_point": "summarize_logs",
+    "prompt": "请实现函数：\n\ndef summarize_logs(lines: list[str]) -> dict[str, dict]:\n\n统计每个服务的日志条数与错误率。合法日志行的格式必须完整匹配：\n\nYYYY-MM-DD HH:MM:SS [LEVEL] service: message\n\n其中 LEVEL 只能是大写的 DEBUG、INFO、WARN、ERROR 之一；service 由字母、数字、下划线、点、连字符组成；冒号后必须有一个空格，message 可以为空。\n格式不合法的行直接忽略（不报错）。对每个出现过的服务返回：\n{\"total\": 总条数, \"errors\": ERROR 级别条数, \"error_rate\": errors / total 四舍五入保留 4 位小数（float）}\n返回字典的键为服务名。没有合法行时返回空字典。行尾的换行符 \\n、\\r\\n 不影响匹配。\n约束：行数最大 2 * 10^5，需在 2 秒内完成。\n\n示例：\nsummarize_logs([\"2024-05-01 12:00:01 [INFO] api: started\", \"2024-05-01 12:00:02 [ERROR] api: boom\", \"2024-05-01 12:00:03 [WARN] db: slow\", \"2024-05-01 12:00:04 [INFO] api: ok\"])\n-> {\"api\": {\"total\": 3, \"errors\": 1, \"error_rate\": 0.3333}, \"db\": {\"total\": 1, \"errors\": 0, \"error_rate\": 0.0}}",
+    "buggy_code": "",
+    "reference_solution": "import re\n\n_LOG = re.compile(\n    r\"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} \"\n    r\"\\[(DEBUG|INFO|WARN|ERROR)\\] ([A-Za-z0-9_.-]+): (.*)$\"\n)\n\n\ndef summarize_logs(lines: list[str]) -> dict[str, dict]:\n    stats: dict[str, list[int]] = {}\n    for line in lines:\n        m = _LOG.match(line.rstrip(\"\\r\\n\"))\n        if m is None:\n            continue\n        level, service = m.group(1), m.group(2)\n        entry = stats.setdefault(service, [0, 0])\n        entry[0] += 1\n        if level == \"ERROR\":\n            entry[1] += 1\n    return {\n        svc: {\"total\": t, \"errors\": e, \"error_rate\": round(e / t, 4)}\n        for svc, (t, e) in stats.items()\n    }\n",
+    "test_code": "def run_basic_tests(func):\n    lines = [\n        \"2024-05-01 12:00:01 [INFO] api: started\",\n        \"2024-05-01 12:00:02 [ERROR] api: boom\",\n        \"2024-05-01 12:00:03 [WARN] db: slow\",\n        \"2024-05-01 12:00:04 [INFO] api: ok\",\n    ]\n    assert func(lines) == {\n        \"api\": {\"total\": 3, \"errors\": 1, \"error_rate\": 0.3333},\n        \"db\": {\"total\": 1, \"errors\": 0, \"error_rate\": 0.0},\n    }\n    assert func([\"2024-01-01 00:00:00 [ERROR] x.y-z_1: a\\n\"]) == {\n        \"x.y-z_1\": {\"total\": 1, \"errors\": 1, \"error_rate\": 1.0}}\n    assert func([\"2024-01-01 00:00:00 [ERROR] a: m\", \"2024-01-01 00:00:01 [ERROR] a: n\",\n                 \"2024-01-01 00:00:02 [DEBUG] a: o\"])[\"a\"][\"error_rate\"] == 0.6667\n\n\ndef run_edge_tests(func):\n    assert func([]) == {}\n    assert func([\"garbage\", \"2024-01-01 00:00:00 [error] a: m\", \"2024-1-1 00:00:00 [INFO] a: m\",\n                 \"2024-01-01 00:00:00 [INFO] a:m\", \"2024-01-01 00:00:00 [FATAL] a: m\"]) == {}\n    assert func([\"2024-05-01 12:00:01 [ERROR] db: \"]) == {\n        \"db\": {\"total\": 1, \"errors\": 1, \"error_rate\": 1.0}}\n\n\ndef run_perf_test(func):\n    lines = []\n    for i in range(200000):\n        level = \"ERROR\" if i % 5 == 0 else \"INFO\"\n        lines.append(f\"2024-05-01 12:00:01 [{level}] svc{i % 50}: message number {i}\")\n    res = func(lines)\n    assert len(res) == 50\n    assert sum(v[\"total\"] for v in res.values()) == 200000\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_05": {
+    "id": "ENG_05",
+    "title": "滑动窗口限流",
+    "category": "Engineering",
+    "difficulty": "Medium",
+    "entry_point": "rate_limit_decisions",
+    "prompt": "请实现函数：\n\ndef rate_limit_decisions(timestamps: list[float], limit: int, window: float) -> list[bool]:\n\n模拟\"滑动窗口限流器\"。timestamps 是按时间非递减排列的请求到达时刻。对每个请求依次判定是否放行：\n- 若在时间区间 (t - window, t]（左开右闭）内，已经被\"放行\"的请求数 < limit，则放行本次请求（True），并记入已放行请求；\n- 否则拒绝（False）；被拒绝的请求不计入已放行请求。\n特殊规则：\n- window <= 0 时抛出 ValueError；\n- limit < 1 时，所有请求都被拒绝；\n- 空输入返回空列表。\n约束：请求数最大 3 * 10^5，需在 2 秒内完成。\n\n示例：\nrate_limit_decisions([0, 1, 2, 3, 10], 2, 5) -> [True, True, False, False, True]\nrate_limit_decisions([0, 5], 1, 5) -> [True, True]        # 恰好相隔一个窗口，旧请求已滑出\nrate_limit_decisions([1, 1, 1], 2, 3) -> [True, True, False]",
+    "buggy_code": "",
+    "reference_solution": "from collections import deque\n\n\ndef rate_limit_decisions(timestamps: list[float], limit: int, window: float) -> list[bool]:\n    if window <= 0:\n        raise ValueError(\"window 必须为正\")\n    if limit < 1:\n        return [False] * len(timestamps)\n    allowed: deque = deque()\n    result: list[bool] = []\n    for t in timestamps:\n        while allowed and allowed[0] <= t - window:\n            allowed.popleft()\n        if len(allowed) < limit:\n            allowed.append(t)\n            result.append(True)\n        else:\n            result.append(False)\n    return result\n",
+    "test_code": "def run_basic_tests(func):\n    assert func([0, 1, 2, 3, 10], 2, 5) == [True, True, False, False, True]\n    assert func([0, 5], 1, 5) == [True, True]\n    assert func([0.0, 0.5, 1.0], 1, 1.0) == [True, False, True]\n\n\ndef run_edge_tests(func):\n    assert func([], 3, 1) == []\n    assert func([1, 1, 1], 2, 3) == [True, True, False]\n    assert func([1, 2, 3], 0, 10) == [False, False, False]\n    try:\n        func([1], 1, 0)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"window=0 应抛出 ValueError\")\n\n\ndef run_perf_test(func):\n    ts = [i // 10 for i in range(300000)]\n    res = func(ts, 5, 3)\n    assert len(res) == 300000 and res[0] is True\n    assert sum(res) > 0\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_06": {
+    "id": "ENG_06",
+    "title": "语义化版本排序",
+    "category": "Engineering",
+    "difficulty": "Medium",
+    "entry_point": "semver_sort",
+    "prompt": "请实现函数：\n\ndef semver_sort(versions: list[str]) -> list[str]:\n\n按\"语义化版本 2.0.0\"的优先级规则，对版本号字符串做升序排序，返回新列表（保持原字符串不变，不修改输入）。\n版本号格式：MAJOR.MINOR.PATCH[-预发布标识][+构建元数据]\n- MAJOR、MINOR、PATCH 为十进制非负整数，不允许前导零（0 本身合法）；\n- 预发布标识由一个或多个以点分隔的标识符组成，标识符只含 [0-9A-Za-z-]，不能为空；纯数字标识符不允许前导零；\n- 构建元数据由点分隔的标识符组成，只含 [0-9A-Za-z-]，不能为空；\n- 任何不符合格式的字符串，抛出 ValueError。\n优先级比较规则：\n1. 依次比较 MAJOR、MINOR、PATCH（按数值比较，1.10.0 > 1.2.0）；\n2. 有预发布标识的版本，低于相同 MAJOR.MINOR.PATCH 的正式版本；\n3. 两个预发布标识之间按\".\"分段逐段比较：纯数字段按数值比较；含字母或连字符的段按 ASCII 字典序比较；纯数字段低于非纯数字段；若前面各段都相等，则段数少的优先级更低；\n4. 构建元数据不参与比较；优先级相同的版本保持输入中的相对顺序（稳定排序）。\n约束：版本数最大 10^5，需在 2 秒内完成。\n\n示例：\nsemver_sort([\"1.0.0\", \"1.0.0-rc.1\", \"1.0.0-beta.11\", \"1.0.0-beta.2\", \"1.0.0-alpha\"])\n-> [\"1.0.0-alpha\", \"1.0.0-beta.2\", \"1.0.0-beta.11\", \"1.0.0-rc.1\", \"1.0.0\"]\nsemver_sort([\"1.10.0\", \"1.2.0\", \"1.2.10\", \"1.2.9\"]) -> [\"1.2.0\", \"1.2.9\", \"1.2.10\", \"1.10.0\"]\nsemver_sort([\"1.0\"]) -> 抛出 ValueError",
+    "buggy_code": "",
+    "reference_solution": "import re\n\n_SEMVER = re.compile(\n    r\"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\"\n    r\"(?:-((?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)\"\n    r\"(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*))?\"\n    r\"(?:\\+([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$\"\n)\n\n\ndef _key(version: str):\n    m = _SEMVER.match(version)\n    if m is None:\n        raise ValueError(f\"非法版本号: {version!r}\")\n    major, minor, patch = int(m.group(1)), int(m.group(2)), int(m.group(3))\n    pre = m.group(4)\n    if pre is None:\n        pre_key = (1,)\n    else:\n        parts = tuple((0, int(p), \"\") if p.isdigit() else (1, 0, p) for p in pre.split(\".\"))\n        pre_key = (0, parts)\n    return (major, minor, patch, pre_key)\n\n\ndef semver_sort(versions: list[str]) -> list[str]:\n    keyed = [(_key(v), v) for v in versions]\n    keyed.sort(key=lambda kv: kv[0])\n    return [v for _, v in keyed]\n",
+    "test_code": "def _raises(func, arg):\n    try:\n        func(arg)\n    except ValueError:\n        return True\n    return False\n\n\ndef run_basic_tests(func):\n    ordered = [\"1.0.0-alpha\", \"1.0.0-alpha.1\", \"1.0.0-alpha.beta\", \"1.0.0-beta\",\n               \"1.0.0-beta.2\", \"1.0.0-beta.11\", \"1.0.0-rc.1\", \"1.0.0\"]\n    assert func(ordered[::-1]) == ordered\n    assert func([\"1.10.0\", \"1.2.0\", \"1.2.10\", \"1.2.9\"]) == [\"1.2.0\", \"1.2.9\", \"1.2.10\", \"1.10.0\"]\n    assert func([\"1.0.0+b\", \"1.0.0+a\", \"0.9.9\"]) == [\"0.9.9\", \"1.0.0+b\", \"1.0.0+a\"]\n\n\ndef run_edge_tests(func):\n    assert func([]) == []\n    assert func([\"2.0.0-1\", \"2.0.0-alpha\", \"2.0.0-0\"]) == [\"2.0.0-0\", \"2.0.0-1\", \"2.0.0-alpha\"]\n    assert _raises(func, [\"1.0\"])\n    assert _raises(func, [\"01.0.0\"])\n    assert _raises(func, [\"1.0.0-01\"])\n    assert _raises(func, [\"1.0.0-\"])\n    original = [\"1.0.1\", \"1.0.0\"]\n    func(original)\n    assert original == [\"1.0.1\", \"1.0.0\"]\n\n\ndef run_perf_test(func):\n    versions = []\n    for i in range(100000):\n        v = f\"{i % 50}.{i % 97}.{i % 13}\"\n        if i % 3 == 0:\n            v += f\"-rc.{i % 7}\"\n        versions.append(v)\n    res = func(versions)\n    assert len(res) == 100000\n    assert res[0].startswith(\"0.0.0\")\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_07": {
+    "id": "ENG_07",
+    "title": "依赖安装顺序解析",
+    "category": "Engineering",
+    "difficulty": "Medium",
+    "entry_point": "resolve_dependencies",
+    "prompt": "请实现函数：\n\ndef resolve_dependencies(packages: dict[str, list[str]], targets: list[str]) -> list[str]:\n\npackages 描述每个软件包所依赖的包（packages[x] 是 x 直接依赖的包名列表）。targets 是需要安装的目标包列表。\n返回完整的安装顺序列表：包含所有目标包及其直接、间接依赖，每个包只出现一次，并且任何包都排在依赖它的包之前。\n为保证结果唯一，请按如下规则生成顺序（深度优先、后序输出）：\n1. 依次处理 targets 中的每个包（保持给定顺序）；已安装过的包直接跳过；\n2. 处理某个包时，先按\"包名字典序从小到大\"依次处理它的所有依赖（重复的依赖只处理一次），全部依赖处理完后，再把该包本身加入结果。\n错误处理（均抛出 ValueError）：\n- 目标包或依赖包不在 packages 的键中；\n- 在需要处理的依赖链上出现循环依赖（含自己依赖自己）。\n约束：包数量最大 5 * 10^4，依赖链可能很深（请避免递归导致栈溢出），需在 2 秒内完成。\n\n示例：\npackages = {\"app\": [\"web\", \"db\"], \"web\": [\"http\"], \"db\": [], \"http\": []}\nresolve_dependencies(packages, [\"app\"]) -> [\"db\", \"http\", \"web\", \"app\"]\nresolve_dependencies(packages, [\"web\", \"db\"]) -> [\"http\", \"web\", \"db\"]\nresolve_dependencies({\"a\": [\"b\"], \"b\": [\"a\"]}, [\"a\"]) -> 抛出 ValueError",
+    "buggy_code": "",
+    "reference_solution": "def resolve_dependencies(packages: dict[str, list[str]], targets: list[str]) -> list[str]:\n    state: dict[str, int] = {}  # 1 = 正在处理, 2 = 已完成\n    order: list[str] = []\n\n    def deps_of(name: str):\n        return iter(sorted(set(packages[name])))\n\n    for target in targets:\n        if target not in packages:\n            raise ValueError(f\"未知的包: {target!r}\")\n        if state.get(target) == 2:\n            continue\n        state[target] = 1\n        stack = [(target, deps_of(target))]\n        while stack:\n            node, it = stack[-1]\n            for dep in it:\n                if dep not in packages:\n                    raise ValueError(f\"未知的依赖: {dep!r}\")\n                st = state.get(dep)\n                if st == 1:\n                    raise ValueError(f\"存在循环依赖: {dep!r}\")\n                if st is None:\n                    state[dep] = 1\n                    stack.append((dep, deps_of(dep)))\n                    break\n            else:\n                state[node] = 2\n                order.append(node)\n                stack.pop()\n    return order\n",
+    "test_code": "def _raises(func, *args):\n    try:\n        func(*args)\n    except ValueError:\n        return True\n    return False\n\n\ndef run_basic_tests(func):\n    pk = {\"app\": [\"web\", \"db\"], \"web\": [\"http\"], \"db\": [], \"http\": []}\n    assert func(pk, [\"app\"]) == [\"db\", \"http\", \"web\", \"app\"]\n    assert func(pk, [\"web\", \"db\"]) == [\"http\", \"web\", \"db\"]\n    assert func(pk, [\"db\", \"db\", \"db\"]) == [\"db\"]\n\n\ndef run_edge_tests(func):\n    assert func({\"a\": []}, []) == []\n    assert _raises(func, {\"a\": [\"zzz\"]}, [\"a\"])\n    assert _raises(func, {\"a\": []}, [\"nope\"])\n    assert _raises(func, {\"a\": [\"b\"], \"b\": [\"a\"]}, [\"a\"])\n    assert _raises(func, {\"a\": [\"a\"]}, [\"a\"])\n    assert func({\"a\": [\"b\", \"b\"], \"b\": [], \"c\": [\"c\"]}, [\"a\"]) == [\"b\", \"a\"]\n\n\ndef run_perf_test(func):\n    n = 50000\n    pk = {f\"p{i}\": [f\"p{i + 1}\"] for i in range(n - 1)}\n    pk[f\"p{n - 1}\"] = []\n    res = func(pk, [\"p0\"])\n    assert len(res) == n and res[0] == f\"p{n - 1}\" and res[-1] == \"p0\"\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_08": {
+    "id": "ENG_08",
+    "title": "四则运算表达式求值",
+    "category": "Engineering",
+    "difficulty": "Hard",
+    "entry_point": "evaluate_expression",
+    "prompt": "请实现函数（不得使用 eval、exec、ast.literal_eval、compile 等直接执行字符串的方式）：\n\ndef evaluate_expression(expr: str) -> int | float:\n\n计算算术表达式的值。支持：\n- 数字：非负整数（如 12）或带小数的数（如 3.14，小数点两侧都必须有数字）；整数字面量按 int 处理，含小数点的按 float 处理；\n- 二元运算符 + - * / **，其中 / 为真除法（与 Python 一致）；\n- 一元正负号 + 和 -，可以连续出现（如 --3）；\n- 圆括号；空白字符可以出现在任意记号之间，应被忽略。\n优先级与结合性与 Python 完全一致：** 优先级高于一元负号（-2**2 == -4），且 ** 右结合（2**3**2 == 512），** 的指数部分允许带一元符号（2**-1 == 0.5）；* 和 / 左结合；+ 和 - 左结合；\n结果的数值类型与 Python 对应运算一致（例如 7/2 == 3.5，2**3 == 8）。\n错误处理：\n- 表达式为空、含非法字符、括号不匹配、缺少操作数或多余记号（如 \"1+\"、\"(1+2\"、\"1 2\"、\"2 $ 3\"）：抛出 ValueError；\n- 除数为 0：直接让 ZeroDivisionError 抛出（不要转换为其他异常）。\n约束：表达式长度最大 2 * 10^5 个字符，括号嵌套深度不超过 100，保证指数不会产生巨大的数，需在 2 秒内完成。\n\n示例：\nevaluate_expression(\"1+2*3\") -> 7\nevaluate_expression(\"(1+2)*3\") -> 9\nevaluate_expression(\"-2**2\") -> -4\nevaluate_expression(\"2**3**2\") -> 512\nevaluate_expression(\"10/4*2\") -> 5.0\nevaluate_expression(\"1+\") -> 抛出 ValueError",
+    "buggy_code": "",
+    "reference_solution": "import re\n\n_TOKEN = re.compile(r\"\\s*(?:([0-9]+\\.[0-9]+|[0-9]+)|(\\*\\*|[-+*/()]))\")\n\n\ndef _tokenize(expr: str) -> list[tuple[str, object]]:\n    tokens: list[tuple[str, object]] = []\n    pos, n = 0, len(expr)\n    while pos < n:\n        m = _TOKEN.match(expr, pos)\n        if m is None:\n            if expr[pos:].strip() == \"\":\n                break\n            raise ValueError(f\"非法字符，位置 {pos}\")\n        if m.group(1) is not None:\n            text = m.group(1)\n            tokens.append((\"num\", float(text) if \".\" in text else int(text)))\n        else:\n            tokens.append((\"op\", m.group(2)))\n        pos = m.end()\n    return tokens\n\n\nclass _Parser:\n    def __init__(self, tokens):\n        self.tokens = tokens\n        self.pos = 0\n\n    def _peek_op(self):\n        if self.pos < len(self.tokens):\n            kind, val = self.tokens[self.pos]\n            if kind == \"op\":\n                return val\n        return None\n\n    def parse(self):\n        if not self.tokens:\n            raise ValueError(\"表达式为空\")\n        value = self._expr()\n        if self.pos != len(self.tokens):\n            raise ValueError(\"多余的记号\")\n        return value\n\n    def _expr(self):\n        value = self._term()\n        while self._peek_op() in (\"+\", \"-\"):\n            op = self.tokens[self.pos][1]\n            self.pos += 1\n            rhs = self._term()\n            value = value + rhs if op == \"+\" else value - rhs\n        return value\n\n    def _term(self):\n        value = self._unary()\n        while self._peek_op() in (\"*\", \"/\"):\n            op = self.tokens[self.pos][1]\n            self.pos += 1\n            rhs = self._unary()\n            value = value * rhs if op == \"*\" else value / rhs\n        return value\n\n    def _unary(self):\n        op = self._peek_op()\n        if op in (\"+\", \"-\"):\n            self.pos += 1\n            value = self._unary()\n            return -value if op == \"-\" else value\n        return self._power()\n\n    def _power(self):\n        base = self._atom()\n        if self._peek_op() == \"**\":\n            self.pos += 1\n            exponent = self._unary()\n            return base ** exponent\n        return base\n\n    def _atom(self):\n        if self.pos >= len(self.tokens):\n            raise ValueError(\"缺少操作数\")\n        kind, val = self.tokens[self.pos]\n        if kind == \"num\":\n            self.pos += 1\n            return val\n        if val == \"(\":\n            self.pos += 1\n            value = self._expr()\n            if self._peek_op() != \")\":\n                raise ValueError(\"括号不匹配\")\n            self.pos += 1\n            return value\n        raise ValueError(f\"意外的运算符 {val!r}\")\n\n\ndef evaluate_expression(expr: str) -> int | float:\n    return _Parser(_tokenize(expr)).parse()\n",
+    "test_code": "def _raises(exc, func, arg):\n    try:\n        func(arg)\n    except exc:\n        return True\n    except Exception:\n        return False\n    return False\n\n\ndef run_basic_tests(func):\n    assert func(\"1+2*3\") == 7\n    assert func(\"(1+2)*3\") == 9\n    assert func(\"2 * (3 + 4) - 5\") == 9\n    assert func(\"-2**2\") == -4\n    assert func(\"2**3**2\") == 512\n    assert func(\"10/4*2\") == 5.0\n    assert func(\"7/2\") == 3.5\n\n\ndef run_edge_tests(func):\n    assert func(\"--3\") == 3\n    assert func(\"2**-1\") == 0.5\n    assert func(\" 12 \") == 12\n    assert func(\"1.5+2.5\") == 4.0\n    assert _raises(ValueError, func, \"\")\n    assert _raises(ValueError, func, \"1+\")\n    assert _raises(ValueError, func, \"(1+2\")\n    assert _raises(ValueError, func, \"1+2)\")\n    assert _raises(ValueError, func, \"1 2\")\n    assert _raises(ValueError, func, \"2 $ 3\")\n    assert _raises(ValueError, func, \"1.+2\")\n    assert _raises(ZeroDivisionError, func, \"1/0\")\n\n\ndef run_perf_test(func):\n    expr = \"+\".join([\"12*3-4/2\"] * 20000)\n    assert func(expr) == 680000\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_09": {
+    "id": "ENG_09",
+    "title": "JSON补丁应用",
+    "category": "Engineering",
+    "difficulty": "Hard",
+    "entry_point": "apply_json_patch",
+    "prompt": "请实现函数：\n\ndef apply_json_patch(doc: object, patch: list[dict]) -> object:\n\n实现 RFC 6902（JSON Patch）的子集。doc 是由 dict、list、str、int、float、bool、None 组成的 JSON 数据；patch 是操作列表，按顺序依次应用，返回应用后的新文档。\n要求：不得修改传入的 doc 和 patch（返回值与它们不共享可变子对象）；任何一步失败都抛出 ValueError（此时同样不得修改 doc）。\n路径采用 JSON Pointer 语法：空字符串 \"\" 指整个文档；否则必须以 \"/\" 开头，以 \"/\" 分段；段中 \"~1\" 表示 \"/\"，\"~0\" 表示 \"~\"（先还原 ~1，再还原 ~0）。\n数组下标必须是不含前导零的十进制非负整数（\"0\" 合法，\"01\" 不合法）。\n\n支持的操作（op）：\n- add：{\"op\":\"add\",\"path\":P,\"value\":V}。P 指向对象时，设置或覆盖该键（父级必须存在）；指向数组元素时，在该下标插入（后面的元素后移），下标可等于数组长度，路径末段为 \"-\" 表示追加到数组末尾；P 为 \"\" 时用 V 替换整个文档。\n- remove：{\"op\":\"remove\",\"path\":P}。目标必须存在，删除之；不能删除根文档；数组下标必须在范围内（\"-\" 不合法）。\n- replace：{\"op\":\"replace\",\"path\":P,\"value\":V}。目标必须已存在，替换其值；P 为 \"\" 时替换整个文档。\n- move：{\"op\":\"move\",\"from\":F,\"path\":P}。先从 F 移除值，再把它 add 到 P；若 P 是 F 的真子路径（即 P 在 F 指向的值内部）则非法。\n- copy：{\"op\":\"copy\",\"from\":F,\"path\":P}。把 F 处的值深拷贝后 add 到 P。\n- test：{\"op\":\"test\",\"path\":P,\"value\":V}。目标值必须与 V 相等，否则失败；比较时要区分布尔值与数字（True 不等于 1，False 不等于 0）。\n任何未知操作、缺少必要字段、路径不存在、下标越界等情况均抛出 ValueError。\n约束：数组最大 10^5 个元素，操作数最大 10^5，需在 2 秒内完成。\n\n示例：\napply_json_patch({\"a\": 1, \"b\": [1, 2, 3]}, [{\"op\":\"add\",\"path\":\"/c\",\"value\":3}, {\"op\":\"replace\",\"path\":\"/a\",\"value\":10}, {\"op\":\"add\",\"path\":\"/b/1\",\"value\":99}, {\"op\":\"remove\",\"path\":\"/b/0\"}])\n-> {\"a\": 10, \"b\": [99, 2, 3], \"c\": 3}\napply_json_patch({\"a/b\": 1}, [{\"op\":\"replace\",\"path\":\"/a~1b\",\"value\":5}]) -> {\"a/b\": 5}\napply_json_patch({\"a\": True}, [{\"op\":\"test\",\"path\":\"/a\",\"value\":1}]) -> 抛出 ValueError",
+    "buggy_code": "",
+    "reference_solution": "import copy\nimport re\n\n_IDX = re.compile(r\"0|[1-9][0-9]*\")\n\n\ndef _decode(path: str) -> list[str]:\n    if not isinstance(path, str):\n        raise ValueError(\"path 必须是字符串\")\n    if path == \"\":\n        return []\n    if not path.startswith(\"/\"):\n        raise ValueError(f\"非法路径: {path!r}\")\n    return [p.replace(\"~1\", \"/\").replace(\"~0\", \"~\") for p in path[1:].split(\"/\")]\n\n\ndef _index(token: str, length: int, allow_end: bool) -> int:\n    if token == \"-\":\n        if allow_end:\n            return length\n        raise ValueError(\"'-' 在此处不合法\")\n    if not _IDX.fullmatch(token):\n        raise ValueError(f\"非法数组下标: {token!r}\")\n    idx = int(token)\n    if idx > (length if allow_end else length - 1):\n        raise ValueError(f\"数组下标越界: {token!r}\")\n    return idx\n\n\ndef _step(cur, token: str):\n    if isinstance(cur, dict):\n        if token not in cur:\n            raise ValueError(f\"键不存在: {token!r}\")\n        return cur[token]\n    if isinstance(cur, list):\n        return cur[_index(token, len(cur), False)]\n    raise ValueError(\"路径穿过了非容器值\")\n\n\ndef _get(doc, tokens: list[str]):\n    cur = doc\n    for tok in tokens:\n        cur = _step(cur, tok)\n    return cur\n\n\ndef _parent(doc, tokens: list[str]):\n    cur = doc\n    for tok in tokens[:-1]:\n        cur = _step(cur, tok)\n    return cur\n\n\ndef _add(doc, tokens: list[str], value):\n    if not tokens:\n        return value\n    parent = _parent(doc, tokens)\n    last = tokens[-1]\n    if isinstance(parent, dict):\n        parent[last] = value\n    elif isinstance(parent, list):\n        parent.insert(_index(last, len(parent), True), value)\n    else:\n        raise ValueError(\"父级不是容器\")\n    return doc\n\n\ndef _remove(doc, tokens: list[str]):\n    if not tokens:\n        raise ValueError(\"不能删除根文档\")\n    parent = _parent(doc, tokens)\n    last = tokens[-1]\n    if isinstance(parent, dict):\n        if last not in parent:\n            raise ValueError(f\"键不存在: {last!r}\")\n        return doc, parent.pop(last)\n    if isinstance(parent, list):\n        return doc, parent.pop(_index(last, len(parent), False))\n    raise ValueError(\"父级不是容器\")\n\n\ndef _equal(a, b) -> bool:\n    if isinstance(a, bool) or isinstance(b, bool):\n        return isinstance(a, bool) and isinstance(b, bool) and a == b\n    if isinstance(a, dict) and isinstance(b, dict):\n        return a.keys() == b.keys() and all(_equal(a[k], b[k]) for k in a)\n    if isinstance(a, list) and isinstance(b, list):\n        return len(a) == len(b) and all(_equal(x, y) for x, y in zip(a, b))\n    if isinstance(a, (dict, list)) or isinstance(b, (dict, list)):\n        return False\n    return a == b\n\n\ndef _apply_one(doc, op: dict):\n    kind = op[\"op\"]\n    tokens = _decode(op[\"path\"])\n    if kind == \"add\":\n        return _add(doc, tokens, copy.deepcopy(op[\"value\"]))\n    if kind == \"remove\":\n        return _remove(doc, tokens)[0]\n    if kind == \"replace\":\n        value = copy.deepcopy(op[\"value\"])\n        if not tokens:\n            return value\n        _get(doc, tokens)  # 必须已存在\n        parent = _parent(doc, tokens)\n        last = tokens[-1]\n        if isinstance(parent, dict):\n            parent[last] = value\n        else:\n            parent[_index(last, len(parent), False)] = value\n        return doc\n    if kind == \"move\":\n        frm = _decode(op[\"from\"])\n        if len(tokens) > len(frm) and tokens[:len(frm)] == frm:\n            raise ValueError(\"不能把值移动到它自己的内部\")\n        doc, value = _remove(doc, frm)\n        return _add(doc, tokens, value)\n    if kind == \"copy\":\n        frm = _decode(op[\"from\"])\n        return _add(doc, tokens, copy.deepcopy(_get(doc, frm)))\n    if kind == \"test\":\n        if not _equal(_get(doc, tokens), op[\"value\"]):\n            raise ValueError(\"test 操作失败\")\n        return doc\n    raise ValueError(f\"未知操作: {kind!r}\")\n\n\ndef apply_json_patch(doc: object, patch: list[dict]) -> object:\n    result = copy.deepcopy(doc)\n    for op in patch:\n        try:\n            result = _apply_one(result, op)\n        except (KeyError, IndexError, TypeError, AttributeError) as exc:\n            raise ValueError(f\"补丁操作无效: {op!r}\") from exc\n    return result\n",
+    "test_code": "def _raises(func, doc, patch):\n    try:\n        func(doc, patch)\n    except ValueError:\n        return True\n    return False\n\n\ndef run_basic_tests(func):\n    doc = {\"a\": 1, \"b\": [1, 2, 3]}\n    patch = [\n        {\"op\": \"add\", \"path\": \"/c\", \"value\": 3},\n        {\"op\": \"replace\", \"path\": \"/a\", \"value\": 10},\n        {\"op\": \"add\", \"path\": \"/b/1\", \"value\": 99},\n        {\"op\": \"remove\", \"path\": \"/b/0\"},\n    ]\n    assert func(doc, patch) == {\"a\": 10, \"b\": [99, 2, 3], \"c\": 3}\n    doc2 = {\"x\": {\"y\": 1}, \"l\": [1, 2]}\n    patch2 = [\n        {\"op\": \"move\", \"from\": \"/x/y\", \"path\": \"/z\"},\n        {\"op\": \"copy\", \"from\": \"/l\", \"path\": \"/l2\"},\n        {\"op\": \"add\", \"path\": \"/l/-\", \"value\": 3},\n    ]\n    assert func(doc2, patch2) == {\"x\": {}, \"z\": 1, \"l\": [1, 2, 3], \"l2\": [1, 2]}\n    doc3 = {\"a/b\": 1, \"m~n\": 2}\n    patch3 = [{\"op\": \"replace\", \"path\": \"/a~1b\", \"value\": 5}, {\"op\": \"test\", \"path\": \"/m~0n\", \"value\": 2}]\n    assert func(doc3, patch3) == {\"a/b\": 5, \"m~n\": 2}\n\n\ndef run_edge_tests(func):\n    doc = {\"a\": [1, {\"k\": 2}], \"t\": True}\n    snapshot = {\"a\": [1, {\"k\": 2}], \"t\": True}\n    out = func(doc, [{\"op\": \"add\", \"path\": \"/a/1/k\", \"value\": 9}, {\"op\": \"remove\", \"path\": \"/t\"}])\n    assert out == {\"a\": [1, {\"k\": 9}]}\n    assert doc == snapshot\n    assert func([1], [{\"op\": \"replace\", \"path\": \"\", \"value\": [1, 2]}]) == [1, 2]\n    assert func({\"a\": 1}, []) == {\"a\": 1}\n    assert _raises(func, {\"a\": 1}, [{\"op\": \"test\", \"path\": \"/a\", \"value\": 2}])\n    assert _raises(func, {\"a\": True}, [{\"op\": \"test\", \"path\": \"/a\", \"value\": 1}])\n    assert _raises(func, {\"a\": 1}, [{\"op\": \"remove\", \"path\": \"/nope\"}])\n    assert _raises(func, {\"b\": [1, 2]}, [{\"op\": \"add\", \"path\": \"/b/5\", \"value\": 0}])\n    assert _raises(func, {\"b\": [1, 2]}, [{\"op\": \"remove\", \"path\": \"/b/-\"}])\n    assert _raises(func, {\"b\": [1, 2]}, [{\"op\": \"remove\", \"path\": \"/b/01\"}])\n    assert _raises(func, {\"a\": {\"b\": 1}}, [{\"op\": \"move\", \"from\": \"/a\", \"path\": \"/a/c\"}])\n    assert _raises(func, {\"a\": 1}, [{\"op\": \"bogus\", \"path\": \"/a\"}])\n\n\ndef run_perf_test(func):\n    doc = {\"items\": list(range(20000))}\n    patch = [{\"op\": \"add\", \"path\": \"/items/-\", \"value\": i} for i in range(50000)]\n    patch += [{\"op\": \"replace\", \"path\": f\"/items/{i}\", \"value\": -i} for i in range(1000)]\n    res = func(doc, patch)\n    assert len(res[\"items\"]) == 70000\n    assert res[\"items\"][999] == -999 and res[\"items\"][69999] == 49999\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  },
+  "ENG_10": {
+    "id": "ENG_10",
+    "title": "带依赖的任务调度模拟",
+    "category": "Engineering",
+    "difficulty": "Hard",
+    "entry_point": "simulate_scheduler",
+    "prompt": "请实现函数：\n\ndef simulate_scheduler(tasks: list[dict], workers: int) -> dict[str, tuple[int, int]]:\n\n模拟一个有依赖关系的任务调度器。tasks 中每个任务是字典：{\"id\": str, \"duration\": int, \"deps\": list[str]}，\nid 唯一，duration 为正整数（执行耗时），deps 为必须先完成的任务 id 列表（可能含重复）。共有 workers 个完全相同的工人，每个工人同一时刻只能执行一个任务，任务一旦开始不能中断。\n模拟规则：\n1. 时间从 0 开始。一个任务当且仅当其所有依赖任务的结束时刻 <= 当前时刻时才是\"就绪\"的；\n2. 在任一时刻，若有空闲工人且存在就绪但未开始的任务，则立即按任务 id 的字典序从小到大依次分配给空闲工人（直到没有空闲工人或没有就绪任务）；\n3. 一个任务在时刻 t 开始、耗时 d，则在 t + d 结束，该时刻其工人立即空闲，并可在同一时刻领取新任务；\n4. 没有可分配的任务时，时间直接跳到下一个任务结束的时刻。\n返回字典：任务 id -> (开始时刻, 结束时刻)。\n错误处理（抛出 ValueError）：workers < 1；任务 id 重复；duration <= 0；依赖了不存在的任务；依赖关系存在环（含自依赖）导致部分任务永远无法执行。tasks 为空时返回空字典。\n约束：任务数最大 2 * 10^4，需在 2 秒内完成。\n\n示例：\ntasks = [{\"id\":\"A\",\"duration\":3,\"deps\":[]}, {\"id\":\"B\",\"duration\":2,\"deps\":[]}, {\"id\":\"C\",\"duration\":1,\"deps\":[\"A\"]}, {\"id\":\"D\",\"duration\":2,\"deps\":[\"A\",\"B\"]}]\nsimulate_scheduler(tasks, 2) -> {\"A\": (0, 3), \"B\": (0, 2), \"C\": (3, 4), \"D\": (3, 5)}\nsimulate_scheduler([{\"id\":\"b\",\"duration\":1,\"deps\":[]}, {\"id\":\"a\",\"duration\":2,\"deps\":[]}, {\"id\":\"c\",\"duration\":1,\"deps\":[\"a\"]}], 1)\n-> {\"a\": (0, 2), \"b\": (2, 3), \"c\": (3, 4)}",
+    "buggy_code": "",
+    "reference_solution": "import heapq\n\n\ndef simulate_scheduler(tasks: list[dict], workers: int) -> dict[str, tuple[int, int]]:\n    if workers < 1:\n        raise ValueError(\"workers 必须 >= 1\")\n    info: dict[str, dict] = {}\n    for t in tasks:\n        tid = t[\"id\"]\n        if tid in info:\n            raise ValueError(f\"任务 id 重复: {tid!r}\")\n        if t[\"duration\"] <= 0:\n            raise ValueError(f\"任务 {tid!r} 的 duration 必须为正\")\n        info[tid] = t\n    indeg: dict[str, int] = {}\n    children: dict[str, list[str]] = {}\n    for tid, t in info.items():\n        deps = set(t[\"deps\"])\n        for d in deps:\n            if d not in info:\n                raise ValueError(f\"任务 {tid!r} 依赖了不存在的任务 {d!r}\")\n            children.setdefault(d, []).append(tid)\n        indeg[tid] = len(deps)\n\n    ready = [tid for tid, k in indeg.items() if k == 0]\n    heapq.heapify(ready)\n    running: list[tuple[int, str]] = []\n    free = workers\n    now = 0\n    result: dict[str, tuple[int, int]] = {}\n    while ready or running:\n        while ready and free > 0:\n            tid = heapq.heappop(ready)\n            end = now + info[tid][\"duration\"]\n            result[tid] = (now, end)\n            heapq.heappush(running, (end, tid))\n            free -= 1\n        if not running:\n            break\n        now = running[0][0]\n        while running and running[0][0] == now:\n            _, tid = heapq.heappop(running)\n            free += 1\n            for child in children.get(tid, ()):\n                indeg[child] -= 1\n                if indeg[child] == 0:\n                    heapq.heappush(ready, child)\n    if len(result) != len(info):\n        raise ValueError(\"任务依赖存在环\")\n    return result\n",
+    "test_code": "def _task(tid, duration, deps=()):\n    return {\"id\": tid, \"duration\": duration, \"deps\": list(deps)}\n\n\ndef _raises(func, tasks, workers):\n    try:\n        func(tasks, workers)\n    except ValueError:\n        return True\n    return False\n\n\ndef run_basic_tests(func):\n    tasks = [_task(\"A\", 3), _task(\"B\", 2), _task(\"C\", 1, [\"A\"]), _task(\"D\", 2, [\"A\", \"B\"])]\n    assert func(tasks, 2) == {\"A\": (0, 3), \"B\": (0, 2), \"C\": (3, 4), \"D\": (3, 5)}\n    tasks2 = [_task(\"b\", 1), _task(\"a\", 2), _task(\"c\", 1, [\"a\"])]\n    assert func(tasks2, 1) == {\"a\": (0, 2), \"b\": (2, 3), \"c\": (3, 4)}\n    tasks3 = [_task(\"x\", 5), _task(\"y\", 1), _task(\"z\", 1)]\n    assert func(tasks3, 2) == {\"x\": (0, 5), \"y\": (0, 1), \"z\": (1, 2)}\n\n\ndef run_edge_tests(func):\n    assert func([], 3) == {}\n    assert func([_task(\"A\", 2), _task(\"B\", 1, [\"A\", \"A\"])], 5) == {\"A\": (0, 2), \"B\": (2, 3)}\n    assert _raises(func, [_task(\"A\", 1, [\"B\"]), _task(\"B\", 1, [\"A\"])], 2)\n    assert _raises(func, [_task(\"A\", 1, [\"A\"])], 1)\n    assert _raises(func, [_task(\"A\", 1, [\"ghost\"])], 1)\n    assert _raises(func, [_task(\"A\", 1)], 0)\n    assert _raises(func, [_task(\"A\", 1), _task(\"A\", 2)], 1)\n    assert _raises(func, [_task(\"A\", 0)], 1)\n\n\ndef run_perf_test(func):\n    import random\n    rng = random.Random(31)\n    n = 20000\n    tasks = []\n    for i in range(n):\n        deps = []\n        if i > 0:\n            for _ in range(rng.randint(0, 2)):\n                deps.append(f\"t{rng.randrange(i):05d}\")\n        tasks.append(_task(f\"t{i:05d}\", rng.randint(1, 9), deps))\n    res = func(tasks, 8)\n    assert len(res) == n\n    by_id = {t[\"id\"]: t for t in tasks}\n    for tid, (s, e) in res.items():\n        t = by_id[tid]\n        assert e - s == t[\"duration\"]\n        for d in t[\"deps\"]:\n            assert res[d][1] <= s\n",
+    "is_demo": false,
+    "outputs": [
+      {
+        "model_id": "gpt_6_3_astra_max",
+        "model_label": "GPT-6.3 Astra（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "deepseek_v4_1_flash_1214_max",
+        "model_label": "DeepSeek-V4.1-Flash（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "minimax_m4_max",
+        "model_label": "MiniMax-M4（最高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      },
+      {
+        "model_id": "gemini_4_neon_xhigh",
+        "model_label": "Gemini 4 Neon（极高推理）",
+        "result": {
+          "status": "pending",
+          "syntax_ok": null,
+          "basic_ok": null,
+          "edge_ok": null,
+          "perf_ok": null,
+          "latency_s": null,
+          "perf_time_s": null,
+          "error_type": null,
+          "error_detail": "尚未运行该题"
+        },
+        "code": "",
+        "reasoning": ""
+      }
+    ]
+  }
+}

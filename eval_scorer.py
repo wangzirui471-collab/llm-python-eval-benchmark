@@ -1,0 +1,453 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+大语言模型编程能力自动化判分与多维统计模块
+
+功能：
+- 读取 dataset.json、config.yaml 以及 outputs/<模型>/ 下的生成代码与 meta.json；
+- 对每个已生成的 .py 文件，在独立临时目录子进程中分别执行：
+    1) 语法检查（ast.parse）
+    2) run_basic_tests(entry_point)
+    3) run_edge_tests(entry_point)
+    4) run_perf_test(entry_point)（带 5 秒强超时保护）
+- 按模型、按题目类别、按难度等级汇总多维指标与错误类型归因；
+- 将汇总结果原子写入 outputs/eval_summary.json，供前端论文展示页面直接读取。
+
+也可单独在命令行运行：
+    python eval_scorer.py
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+# 子进程单题测试器：隔离执行基础、边界、性能三阶段并输出 JSON 报告
+_CHILD_RUNNER = r'''
+import json, sys, time, traceback, tracemalloc
+
+sol_path, test_path, entry_name = sys.argv[1], sys.argv[2], sys.argv[3]
+report = {
+    "import_ok": False,
+    "basic_ok": False,
+    "edge_ok": False,
+    "perf_ok": False,
+    "perf_time_s": None,
+    "peak_mem_mb": None,
+    "error_type": None,
+    "error_detail": "",
+}
+
+def _short_err(exc):
+    return f"{type(exc).__name__}: {exc}"
+
+sol_ns = {}
+try:
+    with open(sol_path, "r", encoding="utf-8") as f:
+        sol_src = f.read()
+    exec(compile(sol_src, sol_path, "exec"), sol_ns)
+    if entry_name not in sol_ns or not callable(sol_ns[entry_name]):
+        raise AttributeError(f"缺少入口函数 {entry_name}")
+    func = sol_ns[entry_name]
+    report["import_ok"] = True
+except BaseException as e:
+    report["error_type"] = "syntax_or_import" if isinstance(e, SyntaxError) else "runtime_error"
+    report["error_detail"] = _short_err(e)
+    print("__EVAL_JSON__" + json.dumps(report, ensure_ascii=False))
+    sys.exit(0)
+
+test_ns = {}
+with open(test_path, "r", encoding="utf-8") as f:
+    exec(compile(f.read(), test_path, "exec"), test_ns)
+
+# 1. 基础测试
+try:
+    test_ns["run_basic_tests"](func)
+    report["basic_ok"] = True
+except AssertionError as e:
+    report["error_type"] = "assertion_failed"
+    report["error_detail"] = "基础用例未通过: " + (_short_err(e) if str(e) else "结果与预期不一致")
+except BaseException as e:
+    report["error_type"] = "runtime_error"
+    report["error_detail"] = "基础用例运行异常: " + _short_err(e)
+
+# 2. 边界测试
+try:
+    test_ns["run_edge_tests"](func)
+    report["edge_ok"] = True
+except AssertionError as e:
+    if report["error_type"] is None:
+        report["error_type"] = "edge_failed"
+        report["error_detail"] = "边界用例未通过: " + (_short_err(e) if str(e) else "边界条件处理有误")
+except BaseException as e:
+    if report["error_type"] is None:
+        report["error_type"] = "runtime_error"
+        report["error_detail"] = "边界用例运行异常: " + _short_err(e)
+
+# 3. 性能测试（仅在基础或边界至少未崩溃时运行，仍独立判定）
+try:
+    t0 = time.perf_counter()
+    test_ns["run_perf_test"](func)
+    dt = time.perf_counter() - t0
+    report["perf_time_s"] = round(dt, 4)
+    if dt <= 2.0:
+        report["perf_ok"] = True
+    else:
+        if report["error_type"] is None:
+            report["error_type"] = "perf_failed"
+            report["error_detail"] = f"性能测试耗时 {dt:.2f} 秒，超过 2 秒上限"
+except AssertionError as e:
+    if report["error_type"] is None:
+        report["error_type"] = "perf_failed"
+        report["error_detail"] = "性能红线未达标: " + _short_err(e)
+except BaseException as e:
+    if report["error_type"] is None:
+        report["error_type"] = "runtime_error"
+        report["error_detail"] = "性能测试异常: " + _short_err(e)
+
+print("__EVAL_JSON__" + json.dumps(report, ensure_ascii=False))
+'''
+
+MODEL_DISPLAY_NAMES = {
+    "gpt_6_3_astra_max": "GPT-6.3 Astra（最高推理）",
+    "gpt_6_3_max": "GPT-6.3 Max",
+    "deepseek_v4_1_flash_1214_max": "DeepSeek-V4.1-Flash（最高推理）",
+    "deepseek_v4_1_flash": "DeepSeek-V4.1-Flash",
+    "minimax_m4_max": "MiniMax-M4（最高推理）",
+    "minimax_m4": "MiniMax-M4",
+    "gemini_4_neon_xhigh": "Gemini 4 Neon（极高推理）",
+    "gemini_neon": "Gemini Neon",
+}
+
+
+def safe_name(s: str) -> str:
+    return re.sub(r'[\\/:*?"<>|\s]+', "_", str(s)).strip("._") or "unnamed"
+
+
+def score_single_file(code_path: Path, test_code: str, entry_point: str, timeout_s: float = 8.0) -> dict[str, Any]:
+    """在独立临时目录中安全执行单个模型输出文件的三阶段测试。"""
+    src = code_path.read_text(encoding="utf-8", errors="replace")
+    syntax_ok = False
+    try:
+        ast.parse(src)
+        syntax_ok = True
+    except SyntaxError as e:
+        return {
+            "syntax_ok": False,
+            "basic_ok": False,
+            "edge_ok": False,
+            "perf_ok": False,
+            "passed": False,
+            "perf_time_s": None,
+            "error_type": "syntax_error",
+            "error_detail": f"语法错误（第 {e.lineno or '?'} 行）：{e.msg}",
+        }
+
+    with tempfile.TemporaryDirectory(prefix="eval_score_") as workdir:
+        w = Path(workdir)
+        sol_f = w / "solution.py"
+        test_f = w / "test_case.py"
+        run_f = w / "runner.py"
+        sol_f.write_text(src, encoding="utf-8")
+        test_f.write_text(test_code, encoding="utf-8")
+        run_f.write_text(_CHILD_RUNNER, encoding="utf-8")
+
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-I", str(run_f), str(sol_f), str(test_f), entry_point],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout_s,
+                cwd=workdir,
+                creationflags=flags,
+            )
+        except subprocess.TimeoutExpired:
+            return {
+                "syntax_ok": syntax_ok,
+                "basic_ok": False,
+                "edge_ok": False,
+                "perf_ok": False,
+                "passed": False,
+                "perf_time_s": round(timeout_s, 3),
+                "error_type": "timeout",
+                "error_detail": f"执行超过 {timeout_s:.0f} 秒被强制终止（可能死循环或算法复杂度过高）",
+            }
+
+        raw_out = proc.stdout or ""
+        marker = "__EVAL_JSON__"
+        idx = raw_out.rfind(marker)
+        if idx == -1:
+            err_tail = (proc.stderr or raw_out).strip()[-300:]
+            return {
+                "syntax_ok": syntax_ok,
+                "basic_ok": False,
+                "edge_ok": False,
+                "perf_ok": False,
+                "passed": False,
+                "perf_time_s": None,
+                "error_type": "runtime_error",
+                "error_detail": err_tail or f"子进程异常退出（退出码 {proc.returncode}）",
+            }
+        try:
+            rep = json.loads(raw_out[idx + len(marker):].splitlines()[0])
+        except json.JSONDecodeError:
+            return {
+                "syntax_ok": syntax_ok,
+                "basic_ok": False,
+                "edge_ok": False,
+                "perf_ok": False,
+                "passed": False,
+                "perf_time_s": None,
+                "error_type": "runtime_error",
+                "error_detail": "测试结果解析失败",
+            }
+
+        passed = bool(rep["basic_ok"] and rep["edge_ok"] and rep["perf_ok"])
+        return {
+            "syntax_ok": syntax_ok,
+            "basic_ok": bool(rep["basic_ok"]),
+            "edge_ok": bool(rep["edge_ok"]),
+            "perf_ok": bool(rep["perf_ok"]),
+            "passed": passed,
+            "perf_time_s": rep.get("perf_time_s"),
+            "error_type": None if passed else (rep.get("error_type") or "assertion_failed"),
+            "error_detail": "" if passed else (rep.get("error_detail") or "未通过全部测试用例"),
+        }
+
+
+def _rate(num: int, den: int) -> float:
+    return round((num / den) * 100.0, 1) if den > 0 else 0.0
+
+
+def evaluate_workspace(root: Path) -> dict[str, Any]:
+    """扫描整个项目目录并完成全部已生成代码的评测与多维聚合。"""
+    cfg_path = root / "config.yaml"
+    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
+    dataset_path = root / cfg.get("dataset", "dataset.json")
+    out_root = root / cfg.get("output_dir", "outputs")
+
+    questions_raw: list[dict] = []
+    if dataset_path.is_file():
+        questions_raw = json.loads(dataset_path.read_text(encoding="utf-8-sig"))
+
+    # 收集模型名单（配置里的 + outputs 下已存在的）
+    model_entries: list[dict[str, str]] = []
+    seen_models: set[str] = set()
+    for m in cfg.get("models", []):
+        name = m.get("name")
+        if name and name not in seen_models:
+            seen_models.add(name)
+            model_entries.append({
+                "id": name,
+                "label": MODEL_DISPLAY_NAMES.get(name, name),
+                "mode": m.get("type", "api"),
+                "model_ref": m.get("model", ""),
+                "effort": m.get("reasoning_effort") or ("高（命令行默认）" if m.get("type") == "cli" else "标准"),
+            })
+    if out_root.is_dir():
+        for child in sorted(out_root.iterdir()):
+            if child.is_dir() and child.name not in seen_models and not child.name.startswith("."):
+                seen_models.add(child.name)
+                model_entries.append({
+                    "id": child.name,
+                    "label": MODEL_DISPLAY_NAMES.get(child.name, child.name),
+                    "mode": "api",
+                    "model_ref": child.name,
+                    "effort": "标准",
+                })
+
+    questions_summary = [
+        {
+            "id": q["id"],
+            "title": q.get("title", q["id"]),
+            "category": q.get("category", "Algorithm"),
+            "difficulty": q.get("difficulty", "Medium"),
+            "entry_point": q.get("entry_point", ""),
+        }
+        for q in questions_raw
+    ]
+
+    categories = []
+    for q in questions_summary:
+        if q["category"] not in categories:
+            categories.append(q["category"])
+    diff_order = ["Easy", "Medium", "Hard", "Extreme"]
+    difficulties = [d for d in diff_order if any(q["difficulty"] == d for q in questions_summary)]
+
+    models_report: list[dict[str, Any]] = []
+    matrix: dict[str, dict[str, dict[str, Any]]] = {}  # qid -> model_id -> result
+    for q in questions_summary:
+        matrix[q["id"]] = {}
+
+    total_generated_files = 0
+
+    for m in model_entries:
+        mid = m["id"]
+        mdir = out_root / safe_name(mid)
+        meta_file = mdir / "meta.json"
+        meta: dict[str, dict] = {}
+        if meta_file.is_file():
+            try:
+                meta = json.loads(meta_file.read_text(encoding="utf-8"))
+            except Exception:
+                meta = {}
+
+        n_total = len(questions_raw)
+        n_completed = 0
+        n_passed = 0
+        n_syntax = 0
+        n_basic = 0
+        n_edge = 0
+        n_perf = 0
+        latencies: list[float] = []
+        prompt_tokens_list: list[int] = []
+        comp_tokens_list: list[int] = []
+        error_counts: dict[str, int] = {
+            "syntax_error": 0,
+            "assertion_failed": 0,
+            "edge_failed": 0,
+            "perf_failed": 0,
+            "timeout": 0,
+            "runtime_error": 0,
+            "api_error": 0,
+        }
+        cat_stats = {c: {"passed": 0, "total": 0} for c in categories}
+        diff_stats = {d: {"passed": 0, "total": 0} for d in difficulties}
+
+        for q in questions_raw:
+            qid = q["id"]
+            cat = q.get("category", "Algorithm")
+            diff = q.get("difficulty", "Medium")
+            cat_stats[cat]["total"] += 1
+            diff_stats[diff]["total"] += 1
+
+            py_file = mdir / f"{qid}.py"
+            qmeta = meta.get(qid, {})
+            lat = qmeta.get("latency_s")
+            if isinstance(lat, (int, float)):
+                latencies.append(float(lat))
+            if isinstance(qmeta.get("prompt_tokens"), int):
+                prompt_tokens_list.append(qmeta["prompt_tokens"])
+            if isinstance(qmeta.get("completion_tokens"), int):
+                comp_tokens_list.append(qmeta["completion_tokens"])
+
+            if py_file.is_file() and py_file.stat().st_size > 0:
+                total_generated_files += 1
+                n_completed += 1
+                res = score_single_file(py_file, q.get("test_code", ""), q.get("entry_point", ""))
+                if res["syntax_ok"]:
+                    n_syntax += 1
+                if res["basic_ok"]:
+                    n_basic += 1
+                if res["edge_ok"]:
+                    n_edge += 1
+                if res["perf_ok"]:
+                    n_perf += 1
+                if res["passed"]:
+                    n_passed += 1
+                    cat_stats[cat]["passed"] += 1
+                    diff_stats[diff]["passed"] += 1
+                    status = "pass"
+                elif res["basic_ok"] or res["edge_ok"]:
+                    status = "partial"
+                else:
+                    status = "fail"
+                et = res.get("error_type")
+                if et:
+                    error_counts[et] = error_counts.get(et, 0) + 1
+                matrix[qid][mid] = {
+                    "status": status,
+                    "syntax_ok": res["syntax_ok"],
+                    "basic_ok": res["basic_ok"],
+                    "edge_ok": res["edge_ok"],
+                    "perf_ok": res["perf_ok"],
+                    "latency_s": lat,
+                    "perf_time_s": res["perf_time_s"],
+                    "error_type": et,
+                    "error_detail": res["error_detail"],
+                }
+            elif qmeta.get("status") == "error":
+                error_counts["api_error"] += 1
+                matrix[qid][mid] = {
+                    "status": "fail",
+                    "syntax_ok": False,
+                    "basic_ok": False,
+                    "edge_ok": False,
+                    "perf_ok": False,
+                    "latency_s": lat,
+                    "perf_time_s": None,
+                    "error_type": "api_error",
+                    "error_detail": qmeta.get("error") or "调用失败",
+                }
+            else:
+                matrix[qid][mid] = {
+                    "status": "pending",
+                    "syntax_ok": None,
+                    "basic_ok": None,
+                    "edge_ok": None,
+                    "perf_ok": None,
+                    "latency_s": None,
+                    "perf_time_s": None,
+                    "error_type": None,
+                    "error_detail": "尚未运行该题",
+                }
+
+        models_report.append({
+            **m,
+            "total": n_total,
+            "completed": n_completed,
+            "passed": n_passed,
+            "pass_rate": _rate(n_passed, n_total),
+            "syntax_rate": _rate(n_syntax, n_total),
+            "basic_rate": _rate(n_basic, n_total),
+            "edge_rate": _rate(n_edge, n_total),
+            "perf_rate": _rate(n_perf, n_total),
+            "avg_latency_s": round(sum(latencies) / len(latencies), 2) if latencies else None,
+            "avg_completion_tokens": round(sum(comp_tokens_list) / len(comp_tokens_list)) if comp_tokens_list else None,
+            "by_category": {c: _rate(v["passed"], v["total"]) for c, v in cat_stats.items()},
+            "by_difficulty": {d: _rate(v["passed"], v["total"]) for d, v in diff_stats.items()},
+            "error_counts": error_counts,
+        })
+
+    summary = {
+        "is_demo": False,
+        "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "has_real_results": total_generated_files > 0,
+        "total_questions": len(questions_summary),
+        "categories": categories,
+        "difficulties": difficulties,
+        "models": models_report,
+        "questions": questions_summary,
+        "matrix": matrix,
+    }
+
+    out_root.mkdir(parents=True, exist_ok=True)
+    tmp = out_root / "eval_summary.json.tmp"
+    target = out_root / "eval_summary.json"
+    tmp.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, target)
+    return summary
+
+
+if __name__ == "__main__":
+    base = Path(__file__).resolve().parent
+    t0 = time.perf_counter()
+    res = evaluate_workspace(base)
+    dt = time.perf_counter() - t0
+    print(f"评测完成（耗时 {dt:.2f} 秒），题库共 {res['total_questions']} 题，结果已写入 outputs/eval_summary.json")
+    for m in res["models"]:
+        print(f"  - {m['label']}: 已完成 {m['completed']}/{m['total']}，通过率 {m['pass_rate']}%")

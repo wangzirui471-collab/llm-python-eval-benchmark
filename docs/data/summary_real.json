@@ -1,0 +1,1756 @@
+{
+  "is_demo": false,
+  "generated_at": "2026-12-15 11:45:25",
+  "has_real_results": false,
+  "total_questions": 30,
+  "categories": [
+    "Algorithm",
+    "BugFix",
+    "Engineering"
+  ],
+  "difficulties": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "models": [
+    {
+      "id": "gpt_6_3_astra_max",
+      "label": "GPT-6.3 Astra（最高推理）",
+      "mode": "api",
+      "model_ref": "gpt-6.3-astra",
+      "effort": "max",
+      "total": 30,
+      "completed": 0,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "syntax_rate": 0.0,
+      "basic_rate": 0.0,
+      "edge_rate": 0.0,
+      "perf_rate": 0.0,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "by_category": {
+        "Algorithm": 0.0,
+        "BugFix": 0.0,
+        "Engineering": 0.0
+      },
+      "by_difficulty": {
+        "Easy": 0.0,
+        "Medium": 0.0,
+        "Hard": 0.0
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 0,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      }
+    },
+    {
+      "id": "deepseek_v4_1_flash_1214_max",
+      "label": "DeepSeek-V4.1-Flash（最高推理）",
+      "mode": "api",
+      "model_ref": "deepseek-flash",
+      "effort": "max",
+      "total": 30,
+      "completed": 0,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "syntax_rate": 0.0,
+      "basic_rate": 0.0,
+      "edge_rate": 0.0,
+      "perf_rate": 0.0,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "by_category": {
+        "Algorithm": 0.0,
+        "BugFix": 0.0,
+        "Engineering": 0.0
+      },
+      "by_difficulty": {
+        "Easy": 0.0,
+        "Medium": 0.0,
+        "Hard": 0.0
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 0,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      }
+    },
+    {
+      "id": "minimax_m4_max",
+      "label": "MiniMax-M4（最高推理）",
+      "mode": "api",
+      "model_ref": "MiniMax-M4",
+      "effort": "max",
+      "total": 30,
+      "completed": 0,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "syntax_rate": 0.0,
+      "basic_rate": 0.0,
+      "edge_rate": 0.0,
+      "perf_rate": 0.0,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "by_category": {
+        "Algorithm": 0.0,
+        "BugFix": 0.0,
+        "Engineering": 0.0
+      },
+      "by_difficulty": {
+        "Easy": 0.0,
+        "Medium": 0.0,
+        "Hard": 0.0
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 0,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      }
+    },
+    {
+      "id": "gemini_4_neon_xhigh",
+      "label": "Gemini 4 Neon（极高推理）",
+      "mode": "cli",
+      "model_ref": "gemini-4-neon",
+      "effort": "高（命令行默认）",
+      "total": 30,
+      "completed": 0,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "syntax_rate": 0.0,
+      "basic_rate": 0.0,
+      "edge_rate": 0.0,
+      "perf_rate": 0.0,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "by_category": {
+        "Algorithm": 0.0,
+        "BugFix": 0.0,
+        "Engineering": 0.0
+      },
+      "by_difficulty": {
+        "Easy": 0.0,
+        "Medium": 0.0,
+        "Hard": 0.0
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 0,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "ALG_01",
+      "title": "区间合并与空闲统计",
+      "category": "Algorithm",
+      "difficulty": "Easy",
+      "entry_point": "calc_idle_time"
+    },
+    {
+      "id": "ALG_02",
+      "title": "和为目标的数对计数",
+      "category": "Algorithm",
+      "difficulty": "Easy",
+      "entry_point": "count_pairs_with_sum"
+    },
+    {
+      "id": "ALG_03",
+      "title": "最长无重复子串窗口",
+      "category": "Algorithm",
+      "difficulty": "Easy",
+      "entry_point": "longest_unique_window"
+    },
+    {
+      "id": "ALG_04",
+      "title": "高频词前K名",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "top_k_frequent"
+    },
+    {
+      "id": "ALG_05",
+      "title": "最少会议室数量",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "min_rooms"
+    },
+    {
+      "id": "ALG_06",
+      "title": "可破一墙的最短路径",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "shortest_path_grid"
+    },
+    {
+      "id": "ALG_07",
+      "title": "硬币组合数取模",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "coin_change_ways"
+    },
+    {
+      "id": "ALG_08",
+      "title": "最长递增子序列计数",
+      "category": "Algorithm",
+      "difficulty": "Hard",
+      "entry_point": "count_lis"
+    },
+    {
+      "id": "ALG_09",
+      "title": "滑动窗口中位数",
+      "category": "Algorithm",
+      "difficulty": "Hard",
+      "entry_point": "sliding_window_median"
+    },
+    {
+      "id": "ALG_10",
+      "title": "最多K笔交易的最大利润",
+      "category": "Algorithm",
+      "difficulty": "Hard",
+      "entry_point": "max_profit_k"
+    },
+    {
+      "id": "BUG_01",
+      "title": "滑动平均漏算末窗口",
+      "category": "BugFix",
+      "difficulty": "Easy",
+      "entry_point": "moving_average"
+    },
+    {
+      "id": "BUG_02",
+      "title": "二分查找最左位置",
+      "category": "BugFix",
+      "difficulty": "Easy",
+      "entry_point": "binary_search_left"
+    },
+    {
+      "id": "BUG_03",
+      "title": "分数归一化除零",
+      "category": "BugFix",
+      "difficulty": "Easy",
+      "entry_point": "normalize_scores"
+    },
+    {
+      "id": "BUG_04",
+      "title": "按长度分组状态污染",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "group_by_length"
+    },
+    {
+      "id": "BUG_05",
+      "title": "区间合并终点错误",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "merge_intervals"
+    },
+    {
+      "id": "BUG_06",
+      "title": "分页总页数错误",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "paginate"
+    },
+    {
+      "id": "BUG_07",
+      "title": "时长字符串解析",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "parse_duration"
+    },
+    {
+      "id": "BUG_08",
+      "title": "最短路径距离计算",
+      "category": "BugFix",
+      "difficulty": "Hard",
+      "entry_point": "shortest_distances"
+    },
+    {
+      "id": "BUG_09",
+      "title": "带过期的LRU缓存",
+      "category": "BugFix",
+      "difficulty": "Hard",
+      "entry_point": "simulate_ttl_lru"
+    },
+    {
+      "id": "BUG_10",
+      "title": "字典序最小拓扑排序",
+      "category": "BugFix",
+      "difficulty": "Hard",
+      "entry_point": "lexi_topo_order"
+    },
+    {
+      "id": "ENG_01",
+      "title": "键值配置文件解析",
+      "category": "Engineering",
+      "difficulty": "Easy",
+      "entry_point": "parse_kv_config"
+    },
+    {
+      "id": "ENG_02",
+      "title": "字节数人性化显示",
+      "category": "Engineering",
+      "difficulty": "Easy",
+      "entry_point": "format_bytes"
+    },
+    {
+      "id": "ENG_03",
+      "title": "敏感信息脱敏",
+      "category": "Engineering",
+      "difficulty": "Easy",
+      "entry_point": "mask_sensitive"
+    },
+    {
+      "id": "ENG_04",
+      "title": "日志服务错误率统计",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "summarize_logs"
+    },
+    {
+      "id": "ENG_05",
+      "title": "滑动窗口限流",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "rate_limit_decisions"
+    },
+    {
+      "id": "ENG_06",
+      "title": "语义化版本排序",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "semver_sort"
+    },
+    {
+      "id": "ENG_07",
+      "title": "依赖安装顺序解析",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "resolve_dependencies"
+    },
+    {
+      "id": "ENG_08",
+      "title": "四则运算表达式求值",
+      "category": "Engineering",
+      "difficulty": "Hard",
+      "entry_point": "evaluate_expression"
+    },
+    {
+      "id": "ENG_09",
+      "title": "JSON补丁应用",
+      "category": "Engineering",
+      "difficulty": "Hard",
+      "entry_point": "apply_json_patch"
+    },
+    {
+      "id": "ENG_10",
+      "title": "带依赖的任务调度模拟",
+      "category": "Engineering",
+      "difficulty": "Hard",
+      "entry_point": "simulate_scheduler"
+    }
+  ],
+  "matrix": {
+    "ALG_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_02": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_08": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ALG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_02": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_08": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "BUG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_02": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_08": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    },
+    "ENG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "minimax_m4_max": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pending",
+        "syntax_ok": null,
+        "basic_ok": null,
+        "edge_ok": null,
+        "perf_ok": null,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": null,
+        "error_detail": "尚未运行该题"
+      }
+    }
+  }
+}

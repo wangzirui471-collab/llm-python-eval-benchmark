@@ -1,0 +1,1752 @@
+{
+  "is_demo": true,
+  "generated_at": "演示样例（基于当前真实题库结构模拟）",
+  "has_real_results": false,
+  "total_questions": 30,
+  "categories": [
+    "Algorithm",
+    "BugFix",
+    "Engineering"
+  ],
+  "difficulties": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "models": [
+    {
+      "id": "gpt_6_3_astra_max",
+      "label": "GPT-6.3 Astra（最高推理）",
+      "mode": "api",
+      "effort": "最高推理",
+      "total": 30,
+      "completed": 30,
+      "passed": 26,
+      "pass_rate": 86.7,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 93.3,
+      "perf_rate": 93.3,
+      "avg_latency_s": 24.81,
+      "avg_completion_tokens": 1964,
+      "by_category": {
+        "Algorithm": 90.0,
+        "BugFix": 90.0,
+        "Engineering": 80.0
+      },
+      "by_difficulty": {
+        "Easy": 100.0,
+        "Medium": 100.0,
+        "Hard": 55.6
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 2,
+        "perf_failed": 2,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      }
+    },
+    {
+      "id": "gemini_4_neon_xhigh",
+      "label": "Gemini 4 Neon（极高推理）",
+      "mode": "cli",
+      "effort": "极高推理",
+      "total": 30,
+      "completed": 30,
+      "passed": 28,
+      "pass_rate": 93.3,
+      "syntax_rate": 100.0,
+      "basic_rate": 96.7,
+      "edge_rate": 93.3,
+      "perf_rate": 96.7,
+      "avg_latency_s": 20.98,
+      "avg_completion_tokens": null,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 80.0,
+        "Engineering": 100.0
+      },
+      "by_difficulty": {
+        "Easy": 100.0,
+        "Medium": 100.0,
+        "Hard": 77.8
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 1,
+        "perf_failed": 0,
+        "timeout": 1,
+        "runtime_error": 0,
+        "api_error": 0
+      }
+    },
+    {
+      "id": "deepseek_v4_1_flash_1214_max",
+      "label": "DeepSeek-V4.1-Flash（最高推理）",
+      "mode": "api",
+      "effort": "最高推理",
+      "total": 30,
+      "completed": 30,
+      "passed": 23,
+      "pass_rate": 76.7,
+      "syntax_rate": 100.0,
+      "basic_rate": 93.3,
+      "edge_rate": 90.0,
+      "perf_rate": 80.0,
+      "avg_latency_s": 11.31,
+      "avg_completion_tokens": 1460,
+      "by_category": {
+        "Algorithm": 70.0,
+        "BugFix": 80.0,
+        "Engineering": 80.0
+      },
+      "by_difficulty": {
+        "Easy": 88.9,
+        "Medium": 75.0,
+        "Hard": 66.7
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 1,
+        "edge_failed": 1,
+        "perf_failed": 4,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      }
+    },
+    {
+      "id": "minimax_m4_max",
+      "label": "MiniMax-M4（最高推理）",
+      "mode": "api",
+      "effort": "最高推理",
+      "total": 30,
+      "completed": 30,
+      "passed": 23,
+      "pass_rate": 76.7,
+      "syntax_rate": 100.0,
+      "basic_rate": 93.3,
+      "edge_rate": 90.0,
+      "perf_rate": 80.0,
+      "avg_latency_s": 15.37,
+      "avg_completion_tokens": 1594,
+      "by_category": {
+        "Algorithm": 60.0,
+        "BugFix": 80.0,
+        "Engineering": 90.0
+      },
+      "by_difficulty": {
+        "Easy": 100.0,
+        "Medium": 75.0,
+        "Hard": 55.6
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 1,
+        "edge_failed": 1,
+        "perf_failed": 4,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "ALG_01",
+      "title": "区间合并与空闲统计",
+      "category": "Algorithm",
+      "difficulty": "Easy",
+      "entry_point": "calc_idle_time"
+    },
+    {
+      "id": "ALG_02",
+      "title": "和为目标的数对计数",
+      "category": "Algorithm",
+      "difficulty": "Easy",
+      "entry_point": "count_pairs_with_sum"
+    },
+    {
+      "id": "ALG_03",
+      "title": "最长无重复子串窗口",
+      "category": "Algorithm",
+      "difficulty": "Easy",
+      "entry_point": "longest_unique_window"
+    },
+    {
+      "id": "ALG_04",
+      "title": "高频词前K名",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "top_k_frequent"
+    },
+    {
+      "id": "ALG_05",
+      "title": "最少会议室数量",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "min_rooms"
+    },
+    {
+      "id": "ALG_06",
+      "title": "可破一墙的最短路径",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "shortest_path_grid"
+    },
+    {
+      "id": "ALG_07",
+      "title": "硬币组合数取模",
+      "category": "Algorithm",
+      "difficulty": "Medium",
+      "entry_point": "coin_change_ways"
+    },
+    {
+      "id": "ALG_08",
+      "title": "最长递增子序列计数",
+      "category": "Algorithm",
+      "difficulty": "Hard",
+      "entry_point": "count_lis"
+    },
+    {
+      "id": "ALG_09",
+      "title": "滑动窗口中位数",
+      "category": "Algorithm",
+      "difficulty": "Hard",
+      "entry_point": "sliding_window_median"
+    },
+    {
+      "id": "ALG_10",
+      "title": "最多K笔交易的最大利润",
+      "category": "Algorithm",
+      "difficulty": "Hard",
+      "entry_point": "max_profit_k"
+    },
+    {
+      "id": "BUG_01",
+      "title": "滑动平均漏算末窗口",
+      "category": "BugFix",
+      "difficulty": "Easy",
+      "entry_point": "moving_average"
+    },
+    {
+      "id": "BUG_02",
+      "title": "二分查找最左位置",
+      "category": "BugFix",
+      "difficulty": "Easy",
+      "entry_point": "binary_search_left"
+    },
+    {
+      "id": "BUG_03",
+      "title": "分数归一化除零",
+      "category": "BugFix",
+      "difficulty": "Easy",
+      "entry_point": "normalize_scores"
+    },
+    {
+      "id": "BUG_04",
+      "title": "按长度分组状态污染",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "group_by_length"
+    },
+    {
+      "id": "BUG_05",
+      "title": "区间合并终点错误",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "merge_intervals"
+    },
+    {
+      "id": "BUG_06",
+      "title": "分页总页数错误",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "paginate"
+    },
+    {
+      "id": "BUG_07",
+      "title": "时长字符串解析",
+      "category": "BugFix",
+      "difficulty": "Medium",
+      "entry_point": "parse_duration"
+    },
+    {
+      "id": "BUG_08",
+      "title": "最短路径距离计算",
+      "category": "BugFix",
+      "difficulty": "Hard",
+      "entry_point": "shortest_distances"
+    },
+    {
+      "id": "BUG_09",
+      "title": "带过期的LRU缓存",
+      "category": "BugFix",
+      "difficulty": "Hard",
+      "entry_point": "simulate_ttl_lru"
+    },
+    {
+      "id": "BUG_10",
+      "title": "字典序最小拓扑排序",
+      "category": "BugFix",
+      "difficulty": "Hard",
+      "entry_point": "lexi_topo_order"
+    },
+    {
+      "id": "ENG_01",
+      "title": "键值配置文件解析",
+      "category": "Engineering",
+      "difficulty": "Easy",
+      "entry_point": "parse_kv_config"
+    },
+    {
+      "id": "ENG_02",
+      "title": "字节数人性化显示",
+      "category": "Engineering",
+      "difficulty": "Easy",
+      "entry_point": "format_bytes"
+    },
+    {
+      "id": "ENG_03",
+      "title": "敏感信息脱敏",
+      "category": "Engineering",
+      "difficulty": "Easy",
+      "entry_point": "mask_sensitive"
+    },
+    {
+      "id": "ENG_04",
+      "title": "日志服务错误率统计",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "summarize_logs"
+    },
+    {
+      "id": "ENG_05",
+      "title": "滑动窗口限流",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "rate_limit_decisions"
+    },
+    {
+      "id": "ENG_06",
+      "title": "语义化版本排序",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "semver_sort"
+    },
+    {
+      "id": "ENG_07",
+      "title": "依赖安装顺序解析",
+      "category": "Engineering",
+      "difficulty": "Medium",
+      "entry_point": "resolve_dependencies"
+    },
+    {
+      "id": "ENG_08",
+      "title": "四则运算表达式求值",
+      "category": "Engineering",
+      "difficulty": "Hard",
+      "entry_point": "evaluate_expression"
+    },
+    {
+      "id": "ENG_09",
+      "title": "JSON补丁应用",
+      "category": "Engineering",
+      "difficulty": "Hard",
+      "entry_point": "apply_json_patch"
+    },
+    {
+      "id": "ENG_10",
+      "title": "带依赖的任务调度模拟",
+      "category": "Engineering",
+      "difficulty": "Hard",
+      "entry_point": "simulate_scheduler"
+    }
+  ],
+  "matrix": {
+    "ALG_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 16.19,
+        "perf_time_s": 0.189,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.77,
+        "perf_time_s": 0.114,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 6.19,
+        "perf_time_s": 0.145,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 11.99,
+        "perf_time_s": 0.117,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_02": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 20.02,
+        "perf_time_s": 0.241,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 9.85,
+        "perf_time_s": 0.222,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 9.4,
+        "perf_time_s": 0.152,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 11.15,
+        "perf_time_s": 0.217,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.76,
+        "perf_time_s": 0.092,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.54,
+        "perf_time_s": 0.241,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 5.91,
+        "perf_time_s": 0.117,
+        "error_type": "assertion_failed",
+        "error_detail": "常规逻辑用例结果与预期偏差"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 11.92,
+        "perf_time_s": 0.075,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.85,
+        "perf_time_s": 0.231,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 17.79,
+        "perf_time_s": 0.073,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 10.29,
+        "perf_time_s": 0.119,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 12.15,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      }
+    },
+    "ALG_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 24.86,
+        "perf_time_s": 0.142,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.91,
+        "perf_time_s": 0.259,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 8.75,
+        "perf_time_s": 0.044,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.52,
+        "perf_time_s": 0.045,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.23,
+        "perf_time_s": 0.273,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.1,
+        "perf_time_s": 0.062,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.75,
+        "perf_time_s": 0.253,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.02,
+        "perf_time_s": 0.105,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 27.93,
+        "perf_time_s": 0.066,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 17.86,
+        "perf_time_s": 0.215,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 8.68,
+        "perf_time_s": 0.063,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "fail",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 13.05,
+        "perf_time_s": 0.214,
+        "error_type": "runtime_error",
+        "error_detail": "运行期抛出类型或索引越界异常"
+      }
+    },
+    "ALG_08": {
+      "gpt_6_3_astra_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": 33.75,
+        "perf_time_s": 0.211,
+        "error_type": "edge_failed",
+        "error_detail": "边界用例断言未通过：空输入或极值条件未正确处理"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 31.92,
+        "perf_time_s": 0.143,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.41,
+        "perf_time_s": 0.041,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "fail",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 19.21,
+        "perf_time_s": 0.346,
+        "error_type": "assertion_failed",
+        "error_detail": "常规逻辑用例结果与预期偏差"
+      }
+    },
+    "ALG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 30.31,
+        "perf_time_s": 0.153,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 35.73,
+        "perf_time_s": 0.049,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 12.57,
+        "perf_time_s": 0.163,
+        "error_type": "runtime_error",
+        "error_detail": "运行期抛出类型或索引越界异常"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.87,
+        "perf_time_s": 0.256,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 36.07,
+        "perf_time_s": 0.048,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 32.78,
+        "perf_time_s": 0.086,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": 19.98,
+        "perf_time_s": 0.315,
+        "error_type": "edge_failed",
+        "error_detail": "边界用例断言未通过：空输入或极值条件未正确处理"
+      },
+      "minimax_m4_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 25.55,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      }
+    },
+    "BUG_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 20.22,
+        "perf_time_s": 0.266,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.32,
+        "perf_time_s": 0.152,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 7.07,
+        "perf_time_s": 0.062,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 7.83,
+        "perf_time_s": 0.198,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_02": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.27,
+        "perf_time_s": 0.145,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.87,
+        "perf_time_s": 0.195,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 7.57,
+        "perf_time_s": 0.212,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 7.27,
+        "perf_time_s": 0.125,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.1,
+        "perf_time_s": 0.132,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 11.48,
+        "perf_time_s": 0.162,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 7.89,
+        "perf_time_s": 0.044,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.31,
+        "perf_time_s": 0.069,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 22.73,
+        "perf_time_s": 0.101,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 21.42,
+        "perf_time_s": 0.189,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 11.55,
+        "perf_time_s": 0.156,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.1,
+        "perf_time_s": 0.155,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.63,
+        "perf_time_s": 0.273,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 21.37,
+        "perf_time_s": 0.275,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.53,
+        "perf_time_s": 0.238,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": 16.9,
+        "perf_time_s": 0.062,
+        "error_type": "edge_failed",
+        "error_detail": "边界用例断言未通过：空输入或极值条件未正确处理"
+      }
+    },
+    "BUG_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 28.0,
+        "perf_time_s": 0.25,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 17.14,
+        "perf_time_s": 0.089,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 11.45,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.19,
+        "perf_time_s": 0.126,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 24.23,
+        "perf_time_s": 0.056,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.76,
+        "perf_time_s": 0.225,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 9.15,
+        "perf_time_s": 0.267,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.5,
+        "perf_time_s": 0.129,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_08": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 38.31,
+        "perf_time_s": 0.139,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": 35.9,
+        "perf_time_s": 0.161,
+        "error_type": "edge_failed",
+        "error_detail": "边界用例断言未通过：空输入或极值条件未正确处理"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.08,
+        "perf_time_s": 0.141,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 24.91,
+        "perf_time_s": 0.083,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 30.68,
+        "perf_time_s": 0.195,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "fail",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 29.93,
+        "perf_time_s": null,
+        "error_type": "timeout",
+        "error_detail": "单题执行超过 8 秒上限被终止"
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 13.44,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 16.93,
+        "perf_time_s": 0.231,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "BUG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 35.83,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 22.42,
+        "perf_time_s": 0.247,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.35,
+        "perf_time_s": 0.067,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 17.87,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      }
+    },
+    "ENG_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.81,
+        "perf_time_s": 0.251,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 10.39,
+        "perf_time_s": 0.07,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 7.82,
+        "perf_time_s": 0.115,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 8.96,
+        "perf_time_s": 0.083,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_02": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.96,
+        "perf_time_s": 0.069,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.07,
+        "perf_time_s": 0.059,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 9.54,
+        "perf_time_s": 0.037,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 11.03,
+        "perf_time_s": 0.231,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.64,
+        "perf_time_s": 0.211,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.09,
+        "perf_time_s": 0.249,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 6.07,
+        "perf_time_s": 0.269,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.09,
+        "perf_time_s": 0.207,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 23.04,
+        "perf_time_s": 0.033,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.91,
+        "perf_time_s": 0.208,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 8.57,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.0,
+        "perf_time_s": 0.208,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 27.29,
+        "perf_time_s": 0.036,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 22.96,
+        "perf_time_s": 0.251,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.56,
+        "perf_time_s": 0.162,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.73,
+        "perf_time_s": 0.232,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 30.03,
+        "perf_time_s": 0.15,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 23.25,
+        "perf_time_s": 0.148,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.64,
+        "perf_time_s": 0.186,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 16.36,
+        "perf_time_s": 0.198,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 24.45,
+        "perf_time_s": 0.116,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.13,
+        "perf_time_s": 0.275,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 9.59,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.27,
+        "perf_time_s": 0.129,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_08": {
+      "gpt_6_3_astra_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 27.87,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 29.8,
+        "perf_time_s": 0.075,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.21,
+        "perf_time_s": 0.131,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 16.97,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "大规模压力测试超时，疑似采用平方级暴力实现"
+      }
+    },
+    "ENG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": 44.2,
+        "perf_time_s": 0.138,
+        "error_type": "edge_failed",
+        "error_detail": "边界用例断言未通过：空输入或极值条件未正确处理"
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 34.19,
+        "perf_time_s": 0.261,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.47,
+        "perf_time_s": 0.136,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 21.19,
+        "perf_time_s": 0.234,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 27.98,
+        "perf_time_s": 0.11,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 33.9,
+        "perf_time_s": 0.035,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.8,
+        "perf_time_s": 0.043,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 22.17,
+        "perf_time_s": 0.257,
+        "error_type": null,
+        "error_detail": ""
+      }
+    }
+  }
+}
