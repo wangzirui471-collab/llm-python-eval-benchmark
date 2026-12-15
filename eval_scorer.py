@@ -128,6 +128,7 @@ MODEL_DISPLAY_NAMES = {
     "minimax_m4": "MiniMax-M4",
     "gemini_4_neon_xhigh": "Gemini 4 Neon（极高推理）",
     "gemini_neon": "Gemini Neon",
+    "hunyuan_4": "Hunyuan 4（WorkBuddy）",
 }
 
 

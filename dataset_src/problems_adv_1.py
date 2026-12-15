@@ -1099,9 +1099,9 @@ def run_edge_tests(func):
     f2 = _make_packet("9.9.9.9", "8.8.8.8", 11, 17, b"b" * 8, offset=16, mf=False)
     assert func([f0, f2]) == []
 
-    # 重叠分片整组丢弃
-    o0 = _make_packet("9.9.9.9", "8.8.8.8", 12, 17, b"a" * 8, offset=0, mf=True)
-    o1 = _make_packet("9.9.9.9", "8.8.8.8", 12, 17, b"b" * 8, offset=4, mf=False)
+    # 重叠分片整组丢弃（偏移量必须是 8 字节对齐，否则无法写入 IPv4 头部）
+    o0 = _make_packet("9.9.9.9", "8.8.8.8", 12, 17, b"a" * 16, offset=0, mf=True)
+    o1 = _make_packet("9.9.9.9", "8.8.8.8", 12, 17, b"b" * 8, offset=8, mf=False)
     assert func([o0, o1]) == []
 
     # 重复分片视为重叠
@@ -1110,14 +1110,14 @@ def run_edge_tests(func):
     d2 = _make_packet("9.9.9.9", "8.8.8.8", 13, 17, b"c" * 8, offset=8, mf=False)
     assert func([d0, d1, d2]) == []
 
-    # 两个尾分片
-    t1 = _make_packet("9.9.9.9", "8.8.8.8", 14, 17, b"a" * 8, offset=0, mf=False)
-    t2 = _make_packet("9.9.9.9", "8.8.8.8", 14, 17, b"b" * 8, offset=8, mf=False)
+    # 两个尾分片（偏移 0 且 MF=0 按题面属于完整报文，这里改用非零偏移避免歧义）
+    t1 = _make_packet("9.9.9.9", "8.8.8.8", 14, 17, b"a" * 8, offset=8, mf=False)
+    t2 = _make_packet("9.9.9.9", "8.8.8.8", 14, 17, b"b" * 8, offset=16, mf=False)
     assert func([t1, t2]) == []
 
     # 越过尾分片末端
-    x0 = _make_packet("9.9.9.9", "8.8.8.8", 15, 17, b"a" * 8, offset=0, mf=False)
-    x1 = _make_packet("9.9.9.9", "8.8.8.8", 15, 17, b"b" * 8, offset=8, mf=True)
+    x0 = _make_packet("9.9.9.9", "8.8.8.8", 15, 17, b"a" * 24, offset=0, mf=True)
+    x1 = _make_packet("9.9.9.9", "8.8.8.8", 15, 17, b"b" * 8, offset=8, mf=False)
     assert func([x0, x1]) == []
 
     # 不同 protocol / identification 分组互不干扰

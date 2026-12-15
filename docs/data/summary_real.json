@@ -1,7 +1,7 @@
 {
   "is_demo": false,
-  "generated_at": "2026-12-15 21:46:56",
-  "has_real_results": false,
+  "generated_at": "2026-12-16 00:41:00",
+  "has_real_results": true,
   "total_questions": 40,
   "categories": [
     "Algorithm",
@@ -155,6 +155,42 @@
         "perf_failed": 0,
         "timeout": 0,
         "runtime_error": 0,
+        "api_error": 0
+      }
+    },
+    {
+      "id": "hunyuan_4",
+      "label": "Hunyuan 4（WorkBuddy）",
+      "mode": "api",
+      "model_ref": "hunyuan_4",
+      "effort": "标准",
+      "total": 40,
+      "completed": 40,
+      "passed": 36,
+      "pass_rate": 90.0,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 92.5,
+      "perf_rate": 97.5,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 100.0,
+        "Adversarial": 70.0
+      },
+      "by_difficulty": {
+        "Hard": 93.8,
+        "Extreme": 87.5
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 2,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 1,
         "api_error": 0
       }
     }
@@ -486,6 +522,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.275,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_02": {
@@ -532,6 +579,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.8647,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_03": {
@@ -578,6 +636,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2541,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_04": {
@@ -624,6 +693,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4445,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_05": {
@@ -670,6 +750,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.5444,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_06": {
@@ -716,6 +807,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.5684,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_07": {
@@ -762,6 +864,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3705,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_08": {
@@ -808,6 +921,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4797,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_09": {
@@ -854,6 +978,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.6322,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_10": {
@@ -900,6 +1035,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.773,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_01": {
@@ -946,6 +1092,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4559,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_02": {
@@ -992,6 +1149,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.6477,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_03": {
@@ -1038,6 +1206,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1583,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_04": {
@@ -1084,6 +1263,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2202,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_05": {
@@ -1130,6 +1320,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0293,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_06": {
@@ -1176,6 +1377,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2967,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_07": {
@@ -1222,6 +1434,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2127,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_08": {
@@ -1268,6 +1491,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": null,
+        "perf_time_s": null,
+        "error_type": "perf_failed",
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 7.186s"
       }
     },
     "BUG_09": {
@@ -1314,6 +1548,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2523,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_10": {
@@ -1360,6 +1605,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0914,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_01": {
@@ -1406,6 +1662,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1346,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_02": {
@@ -1452,6 +1719,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0375,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_03": {
@@ -1498,6 +1776,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0518,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_04": {
@@ -1544,6 +1833,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2669,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_05": {
@@ -1590,6 +1890,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1473,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_06": {
@@ -1636,6 +1947,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2215,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_07": {
@@ -1682,6 +2004,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1289,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_08": {
@@ -1728,6 +2061,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0158,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_09": {
@@ -1774,6 +2118,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2539,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_10": {
@@ -1820,6 +2175,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1445,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_01": {
@@ -1866,6 +2232,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0156,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_02": {
@@ -1912,6 +2289,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.5976,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_03": {
@@ -1958,6 +2346,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.006,
+        "error_type": "edge_failed",
+        "error_detail": "�߽�����δͨ��: �߽�������������"
       }
     },
     "ADV_04": {
@@ -2004,6 +2403,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1572,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_05": {
@@ -2050,6 +2460,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0373,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_06": {
@@ -2096,6 +2517,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1079,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_07": {
@@ -2142,6 +2574,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0223,
+        "error_type": "runtime_error",
+        "error_detail": "�߽����������쳣: TypeError: unsupported operand type(s) for +: 'NoneType' and 'list'"
       }
     },
     "ADV_08": {
@@ -2188,6 +2631,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1337,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_09": {
@@ -2234,6 +2688,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3747,
+        "error_type": "edge_failed",
+        "error_detail": "�߽�����δͨ��: �߽�������������"
       }
     },
     "ADV_10": {
@@ -2280,6 +2745,17 @@
         "perf_time_s": null,
         "error_type": null,
         "error_detail": "尚未运行该题"
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0988,
+        "error_type": null,
+        "error_detail": ""
       }
     }
   }

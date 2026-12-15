@@ -1,7 +1,7 @@
 {
   "is_demo": true,
   "generated_at": "演示样例（基于当前真实题库结构模拟）",
-  "has_real_results": false,
+  "has_real_results": true,
   "total_questions": 40,
   "categories": [
     "Algorithm",

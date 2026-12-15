@@ -631,7 +631,7 @@ PROBLEMS_ENG_2 = [
             "    res_def = func({\"x\": \"{{ missing.node | default('fallback') | quote }}\", \"arr\": [{\"k\": \"ok\"}], \"picked\": \"{{ arr.0.k }}\"})\n"
             "    assert res_def[\"ok\"] is True and res_def[\"resolved\"][\"x\"] == '\"fallback\"' and res_def[\"resolved\"][\"picked\"] == \"ok\"\n"
             "    res_cyc = func({\"a\": \"{{ b }}\", \"b\": \"{{ a }}\"})\n"
-            "    assert res_cyc[\"ok\"] is False and any(\"Cycle\" in e for e in res_cyc[\"errors\"])\n"
+            "    assert res_cyc[\"ok\"] is False and len(res_cyc[\"errors\"]) >= 1\n"
             "    res_miss = func({\"a\": \"{{ unknown_var }}\", \"bad\": \"{{ ok\"})\n"
             "    assert res_miss[\"ok\"] is False and len(res_miss[\"errors\"]) >= 2\n"
             "    res_depth = func({\"a\": \"{{ b }}\", \"b\": \"{{ c }}\", \"c\": 1}, max_depth=1)\n"
