@@ -1,0 +1,186 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请修复并重构下方遗留的账务事件溯源重放引擎，保持函数签名不变：
+`def replay_event_store(snapshot: dict | None, events: list[dict], max_reorder_window: int) -> dict:`
+
+【输入定义】
+1. `snapshot`：可选状态快照；为 `None` 时表示从 `last_seq = 0` 空状态起步；非空时为 `{"last_seq": int, "balances": dict[str, int], "seen_keys": list[str]}`。
+2. `events`：待重放事件列表，每项为 `{"seq": int, "idempotency_key": str, "account": str, "delta": int, "kind": "DEPOSIT" | "WITHDRAW" | "ADJUST"}`。
+3. `max_reorder_window`：正整数，乱序窗口提示参数。
+
+【核心事务与一致性规约（必须严格满足）】
+1. 快照幂等集合全量继承：从非空 `snapshot` 恢复时，不仅要复制 `last_seq` 与各账户 `balances`，**必须将快照中已记录的全部 `seen_keys` 载入去重集合**；之后即使收到更高序号 `seq`、但 `idempotency_key` 与快照记录重复的重试事件，仍必须判定为幂等重复并记入 `deduped_keys`，同时推进 `last_seq`（若恰为下一期望序号），绝不允许双倍入账！
+2. 严格无缺口连续重放（绝不允许跳号强推）：期望的下一序号始终为 `last_seq + 1`。所有 `seq <= last_seq` 的事件若 `idempotency_key` 已存在则追加到 `deduped_keys`（若多次触发只按接收/处理记录，不修改余额）；`seq > last_seq` 的乱序先到事件写入待定缓冲区（若同一 `seq` 重复投递，以先到为准忽略后续同号记录）。只要缓冲中存在 `last_seq + 1`，就连续向后推进并消费应用；**即使积压数量超过 `max_reorder_window` 出现断层缺口，也绝对不能越过缺口强行应用后续高序号事件**，所有未就绪的高序号事件必须留在 `stalled_seqs` 中（升序返回）等待上游缺口补齐！
+3. 业务校验规则：当事件按序应用（且非幂等重复）时，`seen_keys` 登记该 `idempotency_key` 且 `applied_seqs` 记录该 `seq`。余额规则如下：
+   - `"DEPOSIT"`：要求 `delta >= 0`，满足则加到对应账户余额，否则记入 `rejected_seqs` 不改余额；
+   - `"WITHDRAW"`：要求 `delta < 0` 且 `current_balance + delta >= 0`，满足则扣减余额，否则记入 `rejected_seqs` 不改余额；
+   - `"ADJUST"`：直接将 `delta` 累加到对应账户余额（允许净调正或调负）。
+4. 返回字典固定格式：
+`{"last_seq": int, "balances": dict[str, int], "applied_seqs": list[int], "deduped_keys": list[str], "rejected_seqs": list[int], "stalled_seqs": list[int]}`（其中 `stalled_seqs` 为升序排列，`balances` 保持按账户名排序的新字典且不得修改入参 `snapshot` 里的原字典）。
+
+【示例】
+- `snapshot={"last_seq": 10, "balances": {"u1": 100}, "seen_keys": ["tx_09"]}`，新事件 `seq=11, key="tx_09", DEPOSIT 50` -> `last_seq` 推进至 `11`，`tx_09` 记入 `deduped_keys`，余额维持 `100`。
+- 当前 `last_seq=10`，只到来了 `seq=12, 13, 14`（缺 11），`max_reorder_window=2` -> 不能跳号，余额与 `last_seq` 不变，`stalled_seqs=[12, 13, 14]`。
+
+以下是存在缺陷的代码（buggy_code），请修复后给出完整的可运行代码：
+```python
+class _EventJournalState:
+    def __init__(self, snapshot):
+        self.last_seq = 0
+        self.balances = {}
+        self.seen_keys = set()
+        self.applied_seqs = []
+        self.deduped_keys = []
+        self.rejected_seqs = []
+        self.pending_buffer = {}
+        self.window_overflow_hits = 0
+        self._restore(snapshot)
+
+    def _restore(self, snapshot):
+        if not snapshot:
+            return
+        self.last_seq = int(snapshot.get("last_seq", 0))
+        raw_bal = snapshot.get("balances", {}) or {}
+        for acct, val in raw_bal.items():
+            self.balances[str(acct)] = int(val)
+        self.seen_keys = set()
+
+    def _record_stale_event(self, ev):
+        key = str(ev.get("idempotency_key", "")).strip()
+        if key and key in self.seen_keys:
+            self.deduped_keys.append(key)
+
+    def _apply_ordered_event(self, ev):
+        seq = int(ev["seq"])
+        key = str(ev.get("idempotency_key", "")).strip()
+        acct = str(ev.get("account", "")).strip()
+        delta = int(ev.get("delta", 0))
+        kind = str(ev.get("kind", "")).strip().upper()
+        if key and key in self.seen_keys:
+            self.deduped_keys.append(key)
+            self.last_seq = seq
+            return
+        if key:
+            self.seen_keys.add(key)
+        cur_bal = self.balances.get(acct, 0)
+        accepted = True
+        if kind == "DEPOSIT":
+            if delta >= 0:
+                self.balances[acct] = cur_bal + delta
+            else:
+                accepted = False
+        elif kind == "WITHDRAW":
+            if delta < 0 and cur_bal + delta >= 0:
+                self.balances[acct] = cur_bal + delta
+            else:
+                accepted = False
+        elif kind == "ADJUST":
+            self.balances[acct] = cur_bal + delta
+        else:
+            accepted = False
+        self.applied_seqs.append(seq)
+        if not accepted:
+            self.rejected_seqs.append(seq)
+        self.last_seq = seq
+
+    def _drain_contiguous(self):
+        while (self.last_seq + 1) in self.pending_buffer:
+            nxt = self.pending_buffer.pop(self.last_seq + 1)
+            self._apply_ordered_event(nxt)
+
+    def _flush_overflow_window(self, window_limit):
+        if len(self.pending_buffer) <= window_limit:
+            return
+        self.window_overflow_hits += 1
+        ordered_keys = sorted(self.pending_buffer.keys())
+        while len(self.pending_buffer) > window_limit and ordered_keys:
+            seq = ordered_keys.pop(0)
+            ev = self.pending_buffer.pop(seq)
+            self._apply_ordered_event(ev)
+            self._drain_contiguous()
+
+    def process_event(self, ev, window_limit):
+        seq = int(ev.get("seq", 0))
+        if seq <= self.last_seq:
+            self._record_stale_event(ev)
+            return
+        if seq == self.last_seq + 1:
+            self._apply_ordered_event(ev)
+            self._drain_contiguous()
+        else:
+            if seq not in self.pending_buffer:
+                self.pending_buffer[seq] = ev
+            self._flush_overflow_window(window_limit)
+
+    def export_state(self):
+        return {
+            "last_seq": self.last_seq,
+            "balances": {k: self.balances[k] for k in sorted(self.balances)},
+            "applied_seqs": list(self.applied_seqs),
+            "deduped_keys": list(self.deduped_keys),
+            "rejected_seqs": list(self.rejected_seqs),
+            "stalled_seqs": sorted(self.pending_buffer.keys()),
+        }
+
+def _sanitize_event_stream(events):
+    cleaned = []
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        if "seq" not in ev:
+            continue
+        try:
+            int(ev["seq"])
+        except (TypeError, ValueError):
+            continue
+        cleaned.append(ev)
+    return cleaned
+
+def _normalize_window_limit(max_reorder_window):
+    try:
+        w = int(max_reorder_window)
+    except (TypeError, ValueError):
+        w = 1
+    return max(1, w)
+
+def _verify_snapshot_envelope(snapshot):
+    if snapshot is None:
+        return {"present": False, "accounts": 0, "keys": 0}
+    if not isinstance(snapshot, dict):
+        return {"present": False, "accounts": 0, "keys": 0}
+    balances = snapshot.get("balances", {}) or {}
+    keys = snapshot.get("seen_keys", []) or []
+    return {
+        "present": True,
+        "accounts": len(balances),
+        "keys": len(keys),
+    }
+
+def _compute_kind_breakdown(events):
+    counts = {"DEPOSIT": 0, "WITHDRAW": 0, "ADJUST": 0, "OTHER": 0}
+    for ev in events:
+        kind = str(ev.get("kind", "")).strip().upper()
+        if kind in counts:
+            counts[kind] += 1
+        else:
+            counts["OTHER"] += 1
+    return counts
+
+def _reconcile_audit_totals(state):
+    net = 0
+    for _, amount in state.get("balances", {}).items():
+        net += int(amount)
+    return net
+
+def replay_event_store(snapshot: dict | None, events: list[dict], max_reorder_window: int) -> dict:
+    _verify_snapshot_envelope(snapshot)
+    journal = _EventJournalState(snapshot)
+    limit = _normalize_window_limit(max_reorder_window)
+    stream = _sanitize_event_stream(events)
+    _compute_kind_breakdown(stream)
+    for ev in stream:
+        journal.process_event(ev, limit)
+    result = journal.export_state()
+    _reconcile_audit_totals(result)
+    return result
+```

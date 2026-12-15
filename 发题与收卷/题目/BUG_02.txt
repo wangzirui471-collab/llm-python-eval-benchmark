@@ -1,0 +1,253 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请修复遗留仓储批次库存核销与跨仓调拨代码中的隐蔽静默缺陷（代码不抛错，但存在属性交叉污染与漏发缺货假象）。函数签名：
+
+def reconcile_inventory_batches(
+    initial_batches: list[dict],
+    operations: list[dict],
+) -> dict:
+
+业务规约与修复要求：
+1. 初始批次 initial_batches 中每条记录包含：
+   - "batch_id": str, "warehouse": str, "sku": str, "expiry": str (YYYY-MM-DD),
+   - "qty": int (现有物理总量), "reserved": int (已锁定预占量，可选默认 0),
+   - "attrs": dict (如 {"zone": "cold", "tags": ["a"], "quarantine": False}，可含多层可变嵌套字段)。
+   注意：函数不得修改调用方传入的 initial_batches 与 operations 内部任何字典或列表。
+2. 操作序列 operations 按序执行，支持：
+   - "INBOUND": 新增或合并进指定仓/SKU 批次（含 batch_id, warehouse, sku, expiry, qty, attrs）；若同一仓内 batch_id 已存在则直接叠加 qty（不丢失既有保留量）。
+   - "RESERVE": 对指定 (warehouse, sku, qty, req_id) 按 FEFO 规则锁定库存：
+     先剔除已隔离（attrs.get("quarantine") 为 True）及可用量 available <= 0 的批次，然后按 (expiry 升序, batch_id 字典序升序) 依次锁定，直到凑满 qty 或无可用批次为止。记录每笔预占的批次分配列表；若不足则尽可能部分预占（shortage = qty - allocated）。
+   - "RELEASE": 释放指定 req_id 的全部或剩余预占，将对应批次的 reserved 扣回（保持原有批次不丢失）。
+   - "SHIP": 核销已成功预占的 req_id（或若指定 immediate=True 且无 req_id 时直接按 FEFO 扣减可用物理库存），同步扣减物理 qty 与 reserved。
+   - "TRANSFER": 将某仓某 batch_id 的指定数量 transfer_qty 调拨至目标仓 to_warehouse（并可选传入 new_batch_id、attr_updates 字典用于更新新仓该批次的 attrs 字段及可选 "add_tags": list[str] 列表，且仅能从当前可用量 available 中调拨，不得动用已被 RESERVE 锁定的数量）。
+3. 缺陷修复重点：
+   - 缺陷 1（深拷贝隔离）：在初始化克隆与 TRANSFER 拆分生成目标仓新批次时，必须对嵌套 attrs 做深拷贝隔离，随后在目标仓执行 attr_updates 或 add_tags 时绝对不能污染原仓剩余批次及原始输入中的 attrs！
+   - 缺陷 2（零可用量幽灵批次）：当同仓库同 SKU 存在可用量为 0（已全被预占或物理量为 0）且效期更早的批次时，FEFO 遍历必须跳过它并继续检查后续效期更晚的可用批次，绝不可提前中断（break）导致明明有货却误报缺货！
+4. 返回字典：
+   {"batches": dict[tuple[str, str], dict], "reservations": dict[str, dict], "shortages": list[dict], "total_shipped": int}
+   其中 batches 键为 (warehouse, batch_id)，每条保留 {"warehouse", "sku", "expiry", "qty", "reserved", "attrs"}；reservations 记录每个 req_id 的 {"status", "requested", "allocated", "allocations": dict[str, int]}。
+
+示例：
+batches = [{"batch_id":"B1","warehouse":"W1","sku":"S1","expiry":"2026-01-01","qty":5,"reserved":5,"attrs":{"tags":["x"]}},
+           {"batch_id":"B2","warehouse":"W1","sku":"S1","expiry":"2026-02-01","qty":10,"reserved":0,"attrs":{"tags":["x"]}}]
+ops = [{"op":"RESERVE","req_id":"R1","warehouse":"W1","sku":"S1","qty":4}]
+-> R1 应跳过 B1，成功从 B2 预占 4，shortages 为空。
+
+以下是存在缺陷的代码（buggy_code），请修复后给出完整的可运行代码：
+```python
+class _InventoryEngine:
+    def __init__(self, initial_batches: list[dict]):
+        self.batches: dict[tuple[str, str], dict] = {}
+        self.reservations: dict[str, dict] = {}
+        self.shortages: list[dict] = []
+        self.total_shipped = 0
+        for b in initial_batches:
+            key = (b["warehouse"], b["batch_id"])
+            copied = dict(b)
+            copied.setdefault("reserved", 0)
+            copied["attrs"] = dict(b.get("attrs", {}))
+            self.batches[key] = copied
+
+    def _available(self, rec: dict) -> int:
+        return rec["qty"] - rec["reserved"]
+
+    def _collect_candidates(self, warehouse: str, sku: str) -> list[tuple[tuple[str, str], dict]]:
+        matched = []
+        for key, rec in self.batches.items():
+            if rec["warehouse"] == warehouse and rec["sku"] == sku:
+                attrs = rec.get("attrs", {})
+                if not attrs.get("quarantine", False):
+                    matched.append((key, rec))
+        matched.sort(key=lambda item: (item[1]["expiry"], item[0][1]))
+        return matched
+
+    def _handle_inbound(self, op: dict) -> None:
+        wh = op["warehouse"]
+        bid = op["batch_id"]
+        key = (wh, bid)
+        qty = int(op.get("qty", 0))
+        if qty <= 0:
+            return
+        if key in self.batches:
+            self.batches[key]["qty"] += qty
+            return
+        self.batches[key] = {
+            "batch_id": bid,
+            "warehouse": wh,
+            "sku": op["sku"],
+            "expiry": op["expiry"],
+            "qty": qty,
+            "reserved": 0,
+            "attrs": dict(op.get("attrs", {})),
+        }
+
+    def _handle_reserve(self, op: dict) -> None:
+        req_id = op["req_id"]
+        wh = op["warehouse"]
+        sku = op["sku"]
+        need = int(op.get("qty", 0))
+        if need <= 0 or req_id in self.reservations:
+            return
+        candidates = self._collect_candidates(wh, sku)
+        rem = need
+        allocs: dict[str, int] = {}
+        for (_, bid), rec in candidates:
+            avail = self._available(rec)
+            if avail <= 0:
+                break
+            take = avail if avail < rem else rem
+            rec["reserved"] += take
+            allocs[bid] = allocs.get(bid, 0) + take
+            rem -= take
+            if rem == 0:
+                break
+        allocated = need - rem
+        status = "RESERVED" if rem == 0 else ("PARTIAL" if allocated > 0 else "FAILED")
+        self.reservations[req_id] = {
+            "warehouse": wh,
+            "sku": sku,
+            "status": status,
+            "requested": need,
+            "allocated": allocated,
+            "allocations": allocs,
+        }
+        if rem > 0:
+            self.shortages.append({
+                "req_id": req_id,
+                "warehouse": wh,
+                "sku": sku,
+                "shortage": rem,
+            })
+
+    def _handle_release(self, op: dict) -> None:
+        req_id = op["req_id"]
+        res = self.reservations.get(req_id)
+        if res is None or res["status"] in ("SHIPPED", "RELEASED"):
+            return
+        wh = res["warehouse"]
+        for bid, cnt in res["allocations"].items():
+            rec = self.batches.get((wh, bid))
+            if rec is not None:
+                rec["reserved"] = max(0, rec["reserved"] - cnt)
+        res["status"] = "RELEASED"
+
+    def _handle_ship(self, op: dict) -> None:
+        req_id = op.get("req_id")
+        if req_id and req_id in self.reservations:
+            res = self.reservations[req_id]
+            if res["status"] in ("SHIPPED", "RELEASED"):
+                return
+            wh = res["warehouse"]
+            shipped_here = 0
+            for bid, cnt in res["allocations"].items():
+                rec = self.batches.get((wh, bid))
+                if rec is not None:
+                    actual = min(cnt, rec["qty"])
+                    rec["qty"] -= actual
+                    rec["reserved"] = max(0, rec["reserved"] - actual)
+                    shipped_here += actual
+            res["status"] = "SHIPPED"
+            self.total_shipped += shipped_here
+            return
+        if op.get("immediate", False):
+            wh = op["warehouse"]
+            sku = op["sku"]
+            need = int(op.get("qty", 0))
+            if need <= 0:
+                return
+            rem = need
+            for (_, _), rec in self._collect_candidates(wh, sku):
+                avail = self._available(rec)
+                if avail <= 0:
+                    break
+                take = avail if avail < rem else rem
+                rec["qty"] -= take
+                rem -= take
+                self.total_shipped += take
+                if rem == 0:
+                    break
+
+    def _handle_transfer(self, op: dict) -> None:
+        from_wh = op["from_warehouse"]
+        to_wh = op["to_warehouse"]
+        src_bid = op["batch_id"]
+        dst_bid = op.get("new_batch_id", src_bid)
+        tqty = int(op.get("qty", 0))
+        src_key = (from_wh, src_bid)
+        src = self.batches.get(src_key)
+        if src is None or tqty <= 0:
+            return
+        avail = self._available(src)
+        if avail <= 0:
+            return
+        move_qty = min(avail, tqty)
+        src["qty"] -= move_qty
+        dst_key = (to_wh, dst_bid)
+        if dst_key in self.batches:
+            dst = self.batches[dst_key]
+            dst["qty"] += move_qty
+        else:
+            dst = {
+                "batch_id": dst_bid,
+                "warehouse": to_wh,
+                "sku": src["sku"],
+                "expiry": src["expiry"],
+                "qty": move_qty,
+                "reserved": 0,
+                "attrs": dict(src["attrs"]),
+            }
+            self.batches[dst_key] = dst
+        updates = op.get("attr_updates")
+        if updates:
+            dst["attrs"].update(updates)
+        add_tags = op.get("add_tags")
+        if add_tags:
+            tags = dst["attrs"].setdefault("tags", [])
+            tags.extend(add_tags)
+
+    def run(self, operations: list[dict]) -> dict:
+        for op in operations:
+            kind = op.get("op")
+            if kind == "INBOUND":
+                self._handle_inbound(op)
+            elif kind == "RESERVE":
+                self._handle_reserve(op)
+            elif kind == "RELEASE":
+                self._handle_release(op)
+            elif kind == "SHIP":
+                self._handle_ship(op)
+            elif kind == "TRANSFER":
+                self._handle_transfer(op)
+        clean_batches = {}
+        for key, rec in self.batches.items():
+            clean_batches[key] = {
+                "warehouse": rec["warehouse"],
+                "sku": rec["sku"],
+                "expiry": rec["expiry"],
+                "qty": rec["qty"],
+                "reserved": rec["reserved"],
+                "attrs": rec["attrs"],
+            }
+        clean_res = {}
+        for rid, res in self.reservations.items():
+            clean_res[rid] = {
+                "status": res["status"],
+                "requested": res["requested"],
+                "allocated": res["allocated"],
+                "allocations": dict(res["allocations"]),
+            }
+        return {
+            "batches": clean_batches,
+            "reservations": clean_res,
+            "shortages": list(self.shortages),
+            "total_shipped": self.total_shipped,
+        }
+
+
+def reconcile_inventory_batches(
+    initial_batches: list[dict],
+    operations: list[dict],
+) -> dict:
+    engine = _InventoryEngine(initial_batches)
+    return engine.run(operations)
+```

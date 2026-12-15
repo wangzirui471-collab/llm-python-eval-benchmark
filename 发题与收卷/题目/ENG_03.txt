@@ -1,0 +1,24 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现带乐观锁、部分支付/部分退款及指令幂等重放的电商订单有限状态机：
+`def run_order_fsm(orders: dict[str, dict], commands: list[dict]) -> dict:`
+
+【状态与输入定义】
+1. `orders`：`{order_id: {"state": str, "amount": int, "paid": int, "refunded": int, "version": int}}`。
+2. `commands`：有序指令列表，每项为 `{"cmd_id": str, "order_id": str, "event": str, "payload": dict, "expected_version": int | None}`。
+
+【核心状态迁移与事务规则】
+1. 命令幂等（最优先）：同一 `cmd_id` 首次处理完毕后记录结果状态，后续同 `cmd_id` 再次出现直接返回 `status="IDEMPOTENT_HIT"`（附当前订单快照 `state` 和 `version`），不得重复变更余额或版本号！
+2. 订单存在与乐观锁检查：若 `order_id` 不存在，返回 `"NOT_FOUND"`（`state=None, version=None`）；若 `expected_version` 非 `None` 且不等于当前 `version`，返回 `"CONFLICT"`。
+3. 迁移事件与业务守卫（状态合法集：`CREATED`, `PAID`, `PACKED`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `REFUNDING`, `PARTIAL_REFUNDED`, `REFUNDED`）：
+   - `PAY`（仅允许在 `CREATED` 执行）：要求 `payload.get("amount", 0) > 0`，否则 `"GUARD_FAILED"`。执行 `paid += p_amt, version += 1`：若 `paid >= amount` 转为 `PAID` 并返回 `"OK"`；否则保留在 `CREATED` 并返回 `"PARTIAL_PAY"`。
+   - `CANCEL`（仅允许在 `CREATED` 执行，且仅当 `paid == 0` 才能取消，否则 `"GUARD_FAILED"`）：转 `CANCELLED`，`version += 1`，返回 `"OK"`。
+   - `PACK`（`PAID` -> `PACKED`）：`version += 1`，返回 `"OK"`。
+   - `SHIP`（`PACKED` -> `SHIPPED`）：要求 `isinstance(payload.get("tracking"), str)` 且去空格后非空，否则 `"GUARD_FAILED"`。
+   - `DELIVER`（`SHIPPED` -> `DELIVERED`）：`version += 1`，返回 `"OK"`。
+   - `REQUEST_REFUND`（仅允许在 `PAID`, `PACKED`, `DELIVERED`, `PARTIAL_REFUNDED` 执行）：记录当前所处原状态为待回退基准状态，要求 `0 < payload.get("amount", 0) <= paid - refunded`，满足则记下挂起退款额 `pending_refund` 并转入 `REFUNDING`，`version += 1`，返回 `"OK"`；金额超限则 `"GUARD_FAILED"`。
+   - `APPROVE_REFUND`（仅在 `REFUNDING` 执行）：`refunded += pending_refund` 且清零挂起额；若 `refunded >= paid` 转 `REFUNDED`，否则转 `PARTIAL_REFUNDED`，`version += 1`，返回 `"OK"`。
+   - `REJECT_REFUND`（仅在 `REFUNDING` 执行）：清零挂起额并精确退回发起 `REQUEST_REFUND` 之前的原状态，`version += 1`，返回 `"OK"`。
+   - 若某状态不允许该 `event`，返回 `"INVALID_TRANSITION"`。
+4. 不能原位修改输入字典 `orders`。
+5. 返回：`{"orders": {oid: {"state": str, "amount": int, "paid": int, "refunded": int, "version": int}}, "results": [{"cmd_id": str, "status": str, "state": str | None, "version": int | None}]}`。

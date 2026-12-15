@@ -1,0 +1,18 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现线程安全的并发账户转账批处理函数：
+`def run_parallel_transfers(accounts: dict[str, int], transfers: list[dict], workers: int = 4) -> dict:`
+
+【规约】
+1. `accounts` 为 `账户名 -> 初始余额（int）`；函数不得修改传入的 `accounts` 字典及其数值，需先复制。若 `workers < 1` 抛出 `ValueError`。
+2. `transfers` 每项为 `{"id": int, "from": str, "to": str, "amount": int}`。使用最多 `workers` 个工作线程并行处理，每条转账必须且只能被处理一次（即使某条校验失败或余额不足）。
+3. 每条转账在原子提交时按以下固定优先级校验，首个命中的原因即为拒绝原因：
+   - `from` 或 `to` 不在 `accounts` 中 → `"UNKNOWN_ACCOUNT"`；
+   - `amount` 不是 `int`（注意 `bool` 不算有效整数）或 `amount <= 0` → `"INVALID_AMOUNT"`；
+   - `from == to` → `"SELF_TRANSFER"`；
+   - 提交时 `from` 余额小于 `amount` → `"INSUFFICIENT_FUNDS"`。
+4. 并发正确性：余额检查、扣款与入账必须是原子的，严禁出现丢失更新、超额透支或竞态错误；多个线程对同一组账户进行相反方向转账时不得死锁。被拒绝的转账绝不可修改任何余额。
+5. 返回 `{"balances": dict[str, int], "succeeded": list[int], "rejected": list[dict]}`：
+   - `balances` 为全部账户的最终余额；
+   - `succeeded` 为成功转账的 `id` 列表，按 `id` 升序排列；
+   - `rejected` 每项为 `{"id": id, "reason": reason}`，按 `id` 升序排列。

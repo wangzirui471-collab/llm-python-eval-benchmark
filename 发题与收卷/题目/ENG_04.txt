@@ -1,0 +1,20 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现多租户弹性滑动窗口 + 全局配额熔断限流模拟器：
+`def simulate_distributed_limiter(policies: dict[str, dict], global_cap: tuple[int, int], requests: list[dict]) -> list[dict]:`
+
+【输入规范】
+1. `policies`：租户限流策略字典，每项格式 `tenant -> {"window_ms": int, "limit": int, "burst": int, "cost_map": dict[str, int]}`（未找到租户时回退至 `"default"` 策略）。
+2. `global_cap`：`(global_window_ms, global_limit)`，表示全局全租户在 `(ts - global_window_ms, ts]` 区间内允许通过的总开销上限。
+3. `requests`：按时间戳 `ts` 非降序到达的请求流，每项为 `{"ts": int, "tenant": str, "route": str}`。
+
+【限流、突发回充与退避计算规约】
+1. 每次请求的开销 `cost = policy.get("cost_map", {}).get(route, 1)`。
+2. **严格滚动窗口**：某记录于时刻 `t_i` 放行，在当前时刻 `ts` 仍处于活跃窗口内的充要条件是 `t_i > ts - window_ms`（即 `t_i <= ts - window_ms` 已彻底过期释放）。
+3. **突发配额回充机制**：每个租户初始可用突发额度 `burst_avail = policy["burst"]`。当检查该租户窗口时，若发现过去 `window_ms` 内的活跃开销已经自然归零（即 `tenant_used == 0`），该租户突发额度立即回充恢复至 `policy["burst"]`。
+4. **双层准入判定**：
+   - 若找不到租户且无 `"default"` 策略 -> 拒绝，`blocked_by="NO_POLICY"`，`remaining_tenant=0, retry_after_ms=-1`；
+   - 若 `cost > policy["limit"] + policy["burst"]` 或 `cost > global_limit` -> 永远不可放行，拒绝并设 `blocked_by="EXCEEDS_MAX_COST"`, `retry_after_ms=-1`（注：此时也计算当前租户剩余可用总额度 `max(0, limit - tenant_used) + burst_avail`）；
+   - 计算增量突发需求：`already_over = max(0, tenant_used - limit)`，`new_over = max(0, tenant_used + cost - limit)`，`delta_burst = new_over - already_over`。租户级放行条件为 `delta_burst <= burst_avail`；全局级放行条件为 `global_used + cost <= global_limit`。
+   - 只有**租户级与全局级同时允许**时才放行！放行后立即记录到租户滑窗与全局滑窗，并从 `burst_avail` 中扣去 `delta_burst`；返回 `allowed=True, blocked_by=None, retry_after_ms=0`。
+   - 若被拦截：**绝不可将该次失败请求写入任何滑窗！** `blocked_by` 优先报 `"TENANT"`（若仅租户超限或同时超限）或 `"GLOBAL"`（仅全局超限）。计算精确 `retry_after_ms`：租户侧取以下两者的最小值——（1）滑窗逐步淘汰早期记录使 `new_used <= limit + burst_avail - cost` 的最早时刻差（不可行时忽略），与（2）等当前窗内全部已有记录过期以满血重置 `burst` 的最晚记录到期时刻差 `(dq[-1][0] + window_ms) - ts`；全局侧计算滑窗释放至 `new_g_used + cost <= global_limit` 所需时刻差，最后取 `max(dt_tenant, dt_global)`。`remaining_tenant = max(0, limit - tenant_used) + burst_avail`。

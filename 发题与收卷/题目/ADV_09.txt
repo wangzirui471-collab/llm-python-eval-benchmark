@@ -1,0 +1,28 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现支持弱引用自动清理、重复订阅去重、重入安全与异常隔离的事件总线工厂函数：
+`def create_weak_event_bus() -> "WeakEventBus":`
+
+返回对象须实现以下方法：
+- `subscribe(self, topic: str, callback, weak: bool = True) -> int`
+- `unsubscribe(self, token: int) -> bool`
+- `emit(self, topic: str, *args, **kwargs) -> dict`
+- `subscriber_count(self, topic: str) -> int`
+- `live_topics(self) -> list[str]`
+
+【规约】
+1. `topic` 必须是非空 `str`，否则抛 `ValueError`；`callback` 必须可调用，否则抛 `TypeError`。
+2. `subscribe` 返回从 1 开始严格递增的整数令牌（每个总线独立计数，每次新订阅消耗一个编号；重复订阅命中已有订阅时返回原令牌且不递增）。
+3. 弱引用规则（`weak=True`，默认）：
+   - 绑定方法（bound method）必须使用 `weakref.WeakMethod` 持有，不得因临时绑定方法对象被回收而丢失订阅；同一个实例的同一个函数重复订阅同一 topic 视为重复订阅。
+   - 普通函数、lambda、可调用对象等优先使用 `weakref.ref` 持有；若对象不支持弱引用（抛出 `TypeError`），则回退为强引用保存，保证仍可触发。
+   - `weak=False` 时使用强引用保存。
+   - 去重键：同一 topic 下，绑定方法按 `(__self__, __func__)` 逻辑身份比较（即使 `callback` 是每次新取出的绑定方法对象），其他可调用对象按对象身份 `id`（强/弱引用指向的原对象）比较；重复订阅返回已有令牌，不新增回调。
+4. 惰性清理：弱引用对象被垃圾回收后，在后续任意 `subscribe`/`emit`/`subscriber_count`/`live_topics` 调用中应自动剔除失效订阅；`subscriber_count(topic)` 返回当前仍存活的订阅数（无订阅返回 0）；`live_topics()` 返回仍有存活订阅的 topic 排序列表。
+5. `unsubscribe(token)`：存在则移除并返回 `True`（即使其弱引用已失效也返回 `True` 并清理），不存在返回 `False`。
+6. `emit(topic, *args, **kwargs)`：
+   - 开始时对当前存活订阅按令牌升序做快照；按令牌升序依次调用。
+   - 若某个回调在本次 `emit` 执行过程中被 `unsubscribe`，轮到它时应跳过不调用；`emit` 期间新增的订阅不影响本次分发。
+   - 回调抛出的任何 `Exception` 必须被捕获并继续调用后续回调（不得让异常外泄），`KeyboardInterrupt`/`SystemExit` 等 `BaseException` 不应被吞掉。
+   - 返回 `{"delivered": 实际成功调用的回调数, "failed": [按调用顺序记录抛出异常的 token 列表]}`；无存活订阅或未知 topic 返回 `{"delivered": 0, "failed": []}`。
+   - 必须支持在回调中重入调用 `emit`（包括同一 topic），且内外层分发互不干扰、顺序一致、不会死循环或丢失订阅。

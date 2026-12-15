@@ -1,0 +1,20 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现严格支持夏令时跳变、重叠时钟与 Vixie Cron 双约束语义的调度时刻推算器：
+`def next_cron_occurrences(cron_expr: str, start_utc_iso: str, tz_rule: dict, count: int, spring_policy: str = "skip") -> list[str]:`
+
+【参数规范】
+1. `cron_expr`：5 段空白分隔 Cron 表达式 `<minute> <hour> <dom> <month> <dow>`。
+   - `minute`: `0-59`，`hour`: `0-23`，`dom`: `1-31`，`month`: `1-12`，`dow`: `0-7`（其中 `0` 和 `7` 均等价视为周日，星期转换遵循 `Sunday=0, Monday=1, ..., Saturday=6`，注意 Python `weekday()` 中周一为 0 需自行对齐转换！）。
+   - 每段均支持 `*`、整数、`a-b` 范围、`*/s` 与 `a-b/s` 步长以及逗号枚举组合。
+   - **Vixie 日/周双受限语义**：若 `dom` 和 `dow` 二者**都不是** `"*"`，则日期满足 `dom` **或者** 满足 `dow` 即命中（取并集 `OR`）；若至少有一者为 `"*"`，则须同时满足（取交集 `AND`）。
+2. `start_utc_iso`：形如 `"YYYY-MM-DDTHH:MM:SSZ"` 的起始 UTC 时间；仅收集严格晚于 `start_utc_iso` 的触发点（UTC 字符串格式同样固定为 `"YYYY-MM-DDTHH:MM:SSZ"`，秒固定 `00`）。
+3. `tz_rule`：不依赖系统时区库的结构化时区规则：
+   `{"base_offset_min": int, "dst_offset_min": int, "spring_utc": str | None, "fall_utc": str | None}`。
+   规定在严格开闭 UTC 区间 `[spring_utc, fall_utc)` 内的真实时刻处于夏令时偏移 `dst_offset_min`，其余时刻处于标准偏移 `base_offset_min`（`dst_offset_min >= base_offset_min`；若 `spring_utc`/`fall_utc` 为 `None` 或相等或两偏移相等，则无夏令时切换）。
+4. **夏令时异常边界规则**：
+   - 春季向前跳变缺失区间（如某地 02:00 直接跳至 03:00）：对于所有落在该缺失空洞内的预设本地时刻：
+     - 当 `spring_policy == "skip"` 时直接跳过不触发；
+     - 当 `spring_policy == "shift_forward"` 时全部平移至跳变生效时刻 `spring_utc` 触发（同一天同一次跳变若产生多个平移点或与跳变终点时刻重合时须去重，仅触发 1 次）。
+   - 秋季向后回拨重叠区间（如 01:00~01:59 经历两次）：Cron 表达式匹配到的本地时间**仅在第一次到达（尚处于夏令时 `fold=0`）时触发 1 次**，第二次经过（已回到标准时 `fold=1`）不重复触发。
+5. `count`：目标收集条数（遇到如 `2月31日` 等永远无法匹配的表达式时，在搜索完最多 40 年后安全停止并返回已收集列表）。

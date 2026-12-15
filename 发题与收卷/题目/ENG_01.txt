@@ -1,0 +1,14 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现流式多行堆栈日志结构化解析与字段脱敏函数：
+`from typing import Iterable`
+`def parse_multiline_logs(lines: Iterable[str], max_stack_lines: int = 50, redact_keys: set[str] | None = None) -> list[dict]:`
+
+【输入与流式处理要求】
+1. `lines` 为任意字符串可迭代对象（可能是流式生成器，单次遍历消费）。
+2. 日志头部行严格匹配正则：`^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s+(INFO|WARN|ERROR|DEBUG)\s+\[([A-Za-z0-9_.-]+)\]\s+(.*)$`。
+3. 无法匹配该头部的行，若之前尚未出现过任何合法日志头部，则直接丢弃；否则作为前一条日志记录的异常堆栈/续行追加到其 `stack` 列表中（须剥离行尾 `\r\n`，保留行首缩进）。若紧随的续行超过 `max_stack_lines` 条，仅保留前 `max_stack_lines` 条，将 `truncated` 设为 `True`，并用 `dropped_lines` 记录超限被丢弃的续行数（允许 `max_stack_lines=0`）。
+4. 结构化键值提取与脱敏：
+   - 从头部第四捕获组 `raw_msg` 中扫描提取所有 `key=value` 或 `key="quoted\" value"` 形式的结构化字段（键名仅含 `[A-Za-z0-9_.-]`，且前面须处于字符串开头或空白字符之后）；带双引号的值需解开外层引号并将 `\"`、`\\` 还原。
+   - 若 `redact_keys` 非空（大小写不敏感匹配键名）：命中的键在 `fields` 中值替换为 `"***"`；同时在输出的 `message` 字符串中，将该 `key=<原始值片段>`（含引号形式）整段原位替换为 `key=***`（保持 `message` 其他文字不变）。
+5. 每条日志返回字典：`{"ts": str, "level": str, "logger": str, "message": str, "fields": dict[str, str], "stack": list[str], "truncated": bool, "dropped_lines": int}`。

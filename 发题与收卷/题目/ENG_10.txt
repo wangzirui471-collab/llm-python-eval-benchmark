@@ -1,0 +1,24 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库（`struct`、`zlib` 等）实现预写日志（WAL）二进制帧解析、崩溃半写尾部截断恢复与压缩重建器：
+`def compact_wal_segments(segments: list[bytes], base_snapshot: dict[str, str] | None = None) -> dict:`
+
+【二进制帧格式（全大端序 `>`）】
+每个分段 `segment` 是若干条紧邻拼接的二进制 WAL 帧，每帧结构依次为：
+1. `magic`（2 字节）：固定为 `b"WL"`；
+2. `payload_body`：依次由以下 5 部分拼接而成：
+   - `lsn`（8 字节无符号整数 `Q`，`>0`）；
+   - `op_type`（1 字节无符号整数 `B`：`1 = PUT`，`2 = DEL`）；
+   - `key_len`（2 字节无符号整数 `H`，`>0`）；
+   - `val_len`（4 字节无符号整数 `I`，规定当 `op_type == 2` 时必须严格等于 `0`）；
+   - `key_bytes`（`key_len` 字节 UTF-8 字符串） + `val_bytes`（`val_len` 字节 UTF-8 字符串）。
+3. `crc32`（4 字节无符号整数 `I`）：严格等于 `zlib.crc32(payload_body) & 0xFFFFFFFF`。
+
+【崩溃恢复、截断与压缩规则】
+1. 按 `segments` 下标顺序 `0, 1, ...` 扫描每段的字节流：
+   - 若某偏移处无法凑齐固定 17 字节头 + 变长体 + 4 字节校验和、或 `magic != b"WL"`、或 `lsn == 0`、`op_type not in (1, 2)`、`key_len == 0`、(`op_type == 2` 且 `val_len != 0`)、`crc32` 校验失败、或 `key`/`val` 无法严格 UTF-8 解码：
+     **立即停止扫描当前段**，将当前段索引记入 `truncated_segments`，并将当前段该损坏起始偏移之后剩余的全部字节数累加进 `dropped_bytes`，然后继续处理下一个新分段。
+2. 状态重放与去重：以 `base_snapshot` 的副本为基底状态。所有合法帧按扫描顺序处理；若某合法帧 `lsn <= max_valid_lsn`（遇到重试重复写入的历史旧序号帧），计入 `valid_records` 还是跳过？明确规约：只把真实推动应用（`lsn > max_valid_lsn`）的合法新记录计入 `valid_records`，并更新 `max_valid_lsn = lsn` 实施 `PUT` 或 `DEL`（`lsn <= max_valid_lsn` 者视为重复幂等旧帧直接忽略且不计入 `valid_records`）。
+3. 压缩输出 `compacted_wal`：遍历最终存活状态的全部键（**按键名 UTF-8 字典序升序排序**），为每个键重新打包为标准 `PUT` 二进制帧，赋予从 `1` 开始连续递增的新 `lsn`（`1, 2, ...`），依次拼接返回 `bytes`（若最终状态为空则 `b""`）。
+4. 返回结构：
+`{"state": dict[str, str], "max_valid_lsn": int, "valid_records": int, "truncated_segments": list[int], "dropped_bytes": int, "compacted_wal": bytes}`。

@@ -1,0 +1,15 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现支持同键去重（single-flight）、全局并发上限与异常传播的异步批量加载函数：
+`from typing import Awaitable, Callable`
+`async def run_singleflight_batch(requests: list[str], loader: Callable[[str], Awaitable[object]], max_inflight: int = 8) -> list[dict]:`
+
+【规约】
+1. `requests` 为请求键列表（可含重复键、任意顺序）；`loader` 为异步可调用对象，`await loader(key)` 返回结果或抛出异常。
+2. 结果列表必须与 `requests` 一一对应并保持输入顺序：
+   - 成功：`{"key": key, "ok": True, "value": 结果}`；
+   - 失败：`{"key": key, "ok": False, "error": 异常类名}`（即 `type(exc).__name__`）。
+3. 同一次调用内，同一个 key 无论出现多少次，都只能调用 `loader` 恰好一次，所有该 key 的请求共享同一结果或同一失败信息（即使 loader 抛出异常也不重试）。
+4. 并发控制：任意时刻处于执行中的不同 key 的 `loader` 调用数不得超过 `max_inflight`；同一 key 的多个请求共享一次调用，不额外占用并发额度。不同 key 应尽快并发执行，而非串行执行。
+5. 参数校验：若 `max_inflight <= 0`，必须在调用任何 `loader` 之前抛出 `ValueError`；`requests` 为空时直接返回 `[]` 且不调用 loader。
+6. 不得使用全局缓存跨调用复用结果（每次调用相互独立）；不得遗留未等待的后台任务。

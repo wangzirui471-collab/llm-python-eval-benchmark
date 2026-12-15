@@ -1,0 +1,231 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请修复遗留多币种分账清算代码中的隐蔽静默缺陷（代码运行不报错，但分账金额与退款佣金冲销存在漂移误差）。函数签名：
+
+def settle_billing_ledger(events: list[dict], config: dict) -> dict:
+
+业务规约与修复要求：
+1. 输入事件 events（按时间顺序给出），每条事件包含：
+   - "event_id": str
+   - "type": "CHARGE" | "REFUND" | "ADJUST"
+   - "order_id": str
+   - "currency": str（如 "USD"、"CNY"）
+   - "amount": str | int | float（原币种金额，非负；"ADJUST" 时可正可负，表示直接向指定账户增减已结算分账，字段 "account": str）
+   - 仅 "CHARGE" 提供 "splits": list[tuple[str, int]]，表示各分账方及万分比权重（bps 之和严格等于 10000，例如 [("merchant", 8500), ("partner", 1500)]）。
+   - 仅 "REFUND" 提供 "parent_id": str（指向已发生的 "CHARGE" 事件）。
+2. 配置 config 包含：
+   - "rates": dict[str, str]，各币种对基准币种 CNY 的精确汇率字符串；
+   - "fee_tiers": list[tuple[int, int]]，按基准币种分（cents）升序排列的阶梯门槛与抽佣万分比 (min_cents, fee_bps)，选取满足 gross_cents >= min_cents 的最大阈值对应费率；
+   - "platform_account": str（默认 "_platform"）。
+3. 精确分账与无损分摊（修复缺陷 1）：
+   - 先使用十进制高精度（Decimal，ROUND_HALF_UP）将原币种金额乘以汇率换算为基准币种整数“分”（cents）。禁止用二进制 float 做累乘与分摊！
+   - 算得 CHARGE 订单毛额 gross_cents 与阶梯平台佣金 fee_cents = (gross_cents * fee_bps + 5000) // 10000（四舍五入），可分账净额 net_cents = gross_cents - fee_cents。
+   - 按 splits 权重将 net_cents 分配至各分账方时，必须采用“最大余数法（Hamilton 方法）”：先按 floor(net_cents * w / 10000) 分配基准分，剩余尾差按 (net_cents * w) % 10000 从大到小（余数相同按 splits 中出现靠前者优先）逐一 +1 分，保证各分账方实得之和严格等于 net_cents！
+4. 退款冲销精确闭环（修复缺陷 2）：
+   - 收到针对某笔 CHARGE 的 REFUND 时，按其自身汇率换算得本次退款毛额 ref_gross_cents（不得超过原单剩余未退毛额，超额部分截断至剩余未退毛额）。
+   - 不得把部分退款当作一笔独立小单重走较低档阶梯佣金！若本次退完后该订单剩余未退毛额归零（即全额退尽），平台退回佣金 ref_fee_cents 等于原单剩余未退佣金（确保全额退款后订单净扣佣金与各方净得严格归零）；否则按原单成交时的实际 fee_cents 与 gross_cents 比例四舍五入计算本次应退佣金，并同样用最大余数法冲减各分账方余额。
+5. 返回汇总字典：
+   {"accounts": dict[str, int], "platform_fee": int, "total_gross": int, "total_refunded": int, "order_states": dict[str, dict]}
+   其中 order_states[order_id] 含 {"gross": int, "refunded": int, "fee_charged": int, "fee_refunded": int}，所有金额单位均为基准币种整数分。保留 ADJUST 调账及未匹配/无效事件的既有历史兼容逻辑。
+
+示例：
+events = [{"event_id":"E1","type":"CHARGE","order_id":"O1","currency":"USD","amount":"10.00","splits":[("m",7000),("p",3000)]}]
+config = {"rates":{"USD":"7.00"},"fee_tiers":[(0,100)],"platform_account":"_plat"}
+-> gross=7000分, fee=70分, net=6930分 -> m=4851, p=2079, platform_fee=70。
+
+以下是存在缺陷的代码（buggy_code），请修复后给出完整的可运行代码：
+```python
+from decimal import Decimal
+
+
+class _LegacyBatchContext:
+    def __init__(self, config: dict):
+        self.rates = dict(config.get("rates", {}))
+        self.fee_tiers = sorted(config.get("fee_tiers", [(0, 0)]), key=lambda x: x[0])
+        self.platform_account = config.get("platform_account", "_platform")
+        self.accounts: dict[str, float] = {}
+        self.charges: dict[str, dict] = {}
+        self.orders: dict[str, dict] = {}
+        self.seen_events: set[str] = set()
+        self.total_gross = 0.0
+        self.total_refunded = 0.0
+        self.platform_fee = 0.0
+
+    def _credit(self, account: str, delta: float) -> None:
+        prev = self.accounts.get(account, 0.0)
+        self.accounts[account] = prev + delta
+
+    def _pick_tier_bps(self, gross_cents: float) -> int:
+        chosen = self.fee_tiers[0][1] if self.fee_tiers else 0
+        for threshold, bps in self.fee_tiers:
+            if gross_cents >= threshold:
+                chosen = bps
+            else:
+                break
+        return chosen
+
+    def _convert_to_cents(self, currency: str, amount) -> float:
+        rate_raw = self.rates.get(currency, "1.0")
+        rate = float(rate_raw)
+        val = float(amount)
+        return round(val * rate * 100.0, 4)
+
+    def _split_amount(self, net_cents: float, splits: list[tuple[str, int]]) -> list[tuple[str, float]]:
+        allocated = []
+        for acc, bps in splits:
+            share = round(net_cents * (bps / 10000.0))
+            allocated.append((acc, float(share)))
+        return allocated
+
+    def _ensure_order(self, order_id: str) -> dict:
+        if order_id not in self.orders:
+            self.orders[order_id] = {
+                "gross": 0.0,
+                "refunded": 0.0,
+                "fee_charged": 0.0,
+                "fee_refunded": 0.0,
+            }
+        return self.orders[order_id]
+
+    def _handle_charge(self, ev: dict) -> None:
+        eid = ev["event_id"]
+        oid = ev["order_id"]
+        splits = ev.get("splits") or []
+        if not splits:
+            return
+        gross = self._convert_to_cents(ev["currency"], ev["amount"])
+        if gross <= 0:
+            return
+        bps = self._pick_tier_bps(gross)
+        fee = float(round(gross * (bps / 10000.0)))
+        net = gross - fee
+        parts = self._split_amount(net, splits)
+        for acc, part in parts:
+            self._credit(acc, part)
+        self._credit(self.platform_account, fee)
+        self.platform_fee += fee
+        self.total_gross += gross
+        st = self._ensure_order(oid)
+        st["gross"] += gross
+        st["fee_charged"] += fee
+        self.charges[eid] = {
+            "order_id": oid,
+            "currency": ev["currency"],
+            "gross": gross,
+            "remaining_gross": gross,
+            "fee": fee,
+            "remaining_fee": fee,
+            "net": net,
+            "splits": list(splits),
+            "allocated": dict(parts),
+        }
+
+    def _handle_refund(self, ev: dict) -> None:
+        parent_id = ev.get("parent_id", "")
+        charge = self.charges.get(parent_id)
+        if charge is None:
+            return
+        req_gross = self._convert_to_cents(ev["currency"], ev["amount"])
+        if req_gross <= 0 or charge["remaining_gross"] <= 0:
+            return
+        eff_gross = min(req_gross, charge["remaining_gross"])
+        bps = self._pick_tier_bps(eff_gross)
+        ref_fee = float(round(eff_gross * (bps / 10000.0)))
+        if ref_fee > charge["remaining_fee"]:
+            ref_fee = charge["remaining_fee"]
+        ref_net = eff_gross - ref_fee
+        parts = self._split_amount(ref_net, charge["splits"])
+        for acc, part in parts:
+            self._credit(acc, -part)
+        self._credit(self.platform_account, -ref_fee)
+        charge["remaining_gross"] -= eff_gross
+        charge["remaining_fee"] -= ref_fee
+        self.platform_fee -= ref_fee
+        self.total_refunded += eff_gross
+        st = self._ensure_order(charge["order_id"])
+        st["refunded"] += eff_gross
+        st["fee_refunded"] += ref_fee
+
+    def _handle_adjust(self, ev: dict) -> None:
+        acc = ev.get("account")
+        if not acc:
+            return
+        delta = self._convert_to_cents(ev.get("currency", "CNY"), ev["amount"])
+        self._credit(acc, float(round(delta)))
+
+    def _validate_event_shape(self, ev: dict) -> bool:
+        if not isinstance(ev, dict):
+            return False
+        eid = ev.get("event_id")
+        etype = ev.get("type")
+        if not eid or etype not in ("CHARGE", "REFUND", "ADJUST"):
+            return False
+        if etype in ("CHARGE", "REFUND") and not ev.get("order_id"):
+            return False
+        if "amount" not in ev:
+            return False
+        return True
+
+    def _validate_splits(self, splits: list[tuple[str, int]]) -> bool:
+        if not splits:
+            return False
+        total_bps = 0
+        for item in splits:
+            if len(item) != 2 or not item[0]:
+                return False
+            total_bps += int(item[1])
+        return total_bps == 10000
+
+    def _record_audit_entry(self, eid: str, etype: str, order_id: str, gross: float, fee: float) -> None:
+        if not hasattr(self, "_audit_log"):
+            self._audit_log = []
+        self._audit_log.append((eid, etype, order_id, gross, fee))
+
+    def process(self, events: list[dict]) -> None:
+        for ev in events:
+            if not self._validate_event_shape(ev):
+                continue
+            eid = ev["event_id"]
+            if eid in self.seen_events:
+                continue
+            self.seen_events.add(eid)
+            etype = ev.get("type")
+            if etype == "CHARGE":
+                if self._validate_splits(ev.get("splits") or []):
+                    self._handle_charge(ev)
+                    self._record_audit_entry(eid, etype, ev["order_id"], self.total_gross, self.platform_fee)
+            elif etype == "REFUND":
+                self._handle_refund(ev)
+                self._record_audit_entry(eid, etype, ev.get("order_id", ""), self.total_refunded, self.platform_fee)
+            elif etype == "ADJUST":
+                self._handle_adjust(ev)
+                self._record_audit_entry(eid, etype, ev.get("order_id", ""), 0.0, self.platform_fee)
+
+    def build_report(self) -> dict:
+        clean_accounts = {
+            k: int(round(v))
+            for k, v in self.accounts.items()
+            if k != self.platform_account
+        }
+        clean_orders = {}
+        for oid, st in self.orders.items():
+            clean_orders[oid] = {
+                "gross": int(round(st["gross"])),
+                "refunded": int(round(st["refunded"])),
+                "fee_charged": int(round(st["fee_charged"])),
+                "fee_refunded": int(round(st["fee_refunded"])),
+            }
+        return {
+            "accounts": clean_accounts,
+            "platform_fee": int(round(self.platform_fee)),
+            "total_gross": int(round(self.total_gross)),
+            "total_refunded": int(round(self.total_refunded)),
+            "order_states": clean_orders,
+        }
+
+
+def settle_billing_ledger(events: list[dict], config: dict) -> dict:
+    ctx = _LegacyBatchContext(config)
+    ctx.process(events)
+    return ctx.build_report()
+```

@@ -1,0 +1,235 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请修复遗留特性开关与灰度规则引擎中的隐蔽静默缺陷（代码不崩溃，但假值被吞且跨请求状态泄露）。函数签名：
+
+def evaluate_feature_flags(
+    flags_spec: dict[str, dict],
+    requests: list[dict],
+) -> list[dict]:
+
+业务规约与修复要求：
+1. flags_spec 定义每个开关名 flag_name 的配置字典：
+   - "default": Any（兜底默认值，可为 False、0、""、None、list 等任意值）
+   - "rollout": list[dict]，有序规则列表（按顺序匹配第一条命中的规则），每条规则含：
+     - "conditions": list[tuple[str, str, Any]]（(字段名, 运算符, 目标值)，全部满足才命中；支持 "eq", "neq", "in", "gte", "lte", "contains"）
+     - "percent": int（可选，0~10000 万分比，默认 10000；通过确定性哈希 hashlib.sha256(f"{flag_name}:{user_id}".encode()).digest() 前 4 字节无符号整数 % 10000 < percent 放行）
+     - "value": Any（命中后返回的配置值，注意可为 False、0、""！）
+     - "env": str（可选；若指定且与请求 env 不相等则跳过）
+   - "user_overrides": dict[str, Any]，按 user_id 精确覆盖，优先级高于规则与默认值；注意值可为 False、0、""！
+2. requests 中每个请求为 {"user_id": str, "env": str, "attrs": dict, "req_overrides": dict (可选，单次请求级强制覆盖，优先级最高)}。
+3. 返回与 requests 等长的结果列表，每项为：
+   {"user_id": str, "env": str, "values": dict[str, Any], "sources": dict[str, str]}
+   其中 sources[flag] 为命中来源（"req_override" | "user_override" | "rule" | "default"）。
+4. 缺陷修复重点：
+   - 缺陷 1（可变默认缓存跨请求泄露）：遗留代码中条件评估器和覆盖合并器把缓存字典作为可变默认参数或未按 (env, user_id) 隔离，导致上一个请求的 req_overrides 或环境依赖规则污染下一个同 user_id（或不同请求）的评估结果！每个请求的评估必须完全独立。
+   - 缺陷 2（假值吞没）：遗留代码采用 `or` 或布尔真值判断合并多层优先级（req_override -> user_override -> rule -> default），导致显式设置的 False、0、"" 被错误跳过并落回默认值！必须严格区分“键不存在 / None（视未配置，除非显式包含于覆盖字典中且允许显式配置 None）”与假值 False/0/""。
+   （特别说明：若 req_overrides 中显式包含某 flag 键且值不为 None——或显式设置 False/0/""——必须生效；user_overrides 同理。）
+
+示例：
+spec = {"dark_mode": {"default": True, "user_overrides": {"u1": False}, "rollout": []}}
+evaluate_feature_flags(spec, [{"user_id": "u1", "env": "prod", "attrs": {}}])
+-> values["dark_mode"] 必须为 False，source 为 "user_override"。
+
+以下是存在缺陷的代码（buggy_code），请修复后给出完整的可运行代码：
+```python
+import hashlib
+
+
+class _RuleMatcher:
+    def __init__(self):
+        self._compiled_ops = {
+            "eq": self._op_eq,
+            "neq": self._op_neq,
+            "in": self._op_in,
+            "gte": self._op_gte,
+            "lte": self._op_lte,
+            "contains": self._op_contains,
+        }
+
+    @staticmethod
+    def _op_eq(left, right) -> bool:
+        return left == right
+
+    @staticmethod
+    def _op_neq(left, right) -> bool:
+        return left != right
+
+    @staticmethod
+    def _op_in(left, right) -> bool:
+        if right is None:
+            return False
+        return left in right
+
+    @staticmethod
+    def _op_gte(left, right) -> bool:
+        if left is None or right is None:
+            return False
+        try:
+            return left >= right
+        except TypeError:
+            return False
+
+    @staticmethod
+    def _op_lte(left, right) -> bool:
+        if left is None or right is None:
+            return False
+        try:
+            return left <= right
+        except TypeError:
+            return False
+
+    @staticmethod
+    def _op_contains(left, right) -> bool:
+        if left is None or right is None:
+            return False
+        try:
+            return right in left
+        except TypeError:
+            return False
+
+    def match_all(self, conditions: list[tuple], attrs: dict) -> bool:
+        for cond in conditions:
+            if len(cond) != 3:
+                return False
+            field, op, target = cond
+            fn = self._compiled_ops.get(op)
+            if fn is None:
+                return False
+            if field not in attrs:
+                return False
+            if not fn(attrs[field], target):
+                return False
+        return True
+
+
+def _bucket_score(flag_name: str, user_id: str) -> int:
+    digest = hashlib.sha256(f"{flag_name}:{user_id}".encode("utf-8")).digest()
+    raw = int.from_bytes(digest[:4], "big")
+    return raw % 10000
+
+
+def _resolve_single_flag(
+    flag_name: str,
+    spec: dict,
+    req: dict,
+    matcher: _RuleMatcher,
+    memo: dict = {},
+) -> tuple[object, str]:
+    user_id = req.get("user_id", "")
+    env = req.get("env", "prod")
+    attrs = req.get("attrs", {})
+    req_ov = req.get("req_overrides") or {}
+    user_ov = spec.get("user_overrides") or {}
+
+    cache_key = (flag_name, user_id)
+    if not req_ov and cache_key in memo:
+        return memo[cache_key]
+
+    req_val = req_ov.get(flag_name)
+    if req_val:
+        return req_val, "req_override"
+
+    usr_val = user_ov.get(user_id)
+    rule_val = None
+    for rule in spec.get("rollout", []):
+        rule_env = rule.get("env")
+        if rule_env is not None and rule_env != env:
+            continue
+        conds = rule.get("conditions") or []
+        if not matcher.match_all(conds, attrs):
+            continue
+        pct = int(rule.get("percent", 10000))
+        if pct < 10000 and _bucket_score(flag_name, user_id) >= pct:
+            continue
+        rule_val = rule.get("value")
+        break
+
+    default_val = spec.get("default")
+    chosen = usr_val or rule_val or default_val
+    if usr_val:
+        source = "user_override"
+    elif rule_val:
+        source = "rule"
+    else:
+        source = "default"
+
+    if not req_ov:
+        memo[cache_key] = (chosen, source)
+    return chosen, source
+
+
+class _FlagEvaluator:
+    def __init__(self, flags_spec: dict[str, dict]):
+        self.flags_spec = flags_spec
+        self.matcher = _RuleMatcher()
+
+    def _compile_flag_index(self) -> dict[str, dict]:
+        indexed: dict[str, dict] = {}
+        for name, spec in self.flags_spec.items():
+            rules = []
+            for r in spec.get("rollout", []):
+                rules.append({
+                    "env": r.get("env"),
+                    "conditions": list(r.get("conditions") or []),
+                    "percent": int(r.get("percent", 10000)),
+                    "value": r.get("value"),
+                })
+            indexed[name] = {
+                "default": spec.get("default"),
+                "user_overrides": dict(spec.get("user_overrides") or {}),
+                "rollout": rules,
+            }
+        return indexed
+
+    def _sanitize_request(self, req: dict) -> dict:
+        raw_attrs = req.get("attrs") or {}
+        clean_attrs = {}
+        for k, v in raw_attrs.items():
+            clean_attrs[str(k)] = v
+        raw_ov = req.get("req_overrides") or {}
+        clean_ov = {}
+        for k, v in raw_ov.items():
+            clean_ov[str(k)] = v
+        return {
+            "user_id": str(req.get("user_id", "")),
+            "env": str(req.get("env", "prod")),
+            "attrs": clean_attrs,
+            "req_overrides": clean_ov,
+        }
+
+    def eval_one(self, raw_req: dict) -> dict:
+        if not hasattr(self, "_compiled_index"):
+            self._compiled_index = self._compile_flag_index()
+        req = self._sanitize_request(raw_req)
+        values = {}
+        sources = {}
+        for flag_name, spec in self._compiled_index.items():
+            val, src = _resolve_single_flag(flag_name, spec, req, self.matcher)
+            values[flag_name] = val
+            sources[flag_name] = src
+        return {
+            "user_id": req["user_id"],
+            "env": req["env"],
+            "values": values,
+            "sources": sources,
+        }
+
+    def eval_batch(self, requests: list[dict]) -> list[dict]:
+        out = []
+        source_hits: dict[str, int] = {}
+        for raw_req in requests:
+            res = self.eval_one(raw_req)
+            for src in res["sources"].values():
+                source_hits[src] = source_hits.get(src, 0) + 1
+            out.append(res)
+        self._last_summary = source_hits
+        return out
+
+
+def evaluate_feature_flags(
+    flags_spec: dict[str, dict],
+    requests: list[dict],
+) -> list[dict]:
+    evaluator = _FlagEvaluator(flags_spec)
+    return evaluator.eval_batch(requests)
+```

@@ -1,0 +1,25 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现带倒排索引、短语邻近校验、布尔查询解析树与多字段加权 BM25 检索评分函数：
+`def build_inverted_query_engine(docs: list[dict], queries: list[str], field_weights: dict[str, float] | None = None, top_k: int = 5) -> list[list[dict]]:`
+
+【索引与查询语法规范】
+1. `docs` 中每篇文档格式为 `{"id": str, "title": str, "body": str}`。分词正则严格使用 `[A-Za-z0-9_]+` 提取并全部转为小写；分别记录每篇文档 `title` 与 `body` 中的词元序列、位置映射及长度。
+2. 布尔查询语句语法支持（操作优先级由高到低）：
+   - 圆括号 `( ... )`；
+   - 精确邻近短语 `"w1 w2 ..."`（内部按同样正则切分为连续词元列表，要求**在同篇文档的同一个字段（`title` 或 `body` 之一）内按完全连续相邻的位置顺序出现**；若短语内有效词元为空则永不匹配）；单个单词词项 `term`（在 `title` 或 `body` 任一字段出现即匹配）；
+   - 一元否定 `NOT <expr>`（取全集补集）；
+   - 逻辑与 `<expr> AND <expr>`（**相邻因子之间若无显式二元算符默认视作隐式 `AND`**）；
+   - 逻辑或 `<expr> OR <expr>`（最低优先级）。
+   （关键字 `AND`、`OR`、`NOT` 大小写严格大写区分，普通小写 `and` 等视作词项）。
+
+【多字段加权 BM25 打分与排序规约】
+1. 仅对满足布尔查询表达式的所有候选文档打分（若 `top_k <= 0` 或查询全为空白则返回 `[]`）。
+2. 提取查询语句中所有**未处在任意 `NOT` 子树下**的正向叶子词项及正向短语中的词元，组成去重正向词项集合 $Q^+$。
+3. 对总文档数 $N$：定义词 $t$ 的全库文档频次 $df(t)$ 为（在 `title` 或 `body` 中包含至少一次词 $t$ 的文档数），逆文档权重：
+   `idf(t) = math.log((N - df(t) + 0.5) / (df(t) + 0.5) + 1.0)`。
+4. 固定参数 `k1 = 1.5, b = 0.75`，默认权重 `w_title = field_weights.get("title", 1.0)`、`w_body = field_weights.get("body", 1.0)`。
+   对于每个字段 $f \in \{\text{"title"}, \text{"body"}\}$，若词 $t$ 在文档 $d$ 的字段 $f$ 中频次 $tf > 0$ 且全库该字段平均词长 $avgdl_f > 0$：
+   `bm25_f = idf(t) * (tf * (k1 + 1.0)) / (tf + k1 * (1.0 - b + b * dl_f / avgdl_f))`；否则分量为 `0.0`。
+   文档总得分 `total_score = sum(w_title * bm25_title(d, t) + w_body * bm25_body(d, t) for t in Q_pos)`，最终结果 `round(total_score, 6)`。
+5. 对命中文档按 `(-score, doc_id)` 排序并返回前 `top_k` 个，每项为 `{"id": doc_id, "score": float}`。

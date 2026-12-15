@@ -1,0 +1,27 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现支持列名重排对齐与单元格（Column-Level）冲突检测的三路 CSV 合并引擎：
+`def diff_and_patch_csv_streams(base_csv: str, left_csv: str, right_csv: str, key_cols: list[str], conflict_policy: str = "fail") -> dict:`
+
+【输入与解析规约】
+1. 三份 CSV 文本均以首行为表头（使用 `csv.reader` 正确解析双引号字段内含逗号或跨行换行的单元格）。三者表头列名集合相同，但 `left_csv` / `right_csv` 的**列排列顺序可能与 `base_csv` 不同**，必须按列名自动对齐并统一输出为 `base_csv` 的表头列顺序。
+2. 以 `tuple(row[col] for col in key_cols)` 唯一标识每条记录（同一文件内主键唯一）。
+
+【单元格级三路合并与冲突语义】
+对于所有出现过的主键 `pk`：
+- 若三方均存在且未全部相同：
+  - `left` 与 `right` 若做出一模一样修改则自动采用，记 `updated += 1`；
+  - 对每个非主键列 `c`：若 `left[c] == base[c]` 而 `right[c] != base[c]`，采纳 `right[c]`；若 `right[c] == base[c]` 而 `left[c] != base[c]`，采纳 `left[c]`；若双侧同时把 `c` 改为互不相等的两个新值，则该列发生冲突！
+- 若单侧删除该主键（`left` 缺而 `right` 存在，或反之）：
+  - 若另一侧相对 `base` 没有任何修改 -> 安全删除该行，记 `deleted += 1`；
+  - 若双侧都删除 -> 安全删除，记 `deleted += 1`；
+  - 若一侧删除、另一侧却修改了任意单元格 -> 整行发生增删冲突（冲突列集合记为 `["__ROW_DELETE__"]`）；根据策略：``left_wins`` 采用 `left` 行为（删除或保留修改行），``right_wins`` 采用 `right` 行为。
+- 若 `base` 中没有该主键：
+  - 仅单侧新增或双侧新增内容完全相同 -> 安全写入，记 `inserted += 1`；
+  - 双侧都新增同主键但有任意列值不同 -> 这些差异列记为冲突，分别按 `left_wins`/`right_wins` 解决（注意只要最终保留该行即计 `inserted += 1`）。
+说明：当一行存在多列冲突时，按一行计入 1 次行级冲突（`conflict_count` 为存在冲突的主键行总数），每条冲突明细记录 `{"key": tuple, "cols": list[str]}`（按列名升序或按 `"__ROW_DELETE__"`）。
+
+【输出规范】
+1. 输出数据行按主键元组字符串升序排序（首行仍为 `base` 表头）；使用 `csv.writer(..., lineterminator="\n")` 生成。
+2. 当 `conflict_policy == "fail"` 且 `conflict_count > 0` 时，返回 `status="CONFLICT"`、`merged_csv=None`；否则返回 `status="OK"` 与完整 `merged_csv` 字符串。
+3. 完整返回字段：`{"status": str, "merged_csv": str | None, "conflicts": list[dict], "stats": {"inserted": int, "deleted": int, "updated": int, "conflict_count": int}}`。

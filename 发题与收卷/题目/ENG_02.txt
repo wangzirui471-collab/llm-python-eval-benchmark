@@ -1,0 +1,29 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库（**严禁导入 `tomllib`**）实现手写 TOML 配置子集解析器与 Schema 校验器：
+`def validate_toml_schema(config_text: str, schema: dict[str, dict]) -> dict:`
+
+【支持的配置语法规范】
+1. 注释与空行：跳过空白行；除引号字符串内部外，`#` 到行尾均为注释。
+2. 节头：`[section]` 或点分节 `[a.b.c]`（按嵌套字典写入 `data`）；不允许空节段（如 `[a..b]`）、重复声明同一节头或节名覆盖已有非字典标量键。
+3. 键值对：`key = value`（同一节/层内不可重复定义同键）。
+4. 支持字面量类型：
+   - 双引号字符串 `"..."`（支持 `\"`, `\\`, `\n`, `\t` 转义）；
+   - 单引号字面量 `'...'`（不转义）；
+   - 布尔 `true` / `false`；
+   - 整数（可选正负号与下划线分隔，如 `-1_024`）；
+   - 浮点数（含小数点 `.`，如 `3.14`、`-0.5`）；
+   - 单行数组 `[v1, v2, ...]`（可嵌套数组、允许尾逗号、元素间逗号分隔）。
+5. 语法错误检测：遇到未闭合引号、括号失衡、非法值、重复节/重复键等，须在 `errors` 中追加带行号的清晰错误字符串并安全继续或中止解析（`valid` 置为 `False`）。
+
+【Schema 校验规范】
+`schema` 键为点分路径（如 `"server.port"`），值含约束：
+- `"type"`: `"str" | "int" | "float" | "bool" | "list"`（注意 `bool` 不能当作 `int` 通过校验！）；
+- `"required"`: bool（默认 `False`）；
+- `"default"`: 可选默认值；当路径缺失且存在 `"default"` 时，自动写入解析数据 `data`；若 `required=True` 且无 `default`，则记入 `errors`；
+- `"min"` / `"max"`: 对 `int`/`float` 检查数值闭区间，对 `str`/`list` 检查长度闭区间；
+- `"choices"`: 可选枚举集合/列表，值必须包含在其中。
+对于解析出的 `data` 中所有非字典叶子路径，凡未在 `schema` 中出现者，按点分路径收集至升序列表 `unknown_keys`（不影响 `valid`）。
+
+【返回值】
+`{"valid": len(errors) == 0, "data": dict, "errors": list[str], "unknown_keys": list[str]}`。

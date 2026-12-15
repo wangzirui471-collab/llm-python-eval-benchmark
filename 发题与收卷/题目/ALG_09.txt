@@ -1,0 +1,45 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请实现函数：
+
+def solve_switch_network(
+    n: int,
+    costs: list[tuple[int, int]],
+    constraints: list[tuple],
+    comp_penalty: int,
+    require_odd_total: bool,
+) -> tuple[int, list[int]] | None:
+
+有 n 个二进制开关（编号 0 ~ n-1），每个开关需赋值 x[i] ∈ {0, 1}。将开关 i 设为 0 的基础代价为 costs[i][0]，设为 1 的基础代价为 costs[i][1]（代价可正、零、负）。
+
+约束列表 constraints 中每条约束为以下四种元组之一：
+1. ("EQ", u, v)：要求 x[u] == x[v]；
+2. ("NEQ", u, v)：要求 x[u] != x[v]；
+3. ("FIX", u, val)：强制要求 x[u] == val（val ∈ {0, 1}）；
+4. ("PARITY_LOCK", u, v)（反直觉规则 1）：要求 x[u] ^ x[v] == (u ^ v) & 1，即当节点编号 u 与 v 奇偶性相同时必须同值（x[u] == x[v]），编号奇偶性不同时必须反值（x[u] != x[v]）。
+
+在所有满足全部约束的赋值方案中，还必须遵守以下反直觉规则：
+5. 连通分量偶极惩罚（反直觉规则 2）：
+   仅考虑由双目约束（EQ、NEQ、PARITY_LOCK，不含单点 FIX）在无向意义下将 0 ~ n-1 划分出的各个连通分量（每个无双目约束的孤立开关自成大小为 1 的分量）。
+   对于任意一个连通分量 C，设其节点数为 |C|、该分量内被赋值为 1 的开关个数为 cnt1(C)：
+   - 若 |C| >= 2 且 cnt1(C) 为奇数，则总代价额外加上 comp_penalty（comp_penalty 可正、零、负）；
+   - 若 |C| == 1 或 cnt1(C) 为偶数，不收取该惩罚。
+6. 全局总 1 个数奇偶锁定（反直觉规则 3）：
+   统计全部 n 个开关中取值为 1 的总个数 total_ones = sum(x)：
+   - 若 require_odd_total 为 True，则必须满足 total_ones % 2 == 1；
+   - 若 require_odd_total 为 False，则必须满足 total_ones % 2 == 0。
+7. 最优目标与字典序打破平局：
+   在满足全部约束和全局奇偶锁定的所有合法方案中，找到总代价最小的方案，返回 (min_total_cost, assignment)。若存在多个总代价相同的最优方案，必须返回字典序最小的 assignment（按 x[0], x[1], ..., x[n-1] 依次比较，0 小于 1）。若不存在任何合法方案，返回 None。
+   （当 n == 0 时：若 require_odd_total 为 False 返回 (0, [])，为 True 返回 None。）
+
+输入输出约束：
+- 0 <= n <= 50_000，len(constraints) <= 100_000，|costs[i][j]| <= 10^9，|comp_penalty| <= 10^9；
+- 需达到 O(N + M) 时间复杂度（如非递归二染色 + 按分量最小节点编号排序的后缀 2 态 DP + 贪心字典序还原），暴力枚举分量组合 2^K 会指数爆炸。
+
+示例：
+1. n=2, costs=[(0, 5), (0, 5)], constraints=[("PARITY_LOCK", 0, 1)], comp_penalty=10, require_odd_total=True:
+   0 与 1 奇偶不同故 x[0] != x[1]，分量大小 2 且必有 1 个 1(奇) 触发惩罚 +10。
+   方案 [0,1] 与 [1,0] 代价同为 0 + 5 + 10 = 15，取字典序最小 -> (15, [0, 1])。
+2. n=2, costs=[(1, 2), (1, 2)], constraints=[], comp_penalty=100, require_odd_total=True:
+   两个孤立分量（|C|=1 不触发惩罚），需总 1 为奇：方案 [0,1] 与 [1,0] 代价均为 3，取字典序最小 -> (3, [0, 1])。
+3. n=2, costs=[(0, 0), (0, 0)], constraints=[("EQ", 0, 1)], comp_penalty=0, require_odd_total=True -> None（两开关必同值，总 1 只能为 0 或 2，无法为奇）。

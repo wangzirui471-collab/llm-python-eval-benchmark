@@ -1,0 +1,19 @@
+你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+请仅使用 Python 3.10+ 标准库实现固定分片与精准过期的 LRU-TTL 内存缓存模拟器：
+`def run_sharded_lru_ttl_cache(num_shards: int, shard_capacity: int, default_ttl_ms: int, ops: list[dict]) -> dict:`
+
+【确定性分片哈希规范】
+为了避免解释器启动随机化干扰，键 `key` 所在分片编号必须严格使用下式计算：
+`shard_id = sum(b * (idx + 1) for idx, b in enumerate(key.encode("utf-8"))) % num_shards`
+
+【核心淘汰、过期与 LRU 规约】
+1. 每个分片独立维护不超过 `shard_capacity` 个条目的 `OrderedDict` 结构；操作时间戳 `ts` 非降序。
+2. 过期判定：某条目在时刻 `t_set` 写入，有效寿命为 `ttl` 毫秒，则 `expires_at = t_set + ttl`；只要当前时刻满足 `ts >= expires_at`，该条目即视为已过期（特别地，当 `ttl <= 0` 时写入即刻过期不滞留；若分片中写入前已有该键但此刻已过期，先将其按过期清除计 `expirations += 1` 再按新写入处理，不重复占用容量）。
+3. 支持指令类型：
+   - `{"op": "SET", "ts": int, "key": str, "value": object, "ttl_ms": int | None}`：先按上条判定并清理该 `key` 可能存在的过期残余；`ttl = default_ttl_ms if op.get("ttl_ms") is None else int(op["ttl_ms"])`。若 `ttl <= 0` 或 `shard_capacity <= 0`，若该未过期键原先存在需顺带删除，然后直接返回不写入；若未过期键已存在，刷新其 `value` 与 `expires_at` 并移动至最近使用端（MRU）。若为全新写入且当前分片条数已达 `shard_capacity`，则**优先扫描淘汰当前分片中所有已过期键并计 `expirations`；若清理完所有过期键后容量仍满，再淘汰最久未使用（LRU）的 1 个有效键并计 `evictions += 1`**！
+   - `{"op": "GET", "ts": int, "key": str}`：若命中未过期键，`hits += 1`、移动至 MRU（注意：**纯读不延长原 TTL！**）并在 `get_results` 追加其 `value`；若存在但已过期，立即删除并记 `expirations += 1`、`misses += 1`，`get_results` 追加 `None`；若不存在，记 `misses += 1` 并追加 `None`。
+   - `{"op": "DEL", "ts": int, "key": str}`：若存在且未过期则删除；若存在但已过期，清理并记 `expirations += 1`。
+   - `{"op": "PURGE_EXPIRED", "ts": int}`：主动全分片扫描并清除所有 `ts >= expires_at` 条目，累加 `expirations`。
+4. 要求操作核心部分具备高吞吐能力，全量返回：
+`{"get_results": list, "hits": int, "misses": int, "evictions": int, "expirations": int, "shard_sizes": list[int]}`（`shard_sizes` 为最后指令完毕时各分片字典当前存留条目数，无需额外补做最终全量清理）。
