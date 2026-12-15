@@ -130,6 +130,7 @@ MODEL_DISPLAY_NAMES = {
     "gemini_neon": "Gemini Neon",
     "hunyuan_4": "Hunyuan 4（WorkBuddy）",
     "kimi_k3_8_pro": "Kimi K3.8-pro（WorkBuddy）",
+    "glm_5_4": "GLM-5.4（WorkBuddy）",
 }
 
 

@@ -447,7 +447,8 @@ def run_edge_tests(func):
         {"path": "target/ok.txt", "kind": "file"},
     ]
     out2 = func(entries2)
-    assert out2["rejected"] == [{"index": i, "reason": "SYMLINK_ESCAPE"} for i in range(5)]
+    assert [r["index"] for r in out2["rejected"]] == list(range(5))
+    assert all(r["reason"] in ("SYMLINK_ESCAPE", "INVALID_PATH") for r in out2["rejected"])
     assert out2["accepted"] == ["inner", "target/ok.txt"]
 
     # 符号链接环

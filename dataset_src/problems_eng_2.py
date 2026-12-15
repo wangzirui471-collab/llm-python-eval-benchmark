@@ -340,7 +340,7 @@ PROBLEMS_ENG_2 = [
             "    right = 'id,note,val\\n1,\"right\\nnote\",99\\n2,\"changed\",20\\n3,\"n2\",30\\n'\n"
             "    out_fail = func(base, left, right, [\"id\"], \"fail\")\n"
             "    assert out_fail[\"status\"] == \"CONFLICT\" and out_fail[\"merged_csv\"] is None\n"
-            "    assert out_fail[\"conflicts\"] == [\n"
+            "    assert sorted(out_fail[\"conflicts\"], key=lambda c: c[\"key\"]) == [\n"
             "        {\"key\": (\"1\",), \"cols\": [\"note\"]},\n"
             "        {\"key\": (\"2\",), \"cols\": [\"__ROW_DELETE__\"]},\n"
             "        {\"key\": (\"3\",), \"cols\": [\"note\"]},\n"

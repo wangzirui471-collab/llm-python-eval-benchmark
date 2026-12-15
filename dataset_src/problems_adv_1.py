@@ -475,54 +475,87 @@ def _drain(times=3):
         yield
 
 
+def _spawn_read(rw, gate, acquired):
+    async def body():
+        await rw.acquire_read()
+        acquired.set()
+        await gate.wait()
+        rw.release_read()
+    return asyncio.create_task(body())
+
+
+def _spawn_write(rw, gate, acquired):
+    async def body():
+        await rw.acquire_write()
+        acquired.set()
+        await gate.wait()
+        rw.release_write()
+    return asyncio.create_task(body())
+
+
 def run_basic_tests(func):
     async def scenario1():
         rw = func()
         await rw.acquire_read()
-        await rw.acquire_read()
-        tw = asyncio.create_task(rw.acquire_write())
+        g2, a2 = asyncio.Event(), asyncio.Event()
+        t2 = _spawn_read(rw, g2, a2)
+        await a2.wait()
+        gw, aw = asyncio.Event(), asyncio.Event()
+        tw = _spawn_write(rw, gw, aw)
         for _ in _drain(3):
             await asyncio.sleep(0)
-        assert not tw.done()
-        tr = asyncio.create_task(rw.acquire_read())
+        assert not aw.is_set()
+        gr, ar = asyncio.Event(), asyncio.Event()
+        tr = _spawn_read(rw, gr, ar)
         for _ in _drain(3):
             await asyncio.sleep(0)
-        assert not tr.done()
+        assert not ar.is_set()
         rw.release_read()
         await asyncio.sleep(0)
-        assert not tw.done()
-        rw.release_read()
+        assert not aw.is_set()
+        g2.set()
+        await t2
         await asyncio.sleep(0)
-        assert tw.done() and not tr.done()
-        rw.release_write()
+        assert aw.is_set() and not ar.is_set()
+        gw.set()
+        await tw
         await asyncio.sleep(0)
-        assert tr.done()
-        rw.release_read()
+        assert ar.is_set()
+        gr.set()
+        await tr
 
     async def scenario2():
         rw = func()
         await rw.acquire_read()
-        tw1 = asyncio.create_task(rw.acquire_write())
+        gw1, aw1 = asyncio.Event(), asyncio.Event()
+        tw1 = _spawn_write(rw, gw1, aw1)
         await asyncio.sleep(0)
-        tr1 = asyncio.create_task(rw.acquire_read())
+        gr1, ar1 = asyncio.Event(), asyncio.Event()
+        tr1 = _spawn_read(rw, gr1, ar1)
         await asyncio.sleep(0)
-        tr2 = asyncio.create_task(rw.acquire_read())
+        gr2, ar2 = asyncio.Event(), asyncio.Event()
+        tr2 = _spawn_read(rw, gr2, ar2)
         await asyncio.sleep(0)
-        tw2 = asyncio.create_task(rw.acquire_write())
+        gw2, aw2 = asyncio.Event(), asyncio.Event()
+        tw2 = _spawn_write(rw, gw2, aw2)
         for _ in _drain(3):
             await asyncio.sleep(0)
-        assert not any(t.done() for t in (tw1, tr1, tr2, tw2))
+        assert not any(ev.is_set() for ev in (aw1, ar1, ar2, aw2))
         rw.release_read()
         await asyncio.sleep(0)
-        assert tw1.done() and not tr1.done() and not tr2.done() and not tw2.done()
-        rw.release_write()
+        assert aw1.is_set() and not ar1.is_set() and not ar2.is_set() and not aw2.is_set()
+        gw1.set()
+        await tw1
         await asyncio.sleep(0)
-        assert tr1.done() and tr2.done() and not tw2.done()
-        rw.release_read()
-        rw.release_read()
+        assert ar1.is_set() and ar2.is_set() and not aw2.is_set()
+        gr1.set()
+        gr2.set()
+        await tr1
+        await tr2
         await asyncio.sleep(0)
-        assert tw2.done()
-        rw.release_write()
+        assert aw2.is_set()
+        gw2.set()
+        await tw2
 
     asyncio.run(scenario1())
     asyncio.run(scenario2())
@@ -532,11 +565,13 @@ def run_edge_tests(func):
     async def s1():
         rw = func()
         await rw.acquire_read()
-        tw = asyncio.create_task(rw.acquire_write())
-        tr = asyncio.create_task(rw.acquire_read())
+        gw, aw = asyncio.Event(), asyncio.Event()
+        tw = _spawn_write(rw, gw, aw)
+        gr, ar = asyncio.Event(), asyncio.Event()
+        tr = _spawn_read(rw, gr, ar)
         for _ in _drain(2):
             await asyncio.sleep(0)
-        assert not tw.done() and not tr.done()
+        assert not aw.is_set() and not ar.is_set()
         tw.cancel()
         try:
             await tw
@@ -549,14 +584,17 @@ def run_edge_tests(func):
         rw.release_read()
         for _ in _drain(2):
             await asyncio.sleep(0)
-        assert tr.done()
-        rw.release_read()
+        assert ar.is_set()
+        gr.set()
+        await tr
 
     async def s2():
         rw = func()
         await rw.acquire_read()
-        tw1 = asyncio.create_task(rw.acquire_write())
-        tw2 = asyncio.create_task(rw.acquire_write())
+        gw1, aw1 = asyncio.Event(), asyncio.Event()
+        tw1 = _spawn_write(rw, gw1, aw1)
+        gw2, aw2 = asyncio.Event(), asyncio.Event()
+        tw2 = _spawn_write(rw, gw2, aw2)
         for _ in _drain(2):
             await asyncio.sleep(0)
         tw1.cancel()
@@ -566,14 +604,17 @@ def run_edge_tests(func):
             pass
         rw.release_read()
         await asyncio.sleep(0)
-        assert tw2.done()
-        rw.release_write()
+        assert aw2.is_set()
+        gw2.set()
+        await tw2
 
     async def s3():
         rw = func()
         await rw.acquire_write()
-        tr1 = asyncio.create_task(rw.acquire_read())
-        tr2 = asyncio.create_task(rw.acquire_read())
+        gr1, ar1 = asyncio.Event(), asyncio.Event()
+        tr1 = _spawn_read(rw, gr1, ar1)
+        gr2, ar2 = asyncio.Event(), asyncio.Event()
+        tr2 = _spawn_read(rw, gr2, ar2)
         for _ in _drain(2):
             await asyncio.sleep(0)
         tr1.cancel()
@@ -583,8 +624,9 @@ def run_edge_tests(func):
             pass
         rw.release_write()
         await asyncio.sleep(0)
-        assert tr2.done()
-        rw.release_read()
+        assert ar2.is_set()
+        gr2.set()
+        await tr2
 
     async def s4():
         rw = func()
@@ -604,8 +646,6 @@ def run_edge_tests(func):
     asyncio.run(s2())
     asyncio.run(s3())
     asyncio.run(s4())
-
-
 def run_perf_test(func):
     import time
     import tracemalloc
