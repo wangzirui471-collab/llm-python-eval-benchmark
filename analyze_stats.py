@@ -178,12 +178,11 @@ E_score = min_t / avg_t * 100.0
 weights6 = np.array([0.20, 0.20, 0.20, 0.20, 0.12, 0.08])
 
 for b in range(B):
+    # 关键：对全部模型使用同一组重抽样题目索引 idx，保留模型间题目配对结构
     idx = rng.integers(0, n, n)
     counts = X[:, idx].sum(axis=1)
     boot_counts[b] = counts
-    # category rates on resampled items
-    for mi in range(k):
-        pass
+    # category rates on resampled items（同一 idx）
     cat_rates = np.zeros((k, 4))
     for ci in range(4):
         mask = cat_idx[idx, ci] == 1
@@ -242,7 +241,9 @@ for mi, mid in enumerate(MODELS):
         "composite_boot_lo": round(float(np.percentile(boot_composite[:, mi], 2.5)), 2),
         "composite_boot_hi": round(float(np.percentile(boot_composite[:, mi], 97.5)), 64),
     }
-out["bootstrap"] = {"B": B, "seed": 20261216, "models": boot_summary}
+out["bootstrap"] = {"B": B, "seed": 20261216, "paired_by_question": True,
+                    "design": "每一轮对40道题有放回抽取索引idx；同一idx同时应用于8个模型的通过率、类别通过率与边界/性能矩阵，保持模型间题目配对；效率维E为整轮汇总值，不随题项重抽样变化。",
+                    "models": boot_summary}
 
 # 5) Leave-one-question-out
 loo = []
@@ -425,12 +426,12 @@ for r in pair_records:
 L.append("\n</details>\n")
 
 L.append("## 3 Bootstrap 排名不确定性（10,000 次重抽样）\n")
-L.append("| 模型 | 按通过率独占第1 | 按通过率并列/独占第1 | P(前3) | 平均名次 [95%CI] | 按综合得分 P(第1) | P(前3) | 平均名次 [95%CI] |")
-L.append("| :--- | ---: | ---: | ---: | :---: | ---: | ---: | :---: |")
+L.append("| 模型 | 按通过率独占第1 | 按通过率并列/独占第1 | P(前3) | 平均名次 [95%CI] | 按综合得分独占第1 | 按综合得分并列/独占第1 | P(前3) | 平均名次 [95%CI] |")
+L.append("| :--- | ---: | ---: | ---: | :---: | ---: | ---: | ---: | :---: |")
 for mid in MODELS:
     b = boot_summary[mid]
-    L.append(f"| {b['display']} | {b['prob_rank1_pass']*100:.1f}% | {b['prob_any_first_pass']*100:.1f}% | {b['prob_top3_pass']*100:.1f}% | {b['mean_rank_pass']:.2f} [{b['rank_pass_ci_lo']:.1f}, {b['rank_pass_ci_hi']:.1f}] | {b['prob_rank1_composite']*100:.1f}% | {b['prob_top3_composite']*100:.1f}% | {b['mean_rank_composite']:.2f} [{b['rank_composite_ci_lo']:.1f}, {b['rank_composite_ci_hi']:.1f}] |")
-L.append("\n注：按通过率重抽样时以题为单位、并列取平均名次。由于 GPT-6.3 Astra 在全部 40 题均通过，任何重抽样题集上它都不会失败，因此其余模型只能在“未抽中其失败题”时与 GPT 并列第一，无法独占第一；剔除 BUG_08 后 Gemini 与 GPT 并列第一。按综合得分重抽样时将类别通过率、边界/性能达标率一并按重抽样题集重算，效率维 E 不变（用时为整轮汇总，无法按题重抽）。综合得分的 Bootstrap 区间仅反映题项抽样不确定性。\n")
+    L.append(f"| {b['display']} | {b['prob_rank1_pass']*100:.1f}% | {b['prob_any_first_pass']*100:.1f}% | {b['prob_top3_pass']*100:.1f}% | {b['mean_rank_pass']:.2f} [{b['rank_pass_ci_lo']:.1f}, {b['rank_pass_ci_hi']:.1f}] | {b['prob_rank1_composite']*100:.1f}% | {b['prob_any_first_composite']*100:.1f}% | {b['prob_top3_composite']*100:.1f}% | {b['mean_rank_composite']:.2f} [{b['rank_composite_ci_lo']:.1f}, {b['rank_composite_ci_hi']:.1f}] |")
+L.append("\n注：按通过率重抽样时以题为单位、并列取平均名次。由于 GPT-6.3 Astra 在全部 40 题均通过，任何重抽样题集上它都不会失败，因此其余模型只能在“未抽中其失败题”时与 GPT 并列第一，无法独占第一；剔除 BUG_08 后 Gemini 与 GPT 并列第一。按综合得分重抽样时将类别通过率、边界/性能达标率一并按重抽样题集重算，效率维 E 不变（用时为整轮汇总，无法按题重抽）。Bootstrap 对 8 个模型使用同一组重抽样题目索引（paired_by_question=true），未破坏模型与题目的对应关系。综合得分的 Bootstrap 区间仅反映题项抽样不确定性。\n")
 
 L.append("## 4 单题剔除（Leave-One-Question-Out）敏感性\n")
 L.append("去除任意 1 题后重新计算各项指标：\n")

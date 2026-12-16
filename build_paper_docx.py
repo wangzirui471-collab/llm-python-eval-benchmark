@@ -426,6 +426,8 @@ def add_markdown_table(doc: Document, caption: str, table_lines: list[str], tabl
         pf.space_after = Pt(1)
         pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
         pf.first_line_indent = None
+        pf.keep_with_next = True
+        pf.keep_together = True
         txt_clean = HEADER_BREAKS.get(table_no, {}).get(txt, txt).replace("**", "").replace("`", "")
         segments = txt_clean.split("\n")
         for si, seg in enumerate(segments):
@@ -451,6 +453,8 @@ def add_markdown_table(doc: Document, caption: str, table_lines: list[str], tabl
             pf.space_after = Pt(0.5)
             pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
             pf.first_line_indent = None
+            pf.keep_with_next = (i < len(body))
+            pf.keep_together = True
             txt_clean = txt.replace("**", "").replace("`", "")
             run = p.add_run(txt_clean)
             set_run_font(run, east=SONG, size=font_size, bold=False)

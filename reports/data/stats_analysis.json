@@ -617,6 +617,8 @@
   "bootstrap": {
     "B": 10000,
     "seed": 20261216,
+    "paired_by_question": true,
+    "design": "每一轮对40道题有放回抽取索引idx；同一idx同时应用于8个模型的通过率、类别通过率与边界/性能矩阵，保持模型间题目配对；效率维E为整轮汇总值，不随题项重抽样变化。",
     "models": {
       "gpt_6_3_astra_max": {
         "display": "GPT-6.3 Astra",

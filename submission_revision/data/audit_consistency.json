@@ -1,0 +1,813 @@
+{
+  "n_checks": 161,
+  "n_pass": 161,
+  "all_pass": true,
+  "failed": [],
+  "checks": [
+    {
+      "name": "3 markdown tables found",
+      "pass": true,
+      "detail": "['**表 1\\u3000代表性代码生成基准与本文工作对比**', '**表 2\\u3000各模型多维评测综合结果对比**', '**表 3\\u3000失败用例四类错因分布统计**']"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra composite",
+      "pass": true,
+      "detail": "paper=98.06 data=98.06"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra pass_rate",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra Algorithm",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra BugFix",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra Engineering",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra Adversarial",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra edge",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra perf",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra static",
+      "pass": true,
+      "detail": "paper=6.20/1.45/0.10 data=6.20/1.45/0.10"
+    },
+    {
+      "name": "table2 GPT-6.3 Astra avg_time",
+      "pass": true,
+      "detail": "paper=20.75 data=20.75"
+    },
+    {
+      "name": "table2 Gemini 4 Neon composite",
+      "pass": true,
+      "detail": "paper=97.85 data=97.85"
+    },
+    {
+      "name": "table2 Gemini 4 Neon pass_rate",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 Gemini 4 Neon Algorithm",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Gemini 4 Neon BugFix",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 Gemini 4 Neon Engineering",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Gemini 4 Neon Adversarial",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Gemini 4 Neon edge",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Gemini 4 Neon perf",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 Gemini 4 Neon static",
+      "pass": true,
+      "detail": "paper=7.35/1.18/0.00 data=7.35/1.18/0.00"
+    },
+    {
+      "name": "table2 Gemini 4 Neon avg_time",
+      "pass": true,
+      "detail": "paper=15.72 data=15.72"
+    },
+    {
+      "name": "table2 MiniMax-M4 composite",
+      "pass": true,
+      "detail": "paper=89.51 data=89.51"
+    },
+    {
+      "name": "table2 MiniMax-M4 pass_rate",
+      "pass": true,
+      "detail": "paper=95.0 data=95.0"
+    },
+    {
+      "name": "table2 MiniMax-M4 Algorithm",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 MiniMax-M4 BugFix",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 MiniMax-M4 Engineering",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 MiniMax-M4 Adversarial",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 MiniMax-M4 edge",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 MiniMax-M4 perf",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 MiniMax-M4 static",
+      "pass": true,
+      "detail": "paper=8.78/1.90/0.00 data=8.78/1.90/0.00"
+    },
+    {
+      "name": "table2 MiniMax-M4 avg_time",
+      "pass": true,
+      "detail": "paper=69.47 data=69.47"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro composite",
+      "pass": true,
+      "detail": "paper=89.15 data=89.15"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro pass_rate",
+      "pass": true,
+      "detail": "paper=92.5 data=92.5"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro Algorithm",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro BugFix",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro Engineering",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro Adversarial",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro edge",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro perf",
+      "pass": true,
+      "detail": "paper=92.5 data=92.5"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro static",
+      "pass": true,
+      "detail": "paper=7.78/1.62/0.10 data=7.78/1.62/0.10"
+    },
+    {
+      "name": "table2 Kimi K3.1 Pro avg_time",
+      "pass": true,
+      "detail": "paper=34.98 data=34.98"
+    },
+    {
+      "name": "table2 Hunyuan 4 composite",
+      "pass": true,
+      "detail": "paper=88.68 data=88.68"
+    },
+    {
+      "name": "table2 Hunyuan 4 pass_rate",
+      "pass": true,
+      "detail": "paper=92.5 data=92.5"
+    },
+    {
+      "name": "table2 Hunyuan 4 Algorithm",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Hunyuan 4 BugFix",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 Hunyuan 4 Engineering",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Hunyuan 4 Adversarial",
+      "pass": true,
+      "detail": "paper=80.0 data=80.0"
+    },
+    {
+      "name": "table2 Hunyuan 4 edge",
+      "pass": true,
+      "detail": "paper=95.0 data=95.0"
+    },
+    {
+      "name": "table2 Hunyuan 4 perf",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 Hunyuan 4 static",
+      "pass": true,
+      "detail": "paper=8.03/1.10/0.03 data=8.03/1.10/0.03"
+    },
+    {
+      "name": "table2 Hunyuan 4 avg_time",
+      "pass": true,
+      "detail": "paper=40.15 data=40.15"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash composite",
+      "pass": true,
+      "detail": "paper=88.02 data=88.02"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash pass_rate",
+      "pass": true,
+      "detail": "paper=92.5 data=92.5"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash Algorithm",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash BugFix",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash Engineering",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash Adversarial",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash edge",
+      "pass": true,
+      "detail": "paper=95.0 data=95.0"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash perf",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash static",
+      "pass": true,
+      "detail": "paper=9.15/2.27/0.05 data=9.15/2.27/0.05"
+    },
+    {
+      "name": "table2 DeepSeek-V4.1-Flash avg_time",
+      "pass": true,
+      "detail": "paper=50.88 data=50.88"
+    },
+    {
+      "name": "table2 GLM-5.4 composite",
+      "pass": true,
+      "detail": "paper=83.68 data=83.68"
+    },
+    {
+      "name": "table2 GLM-5.4 pass_rate",
+      "pass": true,
+      "detail": "paper=87.5 data=87.5"
+    },
+    {
+      "name": "table2 GLM-5.4 Algorithm",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 GLM-5.4 BugFix",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 GLM-5.4 Engineering",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 GLM-5.4 Adversarial",
+      "pass": true,
+      "detail": "paper=70.0 data=70.0"
+    },
+    {
+      "name": "table2 GLM-5.4 edge",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 GLM-5.4 perf",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 GLM-5.4 static",
+      "pass": true,
+      "detail": "paper=9.05/0.93/0.03 data=9.05/0.93/0.03"
+    },
+    {
+      "name": "table2 GLM-5.4 avg_time",
+      "pass": true,
+      "detail": "paper=51.70 data=51.70"
+    },
+    {
+      "name": "table2 Step-5 composite",
+      "pass": true,
+      "detail": "paper=83.63 data=83.63"
+    },
+    {
+      "name": "table2 Step-5 pass_rate",
+      "pass": true,
+      "detail": "paper=87.5 data=87.5"
+    },
+    {
+      "name": "table2 Step-5 Algorithm",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 Step-5 BugFix",
+      "pass": true,
+      "detail": "paper=100.0 data=100.0"
+    },
+    {
+      "name": "table2 Step-5 Engineering",
+      "pass": true,
+      "detail": "paper=70.0 data=70.0"
+    },
+    {
+      "name": "table2 Step-5 Adversarial",
+      "pass": true,
+      "detail": "paper=90.0 data=90.0"
+    },
+    {
+      "name": "table2 Step-5 edge",
+      "pass": true,
+      "detail": "paper=92.5 data=92.5"
+    },
+    {
+      "name": "table2 Step-5 perf",
+      "pass": true,
+      "detail": "paper=97.5 data=97.5"
+    },
+    {
+      "name": "table2 Step-5 static",
+      "pass": true,
+      "detail": "paper=14.28/2.77/0.10 data=14.28/2.77/0.10"
+    },
+    {
+      "name": "table2 Step-5 avg_time",
+      "pass": true,
+      "detail": "paper=56.48 data=56.48"
+    },
+    {
+      "name": "table3 GLM-5.4 error counts",
+      "pass": true,
+      "detail": "paper=['1', '3', '1', '0'] data=['1', '3', '1', '0'] total=5"
+    },
+    {
+      "name": "table3 GLM-5.4 failed qids",
+      "pass": true,
+      "detail": "paper=['BUG_08', 'ENG_04', 'ADV_03', 'ADV_07', 'ADV_09'] data=['ADV_03', 'ADV_07', 'ADV_09', 'BUG_08', 'ENG_04']"
+    },
+    {
+      "name": "table3 GLM-5.4 total",
+      "pass": true,
+      "detail": "paper=5 data=5"
+    },
+    {
+      "name": "table3 Step-5 error counts",
+      "pass": true,
+      "detail": "paper=['3', '1', '0', '1'] data=['3', '1', '0', '1'] total=5"
+    },
+    {
+      "name": "table3 Step-5 failed qids",
+      "pass": true,
+      "detail": "paper=['ALG_03', 'ENG_04', 'ENG_05', 'ENG_09', 'ADV_07'] data=['ADV_07', 'ALG_03', 'ENG_04', 'ENG_05', 'ENG_09']"
+    },
+    {
+      "name": "table3 Step-5 total",
+      "pass": true,
+      "detail": "paper=5 data=5"
+    },
+    {
+      "name": "table3 DeepSeek-V4.1-Flash error counts",
+      "pass": true,
+      "detail": "paper=['0', '0', '1', '2'] data=['0', '0', '1', '2'] total=3"
+    },
+    {
+      "name": "table3 DeepSeek-V4.1-Flash failed qids",
+      "pass": true,
+      "detail": "paper=['BUG_08', 'ENG_04', 'ADV_08'] data=['ADV_08', 'BUG_08', 'ENG_04']"
+    },
+    {
+      "name": "table3 DeepSeek-V4.1-Flash total",
+      "pass": true,
+      "detail": "paper=3 data=3"
+    },
+    {
+      "name": "table3 Hunyuan 4 error counts",
+      "pass": true,
+      "detail": "paper=['0', '1', '1', '1'] data=['0', '1', '1', '1'] total=3"
+    },
+    {
+      "name": "table3 Hunyuan 4 failed qids",
+      "pass": true,
+      "detail": "paper=['BUG_08', 'ADV_07', 'ADV_09'] data=['ADV_07', 'ADV_09', 'BUG_08']"
+    },
+    {
+      "name": "table3 Hunyuan 4 total",
+      "pass": true,
+      "detail": "paper=3 data=3"
+    },
+    {
+      "name": "table3 Kimi K3.1 Pro error counts",
+      "pass": true,
+      "detail": "paper=['0', '0', '3', '0'] data=['0', '0', '3', '0'] total=3"
+    },
+    {
+      "name": "table3 Kimi K3.1 Pro failed qids",
+      "pass": true,
+      "detail": "paper=['ALG_08', 'BUG_08', 'ENG_09'] data=['ALG_08', 'BUG_08', 'ENG_09']"
+    },
+    {
+      "name": "table3 Kimi K3.1 Pro total",
+      "pass": true,
+      "detail": "paper=3 data=3"
+    },
+    {
+      "name": "table3 MiniMax-M4 error counts",
+      "pass": true,
+      "detail": "paper=['0', '0', '1', '1'] data=['0', '0', '1', '1'] total=2"
+    },
+    {
+      "name": "table3 MiniMax-M4 failed qids",
+      "pass": true,
+      "detail": "paper=['BUG_08', 'ENG_02'] data=['BUG_08', 'ENG_02']"
+    },
+    {
+      "name": "table3 MiniMax-M4 total",
+      "pass": true,
+      "detail": "paper=2 data=2"
+    },
+    {
+      "name": "table3 Gemini 4 Neon error counts",
+      "pass": true,
+      "detail": "paper=['0', '0', '1', '0'] data=['0', '0', '1', '0'] total=1"
+    },
+    {
+      "name": "table3 Gemini 4 Neon failed qids",
+      "pass": true,
+      "detail": "paper=['BUG_08'] data=['BUG_08']"
+    },
+    {
+      "name": "table3 Gemini 4 Neon total",
+      "pass": true,
+      "detail": "paper=1 data=1"
+    },
+    {
+      "name": "table3 GPT-6.3 Astra error counts",
+      "pass": true,
+      "detail": "paper=['0', '0', '0', '0'] data=['0', '0', '0', '0'] total=0"
+    },
+    {
+      "name": "table3 GPT-6.3 Astra failed qids",
+      "pass": true,
+      "detail": "paper=[] data=[]"
+    },
+    {
+      "name": "table3 GPT-6.3 Astra total",
+      "pass": true,
+      "detail": "paper=0 data=0"
+    },
+    {
+      "name": "overall 298/320 (93.1%)",
+      "pass": true,
+      "detail": "n_pass=298"
+    },
+    {
+      "name": "paper 40 questions 8 models",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stage basic 98.1 / edge 96.3 / perf 97.2",
+      "pass": true,
+      "detail": "98.1/96.3/97.2 (exact edge=96.25)"
+    },
+    {
+      "name": "stage syntax all 100%",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "31 all-pass / 11 divergent questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "22 non-pass records",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "raw files 120 (40 GPT + 80 DeepSeek)",
+      "pass": true,
+      "detail": "120/40/80"
+    },
+    {
+      "name": "retry attempts=2 count 5 (1 GPT + 4 DeepSeek)",
+      "pass": true,
+      "detail": "['ENG_08', 'BUG_02', 'BUG_05', 'BUG_08', 'ENG_07']"
+    },
+    {
+      "name": "DeepSeek first11 direct span 559.641 / extrapolated 2035.06 / avg 50.88",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "DeepSeek 2035.06 explicitly estimated on every mention",
+      "pass": true,
+      "detail": "mentions=6, labelled=6"
+    },
+    {
+      "name": "DeepSeek raw 6300 and latency 242.74 retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "harness endpoint audit 69/29/41",
+      "pass": true,
+      "detail": "{'api.deepseek.com': 69, 'opencode.ai': 29, 'api.openai.com': 41}"
+    },
+    {
+      "name": "paper API/CLI 7+1 statement",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Cochran Q=56.55 df7 p=7.33e-10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "McNemar min p 0.0625 / Holm no significant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bootstrap 63.9 / 100 / 54.0 / 46.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "weight scenarios match paper values",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "non-efficiency ranking paragraph",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "KR-20 0.462 & split-half -0.216",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "BUG08 16000 completed 参考解",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "BUG08 16000 completed GPT-6.3 Astra",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "BUG08 16000 completed Step-5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "BUG08 16000 timeout DeepSeek-V4.1-Flash",
+      "pass": true,
+      "detail": "timeout"
+    },
+    {
+      "name": "BUG08 16000 timeout Gemini 4 Neon",
+      "pass": true,
+      "detail": "timeout"
+    },
+    {
+      "name": "BUG08 16000 timeout MiniMax-M4",
+      "pass": true,
+      "detail": "timeout"
+    },
+    {
+      "name": "BUG08 16000 timeout Kimi K3.1 Pro",
+      "pass": true,
+      "detail": "timeout"
+    },
+    {
+      "name": "BUG08 16000 timeout Hunyuan 4",
+      "pass": true,
+      "detail": "timeout"
+    },
+    {
+      "name": "BUG08 16000 timeout GLM-5.4",
+      "pass": true,
+      "detail": "timeout"
+    },
+    {
+      "name": "BUG08 16000 median 参考解 matches paper 0.0914",
+      "pass": true,
+      "detail": "0.091399"
+    },
+    {
+      "name": "BUG08 16000 median GPT-6.3 Astra matches paper 0.0454",
+      "pass": true,
+      "detail": "0.045359"
+    },
+    {
+      "name": "BUG08 16000 median Step-5 matches paper 0.0722",
+      "pass": true,
+      "detail": "0.072176"
+    },
+    {
+      "name": "BUG08 GLM 8000 partial 1/3 ok 17.90s",
+      "pass": true,
+      "detail": "17.899558"
+    },
+    {
+      "name": "BUG08 4000 reference 0.0146",
+      "pass": true,
+      "detail": "0.014577"
+    },
+    {
+      "name": "BUG08 memory 0.52-3.03 and non-RSS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GPT/DeepSeek measured token totals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "predicted token totals 6 models match paper",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "token prediction labelled predicted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "code runtime 71.32 / 0.223 / 4.37-12.26 match paper",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present AMD Ryzen 7 7840H",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 16 GB",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 10.0.26300",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 3.12.5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 2.5.5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 3.11.2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 13.0.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 6.0.5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 0.14.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 1.2.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 2.2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 1.66.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 4.2.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 2.4.1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment value present 1.9.4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "31 references",
+      "pass": true,
+      "detail": "31"
+    },
+    {
+      "name": "paper weights sum 1.00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper formula labels eq1/eq2",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

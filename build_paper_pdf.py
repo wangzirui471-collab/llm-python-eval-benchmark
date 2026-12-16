@@ -10,7 +10,10 @@ ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 from playwright.sync_api import sync_playwright
 
-md = Path("paper_final.md").read_text(encoding="utf-8")
+MD_FILE = Path(os.environ.get("PAPER_MD_PATH", "paper_final.md"))
+PDF_OUT = Path(os.environ.get("PAPER_PDF_OUT", "paper_final.pdf"))
+HTML_OUT = Path(os.environ.get("PAPER_HTML_OUT", "reports/data/paper_final_print.html"))
+md = MD_FILE.read_text(encoding="utf-8")
 lines = md.splitlines()
 
 
@@ -204,27 +207,26 @@ p.bio { font-size: 8.6pt; margin-top: 6pt; border-top: 0.5pt solid #999; padding
 sub { font-size: 70%; }
 """
 
-base_uri = (ROOT / "reports" / "data" / "paper_final_print.html").as_uri()
-base_href = base_uri.rsplit("/", 1)[0] + "/"
-# images 位于项目根目录，若 html 放在 reports/data 则相对路径不同：直接用根目录 URI
-base_href = (ROOT / "paper_final.md").as_uri().rsplit("/", 1)[0] + "/"
+base_href = MD_FILE.resolve().as_uri().rsplit("/", 1)[0] + "/"
 html_doc = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <base href="{base_href}">
 <title>面向复杂 Python 编程任务的大语言模型多维自动化评测方法与实证研究</title>
 <style>{CSS}</style></head><body>{''.join(body_parts)}</body></html>"""
-Path("reports/data/paper_final_print.html").write_text(html_doc, encoding="utf-8")
+HTML_OUT.parent.mkdir(parents=True, exist_ok=True)
+HTML_OUT.write_text(html_doc, encoding="utf-8")
 
 with sync_playwright() as p:
     # 本机 Playwright 自带浏览器未下载，使用已安装的 Chrome
     browser = p.chromium.launch(executable_path=r"C:\Program Files\Google\Chrome\Application\chrome.exe", headless=True)
     page = browser.new_page()
-    page.goto((ROOT / "reports" / "data" / "paper_final_print.html").as_uri(), wait_until="load")
+    page.goto(HTML_OUT.resolve().as_uri(), wait_until="load")
     page.wait_for_timeout(800)
     footer = ('<div style="width:100%;font-family:Times New Roman,serif;font-size:9px;text-align:center;color:#333;">'
               '<span class="pageNumber"></span></div>')
-    page.pdf(path="paper_final.pdf", format="A4", print_background=True,
+    PDF_OUT.parent.mkdir(parents=True, exist_ok=True)
+    page.pdf(path=str(PDF_OUT), format="A4", print_background=True,
              margin={"top": "2.54cm", "bottom": "2.54cm", "left": "2.4cm", "right": "2.4cm"},
              display_header_footer=True,
              header_template='<div style="display:none"></div>', footer_template=footer)
     browser.close()
-print("written paper_final.pdf", Path("paper_final.pdf").stat().st_size)
+print("written", PDF_OUT, PDF_OUT.stat().st_size)

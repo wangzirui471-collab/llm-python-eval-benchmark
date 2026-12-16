@@ -1,0 +1,14 @@
+{
+  "immutable_groups": [
+    "dataset_src",
+    "frozen_experiment",
+    "frozen_model_answer",
+    "frozen_raw"
+  ],
+  "checked_files": 476,
+  "missing": [],
+  "missing_count": 0,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "all_frozen_files_intact": true
+}

@@ -1,0 +1,52 @@
+{
+  "collected_at": "2026-12-17",
+  "collector": "submission_revision/environment query (PowerShell Get-CimInstance + Python platform/importlib.metadata)",
+  "host_environment_measured_for_reproduction": {
+    "os": "Microsoft Windows 11 家庭版 中文版",
+    "os_version": "10.0.26300",
+    "os_build": "26300",
+    "os_architecture": "64-bit",
+    "cpu": "AMD Ryzen 7 7840H with Radeon 780M Graphics",
+    "cpu_cores": 8,
+    "cpu_logical_processors": 16,
+    "total_physical_memory_bytes": 16312553472,
+    "total_physical_memory_gib": 15.19
+  },
+  "python": {
+    "version": "3.12.5",
+    "build": "tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27 [MSC v.1940 64 bit (AMD64)]"
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "Pillow": "13.0.0",
+    "python-docx": "1.2.0",
+    "playwright": "1.66.0",
+    "PyMuPDF": "2.2",
+    "tiktoken": "0.14.0",
+    "pylint": "4.2.0",
+    "mypy": "2.4.1",
+    "bandit": "1.9.4",
+    "PyYAML": "6.0.5",
+    "openai": "3.69.1"
+  },
+  "grader_config_from_code": {
+    "single_problem_subprocess_timeout_s": 8,
+    "perf_test_max_runs": 3,
+    "perf_test_min_passes": 2,
+    "perf_single_run_early_stop_s": 2.5,
+    "perf_time_redline_s": "0.5-1.2 (task-specific)",
+    "tracemalloc_memory_limit_mb": "16-32 (task-specific; Python allocation peak, not process RSS)",
+    "api_concurrency": 3,
+    "cli_concurrency": 1,
+    "api_request_timeout_s": 600,
+    "api_max_retries": 3
+  },
+  "document_tools": {
+    "Microsoft Word": "16.0 build 16.0.20625 (used via cscript COM automation to export paper_final_revised.pdf)"
+  },
+  "limitations": [
+    "原始实验日志未记录运行时 CPU/内存/OS 快照；上述硬件与 Python/依赖版本为当前复核主机实测值，仅作为复现参考环境，原始运行环境硬件记录仍待补充。",
+    "判分器 eval_scorer.py 无独立版本号；其冻结哈希见 submission_revision/frozen_manifest_sha256.csv。"
+  ]
+}

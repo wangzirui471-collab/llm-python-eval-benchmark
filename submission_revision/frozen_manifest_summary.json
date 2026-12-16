@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-17 00:07:54",
+  "dataset_json_sha256": "5f491b51bea377242d9f7811f3e49abfee2e5afcdbeb2e96160cdb142f0136b1",
+  "eval_summary_sha256": "ac4c0c6b94a48ed9c3f152222e974f0681f6951cdbd6e26f0bb2f2ab41f28e25",
+  "model_times_sha256": "1d6b34f67245c583c0c8b51f48f56a3eddc96a1613854572d19ebb8454fd3f78",
+  "config_yaml_sha256": "b9ca5047bfec2c354d5c81abbbbf12da1d699d174349dad6eff85887c5d0ea9f",
+  "harness_log_sha256": "1b1650216568bf8c8123dd38c392e2185f0242730e8c30cd7d9bec7df6491d9e",
+  "n_questions": 40,
+  "n_models": 8,
+  "n_answer_files": 320,
+  "answer_files_all_present": true,
+  "manifest_rows": 502,
+  "groups": {
+    "dataset_src": 22,
+    "figure_baseline": 11,
+    "frozen_experiment": 14,
+    "frozen_model_answer": 320,
+    "frozen_raw": 120,
+    "paper_baseline": 4,
+    "scripts": 11
+  },
+  "note": "本清单在 V1.0 投稿前整改开始时生成；后续修改只允许发生在论文稿件、分析/报告/图表脚本与交付报告中，禁止修改 frozen_* 所列数据与作答。"
+}

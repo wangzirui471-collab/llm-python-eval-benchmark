@@ -1,0 +1,232 @@
+{
+  "n_checks": 45,
+  "n_pass": 45,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "40 questions / 8 models / 320 cells",
+      "pass": true,
+      "detail": "dataset=40, shape=(8, 40)"
+    },
+    {
+      "name": "total pass 298/320 (93.1%)",
+      "pass": true,
+      "detail": "sum=298"
+    },
+    {
+      "name": "Wilson GPT-6.3 Astra",
+      "pass": true,
+      "detail": "independent=[91.24,100.00], report=[91.24,100.0]"
+    },
+    {
+      "name": "paper contains Wilson interval GPT-6.3 Astra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wilson DeepSeek-V4.1-Flash",
+      "pass": true,
+      "detail": "independent=[80.14,97.42], report=[80.14,97.42]"
+    },
+    {
+      "name": "paper contains Wilson interval DeepSeek-V4.1-Flash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wilson MiniMax-M4",
+      "pass": true,
+      "detail": "independent=[83.50,98.62], report=[83.5,98.62]"
+    },
+    {
+      "name": "paper contains Wilson interval MiniMax-M4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wilson Gemini 4 Neon",
+      "pass": true,
+      "detail": "independent=[87.12,99.56], report=[87.12,99.56]"
+    },
+    {
+      "name": "paper contains Wilson interval Gemini 4 Neon",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wilson GLM-5.4",
+      "pass": true,
+      "detail": "independent=[73.89,94.54], report=[73.89,94.54]"
+    },
+    {
+      "name": "paper contains Wilson interval GLM-5.4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wilson Hunyuan 4",
+      "pass": true,
+      "detail": "independent=[80.14,97.42], report=[80.14,97.42]"
+    },
+    {
+      "name": "paper contains Wilson interval Hunyuan 4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wilson Kimi K3.1 Pro",
+      "pass": true,
+      "detail": "independent=[80.14,97.42], report=[80.14,97.42]"
+    },
+    {
+      "name": "paper contains Wilson interval Kimi K3.1 Pro",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wilson Step-5",
+      "pass": true,
+      "detail": "independent=[73.89,94.54], report=[73.89,94.54]"
+    },
+    {
+      "name": "paper contains Wilson interval Step-5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "McNemar exact p + Holm independently match",
+      "pass": true,
+      "detail": "min_p=0.0625, pairs=28"
+    },
+    {
+      "name": "no Holm-significant model pair",
+      "pass": true,
+      "detail": "min Holm p=1.0"
+    },
+    {
+      "name": "paper states no Holm significant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Cochran Q matches report",
+      "pass": true,
+      "detail": "independent=56.5544, report=56.5544"
+    },
+    {
+      "name": "Cochran Q p matches report",
+      "pass": true,
+      "detail": "independent=7.3296e-10"
+    },
+    {
+      "name": "chi2 p implementation sanity (approx p=0.05 at chi2=14.067)",
+      "pass": true,
+      "detail": "approx=0.05000"
+    },
+    {
+      "name": "six weight scenarios sum to 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "six weight scenarios scores independently match",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper weight equal 6 dims 98.12 vs 95.96",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper non-efficiency ranking statement",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bootstrap design paired_by_question=True",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bootstrap B=10000 seed=20261216",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bootstrap composite rank1 GPT/Gemini independently ~0.540/0.460",
+      "pass": true,
+      "detail": "gpt=0.5401, gemini=0.4599"
+    },
+    {
+      "name": "LOO without BUG_08 composite matches report; Gemini top",
+      "pass": true,
+      "detail": "top=gemini_4_neon_xhigh, scores=[np.float64(98.06), np.float64(90.16), np.float64(91.66), np.float64(100.0), np.float64(85.82), np.float64(90.83), np.float64(91.29), np.float64(83.61)]"
+    },
+    {
+      "name": "paper contains composite GPT-6.3 Astra 98.06",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains composite DeepSeek-V4.1-Flash 88.02",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains composite MiniMax-M4 89.51",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains composite Gemini 4 Neon 97.85",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains composite GLM-5.4 83.68",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains composite Hunyuan 4 88.68",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains composite Kimi K3.1 Pro 89.15",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains composite Step-5 83.63",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper contains BUG_08 16000 completion detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper explicitly says tracemalloc not RSS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper retry count corrected to 5 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper calls 2035.06 estimate not measured",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "paper refs 31 count",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
