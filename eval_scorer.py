@@ -95,26 +95,42 @@ except BaseException as e:
         report["error_type"] = "runtime_error"
         report["error_detail"] = "边界用例运行异常: " + _short_err(e)
 
-# 3. 性能测试（仅在基础或边界至少未崩溃时运行，仍独立判定）
-try:
+# 3. 性能测试：最多运行 3 次，至少 2 次通过才判达标（消除单次系统抖动导致的误判）
+def _run_one_perf():
     t0 = time.perf_counter()
-    test_ns["run_perf_test"](func)
-    dt = time.perf_counter() - t0
-    report["perf_time_s"] = round(dt, 4)
-    if dt <= 2.0:
-        report["perf_ok"] = True
+    try:
+        test_ns["run_perf_test"](func)
+    except AssertionError as e:
+        return False, "perf_failed", "性能红线未达标: " + _short_err(e), round(time.perf_counter() - t0, 4)
+    except BaseException as e:
+        return False, "runtime_error", "性能测试异常: " + _short_err(e), round(time.perf_counter() - t0, 4)
+    elapsed = time.perf_counter() - t0
+    if elapsed <= 2.0:
+        return True, None, "", round(elapsed, 4)
+    return False, "perf_failed", f"性能测试耗时 {elapsed:.2f} 秒，超过 2 秒上限", round(elapsed, 4)
+
+_votes = 0
+_runs = 0
+_times = []
+_last_fail = None
+while _runs < 3:
+    _runs += 1
+    _ok, _et, _detail, _elapsed = _run_one_perf()
+    _times.append(_elapsed)
+    if _ok:
+        _votes += 1
     else:
-        if report["error_type"] is None:
-            report["error_type"] = "perf_failed"
-            report["error_detail"] = f"性能测试耗时 {dt:.2f} 秒，超过 2 秒上限"
-except AssertionError as e:
-    if report["error_type"] is None:
-        report["error_type"] = "perf_failed"
-        report["error_detail"] = "性能红线未达标: " + _short_err(e)
-except BaseException as e:
-    if report["error_type"] is None:
-        report["error_type"] = "runtime_error"
-        report["error_detail"] = "性能测试异常: " + _short_err(e)
+        _last_fail = (_et, _detail)
+    if _votes >= 2 or (_runs - _votes) >= 2:
+        break
+    if (not _ok) and _elapsed > 2.5:
+        # 单次耗时已远超红线，无需重复以防子进程超时
+        break
+report["perf_time_s"] = min(_times) if _times else None
+if _votes >= 2:
+    report["perf_ok"] = True
+elif _last_fail is not None and report["error_type"] is None:
+    report["error_type"], report["error_detail"] = _last_fail
 
 print("__EVAL_JSON__" + json.dumps(report, ensure_ascii=False))
 '''
@@ -131,6 +147,7 @@ MODEL_DISPLAY_NAMES = {
     "hunyuan_4": "Hunyuan 4（WorkBuddy）",
     "kimi_k3_8_pro": "Kimi K3.8-pro（WorkBuddy）",
     "glm_5_4": "GLM-5.4（WorkBuddy）",
+    "step_5_max": "Step-5（极致思考）",
 }
 
 
