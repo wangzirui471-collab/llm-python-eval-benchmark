@@ -1002,6 +1002,31 @@ select:focus-visible {
 }
 
 /* ---------------- 评测方法与测试方式 ---------------- */
+.method-note {
+  margin: -14px 0 26px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag-chip {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
 .method-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

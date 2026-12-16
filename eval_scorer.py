@@ -164,6 +164,63 @@ def safe_name(s: str) -> str:
     return re.sub(r'[\\/:*?"<>|\s]+', "_", str(s)).strip("._") or "unnamed"
 
 
+_TECH_PATTERNS = [
+    ("堆/优先队列", re.compile(r"heapq\.|heappush|heappop")),
+    ("双端队列", re.compile(r"deque\(")),
+    ("二分查找", re.compile(r"bisect_(?:left|right)|insort")),
+    ("正则解析", re.compile(r"re\.(?:compile|match|search|fullmatch|findall|sub|split)")),
+    ("二进制结构", re.compile(r"struct\.(?:pack|unpack|unpack_from|pack_into)|struct\.Struct")),
+    ("缓存/记忆化", re.compile(r"lru_cache|@cache|functools\.cache")),
+    ("并发/异步", re.compile(r"asyncio\.|threading\.|ThreadPoolExecutor")),
+    ("弱引用", re.compile(r"weakref\.")),
+    ("十进制精度", re.compile(r"Decimal\(")),
+]
+
+
+def _compute_style_stats(mdir: Path, questions: list[dict]) -> dict[str, Any] | None:
+    """基于模型已生成的答案代码，统计答题风格与常用技巧画像。"""
+    files: list[Path] = []
+    for q in questions:
+        p = mdir / f"{q.get('id', '')}.py"
+        if p.is_file() and p.stat().st_size > 0:
+            files.append(p)
+    if not files:
+        return None
+    total_lines = nonempty_lines = comment_lines = 0
+    total_defs = total_classes = 0
+    tech_counts: dict[str, int] = {}
+    for p in files:
+        try:
+            src = p.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            continue
+        lines = src.splitlines()
+        total_lines += len(lines)
+        ne = [ln for ln in lines if ln.strip()]
+        nonempty_lines += len(ne)
+        comment_lines += sum(1 for ln in lines if ln.strip().startswith("#"))
+        try:
+            tree = ast.parse(src)
+            total_defs += sum(1 for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)))
+            total_classes += sum(1 for n in ast.walk(tree) if isinstance(n, ast.ClassDef))
+        except SyntaxError:
+            pass
+        for name, pat in _TECH_PATTERNS:
+            if pat.search(src):
+                tech_counts[name] = tech_counts.get(name, 0) + 1
+    n = len(files)
+    sorted_tech = sorted(tech_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return {
+        "files": n,
+        "avg_lines": round(total_lines / n, 1),
+        "avg_nonempty_lines": round(nonempty_lines / n, 1),
+        "comment_ratio": round(comment_lines / max(1, nonempty_lines) * 100, 2),
+        "avg_defs": round(total_defs / n, 2),
+        "avg_classes": round(total_classes / n, 2),
+        "tech_counts": dict(sorted_tech),
+    }
+
+
 def score_single_file(code_path: Path, test_code: str, entry_point: str, timeout_s: float = 8.0) -> dict[str, Any]:
     """在独立临时目录中安全执行单个模型输出文件的三阶段测试。"""
     src = code_path.read_text(encoding="utf-8", errors="replace")
@@ -457,6 +514,10 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
                 total_time_label = f"{sec // 60} 分 {sec % 60} 秒"
             else:
                 total_time_label = None
+        avg_time_per_q_s = None
+        if total_time_s is not None and n_total > 0 and n_completed == n_total:
+            avg_time_per_q_s = round(float(total_time_s) / n_total, 2)
+        style_stats = _compute_style_stats(mdir, questions_raw)
         models_report.append({
             **m,
             "total": n_total,
@@ -468,9 +529,11 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
             "edge_rate": _rate(n_edge, n_total),
             "perf_rate": _rate(n_perf, n_total),
             "avg_latency_s": round(sum(latencies) / len(latencies), 2) if latencies else None,
+            "avg_time_per_q_s": avg_time_per_q_s,
             "avg_completion_tokens": round(sum(comp_tokens_list) / len(comp_tokens_list)) if comp_tokens_list else None,
             "total_time_s": round(float(total_time_s), 1) if total_time_s is not None else None,
             "total_time_label": total_time_label,
+            "style_stats": style_stats,
             "by_category": {c: _rate(v["passed"], v["total"]) for c, v in cat_stats.items()},
             "by_difficulty": {d: _rate(v["passed"], v["total"]) for d, v in diff_stats.items()},
             "error_counts": error_counts,

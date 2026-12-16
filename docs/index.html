@@ -71,9 +71,9 @@
           <div class="kpi-note" id="kpiBestNote">基础、边界与性能全部达标</div>
         </div>
         <div class="kpi-cell">
-          <div class="kpi-label">全模型平均耗时</div>
+          <div class="kpi-label">全模型平均单题用时</div>
           <div class="kpi-value" id="kpiAvgLatency">--</div>
-          <div class="kpi-note" id="kpiLatencyNote">单题端到端平均响应时长</div>
+          <div class="kpi-note" id="kpiLatencyNote">按整轮总用时 ÷ 40 题统一口径</div>
         </div>
       </div>
     </section>
@@ -143,6 +143,7 @@
           <p>覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度，共 40 道防污染高难题，取消 Easy/Medium 难度以降低天花板效应。</p>
         </div>
       </div>
+      <p class="method-note">指标口径参考主流评测榜单的常见方法论：一次性 Pass@1、分类别/分难度拆解、速度—准确率效率前沿、分阶段通过率与错误归因，并补充答题方式、速度与代码风格画像。</p>
 
       <div class="block">
         <div class="block-head">
@@ -169,7 +170,7 @@
                 <th>边界通过率</th>
                 <th>性能达标率</th>
                 <th>语法正确率</th>
-                <th>平均耗时（秒）</th>
+                <th>平均单题用时（秒）</th>
                 <th>总用时</th>
               </tr>
             </thead>
@@ -251,6 +252,47 @@
           </div>
         </div>
         <div class="chart-canvas chart-canvas-short" id="chartErrors"></div>
+      </figure>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">表 2　答题方式、速度与代码风格画像</h2>
+            <p class="block-desc">从调用方式、推理档位、整轮总用时与平均单题用时、代码篇幅、注释密度、平均定义数及常用答题技巧等维度比较模型的作答风格；平均单题用时按“整轮总用时 ÷ 40”统一口径计算。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="three-line-table" id="styleTable">
+            <thead>
+              <tr>
+                <th class="col-left">受测模型</th>
+                <th>调用方式</th>
+                <th>推理档位</th>
+                <th>平均单题用时（秒）</th>
+                <th>整轮总用时</th>
+                <th>平均代码行数</th>
+                <th>注释密度</th>
+                <th>平均定义数（函数/类）</th>
+                <th class="col-left">常用答题技巧</th>
+              </tr>
+            </thead>
+            <tbody id="styleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 6　答题速度对比（平均单题用时）</h3>
+            <p class="figure-caption">按“整轮总用时 ÷ 40 题”统一口径计算的平均单题用时，用时越短表示整轮作答速度越快（未完成模型不参与速度排名）。</p>
+          </div>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartSpeed" data-filename="图6_答题速度对比">高清图</button>
+            <button class="mini-btn" data-export-svg="chartSpeed" data-filename="图6_答题速度对比">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas chart-canvas-short" id="chartSpeed"></div>
       </figure>
     </section>
 

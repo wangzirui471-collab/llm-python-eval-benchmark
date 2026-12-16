@@ -250,15 +250,15 @@
       $("kpiBestNote").textContent = "基础、边界与性能全部通过才计满分";
     }
 
-    const validLats = d.models.map((m) => m.avg_latency_s).filter((v) => typeof v === "number");
+    const validLats = d.models.filter((m) => typeof m.avg_time_per_q_s === "number");
     if (validLats.length) {
-      const avgLat = validLats.reduce((a, b) => a + b, 0) / validLats.length;
+      const avgLat = validLats.reduce((a, b) => a + b.avg_time_per_q_s, 0) / validLats.length;
       $("kpiAvgLatency").textContent = `${avgLat.toFixed(1)} 秒`;
-      const fastest = [...d.models].filter((m) => typeof m.avg_latency_s === "number").sort((a, b) => a.avg_latency_s - b.avg_latency_s)[0];
-      $("kpiLatencyNote").textContent = `最快响应：${shortModelLabel(fastest.label)}（${fastest.avg_latency_s.toFixed(1)} 秒）`;
+      const fastest = [...validLats].sort((a, b) => a.avg_time_per_q_s - b.avg_time_per_q_s)[0];
+      $("kpiLatencyNote").textContent = `平均单题最快：${shortModelLabel(fastest.label)}（${fastest.avg_time_per_q_s.toFixed(1)} 秒）`;
     } else {
       $("kpiAvgLatency").textContent = "--";
-      $("kpiLatencyNote").textContent = "暂无已记录的端到端耗时";
+      $("kpiLatencyNote").textContent = "暂无总用时记录";
     }
   }
 
@@ -273,8 +273,8 @@
 
     const hasAny = models.some((m) => m.completed > 0);
     const maxOf = (key) => (hasAny ? Math.max(...models.map((m) => m[key] ?? -1)) : -999);
-    const lats = models.map((m) => m.avg_latency_s).filter((v) => typeof v === "number");
-    const minLat = lats.length ? Math.min(...lats) : -999;
+    const avgTimes = models.map((m) => m.avg_time_per_q_s).filter((v) => typeof v === "number");
+    const minAvgTime = avgTimes.length ? Math.min(...avgTimes) : -999;
 
     const bestPass = maxOf("pass_rate");
     const bestBasic = maxOf("basic_rate");
@@ -289,11 +289,11 @@
 
     tbody.innerHTML = models
       .map((m, idx) => {
-        const latStr = typeof m.avg_latency_s === "number" ? m.avg_latency_s.toFixed(2) : "—";
-        const latCell =
-          typeof m.avg_latency_s === "number" && m.avg_latency_s === minLat
-            ? `<span class="best-num">${latStr}</span>`
-            : latStr;
+        const avgStr = typeof m.avg_time_per_q_s === "number" ? m.avg_time_per_q_s.toFixed(2) : "—";
+        const avgCell =
+          typeof m.avg_time_per_q_s === "number" && m.avg_time_per_q_s === minAvgTime
+            ? `<span class="best-num">${avgStr}</span>`
+            : avgStr;
         const timeCell = m.total_time_label ? escHtml(m.total_time_label) : "—";
         return `<tr>
           <td class="cell-center" style="font-weight:${idx === 0 ? 700 : 500};color:${idx === 0 ? "#b45309" : "#71717a"};">${idx + 1}</td>
@@ -310,11 +310,109 @@
           <td>${fmtPct(m.edge_rate, bestEdge)}</td>
           <td>${fmtPct(m.perf_rate, bestPerf)}</td>
           <td>${fmtPct(m.syntax_rate, bestSyntax)}</td>
-          <td>${latCell}</td>
+          <td>${avgCell}</td>
           <td>${timeCell}</td>
         </tr>`;
       })
       .join("");
+  }
+
+  /* ---------------- 表 2：答题方式、速度与代码风格画像 ---------------- */
+  function renderStyleTable() {
+    const models = rankedModels();
+    const tbody = $("styleTableBody");
+    if (!tbody) return;
+    if (!models.length) {
+      tbody.innerHTML = '<tr><td colspan="9" class="col-left">暂无受测模型配置</td></tr>';
+      return;
+    }
+    const fmt = (v, digits, suffix = "") =>
+      typeof v === "number" && Number.isFinite(v) ? `${v.toFixed(digits)}${suffix}` : "—";
+    tbody.innerHTML = models
+      .map((m) => {
+        const st = m.style_stats || {};
+        const incomplete = (m.completed || 0) < (m.total || 0);
+        const tech = st.tech_counts && typeof st.tech_counts === "object" ? Object.entries(st.tech_counts) : [];
+        const tagHtml = tech.length
+          ? `<div class="tech-tags">${tech
+              .slice(0, 5)
+              .map(([name, count]) => `<span class="tag-chip">${escHtml(name)} ×${count}</span>`)
+              .join("")}</div>`
+          : "—";
+        const defsCell =
+          typeof st.avg_defs === "number"
+            ? `${st.avg_defs.toFixed(1)} / ${typeof st.avg_classes === "number" ? st.avg_classes.toFixed(1) : "0.0"}`
+            : "—";
+        return `<tr>
+          <td class="col-left">
+            <span class="model-cell">
+              <i class="model-dot" style="background:${colorForModel(m)}"></i>
+              <span>${escHtml(m.label)}</span>
+            </span>${incomplete && st.files ? `<div class="q-meta-sub">画像基于已完成 ${st.files}/${m.total} 题</div>` : ""}
+          </td>
+          <td>${escHtml(MODE_LABEL[m.mode] || m.mode)}</td>
+          <td>${escHtml(m.effort || "—")}</td>
+          <td>${fmt(m.avg_time_per_q_s, 2)}</td>
+          <td>${escHtml(m.total_time_label || "—")}</td>
+          <td>${fmt(st.avg_lines, 1)}</td>
+          <td>${fmt(st.comment_ratio, 2, "%")}</td>
+          <td>${defsCell}</td>
+          <td class="col-left">${tagHtml}</td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  /* ---------------- 图 6：答题速度对比（平均单题用时） ---------------- */
+  function renderSpeedChart() {
+    const el = $("chartSpeed");
+    if (!el) return;
+    const models = state.data.models
+      .filter((m) => typeof m.avg_time_per_q_s === "number")
+      .sort((a, b) => a.avg_time_per_q_s - b.avg_time_per_q_s);
+    const W = 1120;
+    const rowH = 38;
+    if (!models.length) {
+      el.innerHTML = makeSvg(W, 120, `<text x="${W / 2}" y="64" text-anchor="middle" font-size="13" fill="#71717a">暂无平均单题用时数据</text>`);
+      return;
+    }
+    const pad = { top: 40, right: 96, bottom: 28, left: 262 };
+    const H = pad.top + pad.bottom + models.length * rowH;
+    const plotW = W - pad.left - pad.right;
+    const maxV = Math.max(...models.map((m) => m.avg_time_per_q_s));
+    const axisMax = Math.ceil((maxV * 1.12) / 10) * 10 || 10;
+    const parts = [];
+
+    for (let i = 0; i <= 4; i++) {
+      const v = (axisMax * i) / 4;
+      const x = pad.left + (i / 4) * plotW;
+      parts.push(
+        `<line x1="${x.toFixed(1)}" y1="${pad.top - 6}" x2="${x.toFixed(1)}" y2="${H - pad.bottom}" stroke="${i === 0 ? "#a1a1aa" : "#eef0f3"}" stroke-width="1"${i > 0 ? ' stroke-dasharray="3,3"' : ""}/>`,
+        `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#71717a">${v.toFixed(v % 1 === 0 ? 0 : 1)} 秒</text>`
+      );
+    }
+    parts.push(`<text x="${pad.left}" y="20" font-size="11.5" font-weight="600" fill="#52525b">平均单题用时（整轮总用时 ÷ 40 题，越短越快）</text>`);
+
+    models.forEach((m, i) => {
+      const y = pad.top + i * rowH;
+      const cy = y + rowH / 2;
+      const bw = Math.max(2, (m.avg_time_per_q_s / axisMax) * plotW);
+      const color = colorForModel(m);
+      const tip = `<b>${escHtml(m.label)}</b><br/>平均单题用时：${m.avg_time_per_q_s.toFixed(2)} 秒<br/>总用时：${escHtml(m.total_time_label || "—")}<br/>综合通过率：${m.pass_rate.toFixed(1)}%`;
+      if (i % 2 === 1) {
+        parts.push(`<rect x="12" y="${y + 1}" width="${W - 24}" height="${rowH - 2}" rx="4" fill="#fafafa"/>`);
+      }
+      parts.push(
+        `<text x="36" y="${cy + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${i === 0 ? "#b45309" : "#71717a"}">#${i + 1}</text>`,
+        `<text x="${pad.left - 12}" y="${cy + 4}" text-anchor="end" font-size="12" font-weight="500" fill="#27272a">${escHtml(shortModelLabel(m.label))}</text>`,
+        `<rect x="${pad.left}" y="${y + 12}" width="${plotW}" height="15" rx="4" fill="#f1f5f9"/>`,
+        `<rect x="${pad.left}" y="${y + 12}" width="${bw.toFixed(1)}" height="15" rx="4" fill="${color}" fill-opacity="0.9" data-tip="${escHtml(tip)}"/>`,
+        `<text x="${(pad.left + bw + 8).toFixed(1)}" y="${cy + 4}" font-size="11.5" font-weight="600" fill="#18181b">${m.avg_time_per_q_s.toFixed(2)} 秒</text>`
+      );
+    });
+
+    el.innerHTML = makeSvg(W, H, parts.join(""));
+    bindSvgTooltips(el);
   }
 
   /* ---------------- 矢量图辅助 ---------------- */
@@ -1137,11 +1235,11 @@
 
   function exportTableMarkdown() {
     const models = rankedModels();
-    const header = "| 排名 | 受测模型 | 完成题数 | 综合通过率 | 基础通过率 | 边界通过率 | 性能达标率 | 语法正确率 | 平均耗时（秒） | 总用时 |";
+    const header = "| 排名 | 受测模型 | 完成题数 | 综合通过率 | 基础通过率 | 边界通过率 | 性能达标率 | 语法正确率 | 平均单题用时（秒） | 总用时 |";
     const sep = "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |";
     const rows = models.map((m, i) => {
-      const lat = typeof m.avg_latency_s === "number" ? m.avg_latency_s.toFixed(2) : "-";
-      return `| ${i + 1} | ${m.label} | ${m.completed}/${m.total} | ${m.pass_rate.toFixed(1)}% | ${m.basic_rate.toFixed(1)}% | ${m.edge_rate.toFixed(1)}% | ${m.perf_rate.toFixed(1)}% | ${m.syntax_rate.toFixed(1)}% | ${lat} | ${m.total_time_label || "-"} |`;
+      const avg = typeof m.avg_time_per_q_s === "number" ? m.avg_time_per_q_s.toFixed(2) : "-";
+      return `| ${i + 1} | ${m.label} | ${m.completed}/${m.total} | ${m.pass_rate.toFixed(1)}% | ${m.basic_rate.toFixed(1)}% | ${m.edge_rate.toFixed(1)}% | ${m.perf_rate.toFixed(1)}% | ${m.syntax_rate.toFixed(1)}% | ${avg} | ${m.total_time_label || "-"} |`;
     });
     copyText([header, sep, ...rows].join("\n"), "已复制三线表纯文本，可直接粘贴至论文草稿");
   }
@@ -1154,11 +1252,11 @@
       "\\caption{主流大语言模型编程能力多维评测综合对比}",
       "\\begin{tabular}{clcccccccc}",
       "\\toprule",
-      "排名 & 受测模型 & 完成题数 & 综合通过率 & 基础通过率 & 边界通过率 & 性能达标率 & 语法正确率 & 平均耗时(秒) & 总用时 \\\\",
+      "排名 & 受测模型 & 完成题数 & 综合通过率 & 基础通过率 & 边界通过率 & 性能达标率 & 语法正确率 & 平均单题用时(秒) & 总用时 \\\\",
       "\\midrule",
       ...models.map((m, i) => {
-        const lat = typeof m.avg_latency_s === "number" ? m.avg_latency_s.toFixed(2) : "--";
-        return `${i + 1} & ${m.label} & ${m.completed}/${m.total} & ${m.pass_rate.toFixed(1)}\\% & ${m.basic_rate.toFixed(1)}\\% & ${m.edge_rate.toFixed(1)}\\% & ${m.perf_rate.toFixed(1)}\\% & ${m.syntax_rate.toFixed(1)}\\% & ${lat} & ${m.total_time_label || "--"} \\\\`;
+        const avg = typeof m.avg_time_per_q_s === "number" ? m.avg_time_per_q_s.toFixed(2) : "--";
+        return `${i + 1} & ${m.label} & ${m.completed}/${m.total} & ${m.pass_rate.toFixed(1)}\\% & ${m.basic_rate.toFixed(1)}\\% & ${m.edge_rate.toFixed(1)}\\% & ${m.perf_rate.toFixed(1)}\\% & ${m.syntax_rate.toFixed(1)}\\% & ${avg} & ${m.total_time_label || "--"} \\\\`;
       }),
       "\\bottomrule",
       "\\end{tabular}",
@@ -1243,6 +1341,8 @@
     syncFilterOptions();
     renderMatrix();
     renderReviewList();
+    renderStyleTable();
+    renderSpeedChart();
     if (state.activeView === "problems") {
       renderProblemsSection();
     }
