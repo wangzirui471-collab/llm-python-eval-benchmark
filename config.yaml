@@ -53,17 +53,18 @@ models:
     model: "gpt-6.3-astra"
     reasoning_effort: "xhigh"
 
-  # 2. DeepSeek-V4.1-Flash-1214（max 最高推理档）
-  # 说明：官方接口使用 deepseek-flash 自动指向最新的 DeepSeek-V4.1-Flash-1214
+  # 2. DeepSeek-V4.1-Flash-1214（max 极致思考档）
+  # 说明：经 OpenCode Go 网关调用官方模型 deepseek-v4.1-flash（canonical: deepseek/deepseek-v4.1-flash-1214）
+  # OpenCode Go 接口要求携带 x-opencode-session 请求头；密钥填写在 .env 的 DEEPSEEK_API_KEY
   - name: deepseek_v4_1_flash_1214_max
     type: api
-    base_url: "https://api.deepseek.com/v1"
+    base_url: "https://opencode.ai/inference/go/openai/v1"
     api_key_env: "DEEPSEEK_API_KEY"
-    model: "deepseek-flash"
+    model: "deepseek-v4.1-flash"
     reasoning_effort: "max"
-    extra_body:
-      thinking:
-        type: "enabled"
+    stream: true
+    extra_headers:
+      x-opencode-session: "ses_eval_deepseek_20261216_9f3a"
 
   # 3. MiniMax-M4（max 最高推理档）
   # 说明：国内站用 https://api.minimaxi.com/v1；若你是海外站账号请改为 https://api.minimax.io/v1

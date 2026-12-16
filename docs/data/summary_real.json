@@ -1,6 +1,6 @@
 {
   "is_demo": false,
-  "generated_at": "2026-12-16 11:38:04",
+  "generated_at": "2026-12-16 14:03:12",
   "has_real_results": true,
   "total_questions": 40,
   "categories": [
@@ -78,51 +78,54 @@
       "model_ref": "deepseek-v4.1-flash",
       "effort": "max",
       "total": 40,
-      "completed": 12,
-      "passed": 12,
-      "pass_rate": 30.0,
-      "syntax_rate": 30.0,
-      "basic_rate": 30.0,
-      "edge_rate": 30.0,
-      "perf_rate": 30.0,
-      "avg_latency_s": 24.02,
-      "avg_time_per_q_s": null,
-      "avg_completion_tokens": 12269,
-      "total_time_s": 560.0,
-      "total_time_label": "9 分 20 秒（未完）",
+      "completed": 40,
+      "passed": 37,
+      "pass_rate": 92.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 97.5,
+      "edge_rate": 95.0,
+      "perf_rate": 97.5,
+      "avg_latency_s": 242.74,
+      "avg_time_per_q_s": 157.5,
+      "avg_completion_tokens": 17484,
+      "total_time_s": 6300.0,
+      "total_time_label": "1 小时 45 分 0 秒",
       "style_stats": {
-        "files": 12,
-        "avg_lines": 147.2,
-        "avg_nonempty_lines": 125.2,
-        "comment_ratio": 0.07,
-        "avg_defs": 3.25,
-        "avg_classes": 0.17,
+        "files": 40,
+        "avg_lines": 186.0,
+        "avg_nonempty_lines": 154.4,
+        "comment_ratio": 0.02,
+        "avg_defs": 5.78,
+        "avg_classes": 0.45,
         "tech_counts": {
-          "双端队列": 2,
-          "堆/优先队列": 2,
-          "二分查找": 1,
+          "双端队列": 5,
+          "堆/优先队列": 5,
+          "二分查找": 3,
+          "并发/异步": 3,
+          "正则解析": 3,
+          "二进制结构": 1,
           "十进制精度": 1,
-          "正则解析": 1
+          "弱引用": 1
         }
       },
       "by_category": {
         "Algorithm": 100.0,
-        "BugFix": 20.0,
-        "Engineering": 0.0,
-        "Adversarial": 0.0
+        "BugFix": 90.0,
+        "Engineering": 90.0,
+        "Adversarial": 90.0
       },
       "by_difficulty": {
-        "Hard": 37.5,
-        "Extreme": 25.0
+        "Hard": 93.8,
+        "Extreme": 91.7
       },
       "error_counts": {
         "syntax_error": 0,
         "assertion_failed": 0,
         "edge_failed": 0,
-        "perf_failed": 0,
+        "perf_failed": 1,
         "timeout": 0,
-        "runtime_error": 0,
-        "api_error": 28
+        "runtime_error": 2,
+        "api_error": 0
       }
     },
     {
@@ -760,7 +763,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 5.974,
-        "perf_time_s": 0.1849,
+        "perf_time_s": 0.1891,
         "error_type": null,
         "error_detail": ""
       },
@@ -771,7 +774,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 22.641,
-        "perf_time_s": 0.1402,
+        "perf_time_s": 0.1421,
         "error_type": null,
         "error_detail": ""
       },
@@ -782,7 +785,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4648,
+        "perf_time_s": 0.5412,
         "error_type": null,
         "error_detail": ""
       },
@@ -793,7 +796,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1145,
+        "perf_time_s": 0.1172,
         "error_type": null,
         "error_detail": ""
       },
@@ -804,7 +807,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.497,
+        "perf_time_s": 0.534,
         "error_type": null,
         "error_detail": ""
       },
@@ -815,7 +818,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1699,
+        "perf_time_s": 0.1749,
         "error_type": null,
         "error_detail": ""
       },
@@ -826,7 +829,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 1.238,
+        "perf_time_s": 1.2515,
         "error_type": null,
         "error_detail": ""
       },
@@ -837,7 +840,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.164,
+        "perf_time_s": 0.1611,
         "error_type": null,
         "error_detail": ""
       }
@@ -850,7 +853,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 19.829,
-        "perf_time_s": 0.1866,
+        "perf_time_s": 0.1998,
         "error_type": null,
         "error_detail": ""
       },
@@ -861,7 +864,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.429,
-        "perf_time_s": 0.2875,
+        "perf_time_s": 0.2911,
         "error_type": null,
         "error_detail": ""
       },
@@ -872,7 +875,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2919,
+        "perf_time_s": 0.3178,
         "error_type": null,
         "error_detail": ""
       },
@@ -883,7 +886,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4074,
+        "perf_time_s": 0.4227,
         "error_type": null,
         "error_detail": ""
       },
@@ -894,7 +897,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3833,
+        "perf_time_s": 0.4166,
         "error_type": null,
         "error_detail": ""
       },
@@ -905,7 +908,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4928,
+        "perf_time_s": 0.493,
         "error_type": null,
         "error_detail": ""
       },
@@ -916,7 +919,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5264,
+        "perf_time_s": 0.5083,
         "error_type": null,
         "error_detail": ""
       },
@@ -927,7 +930,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.537,
+        "perf_time_s": 0.5009,
         "error_type": null,
         "error_detail": ""
       }
@@ -940,7 +943,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 35.064,
-        "perf_time_s": 0.0832,
+        "perf_time_s": 0.0917,
         "error_type": null,
         "error_detail": ""
       },
@@ -951,7 +954,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 112.249,
-        "perf_time_s": 0.1515,
+        "perf_time_s": 0.1458,
         "error_type": null,
         "error_detail": ""
       },
@@ -962,7 +965,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1348,
+        "perf_time_s": 0.1458,
         "error_type": null,
         "error_detail": ""
       },
@@ -973,7 +976,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1159,
+        "perf_time_s": 0.1133,
         "error_type": null,
         "error_detail": ""
       },
@@ -984,7 +987,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1263,
+        "perf_time_s": 0.1324,
         "error_type": null,
         "error_detail": ""
       },
@@ -995,7 +998,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1467,
+        "perf_time_s": 0.1487,
         "error_type": null,
         "error_detail": ""
       },
@@ -1006,7 +1009,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1171,
+        "perf_time_s": 0.1121,
         "error_type": null,
         "error_detail": ""
       },
@@ -1017,7 +1020,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1396,
+        "perf_time_s": 0.1354,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -1030,7 +1033,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 14.495,
-        "perf_time_s": 0.1615,
+        "perf_time_s": 0.1693,
         "error_type": null,
         "error_detail": ""
       },
@@ -1041,7 +1044,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 37.729,
-        "perf_time_s": 0.2984,
+        "perf_time_s": 0.3012,
         "error_type": null,
         "error_detail": ""
       },
@@ -1052,7 +1055,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2733,
+        "perf_time_s": 0.2859,
         "error_type": null,
         "error_detail": ""
       },
@@ -1063,7 +1066,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.7351,
+        "perf_time_s": 0.3001,
         "error_type": null,
         "error_detail": ""
       },
@@ -1074,7 +1077,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2473,
+        "perf_time_s": 0.2556,
         "error_type": null,
         "error_detail": ""
       },
@@ -1085,7 +1088,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2516,
+        "perf_time_s": 0.2646,
         "error_type": null,
         "error_detail": ""
       },
@@ -1096,7 +1099,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3873,
+        "perf_time_s": 0.3812,
         "error_type": null,
         "error_detail": ""
       },
@@ -1107,7 +1110,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3485,
+        "perf_time_s": 0.3312,
         "error_type": null,
         "error_detail": ""
       }
@@ -1120,7 +1123,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 25.003,
-        "perf_time_s": 0.1705,
+        "perf_time_s": 0.1887,
         "error_type": null,
         "error_detail": ""
       },
@@ -1131,7 +1134,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 37.267,
-        "perf_time_s": 0.2445,
+        "perf_time_s": 0.2645,
         "error_type": null,
         "error_detail": ""
       },
@@ -1142,7 +1145,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3098,
+        "perf_time_s": 0.3668,
         "error_type": null,
         "error_detail": ""
       },
@@ -1153,7 +1156,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2775,
+        "perf_time_s": 0.2925,
         "error_type": null,
         "error_detail": ""
       },
@@ -1164,7 +1167,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3109,
+        "perf_time_s": 0.3302,
         "error_type": null,
         "error_detail": ""
       },
@@ -1175,7 +1178,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3142,
+        "perf_time_s": 0.3453,
         "error_type": null,
         "error_detail": ""
       },
@@ -1186,7 +1189,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3165,
+        "perf_time_s": 0.3019,
         "error_type": null,
         "error_detail": ""
       },
@@ -1197,7 +1200,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2722,
+        "perf_time_s": 0.2461,
         "error_type": null,
         "error_detail": ""
       }
@@ -1210,7 +1213,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 18.663,
-        "perf_time_s": 0.3484,
+        "perf_time_s": 0.3841,
         "error_type": null,
         "error_detail": ""
       },
@@ -1221,7 +1224,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 19.885,
-        "perf_time_s": 0.3746,
+        "perf_time_s": 0.426,
         "error_type": null,
         "error_detail": ""
       },
@@ -1232,7 +1235,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3476,
+        "perf_time_s": 0.3766,
         "error_type": null,
         "error_detail": ""
       },
@@ -1243,7 +1246,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2829,
+        "perf_time_s": 0.2944,
         "error_type": null,
         "error_detail": ""
       },
@@ -1254,7 +1257,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3371,
+        "perf_time_s": 0.3578,
         "error_type": null,
         "error_detail": ""
       },
@@ -1265,7 +1268,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2996,
+        "perf_time_s": 0.3391,
         "error_type": null,
         "error_detail": ""
       },
@@ -1276,7 +1279,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2843,
+        "perf_time_s": 0.292,
         "error_type": null,
         "error_detail": ""
       },
@@ -1287,7 +1290,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3135,
+        "perf_time_s": 0.3144,
         "error_type": null,
         "error_detail": ""
       }
@@ -1300,7 +1303,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.12,
-        "perf_time_s": 0.1762,
+        "perf_time_s": 0.1774,
         "error_type": null,
         "error_detail": ""
       },
@@ -1311,7 +1314,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 101.858,
-        "perf_time_s": 0.1968,
+        "perf_time_s": 0.2091,
         "error_type": null,
         "error_detail": ""
       },
@@ -1322,7 +1325,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2083,
+        "perf_time_s": 0.2111,
         "error_type": null,
         "error_detail": ""
       },
@@ -1333,7 +1336,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3754,
+        "perf_time_s": 0.3928,
         "error_type": null,
         "error_detail": ""
       },
@@ -1344,7 +1347,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1743,
+        "perf_time_s": 0.1833,
         "error_type": null,
         "error_detail": ""
       },
@@ -1355,7 +1358,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2274,
+        "perf_time_s": 0.2389,
         "error_type": null,
         "error_detail": ""
       },
@@ -1366,7 +1369,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4127,
+        "perf_time_s": 0.4011,
         "error_type": null,
         "error_detail": ""
       },
@@ -1377,7 +1380,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5388,
+        "perf_time_s": 0.5315,
         "error_type": null,
         "error_detail": ""
       }
@@ -1390,7 +1393,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 17.357,
-        "perf_time_s": 0.2355,
+        "perf_time_s": 0.2304,
         "error_type": null,
         "error_detail": ""
       },
@@ -1401,7 +1404,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 39.01,
-        "perf_time_s": 0.2984,
+        "perf_time_s": 0.3164,
         "error_type": null,
         "error_detail": ""
       },
@@ -1412,7 +1415,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2642,
+        "perf_time_s": 0.2658,
         "error_type": null,
         "error_detail": ""
       },
@@ -1423,7 +1426,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2652,
+        "perf_time_s": 0.2874,
         "error_type": null,
         "error_detail": ""
       },
@@ -1434,7 +1437,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3742,
+        "perf_time_s": 0.3936,
         "error_type": null,
         "error_detail": ""
       },
@@ -1445,7 +1448,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2954,
+        "perf_time_s": 0.3397,
         "error_type": null,
         "error_detail": ""
       },
@@ -1456,9 +1459,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 1.0001,
+        "perf_time_s": 0.963,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.982s"
+        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.946s"
       },
       "step_5_max": {
         "status": "pass",
@@ -1467,7 +1470,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.7356,
+        "perf_time_s": 0.7177,
         "error_type": null,
         "error_detail": ""
       }
@@ -1480,7 +1483,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 19.443,
-        "perf_time_s": 0.1805,
+        "perf_time_s": 0.1813,
         "error_type": null,
         "error_detail": ""
       },
@@ -1491,7 +1494,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 69.374,
-        "perf_time_s": 0.2419,
+        "perf_time_s": 0.2488,
         "error_type": null,
         "error_detail": ""
       },
@@ -1502,7 +1505,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3643,
+        "perf_time_s": 0.3627,
         "error_type": null,
         "error_detail": ""
       },
@@ -1513,7 +1516,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3397,
+        "perf_time_s": 0.3513,
         "error_type": null,
         "error_detail": ""
       },
@@ -1524,7 +1527,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3058,
+        "perf_time_s": 0.3157,
         "error_type": null,
         "error_detail": ""
       },
@@ -1535,7 +1538,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.39,
+        "perf_time_s": 0.3824,
         "error_type": null,
         "error_detail": ""
       },
@@ -1546,7 +1549,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2958,
+        "perf_time_s": 0.2803,
         "error_type": null,
         "error_detail": ""
       },
@@ -1557,7 +1560,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.6472,
+        "perf_time_s": 0.569,
         "error_type": null,
         "error_detail": ""
       }
@@ -1570,7 +1573,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.49,
-        "perf_time_s": 0.1525,
+        "perf_time_s": 0.1521,
         "error_type": null,
         "error_detail": ""
       },
@@ -1581,7 +1584,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 93.783,
-        "perf_time_s": 0.5645,
+        "perf_time_s": 0.5749,
         "error_type": null,
         "error_detail": ""
       },
@@ -1592,7 +1595,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4993,
+        "perf_time_s": 0.5211,
         "error_type": null,
         "error_detail": ""
       },
@@ -1603,7 +1606,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4117,
+        "perf_time_s": 0.4138,
         "error_type": null,
         "error_detail": ""
       },
@@ -1614,7 +1617,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.236,
+        "perf_time_s": 0.2565,
         "error_type": null,
         "error_detail": ""
       },
@@ -1625,7 +1628,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4604,
+        "perf_time_s": 0.4463,
         "error_type": null,
         "error_detail": ""
       },
@@ -1636,7 +1639,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3122,
+        "perf_time_s": 0.3066,
         "error_type": null,
         "error_detail": ""
       },
@@ -1647,7 +1650,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.7763,
+        "perf_time_s": 0.7573,
         "error_type": null,
         "error_detail": ""
       }
@@ -1660,7 +1663,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 74.963,
-        "perf_time_s": 0.2742,
+        "perf_time_s": 0.2899,
         "error_type": null,
         "error_detail": ""
       },
@@ -1671,7 +1674,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 351.717,
-        "perf_time_s": 0.3728,
+        "perf_time_s": 0.3571,
         "error_type": null,
         "error_detail": ""
       },
@@ -1682,7 +1685,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2565,
+        "perf_time_s": 0.2901,
         "error_type": null,
         "error_detail": ""
       },
@@ -1693,7 +1696,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2148,
+        "perf_time_s": 0.2208,
         "error_type": null,
         "error_detail": ""
       },
@@ -1704,7 +1707,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.202,
+        "perf_time_s": 0.2173,
         "error_type": null,
         "error_detail": ""
       },
@@ -1715,7 +1718,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2332,
+        "perf_time_s": 0.2204,
         "error_type": null,
         "error_detail": ""
       },
@@ -1726,7 +1729,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1957,
+        "perf_time_s": 0.1875,
         "error_type": null,
         "error_detail": ""
       },
@@ -1737,7 +1740,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2579,
+        "perf_time_s": 0.2385,
         "error_type": null,
         "error_detail": ""
       }
@@ -1750,20 +1753,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 34.765,
-        "perf_time_s": 0.3029,
+        "perf_time_s": 0.3154,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.402,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: d368ef75-c94d-4374-80c5-8c27506e0ba6)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 510.131,
+        "perf_time_s": 0.3484,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1772,7 +1775,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1412,
+        "perf_time_s": 0.1696,
         "error_type": null,
         "error_detail": ""
       },
@@ -1783,7 +1786,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3162,
+        "perf_time_s": 0.33,
         "error_type": null,
         "error_detail": ""
       },
@@ -1794,7 +1797,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3011,
+        "perf_time_s": 0.3375,
         "error_type": null,
         "error_detail": ""
       },
@@ -1805,7 +1808,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3077,
+        "perf_time_s": 0.3103,
         "error_type": null,
         "error_detail": ""
       },
@@ -1816,7 +1819,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3305,
+        "perf_time_s": 0.318,
         "error_type": null,
         "error_detail": ""
       },
@@ -1827,7 +1830,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3237,
+        "perf_time_s": 0.3147,
         "error_type": null,
         "error_detail": ""
       }
@@ -1840,20 +1843,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.561,
-        "perf_time_s": 0.0888,
+        "perf_time_s": 0.0947,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.337,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 36f408fd-1303-4eba-bf68-b13f504588c2)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 258.646,
+        "perf_time_s": 0.0797,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1862,7 +1865,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0523,
+        "perf_time_s": 0.0611,
         "error_type": null,
         "error_detail": ""
       },
@@ -1873,7 +1876,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0893,
+        "perf_time_s": 0.0864,
         "error_type": null,
         "error_detail": ""
       },
@@ -1884,7 +1887,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0802,
+        "perf_time_s": 0.0825,
         "error_type": null,
         "error_detail": ""
       },
@@ -1895,7 +1898,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0848,
+        "perf_time_s": 0.0853,
         "error_type": null,
         "error_detail": ""
       },
@@ -1906,7 +1909,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0754,
+        "perf_time_s": 0.0735,
         "error_type": null,
         "error_detail": ""
       },
@@ -1917,7 +1920,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1255,
+        "perf_time_s": 0.1182,
         "error_type": null,
         "error_detail": ""
       }
@@ -1930,7 +1933,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 22.287,
-        "perf_time_s": 0.1129,
+        "perf_time_s": 0.1265,
         "error_type": null,
         "error_detail": ""
       },
@@ -1941,7 +1944,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 58.588,
-        "perf_time_s": 0.1215,
+        "perf_time_s": 0.1427,
         "error_type": null,
         "error_detail": ""
       },
@@ -1952,7 +1955,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1211,
+        "perf_time_s": 0.1551,
         "error_type": null,
         "error_detail": ""
       },
@@ -1963,7 +1966,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1784,
+        "perf_time_s": 0.1768,
         "error_type": null,
         "error_detail": ""
       },
@@ -1974,7 +1977,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1097,
+        "perf_time_s": 0.1279,
         "error_type": null,
         "error_detail": ""
       },
@@ -1985,7 +1988,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1142,
+        "perf_time_s": 0.1206,
         "error_type": null,
         "error_detail": ""
       },
@@ -1996,7 +1999,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.159,
+        "perf_time_s": 0.1629,
         "error_type": null,
         "error_detail": ""
       },
@@ -2007,7 +2010,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2613,
+        "perf_time_s": 0.2006,
         "error_type": null,
         "error_detail": ""
       }
@@ -2020,20 +2023,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 21.081,
-        "perf_time_s": 0.0207,
+        "perf_time_s": 0.023,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.08,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: c92fe986-66ca-4261-9055-df73df865051)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 556.301,
+        "perf_time_s": 0.0218,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2042,7 +2045,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0206,
+        "perf_time_s": 0.0303,
         "error_type": null,
         "error_detail": ""
       },
@@ -2053,7 +2056,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0198,
+        "perf_time_s": 0.0201,
         "error_type": null,
         "error_detail": ""
       },
@@ -2064,7 +2067,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0175,
+        "perf_time_s": 0.0206,
         "error_type": null,
         "error_detail": ""
       },
@@ -2075,7 +2078,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0183,
+        "perf_time_s": 0.0174,
         "error_type": null,
         "error_detail": ""
       },
@@ -2086,7 +2089,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0186,
+        "perf_time_s": 0.0181,
         "error_type": null,
         "error_detail": ""
       },
@@ -2097,7 +2100,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0256,
+        "perf_time_s": 0.02,
         "error_type": null,
         "error_detail": ""
       }
@@ -2110,20 +2113,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 35.364,
-        "perf_time_s": 0.2398,
+        "perf_time_s": 0.2536,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.085,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 1f3eec25-e460-4de1-a0cc-e52f3bd107ac)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 207.112,
+        "perf_time_s": 0.1163,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2132,7 +2135,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0863,
+        "perf_time_s": 0.098,
         "error_type": null,
         "error_detail": ""
       },
@@ -2143,7 +2146,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1163,
+        "perf_time_s": 0.1233,
         "error_type": null,
         "error_detail": ""
       },
@@ -2154,7 +2157,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1936,
+        "perf_time_s": 0.2118,
         "error_type": null,
         "error_detail": ""
       },
@@ -2165,7 +2168,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1757,
+        "perf_time_s": 0.1758,
         "error_type": null,
         "error_detail": ""
       },
@@ -2176,7 +2179,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1072,
+        "perf_time_s": 0.1138,
         "error_type": null,
         "error_detail": ""
       },
@@ -2187,7 +2190,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.174,
+        "perf_time_s": 0.1371,
         "error_type": null,
         "error_detail": ""
       }
@@ -2200,20 +2203,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.317,
-        "perf_time_s": 0.0419,
+        "perf_time_s": 0.0451,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.097,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 6e72f1c5-9256-4579-b4d0-9819120ccedf)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 157.048,
+        "perf_time_s": 0.0923,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2222,7 +2225,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0808,
+        "perf_time_s": 0.099,
         "error_type": null,
         "error_detail": ""
       },
@@ -2233,7 +2236,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0814,
+        "perf_time_s": 0.0933,
         "error_type": null,
         "error_detail": ""
       },
@@ -2244,7 +2247,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.092,
+        "perf_time_s": 0.1013,
         "error_type": null,
         "error_detail": ""
       },
@@ -2255,7 +2258,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.106,
+        "perf_time_s": 0.1052,
         "error_type": null,
         "error_detail": ""
       },
@@ -2266,7 +2269,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1218,
+        "perf_time_s": 0.1164,
         "error_type": null,
         "error_detail": ""
       },
@@ -2277,7 +2280,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1006,
+        "perf_time_s": 0.0806,
         "error_type": null,
         "error_detail": ""
       }
@@ -2290,20 +2293,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 25.064,
-        "perf_time_s": 0.0214,
+        "perf_time_s": 0.0248,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
         "perf_ok": false,
-        "latency_s": 0.11,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: c8dac731-d67b-480f-a859-197a742cafaa)"
+        "latency_s": 562.747,
+        "perf_time_s": 2.3469,
+        "error_type": "perf_failed",
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 2.738s"
       },
       "minimax_m4_max": {
         "status": "partial",
@@ -2312,9 +2315,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.0161,
+        "perf_time_s": 5.0111,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.012s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 5.007s"
       },
       "gemini_4_neon_xhigh": {
         "status": "partial",
@@ -2323,9 +2326,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.8497,
+        "perf_time_s": 4.0655,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.846s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.062s"
       },
       "glm_5_4": {
         "status": "partial",
@@ -2334,9 +2337,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.2099,
+        "perf_time_s": 4.3072,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.206s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.304s"
       },
       "hunyuan_4": {
         "status": "partial",
@@ -2345,9 +2348,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.9131,
+        "perf_time_s": 4.2176,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.910s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.214s"
       },
       "kimi_k3_8_pro": {
         "status": "partial",
@@ -2356,9 +2359,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.9751,
+        "perf_time_s": 3.7916,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.972s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.788s"
       },
       "step_5_max": {
         "status": "pass",
@@ -2367,7 +2370,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0344,
+        "perf_time_s": 0.0251,
         "error_type": null,
         "error_detail": ""
       }
@@ -2380,20 +2383,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 46.284,
-        "perf_time_s": 0.1513,
+        "perf_time_s": 0.146,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.078,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 5c4ab2da-9e31-43ca-8fa4-c01f0414120a)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 174.128,
+        "perf_time_s": 0.149,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2402,7 +2405,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1408,
+        "perf_time_s": 0.1517,
         "error_type": null,
         "error_detail": ""
       },
@@ -2413,7 +2416,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1435,
+        "perf_time_s": 0.1408,
         "error_type": null,
         "error_detail": ""
       },
@@ -2424,7 +2427,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1736,
+        "perf_time_s": 0.1423,
         "error_type": null,
         "error_detail": ""
       },
@@ -2435,7 +2438,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1387,
+        "perf_time_s": 0.1508,
         "error_type": null,
         "error_detail": ""
       },
@@ -2446,7 +2449,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1372,
+        "perf_time_s": 0.1363,
         "error_type": null,
         "error_detail": ""
       },
@@ -2457,7 +2460,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0635,
+        "perf_time_s": 0.0546,
         "error_type": null,
         "error_detail": ""
       }
@@ -2470,20 +2473,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 10.698,
-        "perf_time_s": 0.0283,
+        "perf_time_s": 0.0296,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.13,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 307b6dd8-44b0-4fbd-934d-53823e618bf7)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 244.069,
+        "perf_time_s": 0.0416,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2492,7 +2495,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0354,
+        "perf_time_s": 0.0388,
         "error_type": null,
         "error_detail": ""
       },
@@ -2503,7 +2506,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0346,
+        "perf_time_s": 0.0372,
         "error_type": null,
         "error_detail": ""
       },
@@ -2514,7 +2517,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0372,
+        "perf_time_s": 0.0347,
         "error_type": null,
         "error_detail": ""
       },
@@ -2525,7 +2528,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.039,
+        "perf_time_s": 0.0396,
         "error_type": null,
         "error_detail": ""
       },
@@ -2536,7 +2539,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0341,
+        "perf_time_s": 0.0338,
         "error_type": null,
         "error_detail": ""
       },
@@ -2547,7 +2550,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0341,
+        "perf_time_s": 0.0314,
         "error_type": null,
         "error_detail": ""
       }
@@ -2565,15 +2568,15 @@
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.082,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 37d23445-7524-41ab-9851-f93af4f17262)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 184.655,
+        "perf_time_s": 0.0934,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2582,7 +2585,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0819,
+        "perf_time_s": 0.0879,
         "error_type": null,
         "error_detail": ""
       },
@@ -2593,7 +2596,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.07,
+        "perf_time_s": 0.0667,
         "error_type": null,
         "error_detail": ""
       },
@@ -2604,7 +2607,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0642,
+        "perf_time_s": 0.0668,
         "error_type": null,
         "error_detail": ""
       },
@@ -2615,7 +2618,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0733,
+        "perf_time_s": 0.0703,
         "error_type": null,
         "error_detail": ""
       },
@@ -2626,7 +2629,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0703,
+        "perf_time_s": 0.0652,
         "error_type": null,
         "error_detail": ""
       },
@@ -2637,7 +2640,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0844,
+        "perf_time_s": 0.0758,
         "error_type": null,
         "error_detail": ""
       }
@@ -2650,20 +2653,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 142.445,
-        "perf_time_s": 0.014,
+        "perf_time_s": 0.0145,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.082,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 96c4e7ef-66f2-406a-ad11-ea963676d42f)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 565.607,
+        "perf_time_s": 0.0282,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "partial",
@@ -2672,7 +2675,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0213,
+        "perf_time_s": 0.0215,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: AttributeError: '_ParseError' object has no attribute 'msg'"
       },
@@ -2683,7 +2686,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0207,
+        "perf_time_s": 0.0219,
         "error_type": null,
         "error_detail": ""
       },
@@ -2694,7 +2697,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0216,
+        "perf_time_s": 0.0217,
         "error_type": null,
         "error_detail": ""
       },
@@ -2705,7 +2708,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0196,
+        "perf_time_s": 0.019,
         "error_type": null,
         "error_detail": ""
       },
@@ -2716,7 +2719,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.02,
+        "perf_time_s": 0.0209,
         "error_type": null,
         "error_detail": ""
       },
@@ -2727,7 +2730,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0227,
+        "perf_time_s": 0.0214,
         "error_type": null,
         "error_detail": ""
       }
@@ -2740,20 +2743,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.493,
-        "perf_time_s": 0.0234,
+        "perf_time_s": 0.0258,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.092,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 54226f8c-cb12-468a-a9f8-92149f6af8d8)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 216.344,
+        "perf_time_s": 0.0309,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2762,7 +2765,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0269,
+        "perf_time_s": 0.0286,
         "error_type": null,
         "error_detail": ""
       },
@@ -2773,7 +2776,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0262,
+        "perf_time_s": 0.0284,
         "error_type": null,
         "error_detail": ""
       },
@@ -2784,7 +2787,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0264,
+        "perf_time_s": 0.0284,
         "error_type": null,
         "error_detail": ""
       },
@@ -2795,7 +2798,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0266,
+        "perf_time_s": 0.026,
         "error_type": null,
         "error_detail": ""
       },
@@ -2806,7 +2809,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0561,
+        "perf_time_s": 0.0545,
         "error_type": null,
         "error_detail": ""
       },
@@ -2817,7 +2820,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0354,
+        "perf_time_s": 0.0249,
         "error_type": null,
         "error_detail": ""
       }
@@ -2830,20 +2833,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 49.957,
-        "perf_time_s": 0.1515,
+        "perf_time_s": 0.1444,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
         "status": "fail",
-        "syntax_ok": false,
+        "syntax_ok": true,
         "basic_ok": false,
         "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.085,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 54b471ab-e8c3-4b73-a505-2bea74b185d0)"
+        "perf_ok": true,
+        "latency_s": 447.899,
+        "perf_time_s": 0.1835,
+        "error_type": "runtime_error",
+        "error_detail": "�������������쳣: KeyError: 'remaining_tenant'"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2852,7 +2855,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1311,
+        "perf_time_s": 0.1284,
         "error_type": null,
         "error_detail": ""
       },
@@ -2863,7 +2866,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.123,
+        "perf_time_s": 0.1328,
         "error_type": null,
         "error_detail": ""
       },
@@ -2874,7 +2877,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.8956,
+        "perf_time_s": 0.884,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       },
@@ -2885,7 +2888,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1489,
+        "perf_time_s": 0.1453,
         "error_type": null,
         "error_detail": ""
       },
@@ -2896,7 +2899,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1295,
+        "perf_time_s": 0.1328,
         "error_type": null,
         "error_detail": ""
       },
@@ -2907,7 +2910,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1645,
+        "perf_time_s": 0.1239,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -2920,20 +2923,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.722,
-        "perf_time_s": 0.073,
+        "perf_time_s": 0.0786,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.084,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 00471a3e-27d5-4004-b2ce-55b7acd07b9a)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 246.34,
+        "perf_time_s": 0.0364,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2942,7 +2945,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0618,
+        "perf_time_s": 0.0628,
         "error_type": null,
         "error_detail": ""
       },
@@ -2953,7 +2956,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0639,
+        "perf_time_s": 0.0659,
         "error_type": null,
         "error_detail": ""
       },
@@ -2964,7 +2967,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0625,
+        "perf_time_s": 0.0645,
         "error_type": null,
         "error_detail": ""
       },
@@ -2975,7 +2978,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0598,
+        "perf_time_s": 0.0615,
         "error_type": null,
         "error_detail": ""
       },
@@ -2986,7 +2989,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0595,
+        "perf_time_s": 0.061,
         "error_type": null,
         "error_detail": ""
       },
@@ -2997,7 +3000,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0856,
+        "perf_time_s": 0.0651,
         "error_type": "runtime_error",
         "error_detail": "�������������쳣: UnboundLocalError: cannot access local variable 'expirations' where it is not associated with a value"
       }
@@ -3015,15 +3018,15 @@
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.095,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: f97fc822-1b8d-44a3-9cdb-cb73f49e4067)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 367.563,
+        "perf_time_s": 0.057,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3032,7 +3035,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0554,
+        "perf_time_s": 0.0585,
         "error_type": null,
         "error_detail": ""
       },
@@ -3043,7 +3046,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0742,
+        "perf_time_s": 0.0778,
         "error_type": null,
         "error_detail": ""
       },
@@ -3054,7 +3057,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1226,
+        "perf_time_s": 0.1218,
         "error_type": null,
         "error_detail": ""
       },
@@ -3065,7 +3068,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1007,
+        "perf_time_s": 0.1019,
         "error_type": null,
         "error_detail": ""
       },
@@ -3076,7 +3079,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.09,
+        "perf_time_s": 0.0849,
         "error_type": null,
         "error_detail": ""
       },
@@ -3087,7 +3090,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2446,
+        "perf_time_s": 0.1939,
         "error_type": null,
         "error_detail": ""
       }
@@ -3100,20 +3103,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 32.826,
-        "perf_time_s": 0.0633,
+        "perf_time_s": 0.065,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.121,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 1d2852ce-d8ce-401e-b155-53445ace0ac7)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 586.978,
+        "perf_time_s": 0.0793,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3122,7 +3125,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0668,
+        "perf_time_s": 0.0752,
         "error_type": null,
         "error_detail": ""
       },
@@ -3133,7 +3136,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0566,
+        "perf_time_s": 0.0654,
         "error_type": null,
         "error_detail": ""
       },
@@ -3144,7 +3147,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1025,
+        "perf_time_s": 0.0898,
         "error_type": null,
         "error_detail": ""
       },
@@ -3155,7 +3158,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0632,
+        "perf_time_s": 0.0642,
         "error_type": null,
         "error_detail": ""
       },
@@ -3166,7 +3169,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0549,
+        "perf_time_s": 0.0546,
         "error_type": null,
         "error_detail": ""
       },
@@ -3177,7 +3180,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0809,
+        "perf_time_s": 0.0488,
         "error_type": null,
         "error_detail": ""
       }
@@ -3195,15 +3198,15 @@
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.074,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 3cb3f7b7-8448-4889-a901-3d575e597db0)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 882.941,
+        "perf_time_s": 0.0232,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3245,7 +3248,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.008,
+        "perf_time_s": 0.0083,
         "error_type": null,
         "error_detail": ""
       },
@@ -3267,7 +3270,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0081,
+        "perf_time_s": 0.0046,
         "error_type": null,
         "error_detail": ""
       }
@@ -3280,20 +3283,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 76.428,
-        "perf_time_s": 0.0865,
+        "perf_time_s": 0.0993,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.103,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 0c93259c-918a-47a1-90a2-baabb7ef540b)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 274.53,
+        "perf_time_s": 0.0951,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3302,7 +3305,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1201,
+        "perf_time_s": 0.1187,
         "error_type": null,
         "error_detail": ""
       },
@@ -3313,7 +3316,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0915,
+        "perf_time_s": 0.0983,
         "error_type": null,
         "error_detail": ""
       },
@@ -3324,7 +3327,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2107,
+        "perf_time_s": 0.1935,
         "error_type": null,
         "error_detail": ""
       },
@@ -3335,7 +3338,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0989,
+        "perf_time_s": 0.0971,
         "error_type": null,
         "error_detail": ""
       },
@@ -3346,9 +3349,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 0.7052,
+        "perf_time_s": 0.5501,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.784s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.535s"
       },
       "step_5_max": {
         "status": "partial",
@@ -3357,7 +3360,7 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 0.0208,
+        "perf_time_s": 0.0159,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -3370,20 +3373,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 14.888,
-        "perf_time_s": 0.0723,
+        "perf_time_s": 0.0774,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.107,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 55db5d10-1ec2-41a4-a156-ffb3a1e677e2)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 83.272,
+        "perf_time_s": 0.0757,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3392,7 +3395,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.084,
+        "perf_time_s": 0.0829,
         "error_type": null,
         "error_detail": ""
       },
@@ -3403,7 +3406,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0862,
+        "perf_time_s": 0.0885,
         "error_type": null,
         "error_detail": ""
       },
@@ -3414,7 +3417,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0841,
+        "perf_time_s": 0.084,
         "error_type": null,
         "error_detail": ""
       },
@@ -3436,7 +3439,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.097,
+        "perf_time_s": 0.0909,
         "error_type": null,
         "error_detail": ""
       },
@@ -3447,7 +3450,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.119,
+        "perf_time_s": 0.0897,
         "error_type": null,
         "error_detail": ""
       }
@@ -3460,20 +3463,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 10.671,
-        "perf_time_s": 0.008,
+        "perf_time_s": 0.0074,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.134,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 29abc70e-9ddf-4227-a5cb-ec3910aa1b37)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 52.016,
+        "perf_time_s": 0.0082,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3482,7 +3485,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0071,
+        "perf_time_s": 0.0067,
         "error_type": null,
         "error_detail": ""
       },
@@ -3493,7 +3496,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0066,
+        "perf_time_s": 0.0071,
         "error_type": null,
         "error_detail": ""
       },
@@ -3504,7 +3507,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.007,
+        "perf_time_s": 0.0064,
         "error_type": null,
         "error_detail": ""
       },
@@ -3515,7 +3518,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0073,
+        "perf_time_s": 0.0068,
         "error_type": null,
         "error_detail": ""
       },
@@ -3526,7 +3529,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0066,
+        "perf_time_s": 0.0059,
         "error_type": null,
         "error_detail": ""
       },
@@ -3537,7 +3540,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0098,
+        "perf_time_s": 0.0078,
         "error_type": null,
         "error_detail": ""
       }
@@ -3550,20 +3553,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 9.63,
-        "perf_time_s": 0.3276,
+        "perf_time_s": 0.3828,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.109,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: b9cde9f9-a63a-4303-b5ba-76ada3847694)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 92.49,
+        "perf_time_s": 0.3867,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3572,7 +3575,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0227,
+        "perf_time_s": 0.0232,
         "error_type": null,
         "error_detail": ""
       },
@@ -3583,7 +3586,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3357,
+        "perf_time_s": 0.3567,
         "error_type": null,
         "error_detail": ""
       },
@@ -3594,7 +3597,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3195,
+        "perf_time_s": 0.3246,
         "error_type": null,
         "error_detail": ""
       },
@@ -3605,7 +3608,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3319,
+        "perf_time_s": 0.3028,
         "error_type": null,
         "error_detail": ""
       },
@@ -3616,7 +3619,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3095,
+        "perf_time_s": 0.2991,
         "error_type": null,
         "error_detail": ""
       },
@@ -3627,7 +3630,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4604,
+        "perf_time_s": 0.332,
         "error_type": null,
         "error_detail": ""
       }
@@ -3640,20 +3643,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 49.029,
-        "perf_time_s": 0.0039,
+        "perf_time_s": 0.0052,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.102,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: f0a11863-d668-467a-9e8a-2f01de16fc8e)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 197.169,
+        "perf_time_s": 0.0046,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3662,7 +3665,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0034,
+        "perf_time_s": 0.0036,
         "error_type": null,
         "error_detail": ""
       },
@@ -3673,7 +3676,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0033,
+        "perf_time_s": 0.0041,
         "error_type": null,
         "error_detail": ""
       },
@@ -3684,7 +3687,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0041,
+        "perf_time_s": 0.0045,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -3695,7 +3698,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0039,
+        "perf_time_s": 0.0035,
         "error_type": null,
         "error_detail": ""
       },
@@ -3706,7 +3709,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0037,
+        "perf_time_s": 0.0035,
         "error_type": null,
         "error_detail": ""
       },
@@ -3717,7 +3720,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0055,
+        "perf_time_s": 0.0039,
         "error_type": null,
         "error_detail": ""
       }
@@ -3730,20 +3733,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 12.01,
-        "perf_time_s": 0.1175,
+        "perf_time_s": 0.1296,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.093,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 01126e3a-d96c-4f04-beb1-7183e0587762)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 42.152,
+        "perf_time_s": 0.1082,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3752,7 +3755,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0994,
+        "perf_time_s": 0.1039,
         "error_type": null,
         "error_detail": ""
       },
@@ -3763,7 +3766,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1011,
+        "perf_time_s": 0.1042,
         "error_type": null,
         "error_detail": ""
       },
@@ -3774,7 +3777,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1344,
+        "perf_time_s": 0.1427,
         "error_type": null,
         "error_detail": ""
       },
@@ -3785,7 +3788,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1022,
+        "perf_time_s": 0.0964,
         "error_type": null,
         "error_detail": ""
       },
@@ -3796,7 +3799,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1784,
+        "perf_time_s": 0.1726,
         "error_type": null,
         "error_detail": ""
       },
@@ -3807,7 +3810,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1379,
+        "perf_time_s": 0.1067,
         "error_type": null,
         "error_detail": ""
       }
@@ -3820,20 +3823,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.78,
-        "perf_time_s": 0.0175,
+        "perf_time_s": 0.0204,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.11,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: d8d7a623-48ba-4680-8386-739fece50b44)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 106.127,
+        "perf_time_s": 0.0187,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3842,7 +3845,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0158,
+        "perf_time_s": 0.0165,
         "error_type": null,
         "error_detail": ""
       },
@@ -3853,7 +3856,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0185,
+        "perf_time_s": 0.0187,
         "error_type": null,
         "error_detail": ""
       },
@@ -3864,7 +3867,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.018,
+        "perf_time_s": 0.0205,
         "error_type": null,
         "error_detail": ""
       },
@@ -3875,7 +3878,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.025,
+        "perf_time_s": 0.0258,
         "error_type": null,
         "error_detail": ""
       },
@@ -3886,7 +3889,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0253,
+        "perf_time_s": 0.0228,
         "error_type": null,
         "error_detail": ""
       },
@@ -3897,7 +3900,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0181,
+        "perf_time_s": 0.0161,
         "error_type": null,
         "error_detail": ""
       }
@@ -3910,20 +3913,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 7.344,
-        "perf_time_s": 0.0468,
+        "perf_time_s": 0.0485,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.095,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 7aa2fd8c-e0ee-400f-8b5e-6cc8fe65d183)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 50.813,
+        "perf_time_s": 0.0691,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3932,7 +3935,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0733,
+        "perf_time_s": 0.0758,
         "error_type": null,
         "error_detail": ""
       },
@@ -3943,7 +3946,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0585,
+        "perf_time_s": 0.0593,
         "error_type": null,
         "error_detail": ""
       },
@@ -3954,7 +3957,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1202,
+        "perf_time_s": 0.1242,
         "error_type": null,
         "error_detail": ""
       },
@@ -3965,7 +3968,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0775,
+        "perf_time_s": 0.0776,
         "error_type": null,
         "error_detail": ""
       },
@@ -3976,7 +3979,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.106,
+        "perf_time_s": 0.1081,
         "error_type": null,
         "error_detail": ""
       },
@@ -3987,7 +3990,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0727,
+        "perf_time_s": 0.0589,
         "error_type": null,
         "error_detail": ""
       }
@@ -4000,20 +4003,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 46.587,
-        "perf_time_s": 0.0135,
+        "perf_time_s": 0.0155,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.075,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 285df3eb-a4dd-4716-ae45-a7f5c8d68549)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 520.332,
+        "perf_time_s": 0.0157,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -4022,7 +4025,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0146,
+        "perf_time_s": 0.0175,
         "error_type": null,
         "error_detail": ""
       },
@@ -4033,7 +4036,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0145,
+        "perf_time_s": 0.0155,
         "error_type": null,
         "error_detail": ""
       },
@@ -4044,7 +4047,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0148,
+        "perf_time_s": 0.0161,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4055,7 +4058,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0116,
+        "perf_time_s": 0.0118,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: TypeError: unsupported operand type(s) for +: 'NoneType' and 'list'"
       },
@@ -4066,7 +4069,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0127,
+        "perf_time_s": 0.0121,
         "error_type": null,
         "error_detail": ""
       },
@@ -4077,7 +4080,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0277,
+        "perf_time_s": 0.0175,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       }
@@ -4095,15 +4098,15 @@
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
         "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.087,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: fccf182e-0c5b-4c29-970c-ec27912f53e9)"
+        "perf_ok": true,
+        "latency_s": 705.282,
+        "perf_time_s": 0.0036,
+        "error_type": "runtime_error",
+        "error_detail": "�߽����������쳣: ValueError: "
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -4112,7 +4115,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1338,
+        "perf_time_s": 0.1415,
         "error_type": null,
         "error_detail": ""
       },
@@ -4123,7 +4126,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0281,
+        "perf_time_s": 0.031,
         "error_type": null,
         "error_detail": ""
       },
@@ -4134,7 +4137,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0222,
+        "perf_time_s": 0.0232,
         "error_type": null,
         "error_detail": ""
       },
@@ -4145,7 +4148,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0872,
+        "perf_time_s": 0.0832,
         "error_type": null,
         "error_detail": ""
       },
@@ -4156,7 +4159,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0502,
+        "perf_time_s": 0.0498,
         "error_type": null,
         "error_detail": ""
       },
@@ -4167,7 +4170,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0024,
+        "perf_time_s": 0.0041,
         "error_type": null,
         "error_detail": ""
       }
@@ -4180,20 +4183,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 72.414,
-        "perf_time_s": 0.009,
+        "perf_time_s": 0.0094,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.078,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 4e93fc53-0cb8-4ad5-b813-9c324ac848e1)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 343.453,
+        "perf_time_s": 0.1837,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -4202,7 +4205,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1258,
+        "perf_time_s": 0.1389,
         "error_type": null,
         "error_detail": ""
       },
@@ -4213,7 +4216,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0173,
+        "perf_time_s": 0.0185,
         "error_type": null,
         "error_detail": ""
       },
@@ -4224,7 +4227,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1775,
+        "perf_time_s": 0.1951,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4235,7 +4238,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1974,
+        "perf_time_s": 0.192,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4246,7 +4249,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1273,
+        "perf_time_s": 0.1216,
         "error_type": null,
         "error_detail": ""
       },
@@ -4257,7 +4260,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2635,
+        "perf_time_s": 0.2037,
         "error_type": null,
         "error_detail": ""
       }
@@ -4270,20 +4273,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.418,
-        "perf_time_s": 0.0389,
+        "perf_time_s": 0.04,
         "error_type": null,
         "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "fail",
-        "syntax_ok": false,
-        "basic_ok": false,
-        "edge_ok": false,
-        "perf_ok": false,
-        "latency_s": 0.082,
-        "perf_time_s": null,
-        "error_type": "api_error",
-        "error_detail": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****p3Pt is invalid (request_id: 7b9bf26e-4b5b-4629-a88f-193e03ff337a)"
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 116.079,
+        "perf_time_s": 0.0497,
+        "error_type": null,
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -4292,7 +4295,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0374,
+        "perf_time_s": 0.0436,
         "error_type": null,
         "error_detail": ""
       },
@@ -4303,7 +4306,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0497,
+        "perf_time_s": 0.0715,
         "error_type": null,
         "error_detail": ""
       },
@@ -4314,7 +4317,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1103,
+        "perf_time_s": 0.1206,
         "error_type": null,
         "error_detail": ""
       },
@@ -4325,7 +4328,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0446,
+        "perf_time_s": 0.0442,
         "error_type": null,
         "error_detail": ""
       },
@@ -4336,7 +4339,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0554,
+        "perf_time_s": 0.0664,
         "error_type": null,
         "error_detail": ""
       },
@@ -4347,7 +4350,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0633,
+        "perf_time_s": 0.0415,
         "error_type": null,
         "error_detail": ""
       }

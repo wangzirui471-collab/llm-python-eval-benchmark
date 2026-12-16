@@ -272,15 +272,23 @@ class ApiBackend:
         self.top_p = cfg.get("top_p")
         self.reasoning_effort = cfg.get("reasoning_effort")
         self.extra_body = cfg.get("extra_body")
+        self.extra_headers = cfg.get("extra_headers") or {}
+        self.stream = bool(cfg.get("stream", False))
         self.system_prompt = system_prompt
         self.use_system_role = use_system_role
         self.concurrency = int(cfg.get("concurrency", 3))
         # SDK 自带重试关闭，统一由本脚本控制，保证行为可预期
+        default_headers = (
+            {str(k): str(v) for k, v in self.extra_headers.items()}
+            if isinstance(self.extra_headers, dict) and self.extra_headers
+            else None
+        )
         self.client = AsyncOpenAI(
             api_key=api_key,
             base_url=cfg["base_url"],
             timeout=float(cfg.get("request_timeout_s", 600)),
             max_retries=0,
+            default_headers=default_headers,
         )
 
     def _messages(self, q: Question) -> list[dict]:
@@ -308,6 +316,38 @@ class ApiBackend:
         last_exc: Optional[BaseException] = None
         for attempt in range(self.max_retries + 1):
             try:
+                if self.stream:
+                    stream_kwargs = dict(kwargs)
+                    stream_kwargs["stream"] = True
+                    stream_kwargs["stream_options"] = {"include_usage": True}
+                    stream = await self.client.chat.completions.create(**stream_kwargs)
+                    text_parts: list[str] = []
+                    reasoning_parts: list[str] = []
+                    usage = None
+                    async for chunk in stream:
+                        chunk_usage = getattr(chunk, "usage", None)
+                        if chunk_usage is not None:
+                            usage = chunk_usage
+                        choices = getattr(chunk, "choices", None) or []
+                        if not choices:
+                            continue
+                        delta = choices[0].delta
+                        if getattr(delta, "content", None):
+                            text_parts.append(delta.content)
+                        rc = getattr(delta, "reasoning_content", None) or getattr(delta, "reasoning", None)
+                        if rc:
+                            reasoning_parts.append(rc)
+                    text = "".join(text_parts)
+                    reasoning = "".join(reasoning_parts)
+                    if not text.strip():
+                        raise EmptyResponseError("模型返回内容为空")
+                    return GenResult(
+                        text=text,
+                        prompt_tokens=getattr(usage, "prompt_tokens", None),
+                        completion_tokens=getattr(usage, "completion_tokens", None),
+                        attempts=attempt + 1,
+                        reasoning=reasoning,
+                    )
                 resp = await self.client.chat.completions.create(**kwargs)
                 msg = resp.choices[0].message if resp.choices else None
                 text = (msg.content or "") if msg is not None else ""
