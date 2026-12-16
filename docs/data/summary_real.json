@@ -71,7 +71,8 @@
         "timeout": 0,
         "runtime_error": 0,
         "api_error": 0
-      }
+      },
+      "access_mode": "api"
     },
     {
       "id": "deepseek_v4_1_flash_1214_max",
@@ -132,7 +133,8 @@
         "api_error": 0
       },
       "total_time_raw_s": 6300.0,
-      "total_time_basis": "estimated_from_first_11_direct_api"
+      "total_time_basis": "estimated_from_first_11_direct_api",
+      "access_mode": "api"
     },
     {
       "id": "minimax_m4_max",
@@ -140,7 +142,7 @@
       "mode": "api",
       "model_ref": "MiniMax-M4",
       "effort": "极致思考",
-      "acquisition_path": "external_workbuddy_client",
+      "acquisition_path": "api_via_workbuddy_client",
       "acquisition_evidence_level": "note_only",
       "total": 40,
       "completed": 40,
@@ -192,7 +194,8 @@
         "timeout": 0,
         "runtime_error": 1,
         "api_error": 0
-      }
+      },
+      "access_mode": "api"
     },
     {
       "id": "gemini_4_neon_xhigh",
@@ -200,7 +203,7 @@
       "mode": "cli",
       "model_ref": "gemini-4-neon",
       "effort": "高（命令行默认）",
-      "acquisition_path": "external_independent_session",
+      "acquisition_path": "cli_independent_session",
       "acquisition_evidence_level": "note_only",
       "total": 40,
       "completed": 40,
@@ -251,15 +254,16 @@
         "timeout": 0,
         "runtime_error": 0,
         "api_error": 0
-      }
+      },
+      "access_mode": "cli"
     },
     {
       "id": "glm_5_4",
       "label": "GLM-5.4（极致思考）",
-      "mode": "external",
+      "mode": "api",
       "model_ref": "glm_5_4",
       "effort": "极致思考",
-      "acquisition_path": "external_workbuddy_client",
+      "acquisition_path": "api_via_workbuddy_client",
       "acquisition_evidence_level": "note_only",
       "total": 40,
       "completed": 40,
@@ -310,15 +314,16 @@
         "timeout": 0,
         "runtime_error": 0,
         "api_error": 0
-      }
+      },
+      "access_mode": "api"
     },
     {
       "id": "hunyuan_4",
       "label": "Hunyuan 4（极致思考）",
-      "mode": "external",
+      "mode": "api",
       "model_ref": "hunyuan_4",
       "effort": "极致思考",
-      "acquisition_path": "external_workbuddy_client",
+      "acquisition_path": "api_via_workbuddy_client",
       "acquisition_evidence_level": "note_only",
       "total": 40,
       "completed": 40,
@@ -369,15 +374,16 @@
         "timeout": 0,
         "runtime_error": 1,
         "api_error": 0
-      }
+      },
+      "access_mode": "api"
     },
     {
       "id": "kimi_k3_1_pro",
       "label": "Kimi K3.1 Pro（极致思考）",
-      "mode": "external",
+      "mode": "api",
       "model_ref": "kimi_k3_1_pro",
       "effort": "极致思考",
-      "acquisition_path": "external_workbuddy_client",
+      "acquisition_path": "api_via_workbuddy_client",
       "acquisition_evidence_level": "note_only",
       "total": 40,
       "completed": 40,
@@ -428,15 +434,16 @@
         "timeout": 0,
         "runtime_error": 0,
         "api_error": 0
-      }
+      },
+      "access_mode": "api"
     },
     {
       "id": "step_5_max",
       "label": "Step-5（极致思考）",
-      "mode": "external",
+      "mode": "api",
       "model_ref": "step_5_max",
       "effort": "极致思考",
-      "acquisition_path": "external_workbuddy_client",
+      "acquisition_path": "api_via_workbuddy_client",
       "acquisition_evidence_level": "note_only",
       "total": 40,
       "completed": 40,
@@ -487,7 +494,8 @@
         "timeout": 0,
         "runtime_error": 1,
         "api_error": 0
-      }
+      },
+      "access_mode": "api"
     }
   ],
   "questions": [

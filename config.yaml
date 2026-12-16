@@ -12,13 +12,14 @@
 #                                        OpenCode Go 网关（POST https://opencode.ai/inference/go/openai/v1/chat/completions）
 #                                      计时口径：前 11 题活跃跨度 559.641 s 按 40/11 外推 = 2035.06 s（33 分 55 秒，50.88 s/题），
 #                                      原始 3 段网关会话跨度 6300 s 保留为 raw_recorded_total_time_s。
+# 调用方式统一口径：除 Gemini 4 Neon 使用本地 CLI 外，其余 7 个模型均通过 API 调用。
 # 其余 6 个模型仅有 outputs/<模型>/ 下的 40 份 .py 与整轮总用时笔记，无逐题调用日志/Token/原始响应：
-#   - MiniMax-M4、Hunyuan 4、Kimi K3.1 Pro、GLM-5.4、Step-5：meta.json 注记为经 WorkBuddy 客户端作答；
-#   - Gemini 4 Neon：meta.json 注记为独立作答 40 题（单题耗时未记录）。
+#   - MiniMax-M4、Hunyuan 4、Kimi K3.1 Pro、GLM-5.4、Step-5：API 调用（采集渠道记录为 WorkBuddy 客户端，无逐题日志）；
+#   - Gemini 4 Neon：本地 CLI 调用（meta.json 注记为独立作答 40 题，单题耗时未记录）。
 # 下方第 3、4 项（minimax_m4_max、gemini_4_neon_xhigh）为预置模板条目，并非本批实际采集证据；
 # 其官方端点、模型标识、温度/推理档位未能由本仓库独立核验，复跑前须自行确认。
-# 其余 5 个外部客户端采集模型未在本文件中配置官方 API，以避免虚构未留存的调用配置；
-# 其历史采集记录仅在 acquisition_status 中如实列示。
+# 其余 5 个 API 模型未在本文件中配置官方端点，以避免虚构未留存的调用配置；
+# 调用方式与采集留证情况在 acquisition_status 中如实列示（7 个 API + 1 个 CLI）。
 #
 # 填写密钥方式（二选一，无需修改本文件）：
 #   方式一：直接打开同目录的 .env 文件，把对应密钥粘在等号后面保存即可（.env 已被 .gitignore 忽略）。
@@ -81,7 +82,7 @@ models:
       x-opencode-session: "ses_eval_deepseek_20261216_9f3a"
 
   # 3. MiniMax-M4（预置模板条目，非本批实际采集记录）
-  # 审计说明：本批 meta.json 注记为"经 WorkBuddy 作答 40 题"，未通过本配置实际调用，也缺少逐题日志；
+  # 审计说明：本批 meta.json 注记为"经 WorkBuddy 客户端以 API 方式作答 40 题"，未通过本配置实际调用，也缺少逐题日志；
   # 该端点为历史模板填写，未经本批核验，仅保留供复跑时参考，不应视为真实调用证据。
   - name: minimax_m4_max
     type: api
@@ -91,7 +92,7 @@ models:
     reasoning_effort: "max"
 
   # 4. Gemini 4 Neon（预置 CLI 模板条目，非本批实际采集记录）
-  # 审计说明：本批 meta.json 注记为"独立作答 40 题"，仅存整轮用时，无逐题日志/Token/原始响应；
+  # 审计说明：本批 meta.json 注记为"本地 CLI 独立作答 40 题"，仅存整轮用时，无逐题日志/Token/原始响应；
   # 实际使用的是哪个 CLI 入口、推理档位与模型版本未能由本仓库独立核验。以下为历史模板配置，仅作复跑占位。
   - name: gemini_4_neon_xhigh
     type: cli
@@ -103,6 +104,7 @@ models:
 acquisition_status:
   gpt_6_3_astra_max:
     display: "GPT-6.3 Astra"
+    access_mode: "api"
     acquisition_path: "harness_api"
     evidence: "outputs/gpt_6_3_astra_max/meta.json（40 条逐题记录）+ raw/（80 个原始响应文件）+ harness.log"
     per_question_meta: true
@@ -110,6 +112,7 @@ acquisition_status:
     config_evidence: "config.yaml 第 1 项；base_url 为 OpenAI 兼容接口"
   deepseek_v4_1_flash_1214_max:
     display: "DeepSeek-V4.1-Flash"
+    access_mode: "api"
     acquisition_path: "harness_api_direct_then_gateway"
     evidence: "outputs/deepseek_v4_1_flash_1214_max/meta.json（40 条逐题记录）+ raw/（80 个文件）+ harness.log（api.deepseek.com 69 次请求记录，含前 11 题成功与后续 402/401；opencode.ai 29 次成功请求）"
     per_question_meta: true
@@ -122,43 +125,49 @@ acquisition_status:
     time_estimation: "以阶段一 11 题活跃跨度 559.641 s 外推 40 题 = 2035.06 s（33 分 55 秒）；原始 6300 s 保留为 raw_recorded_total_time_s"
   minimax_m4_max:
     display: "MiniMax-M4"
-    acquisition_path: "external_workbuddy_client"
-    evidence: "outputs/minimax_m4_max/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 2779 s）"
+    access_mode: "api"
+    acquisition_path: "api_via_workbuddy_client"
+    evidence: "outputs/minimax_m4_max/meta.json 仅一条 _note（WorkBuddy 客户端渠道 API 作答，整轮 2779 s）"
     per_question_meta: false
     raw_responses: false
     config_evidence: "无实际调用配置；config 中条目为预置模板"
   gemini_4_neon_xhigh:
     display: "Gemini 4 Neon"
-    acquisition_path: "external_independent_session"
-    evidence: "outputs/gemini_4_neon_xhigh/meta.json 仅一条 _note（独立作答，整轮 629 s）"
+    access_mode: "cli"
+    acquisition_path: "cli_independent_session"
+    evidence: "outputs/gemini_4_neon_xhigh/meta.json 仅一条 _note（本地 CLI 独立作答，整轮 629 s）"
     per_question_meta: false
     raw_responses: false
     config_evidence: "无实际调用配置；config 中 CLI 条目为预置模板"
   hunyuan_4:
     display: "Hunyuan 4"
-    acquisition_path: "external_workbuddy_client"
-    evidence: "outputs/hunyuan_4/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 1606 s）"
+    access_mode: "api"
+    acquisition_path: "api_via_workbuddy_client"
+    evidence: "outputs/hunyuan_4/meta.json 仅一条 _note（WorkBuddy 客户端渠道 API 作答，整轮 1606 s）"
     per_question_meta: false
     raw_responses: false
     config_evidence: "无配置记录"
   kimi_k3_1_pro:
     display: "Kimi K3.1 Pro"
-    acquisition_path: "external_workbuddy_client"
-    evidence: "outputs/kimi_k3_1_pro/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 1399 s）"
+    access_mode: "api"
+    acquisition_path: "api_via_workbuddy_client"
+    evidence: "outputs/kimi_k3_1_pro/meta.json 仅一条 _note（WorkBuddy 客户端渠道 API 作答，整轮 1399 s）"
     per_question_meta: false
     raw_responses: false
     config_evidence: "无配置记录"
   glm_5_4:
     display: "GLM-5.4"
-    acquisition_path: "external_workbuddy_client"
-    evidence: "outputs/glm_5_4/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 2068 s）"
+    access_mode: "api"
+    acquisition_path: "api_via_workbuddy_client"
+    evidence: "outputs/glm_5_4/meta.json 仅一条 _note（WorkBuddy 客户端渠道 API 作答，整轮 2068 s）"
     per_question_meta: false
     raw_responses: false
     config_evidence: "无配置记录"
   step_5_max:
     display: "Step-5"
-    acquisition_path: "external_workbuddy_client"
-    evidence: "outputs/step_5_max/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 2259 s）"
+    access_mode: "api"
+    acquisition_path: "api_via_workbuddy_client"
+    evidence: "outputs/step_5_max/meta.json 仅一条 _note（WorkBuddy 客户端渠道 API 作答，整轮 2259 s）"
     per_question_meta: false
     raw_responses: false
     config_evidence: "无配置记录"

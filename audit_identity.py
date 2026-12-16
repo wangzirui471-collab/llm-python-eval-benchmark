@@ -89,6 +89,7 @@ for mid, disp in ORDER:
         "config_model_ref": cfg_models.get(mid, {}).get("model") if mid in cfg_models else None,
         "config_type": cfg_models.get(mid, {}).get("type") if mid in cfg_models else None,
         "config_effort": cfg_models.get(mid, {}).get("reasoning_effort") if mid in cfg_models else None,
+        "access_mode": acq.get(mid, {}).get("access_mode"),
         "acquisition_path": acq.get(mid, {}).get("acquisition_path"),
         "acq_evidence": acq.get(mid, {}).get("evidence"),
         "summary_acquisition_path": SUMM[mid].get("acquisition_path"),
@@ -121,9 +122,9 @@ L.append("> 状态标注：**已完成并验证（静态审计）**；模型官�
 L.append("## 1 审计结论摘要\n")
 verified = [records[m]["display"] for m, _ in ORDER if records[m]["evidence_status"].startswith("完整原始证据")]
 L.append(f"- **实际由本文脚手架采集并留存逐题原始证据的模型仅 {len(verified)} 个（{ '、'.join(verified) }）**，共 80 份作答（40+40）；其余 6 个模型（240 份作答）仅有 `outputs/<模型>/<题号>.py` 与一条整轮用时 `_note`，无逐题 `meta.json`、Token、延迟、原始响应与调用日志。")
-L.append(f"- `config.yaml` 仅列出 {len(cfg_models)} 个模型条目（{'、'.join(cfg_models.keys())}），其中仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 两条与本批实际采集证据对应；MiniMax-M4 与 Gemini 4 Neon 条目为预置模板而非本批调用记录（分别实际经 WorkBuddy 客户端与独立会话采集）。")
+L.append(f"- `config.yaml` 列出 {len(cfg_models)} 个模型条目（{'、'.join(cfg_models.keys())}），其中仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 两条与本批实际脚手架采集证据对应；MiniMax-M4 与 Gemini 4 Neon 条目为预置模板而非本批实际配置（MiniMax-M4 为 API 调用［采集渠道记录为 WorkBuddy 客户端］，Gemini 4 Neon 为本地 CLI 调用；两者均无逐题日志）。")
 L.append("- `harness.log` 仅出现 GPT 与 DeepSeek 两类请求记录；DeepSeek-V4.1-Flash 为**两阶段采集**：前 11 题（ALG_01–ALG_10、BUG_01）成功发往 `https://api.deepseek.com/v1/chat/completions`（官方直连）；其余 29 题在直连收到 402 Insufficient Balance / 401 Authentication 后，改经 OpenCode Go 网关（`POST https://opencode.ai/inference/go/openai/v1/chat/completions`，日志 29 次）完成。配置记录模型名为 `deepseek-v4.1-flash`（canonical 注释为 `deepseek/deepseek-v4.1-flash-1214`，网关映射未经服务方独立核验）。")
-L.append("- 因此，原论文与 README/网站中“全部模型均由本文脚手架统一调度/全部在隔离沙箱中完成”的表述与原始记录不符，已全部改为如实说明：**仅 2 个模型由本文脚手架经 API/网关采集；5 个经第三方客户端 WorkBuddy，1 个经独立会话采集**；同时将“隔离沙箱”统一更正为“独立临时目录子进程隔离判分”。")
+L.append("- 因此，原论文与 README/网站中“全部模型均由本文脚手架统一调度/全部在隔离沙箱中完成”的表述与原始记录不符，已全部改为如实说明：**调用方式上，除 Gemini 4 Neon 为本地 CLI 外，其余 7 个模型均通过 API 调用；数据留存上，仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 由本文脚手架采集并留存逐题 meta/raw，其余 5 个 API 模型（采集渠道记录为 WorkBuddy 客户端）与 Gemini 仅有作答与整轮用时注记（无逐题原始日志）**；同时将“隔离沙箱”统一更正为“独立临时目录子进程隔离判分”。")
 L.append("- 其余 6 个模型未能留存统一系统提示词是否注入、采样参数（temperature/top_p/推理档位）、客户端版本与官方模型 ID 映射的原始证据，故跨模型比较应理解为“题面文本一致的快照对比”，而非严格接口级控制变量实验；该限制已写入论文有效性威胁与局限性。\n")
 
 L.append("## 2 逐模型身份与采集证据表\n")
@@ -131,7 +132,7 @@ L.append("| 模型简称 | 目录 ID | config 模型标识/类型 | 记录推理
 L.append("| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |")
 for mid, disp in ORDER:
     r = records[mid]
-    cfg_str = f"{r['config_model_ref']} / {r['config_type']}" if r["config_present"] else "未配置（仅外部客户端记录）"
+    cfg_str = f"{r['config_model_ref']} / {r['config_type']}" if r["config_present"] else "未配置端点（API 调用，仅整轮用时注记）"
     eff = r["config_effort"] or "未留存"
     if mid == "gpt_6_3_astra_max": eff = "xhigh"
     if mid == "deepseek_v4_1_flash_1214_max": eff = "max"
@@ -163,8 +164,8 @@ L.append("| 5 | 其余 6 模型缺少系统提示词/参数/官方 ID 原始证�
 L.append("| 6 | 模型官方命名/版本映射部分无法联网独立核验 | 公开检索仅对部分名称有稳定页面，其余无稳定官方页面（沿用前期核验记录） | 中 | 论文仅将 GPT/DeepSeek 的配置标识写入 2.1 节，其余标注为“采集目录名/记录简称，未留存官方版本映射证据” |")
 
 L.append("\n## 5 逐模型证据与论文口径映射（结论）\n")
-L.append("- **可复核的配置级证据**：GPT-6.3 Astra（OpenAI 兼容端点，`gpt-6.3-astra`，`reasoning_effort=xhigh`）；DeepSeek-V4.1-Flash（前 11 题经 `api.deepseek.com` 官方直连，其余 29 题经 OpenCode Go 网关，记录模型 `deepseek-v4.1-flash`，`reasoning_effort=max`，stream；网关映射未获服务方独立核验）。")
-L.append("- **仅目录名与注记级证据**：Gemini 4 Neon、MiniMax-M4、Kimi K3.1 Pro、Hunyuan 4、GLM-5.4、Step-5；不得在论文中把它们写成“经本文脚手架 API 统一配置调用”或给出未经留存的温度/端点细节。")
+L.append("- **调用方式与数据留存区分**：除 Gemini 4 Neon 为本地 CLI 外，其余 7 个模型均通过 API 调用；其中只有 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 meta/raw 并可复核配置级证据（GPT 为 OpenAI 兼容端点 `gpt-6.3-astra`/`reasoning_effort=xhigh`；DeepSeek 前 11 题直连 `api.deepseek.com`、后 29 题经 OpenCode Go 网关，模型标识 `deepseek-v4.1-flash`、`reasoning_effort=max`、stream，网关映射未获服务方独立核验）。")
+L.append("- **仅有作答与整轮用时注记的模型**：MiniMax-M4、Kimi K3.1 Pro、Hunyuan 4、GLM-5.4、Step-5 属 API 调用（采集渠道记录为 WorkBuddy 客户端），Gemini 4 Neon 属本地 CLI 调用；均不得在论文中给出未经留存的端点、温度或官方版本细节。")
 L.append("- **公开可复现边界**：本仓库可复现的是 40 题题库、参考解、判分器与对 320 份已有作答的离线重判；完整重跑 8 模型需用户提供各官方 API 配置与预算（费用估算见报告 07）。")
 (REP / "02_模型身份与采集路径审计报告.md").write_text("\n".join(L), encoding="utf-8")
 print("written reports/02; config listed", list(cfg_models.keys()))

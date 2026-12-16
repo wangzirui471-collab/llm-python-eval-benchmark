@@ -356,17 +356,18 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
         except Exception:
             model_times = {}
 
-    # 模型采集路径以 config.yaml 的 acquisition_status 审计表为准：
-    # 仅 outputs/gpt_6_3_astra_max 与 outputs/deepseek_v4_1_flash_1214_max 有逐题 meta 与 raw；
-    # 其余 6 个模型仅有 40 份 .py 与整轮用时注记（外部客户端/独立会话采集），见 reports/02 报告。
-    # 收集模型名单（配置里的 + outputs 下已存在的）
+    # 调用方式分类（统一口径）：除 Gemini 4 Neon 为本地 CLI 外，其余 7 个模型均为 API 调用。
+    # 采集渠道与留证：仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 meta 与 raw；
+    # 其余模型仅有 40 份 .py 与整轮用时注记（详见 reports/02）。
     acq_status = cfg.get("acquisition_status") if isinstance(cfg.get("acquisition_status"), dict) else {}
 
     def _acq_fields(name: str) -> dict[str, Any]:
         rec = acq_status.get(name) if isinstance(acq_status.get(name), dict) else {}
         path = rec.get("acquisition_path") or "unknown"
         full = bool(rec.get("per_question_meta")) and bool(rec.get("raw_responses"))
+        default_mode = "cli" if name == "gemini_4_neon_xhigh" else "api"
         return {
+            "access_mode": rec.get("access_mode") or default_mode,
             "acquisition_path": path,
             "acquisition_evidence_level": "per_question_meta_and_raw" if full else ("note_only" if rec.get("evidence") else "unknown"),
         }
@@ -377,25 +378,27 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
         name = m.get("name")
         if name and name not in seen_models:
             seen_models.add(name)
+            acq_f = _acq_fields(name)
             model_entries.append({
                 "id": name,
                 "label": MODEL_DISPLAY_NAMES.get(name, name),
-                "mode": m.get("type", "api"),
+                "mode": acq_f.get("access_mode") or m.get("type", "api"),
                 "model_ref": m.get("model", ""),
                 "effort": MODEL_EFFORT_LABELS.get(name) or m.get("reasoning_effort") or ("高（命令行默认）" if m.get("type") == "cli" else "标准"),
-                **_acq_fields(name),
+                **acq_f,
             })
     if out_root.is_dir():
         for child in sorted(out_root.iterdir()):
             if child.is_dir() and child.name not in seen_models and not child.name.startswith("."):
                 seen_models.add(child.name)
+                acq_f = _acq_fields(child.name)
                 model_entries.append({
                     "id": child.name,
                     "label": MODEL_DISPLAY_NAMES.get(child.name, child.name),
-                    "mode": "external",
+                    "mode": acq_f.get("access_mode") or "api",
                     "model_ref": child.name,
                     "effort": MODEL_EFFORT_LABELS.get(child.name, "标准"),
-                    **_acq_fields(child.name),
+                    **acq_f,
                 })
 
     questions_summary = [

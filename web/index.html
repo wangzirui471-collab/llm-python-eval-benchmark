@@ -68,12 +68,12 @@
         <div class="kpi-cell">
           <div class="kpi-label">最高综合通过率</div>
           <div class="kpi-value" id="kpiBestRate">--</div>
-          <div class="kpi-note" id="kpiBestNote">基础、边界与性能全部达标</div>
+          <div class="kpi-note" id="kpiBestNote">语法、基础、边界、性能四阶段全部达标</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-label">全模型平均单题用时</div>
           <div class="kpi-value" id="kpiAvgLatency">--</div>
-          <div class="kpi-note" id="kpiLatencyNote">按整轮总用时 ÷ 40 题统一口径</div>
+          <div class="kpi-note" id="kpiLatencyNote">按计分总用时 ÷ 40 题（DeepSeek 为前 11 题 API 外推）</div>
         </div>
       </div>
     </section>
@@ -124,13 +124,13 @@
       <div class="method-grid" aria-label="评测方法与测试方式">
         <div class="method-card">
           <span class="method-kicker">自动化评测脚手架</span>
-          <h3>自动化评测脚手架（Harness）与采集溯源</h3>
-          <p>脚手架支持 OpenAI 兼容 API 并发调用与本地 CLI 非交互调用；但按 <code>outputs/*/meta.json</code> 与 <code>harness.log</code> 审计，本批 320 份作答中仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 由本文脚手架采集并留存逐题 meta 与原始响应；其余 6 个模型仅存 40 份作答与整轮用时注记（5 个经外部 WorkBuddy 客户端、1 个经独立会话），未留存逐题日志、Token 与完整接口参数。</p>
+          <h3>全部 API 调用 · Gemini 为本地 CLI</h3>
+          <p>8 个模型中，除 Gemini 4 Neon 采用本地 CLI 调用外，其余 7 个模型（GPT-6.3 Astra、DeepSeek-V4.1-Flash、MiniMax-M4、Kimi K3.1 Pro、Hunyuan 4、GLM-5.4、Step-5）全部通过 API 调用；其中 DeepSeek-V4.1-Flash 前 11 题经官方 API、其余 29 题经 OpenCode Go API 网关。仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 meta 与原始响应，其余 6 个模型仅保留 40 份作答与整轮用时记录（无逐题原始日志）。</p>
         </div>
         <div class="method-card">
           <span class="method-kicker">控制变量</span>
           <h3>统一中文题面 · 零样本单轮</h3>
-          <p>所有模型使用同一份中文题面与输出约束（零样本、单轮、仅标准库）；但按采集审计，仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存系统提示、参数与逐题原始响应，其余 6 个模型经外部客户端/独立会话采集，接口参数未见原始记录。</p>
+          <p>所有模型使用同一份中文题面与输出约束（零样本、单轮、仅标准库）；调用方式为 7 个 API 模型 + Gemini 4 Neon 本地 CLI。仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 meta 与原始响应，其余 6 个模型仅有 40 份作答与整轮用时记录。</p>
         </div>
         <div class="method-card">
           <span class="method-kicker">隔离判分</span>
@@ -258,7 +258,7 @@
         <div class="block-head">
           <div>
             <h2 class="block-title">表 2　答题方式、速度与代码风格画像</h2>
-            <p class="block-desc">从调用方式、推理档位、整轮总用时与平均单题用时、代码篇幅、注释密度、平均定义数及常用答题技巧等维度比较模型的作答风格；平均单题用时按“整轮总用时 ÷ 40”统一口径计算。</p>
+            <p class="block-desc">从调用方式（7 个 API + Gemini 本地 CLI）、推理档位、计分总用时与平均单题用时、代码篇幅、注释密度、平均定义数及常用答题技巧等维度比较模型的作答风格；平均单题用时按“计分总用时 ÷ 40”计算（DeepSeek 为前 11 题 API 跨度外推的 33 分 55 秒，原始 6300 s 保留追溯）。</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -285,7 +285,7 @@
         <div class="figure-head">
           <div>
             <h3 class="figure-title">图 6　答题速度对比（平均单题用时）</h3>
-            <p class="figure-caption">按“整轮总用时 ÷ 40 题”统一口径计算的平均单题用时，用时越短表示整轮作答速度越快（未完成模型不参与速度排名）。</p>
+            <p class="figure-caption">按“计分总用时 ÷ 40 题”计算的平均单题用时（DeepSeek 为前 11 题 API 跨度外推），用时越短表示作答速度越快（未完成模型不参与速度排名）。</p>
           </div>
           <div class="figure-actions">
             <button class="mini-btn" data-export-png="chartSpeed" data-filename="图6_答题速度对比">高清图</button>

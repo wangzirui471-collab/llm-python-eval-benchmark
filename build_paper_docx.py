@@ -1033,7 +1033,7 @@ def validate() -> dict:
     # evidence-chain transparency checks
     ev_checks = {
         "仅2模型由脚手架采集": ("实际由本文脚手架" in para_text and "仅 2 个模型" in para_text),
-        "其余6模型外部采集": ("其余 6 个模型" in para_text and "WorkBuddy" in para_text),
+        "API/CLI调用口径": ("除 Gemini 4 Neon 采用本地 CLI 外" in para_text and "均通过 API 调用" in para_text and "其余 6 个模型" in para_text),
         "网关映射透明": ("OpenCode Go" in para_text and "未经服务方独立核验" in para_text),
         "非完整安全沙箱": ("完整安全沙箱" in para_text and "进程级隔离" in para_text),
         "DeepSeek用时口径": ("6300" in para_text and "242.74" in para_text and "3236.58" in para_text),

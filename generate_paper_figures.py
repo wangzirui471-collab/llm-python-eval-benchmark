@@ -119,8 +119,8 @@ def fig_harness_arch() -> None:
             "API 后端：并发 3、指数退避、流式、600 s 超时；实际采集并留存逐题 meta/raw 的仅 2 个模型",
         ]),
         ("③ 受测模型\n作答", "#F5EFE4", "#8A6D3B", [
-            "8 模型快照：2 个经本文脚手架采集；5 个经外部 WorkBuddy 客户端、1 个经独立会话采集",
-            "后 6 个模型仅存 outputs/<模型>/<题号>.py 与整轮用时注记（无逐题日志/Token/raw）",
+            "8 模型：7 个 API 调用（GPT/DeepSeek/MiniMax/Kimi/Hunyuan/GLM/Step）",
+            "1 个本地 CLI 调用（Gemini 4 Neon）；仅 2 模型留存 meta/raw，其余仅存作答与整轮用时",
         ]),
         ("④ 独立目录\n子进程判分", "#F3E8EA", "#8C4A5A", [
             "eval_scorer.py：独立临时目录 + python -I 子进程（非完整安全沙箱），8 s 超时；四阶段独立判分",

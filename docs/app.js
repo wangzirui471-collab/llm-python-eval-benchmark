@@ -23,8 +23,8 @@
   };
 
   const MODE_LABEL = {
-    api: "网络接口",
-    cli: "本地命令行",
+    api: "API",
+    cli: "CLI",
   };
 
   const STATUS_LABEL = {
@@ -391,7 +391,7 @@
         `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#71717a">${v.toFixed(v % 1 === 0 ? 0 : 1)} 秒</text>`
       );
     }
-    parts.push(`<text x="${pad.left}" y="20" font-size="11.5" font-weight="600" fill="#52525b">平均单题用时（整轮总用时 ÷ 40 题，越短越快）</text>`);
+    parts.push(`<text x="${pad.left}" y="20" font-size="11.5" font-weight="600" fill="#52525b">平均单题用时（计分总用时 ÷ 40 题；DeepSeek 为前 11 题外推，越短越快）</text>`);
 
     models.forEach((m, i) => {
       const y = pad.top + i * rowH;
