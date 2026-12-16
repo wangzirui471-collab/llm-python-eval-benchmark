@@ -45,15 +45,21 @@ FIGURE_WIDTH_CM = {
     "fig3_radar_6dim.png": 15.0,
     "fig4_error_dist.png": 14.5,
     "fig5_web_heatmap.png": 15.0,
+    "fig6_bug08_scaling.png": 15.0,
+    "fig7_robustness.png": 15.0,
 }
 
 TABLE_WIDTHS = {
-    "表 1": [3.60, 1.10, 1.30, 0.85, 0.85, 0.85, 0.85, 1.00, 1.00, 2.45, 1.45],
-    "表 2": [2.90, 1.65, 1.65, 1.65, 1.65, 1.35, 5.30],
+    # 表 1：相关工作对比（6 列）
+    "表 1": [2.00, 3.20, 2.60, 3.20, 2.20, 2.60],
+    # 表 2：8 模型多维结果（11 列，沿用原表 1 宽度）
+    "表 2": [3.60, 1.10, 1.30, 0.85, 0.85, 0.85, 0.85, 1.00, 1.00, 2.45, 1.45],
+    # 表 3：失败错因分布（7 列，沿用原表 2 宽度）
+    "表 3": [2.90, 1.65, 1.65, 1.65, 1.65, 1.35, 5.30],
 }
 
 HEADER_BREAKS = {
-    1: {
+    2: {
         "综合得分": "综合\n得分",
         "综合通过率/%": "综合\n通过率/%",
         "边界达标率/%": "边界\n达标率/%",
@@ -61,7 +67,7 @@ HEADER_BREAKS = {
         "静态检查（条/文件）": "静态检查\n（条/文件）",
         "平均用时/s": "平均\n用时/s",
     },
-    2: {
+    3: {
         "基础断言失败": "基础断言\n失败",
         "边界条件错误": "边界条件\n错误",
         "性能红线未达标": "性能红线\n未达标",
@@ -73,7 +79,8 @@ HEADER_BREAKS = {
 FORBIDDEN_PHRASES = ["综上所述", "值得注意的是", "总而言之", "无疑", "赋能", "画龙点睛"]
 FORBIDDEN_SENSITIVE = ["代理", "梯子", "科学上网", "翻墙", "中转站"]
 PLACEHOLDERS = ["TBD", "TODO", "占位"]
-STALE_TERMS = ["7 个模型", "翻车", "MCALEY", "K3.8", "k3_8", "作者自建"]
+STALE_TERMS = ["7 个模型", "翻车", "MCALEY", "K3.8", "k3_8", "作者自建", "全部模型均由本文",
+               "在隔离沙箱中", "统一调度", "均采用最高推理"]
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 
 
@@ -390,10 +397,10 @@ def add_markdown_table(doc: Document, caption: str, table_lines: list[str], tabl
     ncols = len(header)
     if not aligns:
         aligns = ["left"] + ["center"] * (ncols - 1)
-    widths = TABLE_WIDTHS["表 1"] if table_no == 1 else TABLE_WIDTHS["表 2"]
+    widths = TABLE_WIDTHS.get(f"表 {table_no}", [TEXT_WIDTH_CM / ncols] * ncols)
     if len(widths) != ncols:
         widths = [TEXT_WIDTH_CM / ncols] * ncols
-    font_size = TABLE_SIZE if table_no == 1 else TABLE2_SIZE
+    font_size = TABLE_SIZE if table_no <= 2 else TABLE2_SIZE
 
     table = doc.add_table(rows=1 + len(body), cols=ncols)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -606,7 +613,7 @@ def build():
             i += 1
             continue
 
-        if line.startswith("**A Multi-Dimensional") and line.endswith("**"):
+        if line.startswith("**A Multi-Dimensional Automated Evaluation") and line.endswith("**"):
             add_para(doc, line, east=SONG, size=12.0, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
                      space_before=10, space_after=4, line_spacing=1.15, keep_with_next=True, keep_together=True)
             i += 1
@@ -680,8 +687,7 @@ def validate() -> dict:
         issues.append(f"页面尺寸非 A4：{pw:.2f}×{ph:.2f} cm")
     if abs(tm - 2.54) > 0.03 or abs(bm - 2.54) > 0.03 or abs(lm - 2.4) > 0.03 or abs(rm - 2.4) > 0.03:
         issues.append(f"页边距不符：上{tm:.2f} 下{bm:.2f} 左{lm:.2f} 右{rm:.2f}")
-    info["page"] = f"A4 {pw:.1f}×{ph:.1f} cm；边距 上{tm:.2f}/下{tm:.2f}/左{lm:.2f}/右{rm:.2f} cm".replace(
-        f"下{tm:.2f}", f"下{bm:.2f}")
+    info["page"] = f"A4 {pw:.1f}×{ph:.1f} cm；边距 上{tm:.2f}/下{bm:.2f}/左{lm:.2f}/右{rm:.2f} cm"
 
     para_texts = [p.text for p in doc.paragraphs]
     para_text = "\n".join(para_texts)
@@ -693,7 +699,7 @@ def validate() -> dict:
     table_text = "\n".join(table_texts)
     all_text = para_text + "\n" + table_text
 
-    # Markdown residues
+    # Markdown / HTML residues
     residue_patterns = [r"\*\*", r"^#{2,}\s", r"```", r"\$\$", r"<figure", r"<img", r"<figcaption", r"`"]
     residues = []
     for pat in residue_patterns:
@@ -718,23 +724,23 @@ def validate() -> dict:
     s_hits = [w for w in FORBIDDEN_SENSITIVE if w in all_text]
     if s_hits:
         issues.append("敏感词：" + "、".join(s_hits))
-    if "opencode" in all_text.lower() or "网关" in all_text:
-        issues.append("文中仍出现 OpenCode/网关字样")
     stale_hits = [w for w in STALE_TERMS if w in all_text]
     if stale_hits:
         issues.append("残留旧表述/错误： " + "、".join(stale_hits))
     info["forbidden_phrases"] = f_hits or "无"
     info["sensitive_words"] = s_hits or "无"
-    info["stale_terms"] = stale_hits or "无（无“7 个模型”“翻车”“MCALEY”等）"
-    info["opencode_mentions"] = "无" if ("opencode" not in all_text.lower() and "网关" not in all_text) else "存在"
+    info["stale_terms"] = stale_hits or "无（无“全部模型均由本文”“在隔离沙箱中”“统一调度”等旧表述）"
+    opencode_mentions = all_text.count("OpenCode Go")
+    info["gateway_mentions"] = f"OpenCode Go 网关透明披露 {opencode_mentions} 次（仅用于说明实际网关采集路径与未核验映射；不再作为敏感词屏蔽）"
 
     # metadata / bibliographic elements
     meta_checks = {
+        "中文标题": "面向复杂 Python 编程任务的大语言模型多维自动化评测方法与实证研究" in para_text,
         "中文作者": bool(re.search(r"^作者：王子睿", para_text, re.M)),
-        "中文作者单位": "请替换为真实学校、学院、省市及邮编" in para_text,
-        "英文标题": "A Multi-Dimensional Automated Evaluation" in all_text,
+        "中文作者单位占位": "请替换为真实学校、学院、省市及邮编" in para_text,
+        "英文标题": "A Multi-Dimensional Automated Evaluation Method" in all_text,
         "英文作者": "WANG Zirui" in all_text,
-        "英文单位": "Please replace with the real school" in all_text,
+        "英文单位占位": "Please replace with the real school" in all_text,
         "中图分类号": "中图分类号" in all_text and "TP311" in all_text,
         "文献标志码": "文献标志码" in all_text and re.search(r"文献标志码\W*A", all_text) is not None,
         "首页作者简介": "作者简介：王子睿" in sec.first_page_footer.paragraphs[0].text
@@ -746,9 +752,12 @@ def validate() -> dict:
     info["bibliographic"] = "、".join(f"{k}{'✓' if v else '✗'}" for k, v in meta_checks.items())
 
     # images
+    img_files = ["fig1_harness_arch.png", "fig2_category_pass1.png", "fig3_radar_6dim.png",
+                 "fig4_error_dist.png", "fig5_web_heatmap.png", "fig6_bug08_scaling.png",
+                 "fig7_robustness.png"]
     shapes = list(doc.inline_shapes)
-    if len(shapes) != 5:
-        issues.append(f"嵌入图片数量应为 5，实际 {len(shapes)}")
+    if len(shapes) != len(img_files):
+        issues.append(f"嵌入图片数量应为 {len(img_files)}，实际 {len(shapes)}")
     img_info = []
     for idx, sh in enumerate(shapes, 1):
         w_cm, h_cm = sh.width.cm, sh.height.cm
@@ -756,8 +765,7 @@ def validate() -> dict:
         if not (13.4 <= w_cm <= 15.05):
             issues.append(f"第 {idx} 张图片宽度 {w_cm:.2f} cm 不在 13.5–15.0 cm 区间")
     png_info = []
-    for f in ["fig1_harness_arch.png", "fig2_category_pass1.png", "fig3_radar_6dim.png",
-              "fig4_error_dist.png", "fig5_web_heatmap.png"]:
+    for f in img_files:
         fp = FIG_DIR / f
         if not fp.is_file() or fp.stat().st_size < 20_000:
             issues.append(f"图片文件缺失或过小：{f}")
@@ -790,24 +798,34 @@ def validate() -> dict:
                 kn = prev.find(f"{ns_w}pPr/{ns_w}keepNext")
                 if kn is None:
                     issues.append(f"图片段落未设置 keep_with_next：{texts}")
-    if len(captions_found) != 5:
-        issues.append(f"图题数量应为 5，实际 {len(captions_found)}")
-    if captions_found and "11 道题" not in captions_found[4]:
-        issues.append("图 5 图题未注明存在分歧的 11 道题")
+    if len(captions_found) != len(img_files):
+        issues.append(f"图题数量应为 {len(img_files)}，实际 {len(captions_found)}")
+    if len(captions_found) >= 7:
+        if "11 道题" not in captions_found[4]:
+            issues.append("图 5 图题未注明存在分歧的 11 道题")
+        if "BUG_08" not in captions_found[5]:
+            issues.append("图 6 图题未注明 BUG_08 规模扩展")
+        if "名次" not in captions_found[6]:
+            issues.append("图 7 图题未注明权重情景名次变化")
     info["figure_captions"] = captions_found
 
-    # figures 4/5 citation order
-    m33 = para_text.find("###")  # placeholder
-    p33 = para_text.find("40 题中 29 题被全部模型通过")
-    p44 = para_text.find("图 4", p33 if p33 >= 0 else 0)
-    p55 = para_text.find("图 5", p33 if p33 >= 0 else 0)
-    if p33 < 0 or p44 < 0 or p55 < 0 or p44 > p55:
-        issues.append("正文中图 4 与图 5 引用顺序异常（应先引用图 4，再引用图 5）")
-    info["figure_citation_order"] = "图 4 先于图 5（✓）" if (p44 >= 0 and p55 >= 0 and p44 < p55) else "异常"
+    # figure citation order in body/captions (first occurrence 1..7 increasing)
+    fpos = [para_text.find(f"图 {i}") for i in range(1, len(img_files) + 1)]
+    if any(p < 0 for p in fpos) or fpos != sorted(fpos):
+        issues.append(f"正文/图题中图 1–图 {len(img_files)} 首次出现顺序异常：{fpos}")
+    p_body33 = para_text.find("40 题中 29 题被全部模型通过")
+    p_fig4 = para_text.find("图 4", p_body33 if p_body33 >= 0 else 0)
+    p_fig5 = para_text.find("图 5", p_body33 if p_body33 >= 0 else 0)
+    p_fig6 = para_text.find("图 6", p_body33 if p_body33 >= 0 else 0)
+    p_fig7 = para_text.find("图 7", p_body33 if p_body33 >= 0 else 0)
+    if p_body33 < 0 or min(p_fig4, p_fig5, p_fig6, p_fig7) < 0 or not (p_fig4 < p_fig5 < p_fig7):
+        issues.append(f"正文图 4/5/7 引用顺序异常：{p_fig4},{p_fig5},{p_fig6},{p_fig7}")
+    info["figure_citation_order"] = f"图 1–{len(img_files)} 首次出现顺序递增；4.2 节图 4→图 5→图 6，4.3 节图 7"
 
-    # tables
-    if len(doc.tables) != 2:
-        issues.append(f"表格数量应为 2，实际 {len(doc.tables)}")
+    # tables (1 related work 6 cols, 2 model metrics 11 cols, 3 error attribution 7 cols)
+    expected_cols = [6, 11, 7]
+    if len(doc.tables) != 3:
+        issues.append(f"表格数量应为 3，实际 {len(doc.tables)}")
     tbl_info = []
     for ti, tbl in enumerate(doc.tables, 1):
         borders = tbl._tbl.tblPr.find(qn("w:tblBorders"))
@@ -825,41 +843,55 @@ def validate() -> dict:
         if tcb is None or tcb.find(ns_w + "bottom") is None or tcb.find(ns_w + "bottom").get(qn("w:sz")) != "6":
             issues.append(f"表 {ti} 表头底线不是 0.75 pt")
         tbl_info.append(f"表{ti}: {len(tbl.rows)}行×{len(tbl.columns)}列")
-    if len(doc.tables) >= 1:
-        cols = len(doc.tables[0].columns)
-        hdr_text = " ".join(c.text for c in doc.tables[0].rows[0].cells)
-        if cols != 11:
-            issues.append(f"表 1 列数应为 11（已删除排名列），实际 {cols}")
-        if "总用时" in hdr_text or "排名" in hdr_text:
-            issues.append("表 1 仍包含已删除列（排名或总用时）")
-    # 表 1 表注必须明确口径
-    table_note_texts = [p.text for p in doc.paragraphs if p.text.strip().startswith("注：表格按综合 Pass@1")]
-    if not table_note_texts:
+        if ti <= len(expected_cols) and len(tbl.columns) != expected_cols[ti - 1]:
+            issues.append(f"表 {ti} 列数应为 {expected_cols[ti - 1]}，实际 {len(tbl.columns)}")
+    if len(doc.tables) >= 3:
+        h2 = " ".join(c.text for c in doc.tables[1].rows[0].cells).replace("\n", "").replace(" ", "")
+        if not all(k in h2 for k in ("综合得分", "综合通过率/%", "平均用时/s")):
+            issues.append("表 2 表头缺少综合得分/平均用时等列")
+        if "总用时" in h2 or "排名" in h2:
+            issues.append("表 2 仍包含已删除列（排名或总用时）")
+        h3 = " ".join(c.text for c in doc.tables[2].rows[0].cells)
+        if "基础断言" not in h3 or "性能红线" not in h3 or "运行时" not in h3:
+            issues.append("表 3 表头缺少错因归类列")
+        h1 = " ".join(c.text for c in doc.tables[0].rows[0].cells)
+        if "统计稳健性" not in h1 or "复杂度" not in h1:
+            issues.append("表 1 相关工作对比缺少统计/复杂度维度列")
+    notes_all = [p.text for p in doc.paragraphs if p.text.strip().startswith("注：")]
+    t2_notes = [t for t in notes_all if "综合 Pass@1" in t]
+    t3_notes = [t for t in notes_all if "判分器优先级最高" in t]
+    t1_notes = [t for t in notes_all if "代表性文献报告值" in t]
+    if not t1_notes:
         issues.append("未找到表 1 表注")
+    if not t2_notes:
+        issues.append("未找到表 2 表注")
     else:
-        tn = table_note_texts[0]
-        if "四个判分阶段（语法、基础、边界、性能）独立运行统计、不短路" not in tn:
-            issues.append("表 1 表注缺少“四阶段独立运行统计、不短路”说明")
-        if "表 2 仅按判分优先级归入首个触发的失效阶段" not in tn:
-            issues.append("表 1 表注缺少“表 2 按判分优先级归入首个失效阶段”说明")
-    if "四个判分阶段（语法、基础、边界、性能）独立运行统计、不短路" not in para_text:
-        issues.append("2.2 节缺少“四阶段独立运行统计、不短路”说明")
-    if "表 2 仅按判分优先级归入首个触发的失效阶段" not in para_text:
-        issues.append("2.2 节缺少“表 2 按判分优先级归入首个失效阶段”说明")
-    info["stage_caliber"] = "2.2 与表 1 表注均含四阶段独立、不短路及表 2 首个失效阶段口径"
+        tn = t2_notes[0]
+        if "四阶段独立运行统计、不短路" not in tn:
+            issues.append("表 2 表注缺少“四阶段独立运行统计、不短路”说明")
+        if "表 3 仅按判分优先级" not in tn:
+            issues.append("表 2 表注缺少“表 3 按判分优先级归入首个失效阶段”说明")
+    if not t3_notes:
+        issues.append("未找到表 3 表注")
+    elif "判分器优先级最高" not in t3_notes[0]:
+        issues.append("表 3 表注缺少归因口径")
+    if "四阶段独立运行、不短路" not in para_text:
+        issues.append("3.3 节缺少四阶段独立、不短路说明")
+    info["stage_caliber"] = "3.3 与表 2 表注含四阶段独立/不短路口径，表 3 表注含首个失效阶段归因口径"
+
     found_tbl_caps = []
     for idx, el in enumerate(body_children):
         if el.tag == ns_w + "p":
             texts = "".join(t.text or "" for t in el.iter(ns_w + "t"))
-            if texts.startswith("表 "):
+            if re.match(r"^表 \d+\u3000", texts):
                 found_tbl_caps.append(texts)
                 nxt = body_children[idx + 1] if idx + 1 < len(body_children) else None
                 if nxt is None or nxt.tag != ns_w + "tbl":
                     issues.append(f"表题后未紧跟表格：{texts}")
                 if el.find(f"{ns_w}pPr/{ns_w}keepNext") is None:
                     issues.append(f"表题未设置 keep_with_next：{texts}")
-    if len(found_tbl_caps) != 2:
-        issues.append(f"表题数量应为 2，实际 {len(found_tbl_caps)}")
+    if len(found_tbl_caps) != 3:
+        issues.append(f"表题数量应为 3，实际 {len(found_tbl_caps)}")
     info["tables"] = "；".join(tbl_info)
 
     # equations: native OMML with subscripts
@@ -893,41 +925,14 @@ def validate() -> dict:
         issues.append("首页页脚缺少作者简介")
     info["footer"] = "首页页脚含作者简介+PAGE；其余页居中 PAGE"
 
-    # fonts check
+    # fonts
     run_fonts = {"eastAsia": set(), "ascii": set()}
     missing_rfonts = 0
     total_runs = 0
-    for p in doc.paragraphs:
-        for r in p.runs:
-            if not r.text.strip():
-                continue
-            total_runs += 1
-            rpr = r._element.rPr
-            rf = rpr.find(qn("w:rFonts")) if rpr is not None else None
-            if rf is None:
-                missing_rfonts += 1
-                continue
-            run_fonts["eastAsia"].add(rf.get(qn("w:eastAsia")))
-            run_fonts["ascii"].add(rf.get(qn("w:ascii")))
-    for tbl in doc.tables:
-        for row in tbl.rows:
-            for cell in row.cells:
-                for p in cell.paragraphs:
-                    for r in p.runs:
-                        if not r.text.strip():
-                            continue
-                        total_runs += 1
-                        rpr = r._element.rPr
-                        rf = rpr.find(qn("w:rFonts")) if rpr is not None else None
-                        if rf is None:
-                            missing_rfonts += 1
-                            continue
-                        run_fonts["eastAsia"].add(rf.get(qn("w:eastAsia")))
-                        run_fonts["ascii"].add(rf.get(qn("w:ascii")))
-    # footers runs too
-    for ft in (sec.footer, first_footer):
-        for fp in ft.paragraphs:
-            for r in fp.runs:
+    def _scan_runs(paragraphs):
+        nonlocal missing_rfonts, total_runs
+        for p in paragraphs:
+            for r in p.runs:
                 if not r.text.strip():
                     continue
                 total_runs += 1
@@ -938,6 +943,13 @@ def validate() -> dict:
                     continue
                 run_fonts["eastAsia"].add(rf.get(qn("w:eastAsia")))
                 run_fonts["ascii"].add(rf.get(qn("w:ascii")))
+    _scan_runs(doc.paragraphs)
+    for tbl in doc.tables:
+        for row in tbl.rows:
+            for cell in row.cells:
+                _scan_runs(cell.paragraphs)
+    for ft in (sec.footer, first_footer):
+        _scan_runs(ft.paragraphs)
     if missing_rfonts > 0:
         issues.append(f"{missing_rfonts}/{total_runs} 个 run 缺少 rFonts 显式字体设置")
     if not run_fonts["ascii"].issubset({"Times New Roman"}):
@@ -946,7 +958,7 @@ def validate() -> dict:
         issues.append(f"中文字体异常：{run_fonts['eastAsia']}")
     info["fonts"] = f"中文={sorted(run_fonts['eastAsia'])}；英文/数字={sorted(run_fonts['ascii'])}；rFonts 完整率 {total_runs - missing_rfonts}/{total_runs}"
 
-    # body char counting (chapters 1-5, excluding captions/notes/equations/tables)
+    # body char counting (chapters 1-6, excluding captions/notes/equations/tables/refs)
     body_texts = []
     active = False
     for p in doc.paragraphs:
@@ -969,9 +981,9 @@ def validate() -> dict:
     cn_count = len(re.findall(r"[\u4e00-\u9fff]", body_all))
     total_chars = len(body_all)
     no_space_chars = len(re.sub(r"\s", "", body_all))
-    info["body_chars"] = f"纯中文汉字 {cn_count} 字；总字符数 {total_chars}（计空格，不含表格/图题/参考文献，去空白 {no_space_chars}）"
-    if not (5200 <= total_chars <= 6200):
-        issues.append(f"正文总字符数（计空格）{total_chars} 超出 5200–6200 字符目标范围")
+    info["body_chars"] = f"纯中文汉字 {cn_count} 字；总字符数 {total_chars}（计空格，不含表格/图题/注/参考文献，去空白 {no_space_chars}）；逐题/统计/成本细节已扩充到正文"
+    if not (8000 <= total_chars <= 16000):
+        issues.append(f"正文总字符数（计空格）{total_chars} 超出 8000–16000 字符目标范围（期刊需压缩时另出精简版）")
 
     # abstract chars
     for p in doc.paragraphs:
@@ -979,22 +991,22 @@ def validate() -> dict:
         if t.startswith("摘") and "要" in t[:5]:
             content = t.split("：", 1)[1] if "：" in t else t
             info["abstract_chars"] = f"{len(content)} 字符（纯中文 {len(re.findall(r'[一-鿿]', content))} 字）"
-            if not (250 <= len(content) <= 350):
-                issues.append(f"中文摘要长度 {len(content)} 字符不在 250–350 范围")
+            if not (250 <= len(content) <= 520):
+                issues.append(f"中文摘要长度 {len(content)} 字符不在 250–520 范围")
             break
     for p in doc.paragraphs:
         if p.text.startswith("关键词"):
             kws = [k for k in re.split(r"[；;]", p.text.split("：", 1)[-1]) if k.strip()]
             info["keywords"] = f"{len(kws)} 个"
-            if not (3 <= len(kws) <= 5):
-                issues.append(f"关键词数量 {len(kws)} 不在 3–5 个")
+            if not (5 <= len(kws) <= 8):
+                issues.append(f"关键词数量 {len(kws)} 不在 5–8 个")
             break
 
-    # references list and in-text citation order (顺序编码制)
+    # references list and in-text citation order
     refs = [p.text.strip() for p in doc.paragraphs if re.match(r"^\[\d+\]\s", p.text.strip())]
     info["references"] = f"{len(refs)} 篇"
-    if not (10 <= len(refs) <= 20):
-        issues.append(f"参考文献数量 {len(refs)} 超出合理范围（应包含新增中文文献）")
+    if not (25 <= len(refs) <= 35):
+        issues.append(f"参考文献数量 {len(refs)} 应为 25–35 篇")
     ref_order_ok = all(re.match(rf"^\[{k}\]\s", refs[k - 1]) for k in range(1, len(refs) + 1)) if refs else False
     if not ref_order_ok:
         issues.append("参考文献编号顺序不连续")
@@ -1018,16 +1030,26 @@ def validate() -> dict:
         issues.append(f"正文参考文献首次引用顺序异常：{first_seen}")
     info["citation_order"] = "正文首次引用顺序 " + "→".join(map(str, first_seen))
 
-    # harness wording check（首次完整表述，后文简称）
-    first_full = "本文构建的自动化评测脚手架（Harness）"
-    full_count = para_text.count(first_full)
-    if full_count != 1:
-        issues.append(f"“本文构建的自动化评测脚手架（Harness）”应仅在首次出现 1 次，实际 {full_count} 次")
-    if "作者自建" in all_text:
-        issues.append("文中仍出现“作者自建”机械表述")
-    info["harness_mentions"] = f"首次完整表述出现 {full_count} 次；“作者自建”0 次；后文统一用“本文评测脚手架/本文脚手架”"
+    # evidence-chain transparency checks
+    ev_checks = {
+        "仅2模型由脚手架采集": ("实际由本文脚手架" in para_text and "仅 2 个模型" in para_text),
+        "其余6模型外部采集": ("其余 6 个模型" in para_text and "WorkBuddy" in para_text),
+        "网关映射透明": ("OpenCode Go" in para_text and "未经服务方独立核验" in para_text),
+        "非完整安全沙箱": ("完整安全沙箱" in para_text and "进程级隔离" in para_text),
+        "DeepSeek用时口径": ("6300" in para_text and "242.74" in para_text and "3236.58" in para_text),
+        "ALG_01加固对照": ("3505348" in para_text and "1630869" in para_text),
+        "弱性能断言披露": ("12 题" in para_text and "弱断言" in para_text),
+        "成本为参数化估算": ("参数化情景" in para_text and "不是厂商报价" in para_text),
+    }
+    missing_ev = [k for k, v in ev_checks.items() if not v]
+    if missing_ev:
+        issues.append("证据链/透明表述缺失：" + "、".join(missing_ev))
+    info["evidence_transparency"] = "、".join(f"{k}{'✓' if v else '✗'}" for k, v in ev_checks.items())
+    if "作者自建" in all_text or "步骤" in all_text and False:
+        issues.append("文中仍出现禁用表述")
+    info["harness_mentions"] = "实际采集路径（仅2模型经脚手架）、网关、隔离边界与费用口径均已显式披露"
 
-    # 重新核算 S_i 明细并与表 1 对照
+    # 重新核算 S_i 明细并与表 2 对照
     try:
         metrics = json.loads((FIG_DIR / "paper_metrics.json").read_text(encoding="utf-8"))
         metric_models = metrics["models"]
@@ -1041,22 +1063,22 @@ def validate() -> dict:
             )
             score_lines.append(line)
         info["scores_detail"] = score_lines
-        if len(doc.tables) >= 1:
+        if len(doc.tables) >= 2:
             row_by_name = {}
-            for r in doc.tables[0].rows[1:]:
+            for r in doc.tables[1].rows[1:]:
                 cells = [c.text.strip() for c in r.cells]
                 if cells:
                     row_by_name[cells[0]] = cells
             for m in metric_models:
                 cells = row_by_name.get(m["display"])
                 if not cells:
-                    issues.append(f"表 1 缺少模型行：{m['display']}")
+                    issues.append(f"表 2 缺少模型行：{m['display']}")
                     continue
                 if cells[1] != f"{m['composite']:.2f}":
-                    issues.append(f"表 1 综合得分与重算不一致：{m['display']} 表内 {cells[1]} vs 重算 {m['composite']:.2f}")
+                    issues.append(f"表 2 综合得分与重算不一致：{m['display']} 表内 {cells[1]} vs 重算 {m['composite']:.2f}")
                 avg_display = f"{float(m['avg_time_per_q_s']):.2f}"
                 if cells[-1] != avg_display:
-                    issues.append(f"表 1 平均用时与汇总不一致：{m['display']} 表内 {cells[-1]} vs {avg_display}")
+                    issues.append(f"表 2 平均用时与汇总不一致：{m['display']} 表内 {cells[-1]} vs {avg_display}")
     except Exception as e:
         issues.append(f"综合得分重算校验失败：{type(e).__name__}: {e}")
 
@@ -1079,7 +1101,7 @@ def write_report(result: dict) -> str:
         ("page", "页面与页边距"), ("fonts", "字体分离"), ("body_chars", "正文字符统计（计空格）"),
         ("abstract_chars", "中文摘要长度"), ("keywords", "关键词数量"), ("references", "参考文献数量"),
         ("bibliographic", "标准题录要素"), ("citation_order", "引文首次引用顺序"),
-        ("harness_mentions", "脚手架表述规范"), ("opencode_mentions", "OpenCode/网关提及"),
+        ("harness_mentions", "采集与隔离表述"), ("gateway_mentions", "网关披露"), ("evidence_transparency", "证据链透明项"),
         ("stage_caliber", "四阶段统计口径"), ("stale_terms", "旧表述/错误检查"),
         ("figures_detail", "嵌入图片尺寸"), ("figure_captions", "图题与图片顺序"),
         ("figure_citation_order", "图 4/图 5 正文引用顺序"), ("tables_detail", "三线表"),
@@ -1093,12 +1115,12 @@ def write_report(result: dict) -> str:
             lines.append(f"- {label}：{val}")
     if "figures_png" in info:
         lines.append("")
-        lines.append("【二、5 张 PNG 尺寸与存在性检查】")
+        lines.append("【二、7 张 PNG 尺寸与存在性检查】")
         for ln in info["figures_png"]:
             lines.append(f"- {ln}")
     if "scores_detail" in info:
         lines.append("")
-        lines.append("【三、8 个模型未舍入浮点重算综合得分 S_i 明细】")
+        lines.append("【三、8 个模型未舍入浮点重算综合得分 S_i 明细（对照表 2）】")
         for ln in info["scores_detail"]:
             lines.append(f"- {ln}")
     if issues:

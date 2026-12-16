@@ -48,7 +48,7 @@
         <div>
           <h1 class="paper-title">主流大语言模型编程能力多维自动化评测研究</h1>
           <p class="paper-subtitle" id="heroSubtitle">
-            基于统一指令约束与隔离沙箱测试，从算法推理、缺陷修复、工程实践与对抗专题四个维度开展定量对比分析。
+            基于统一中文题面与输出约束、独立临时目录子进程隔离判分（非完整安全沙箱），从算法推理、缺陷修复、工程实践与对抗专题四个维度开展定量对比分析。
           </p>
         </div>
         <div class="hero-meta" id="heroMeta">数据更新时间：加载中</div>
@@ -124,8 +124,8 @@
       <div class="method-grid" aria-label="评测方法与测试方式">
         <div class="method-card">
           <span class="method-kicker">自动化评测脚手架</span>
-          <h3>自动化评测脚手架（Harness）统一调度</h3>
-          <p>全部受测模型均由本项目构建的自动化评测脚手架（Harness）统一调度与采集：API 模型通过 AsyncOpenAI 兼容接口并发调用，CLI 模型通过 stdin 非交互式命令行调用，统一超时、重试与输出清洗。</p>
+          <h3>自动化评测脚手架（Harness）与采集溯源</h3>
+          <p>脚手架支持 OpenAI 兼容 API 并发调用与本地 CLI 非交互调用；但按 <code>outputs/*/meta.json</code> 与 <code>harness.log</code> 审计，本批 320 份作答中仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 由本文脚手架采集并留存逐题 meta 与原始响应；其余 6 个模型仅存 40 份作答与整轮用时注记（5 个经外部 WorkBuddy 客户端、1 个经独立会话），未留存逐题日志、Token 与完整接口参数。</p>
         </div>
         <div class="method-card">
           <span class="method-kicker">控制变量</span>
@@ -143,7 +143,7 @@
           <p>覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度，共 40 道防污染高难题，取消 Easy/Medium 难度以降低天花板效应。</p>
         </div>
       </div>
-      <p class="method-note">指标口径参考主流评测榜单的常见方法论：一次性 Pass@1、分维度/分难度拆解、速度—准确率效率前沿、分阶段通过率与错误归因，并补充答题方式、速度与代码风格画像。全部 8 个受测模型均由本项目构建的自动化评测脚手架（Harness）统一调度，通过标准 API 或本地 CLI 非交互方式调用，并在隔离沙箱中自动判分；总用时为完成整轮 40 题的实际作答时长，其中 DeepSeek-V4.1-Flash 为 36 分 43 秒（平均 55.08 秒/题）。</p>
+      <p class="method-note">指标口径参考主流评测榜单的常见方法论：一次性 Pass@1、Wilson 95% 置信区间、分维度/分难度拆解、速度—准确率效率前沿、分阶段通过率与错误归因，并补充答题方式、速度与代码风格画像。判分在独立临时目录中通过 <code>python -I</code> 子进程执行（进程级隔离，非完整安全沙箱；未实现网络/文件隔离与硬性 CPU/内存容器配额）。DeepSeek-V4.1-Flash 整轮总用时按原始时间戳为三段会话跨度合计 1 小时 45 分 0 秒（6300 s，平均 157.50 s/题，含等待与重试）；其逐题 meta 平均请求延迟为 242.74 s，二者口径不同（详见整改报告 01/07）。</p>
 
       <div class="block">
         <div class="block-head">

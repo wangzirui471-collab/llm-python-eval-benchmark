@@ -228,7 +228,7 @@
     const catText = (d.categories || []).map(catName).join("、") || "多维题型";
     const catCount = (d.categories || []).length || 3;
     $("heroSubtitle").textContent =
-      `基于统一系统指令与隔离沙箱测试，围绕${catText}共 ${catCount} 个维度，对 ${d.models.length} 个主流模型开展一次性通过率与运行效率定量评测。`;
+      `基于统一中文题面与独立临时目录子进程隔离判分（非完整安全沙箱），围绕${catText}共 ${catCount} 个维度，对 ${d.models.length} 个主流模型开展一次性通过率、统计稳健性与运行效率定量评测。`;
     $("heroMeta").textContent = isDemo
       ? "数据口径：论文演示样例"
       : `真实评测更新时间：${d.generated_at}`;

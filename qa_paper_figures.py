@@ -17,6 +17,8 @@ FILES = [
     "fig3_radar_6dim.png",
     "fig4_error_dist.png",
     "fig5_web_heatmap.png",
+    "fig6_bug08_scaling.png",
+    "fig7_robustness.png",
 ]
 EXPECTED_WIDTH_CM = {
     "fig1_harness_arch.png": 15.0,
@@ -24,6 +26,8 @@ EXPECTED_WIDTH_CM = {
     "fig3_radar_6dim.png": 15.0,
     "fig4_error_dist.png": 14.5,
     "fig5_web_heatmap.png": 15.0,
+    "fig6_bug08_scaling.png": 15.0,
+    "fig7_robustness.png": 15.0,
 }
 
 
@@ -88,7 +92,7 @@ def main() -> int:
         for it in issues:
             report.append("  * " + it)
     else:
-        report.append("结论：PASS（5 张图片全部满足宽度 ≥1800px、300 DPI、白底与 A4 嵌入要求）")
+        report.append(f"结论：PASS（{len(FILES)} 张图片全部满足宽度 ≥1800px、300 DPI、白底与 A4 嵌入要求）")
     text = "\n".join(report)
     (FIG_DIR / "figures_QA_report.txt").write_text(text, encoding="utf-8")
     print(text)

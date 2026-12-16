@@ -1,0 +1,114 @@
+{
+  "question": "ALG_01",
+  "orig_perf_assertion_problem": "原测试断言 isinstance(ans,int) and ans>0 / ans2>=0，不检查数值正确性",
+  "hardened_expected": {
+    "n_40000": 3505348,
+    "n_10000": 1630869
+  },
+  "rows": [
+    {
+      "id": "gpt_6_3_astra_max",
+      "display": "GPT-6.3 Astra",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 0.1978,
+      "new_perf_time_s": 0.2464
+    },
+    {
+      "id": "gemini_4_neon_xhigh",
+      "display": "Gemini 4 Neon",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 0.1554,
+      "new_perf_time_s": 0.1147
+    },
+    {
+      "id": "minimax_m4_max",
+      "display": "MiniMax-M4",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 0.5579,
+      "new_perf_time_s": 0.5892
+    },
+    {
+      "id": "kimi_k3_1_pro",
+      "display": "Kimi K3.1 Pro",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 1.6373,
+      "new_perf_time_s": 0.578
+    },
+    {
+      "id": "hunyuan_4",
+      "display": "Hunyuan 4",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 0.1753,
+      "new_perf_time_s": 0.1691
+    },
+    {
+      "id": "deepseek_v4_1_flash_1214_max",
+      "display": "DeepSeek-V4.1-Flash",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 0.1613,
+      "new_perf_time_s": 0.1663
+    },
+    {
+      "id": "glm_5_4",
+      "display": "GLM-5.4",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 0.6535,
+      "new_perf_time_s": 0.6316
+    },
+    {
+      "id": "step_5_max",
+      "display": "Step-5",
+      "old_passed": true,
+      "old_perf_ok": true,
+      "old_error": "",
+      "new_passed": true,
+      "new_perf_ok": true,
+      "new_error": "",
+      "old_perf_time_s": 0.1883,
+      "new_perf_time_s": 0.2306
+    }
+  ],
+  "changed_count": 0,
+  "cheat_demo": {
+    "description": "对 len(jobs)>100 直接返回 1，小规模调用参考解；用于验证原性能测试能否拦截“大输入返回常数”的作弊实现",
+    "old_passed": true,
+    "old_detail": "",
+    "new_passed": false,
+    "new_detail": "���ܺ���δ���: AssertionError: ���ģ��ȷֵ����: 1"
+  }
+}

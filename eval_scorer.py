@@ -5,11 +5,13 @@
 
 功能：
 - 读取 dataset.json、config.yaml 以及 outputs/<模型>/ 下的生成代码与 meta.json；
-- 对每个已生成的 .py 文件，在独立临时目录子进程中分别执行：
+- 对每个已生成的 .py 文件，在独立临时目录中通过 python -I 子进程分别执行：
     1) 语法检查（ast.parse）
     2) run_basic_tests(entry_point)
     3) run_edge_tests(entry_point)
-    4) run_perf_test(entry_point)（带 5 秒强超时保护）
+    4) run_perf_test(entry_point)（性能最多 3 次、至少 2 次通过）
+  安全边界说明：这是“独立临时目录 + 子进程 + 最小环境变量 + 超时”的进程级隔离，
+  不是 Docker/容器级安全沙箱（未限制网络、文件系统权限与 CPU/内存硬配额）。
 - 按模型、按题目类别、按难度等级汇总多维指标与错误类型归因；
 - 将汇总结果原子写入 outputs/eval_summary.json，供前端论文展示页面直接读取。
 
@@ -222,7 +224,9 @@ def _compute_style_stats(mdir: Path, questions: list[dict]) -> dict[str, Any] | 
 
 
 def score_single_file(code_path: Path, test_code: str, entry_point: str, timeout_s: float = 8.0) -> dict[str, Any]:
-    """在独立临时目录中安全执行单个模型输出文件的三阶段测试。"""
+    """在独立临时目录中通过 python -I 子进程执行单个模型输出文件的三阶段测试。
+    注意：这是进程/目录级隔离而非完整安全沙箱（未限制网络、文件系统与 CPU/内存硬配额），
+    论文与 README 中不得表述为“完整安全沙箱/Docker 沙箱”。"""
     src = code_path.read_text(encoding="utf-8", errors="replace")
     syntax_ok = False
     try:
@@ -250,6 +254,16 @@ def score_single_file(code_path: Path, test_code: str, entry_point: str, timeout
         run_f.write_text(_CHILD_RUNNER, encoding="utf-8")
 
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+        # 最小化继承环境变量，避免向被评测代码泄露父进程的密钥类环境变量
+        safe_env = {
+            "PATH": os.environ.get("PATH", ""),
+            "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""),
+            "WINDIR": os.environ.get("WINDIR", ""),
+            "TEMP": os.environ.get("TEMP", workdir),
+            "TMP": os.environ.get("TMP", workdir),
+            "PYTHONIOENCODING": "utf-8",
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
         try:
             proc = subprocess.run(
                 [sys.executable, "-I", str(run_f), str(sol_f), str(test_f), entry_point],
@@ -259,6 +273,7 @@ def score_single_file(code_path: Path, test_code: str, entry_point: str, timeout
                 errors="replace",
                 timeout=timeout_s,
                 cwd=workdir,
+                env=safe_env,
                 creationflags=flags,
             )
         except subprocess.TimeoutExpired:
@@ -341,8 +356,22 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
         except Exception:
             model_times = {}
 
+    # 模型采集路径以 config.yaml 的 acquisition_status 审计表为准：
+    # 仅 outputs/gpt_6_3_astra_max 与 outputs/deepseek_v4_1_flash_1214_max 有逐题 meta 与 raw；
+    # 其余 6 个模型仅有 40 份 .py 与整轮用时注记（外部客户端/独立会话采集），见 reports/02 报告。
     # 收集模型名单（配置里的 + outputs 下已存在的）
-    model_entries: list[dict[str, str]] = []
+    acq_status = cfg.get("acquisition_status") if isinstance(cfg.get("acquisition_status"), dict) else {}
+
+    def _acq_fields(name: str) -> dict[str, Any]:
+        rec = acq_status.get(name) if isinstance(acq_status.get(name), dict) else {}
+        path = rec.get("acquisition_path") or "unknown"
+        full = bool(rec.get("per_question_meta")) and bool(rec.get("raw_responses"))
+        return {
+            "acquisition_path": path,
+            "acquisition_evidence_level": "per_question_meta_and_raw" if full else ("note_only" if rec.get("evidence") else "unknown"),
+        }
+
+    model_entries: list[dict[str, Any]] = []
     seen_models: set[str] = set()
     for m in cfg.get("models", []):
         name = m.get("name")
@@ -354,6 +383,7 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
                 "mode": m.get("type", "api"),
                 "model_ref": m.get("model", ""),
                 "effort": MODEL_EFFORT_LABELS.get(name) or m.get("reasoning_effort") or ("高（命令行默认）" if m.get("type") == "cli" else "标准"),
+                **_acq_fields(name),
             })
     if out_root.is_dir():
         for child in sorted(out_root.iterdir()):
@@ -362,9 +392,10 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
                 model_entries.append({
                     "id": child.name,
                     "label": MODEL_DISPLAY_NAMES.get(child.name, child.name),
-                    "mode": "api",
+                    "mode": "external",
                     "model_ref": child.name,
                     "effort": MODEL_EFFORT_LABELS.get(child.name, "标准"),
+                    **_acq_fields(child.name),
                 })
 
     questions_summary = [

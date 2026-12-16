@@ -1,0 +1,144 @@
+[
+  {
+    "id": "2105.09938",
+    "title": "Measuring Coding Challenge Competence With APPS",
+    "year": 2021,
+    "authors": [
+      "Dan Hendrycks",
+      "Steven Basart",
+      "Saurav Kadavath",
+      "Mantas Mazeika",
+      "Akul Arora",
+      "Ethan Guo"
+    ],
+    "doi": "https://doi.org/10.48550/arxiv.2105.09938"
+  },
+  {
+    "id": "2207.10397",
+    "title": "CodeT: Code Generation with Generated Tests",
+    "year": 2023,
+    "authors": [
+      "Bei Chen",
+      "Fengji Zhang",
+      "Anh Quoc Nguyen",
+      "Daoguang Zan",
+      "Zeqi Lin",
+      "Jian–Guang Lou"
+    ],
+    "doi": "https://doi.org/10.48550/arxiv.2207.10397"
+  },
+  {
+    "id": "2304.05128",
+    "title": "Teaching Large Language Models to Self-Debug",
+    "year": 2024,
+    "authors": [
+      "Xinyun Chen",
+      "Maxwell Lin",
+      "Nathanael Schärli",
+      "Denny Zhou"
+    ],
+    "doi": "https://doi.org/10.48550/arxiv.2304.05128"
+  },
+  {
+    "id": "2303.11366",
+    "title": "Reflexion: language agents with verbal reinforcement learning",
+    "year": 2023,
+    "authors": [
+      "Noah Shinn",
+      "Federico Cassano",
+      "Ashwin Gopinath",
+      "Karthik Narasimhan",
+      "Shunyu Yao"
+    ],
+    "doi": "https://doi.org/10.52202/075280-0377"
+  },
+  {
+    "id": "2405.15793",
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "year": 2024,
+    "authors": [
+      "John Yang",
+      "Carlos Jimenez",
+      "Alexander Wettig",
+      "K. Lieret",
+      "Shunyu Yao",
+      "Karthik Narasimhan"
+    ],
+    "doi": "https://doi.org/10.52202/079017-1601"
+  },
+  {
+    "id": "2407.01489",
+    "title": "Demystifying LLM-Based Software Engineering Agents",
+    "year": 2025,
+    "authors": [
+      "Chunqiu Steven Xia",
+      "Yinlin Deng",
+      "Soren Dunn",
+      "Lingming Zhang"
+    ],
+    "doi": "https://doi.org/10.1145/3715754"
+  },
+  {
+    "id": "2306.05685",
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "year": 2023,
+    "authors": [
+      "Lianmin Zheng",
+      "Wei-Lin Chiang",
+      "Ying Sheng",
+      "Siyuan Zhuang",
+      "Zhanghao Wu",
+      "Yonghao Zhuang"
+    ],
+    "doi": "https://doi.org/10.52202/075280-2020"
+  },
+  {
+    "id": "2411.00640",
+    "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+    "year": 2024,
+    "authors": [
+      "Evan Miller"
+    ],
+    "doi": "https://doi.org/10.48550/arxiv.2411.00640"
+  },
+  {
+    "holm_search": "Modified Sequentially Rejective Multiple Test Procedures",
+    "year": 1986,
+    "biblio": {
+      "volume": "81",
+      "issue": "395",
+      "first_page": "826",
+      "last_page": "831"
+    },
+    "authors": [
+      "Juliet Popper Shaffer"
+    ]
+  },
+  {
+    "holm_search": "A Sharper Bonferroni Procedure for Multiple Tests of Significance",
+    "year": 1988,
+    "biblio": {
+      "volume": "75",
+      "issue": "4",
+      "first_page": "800",
+      "last_page": "802"
+    },
+    "authors": [
+      "Yosef Hochberg"
+    ]
+  },
+  {
+    "holm_search": "An Improved Sequentially Rejective Bonferroni Test Procedure",
+    "year": 1987,
+    "biblio": {
+      "volume": "43",
+      "issue": "2",
+      "first_page": "417",
+      "last_page": null
+    },
+    "authors": [
+      "Burt S. Holland",
+      "Margaret DiPonzio Copenhaver"
+    ]
+  }
+]

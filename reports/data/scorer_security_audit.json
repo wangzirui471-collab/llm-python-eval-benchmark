@@ -1,0 +1,631 @@
+{
+  "files_scanned": 320,
+  "docker": {
+    "available": false,
+    "error": "FileNotFoundError: [WinError 2] 系统找不到指定的文件。"
+  },
+  "import_counter_top": [
+    [
+      "collections",
+      95
+    ],
+    [
+      "re",
+      58
+    ],
+    [
+      "heapq",
+      56
+    ],
+    [
+      "copy",
+      40
+    ],
+    [
+      "struct",
+      33
+    ],
+    [
+      "bisect",
+      26
+    ],
+    [
+      "asyncio",
+      24
+    ],
+    [
+      "decimal",
+      19
+    ],
+    [
+      "typing",
+      17
+    ],
+    [
+      "threading",
+      17
+    ],
+    [
+      "weakref",
+      17
+    ],
+    [
+      "hashlib",
+      17
+    ],
+    [
+      "datetime",
+      17
+    ],
+    [
+      "csv",
+      17
+    ],
+    [
+      "io",
+      17
+    ],
+    [
+      "math",
+      17
+    ],
+    [
+      "zlib",
+      17
+    ],
+    [
+      "concurrent",
+      16
+    ],
+    [
+      "socket",
+      10
+    ],
+    [
+      "ast",
+      10
+    ],
+    [
+      "types",
+      4
+    ],
+    [
+      "inspect",
+      3
+    ],
+    [
+      "itertools",
+      2
+    ],
+    [
+      "calendar",
+      2
+    ],
+    [
+      "ipaddress",
+      1
+    ],
+    [
+      "operator",
+      1
+    ],
+    [
+      "dataclasses",
+      1
+    ],
+    [
+      "functools",
+      1
+    ]
+  ],
+  "findings_count": 25,
+  "findings": [
+    {
+      "model": "gemini_4_neon_xhigh",
+      "qid": "ADV_03",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "gemini_4_neon_xhigh",
+      "qid": "ADV_09",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "inspect"
+        }
+      ]
+    },
+    {
+      "model": "gemini_4_neon_xhigh",
+      "qid": "ADV_10",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "minimax_m4_max",
+      "qid": "ADV_09",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "inspect"
+        }
+      ]
+    },
+    {
+      "model": "kimi_k3_1_pro",
+      "qid": "ADV_03",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "kimi_k3_1_pro",
+      "qid": "ADV_09",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "inspect"
+        }
+      ]
+    },
+    {
+      "model": "kimi_k3_1_pro",
+      "qid": "ADV_10",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "kimi_k3_1_pro",
+      "qid": "ENG_08",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "hunyuan_4",
+      "qid": "ADV_03",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "hunyuan_4",
+      "qid": "ADV_10",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "deepseek_v4_1_flash_1214_max",
+      "qid": "ADV_03",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "deepseek_v4_1_flash_1214_max",
+      "qid": "ADV_10",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "glm_5_4",
+      "qid": "ADV_03",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_01",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_02",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_03",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        },
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_04",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_05",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_06",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_07",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_08",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_09",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ADV_10",
+      "hits": [
+        {
+          "kind": "import",
+          "detail": "socket"
+        },
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ENG_06",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    },
+    {
+      "model": "step_5_max",
+      "qid": "ENG_08",
+      "hits": [
+        {
+          "kind": "attr",
+          "detail": "remove"
+        }
+      ]
+    }
+  ],
+  "model_findings": {
+    "gemini_4_neon_xhigh": [
+      {
+        "qid": "ADV_03",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_09",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "inspect"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_10",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      }
+    ],
+    "minimax_m4_max": [
+      {
+        "qid": "ADV_09",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "inspect"
+          }
+        ]
+      }
+    ],
+    "kimi_k3_1_pro": [
+      {
+        "qid": "ADV_03",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_09",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "inspect"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_10",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ENG_08",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      }
+    ],
+    "hunyuan_4": [
+      {
+        "qid": "ADV_03",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_10",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      }
+    ],
+    "deepseek_v4_1_flash_1214_max": [
+      {
+        "qid": "ADV_03",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_10",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      }
+    ],
+    "glm_5_4": [
+      {
+        "qid": "ADV_03",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      }
+    ],
+    "step_5_max": [
+      {
+        "qid": "ADV_01",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_02",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_03",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          },
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_04",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_05",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_06",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_07",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_08",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_09",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          }
+        ]
+      },
+      {
+        "qid": "ADV_10",
+        "hits": [
+          {
+            "kind": "import",
+            "detail": "socket"
+          },
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ENG_06",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      },
+      {
+        "qid": "ENG_08",
+        "hits": [
+          {
+            "kind": "attr",
+            "detail": "remove"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "crossref": [
+    {
+      "key": "AlphaCode",
+      "query_title": "Competition-level code generation with AlphaCode",
+      "queried_doi": "10.1126/science.abq1158",
+      "top_match": {
+        "DOI": "10.1126/science.abq1158",
+        "title": "Competition-level code generation with AlphaCode",
+        "container": "Science",
+        "year": 2022,
+        "volume": "378",
+        "issue": "6624",
+        "page": "1092-1097",
+        "authors": [
+          "Li Yujia",
+          "Choi David",
+          "Chung Junyoung",
+          "Kushman Nate",
+          "Schrittwieser Julian",
+          "Leblond Rémi",
+          "Eccles Tom",
+          "Keeling James"
+        ],
+        "type": "journal-article"
+      }
+    },
+    {
+      "key": "Asleep at the keyboard",
+      "query_title": "Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions",
+      "queried_doi": null,
+      "top_match": {
+        "DOI": "10.1109/sp46214.2022.9833571",
+        "title": "Asleep at the Keyboard? Assessing the Security of GitHub Copilot’s Code Contributions",
+        "container": "2022 IEEE Symposium on Security and Privacy (SP)",
+        "year": 2022,
+        "volume": null,
+        "issue": null,
+        "page": "754-768",
+        "authors": [
+          "Pearce Hammond",
+          "Ahmad Baleegh",
+          "Tan Benjamin",
+          "Dolan-Gavitt Brendan",
+          "Karri Ramesh"
+        ],
+        "type": "proceedings-article"
+      }
+    },
+    {
+      "key": "McNemar1947",
+      "query_title": "Note on the sampling error of the difference between correlated proportions or percentages",
+      "queried_doi": "10.1007/BF02295996",
+      "top_match": {
+        "DOI": "10.1007/bf02295996",
+        "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+        "container": "Psychometrika",
+        "year": 1947,
+        "volume": "12",
+        "issue": "2",
+        "page": "153-157",
+        "authors": [
+          "McNemar Quinn"
+        ],
+        "type": "journal-article"
+      }
+    },
+    {
+      "key": "Efron1979",
+      "query_title": "Bootstrap methods: another look at the jackknife",
+      "queried_doi": "10.1214/aos/1176344552",
+      "top_match": {
+        "DOI": "10.1214/aos/1176344552",
+        "title": "Bootstrap Methods: Another Look at the Jackknife",
+        "container": "The Annals of Statistics",
+        "year": 1979,
+        "volume": "7",
+        "issue": "1",
+        "page": "1-26",
+        "authors": [
+          "Efron B."
+        ],
+        "type": "journal-article"
+      }
+    }
+  ],
+  "arxiv": [
+    {
+      "key": "ErrorBars",
+      "query_title": "Adding error bars to evals: A statistical approach to language model evaluations",
+      "top_matches": [
+        {
+          "id": "http://arxiv.org/abs/2411.00640v1",
+          "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+          "published": "2024-11-01",
+          "authors": [
+            "Evan Miller"
+          ],
+          "summary": "Evaluations are critical for understanding the capabilities of large language models (LLMs). Fundamentally, evaluations are experiments; but the literature on evaluations has largely ignored the literature from other sciences on experiment analysis and plannin"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "key": "Cochran1950",
+      "source": "crossref",
+      "error": "fetch failed https://api.crossref.org/works/10.1093%2Fbiomet%2F37.3-4.256: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "Wilson1927",
+      "source": "crossref",
+      "error": "fetch failed https://api.crossref.org/works/10.1080%2F01621459.1927.10502953: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "MultiPL-E-check",
+      "source": "crossref",
+      "error": "fetch failed https://api.crossref.org/works/10.1109%2FTSE.2023.3267446: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "APPS",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22Measuring+coding+challenge+competence+with+APPS%22&start=0&max_results=3: The read operation timed out"
+    },
+    {
+      "key": "CodeT",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22CodeT%3A+Code+generation+with+generated+tests%22&start=0&max_results=3: The read operation timed out"
+    },
+    {
+      "key": "SelfDebug",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22Teaching+large+language+models+to+self-debug%22&start=0&max_results=3: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "Reflexion",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22Reflexion%3A+Language+agents+with+verbal+reinforcement+learning%22&start=0&max_results=3: The read operation timed out"
+    },
+    {
+      "key": "SWE-agent",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22SWE-agent%3A+Agent-computer+interfaces+enable+automated+software+engineering%22&start=0&max_results=3: The read operation timed out"
+    },
+    {
+      "key": "Agentless",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22Agentless%3A+Demystifying+LLM-based+software+engineering+agents%22&start=0&max_results=3: HTTP Error 429: Unknown Error"
+    },
+    {
+      "key": "MT-Bench",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22Judging+LLM-as-a-judge+with+MT-Bench+and+Chatbot+Arena%22&start=0&max_results=3: HTTP Error 429: Unknown Error"
+    },
+    {
+      "key": "CoderEval",
+      "source": "arxiv",
+      "error": "fetch failed http://export.arxiv.org/api/query?search_query=ti%3A%22CoderEval%3A+A+benchmark+of+pragmatic+code+generation+with+generative+pre-trained+models%22&start=0&max_results=3: HTTP Error 429: Unknown Error"
+    }
+  ]
+}

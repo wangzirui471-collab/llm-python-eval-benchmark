@@ -1,0 +1,315 @@
+{
+  "files": [
+    {
+      "id": "gpt_6_3_astra_max",
+      "label": "GPT-6.3 Astra（最高推理）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 40,
+      "meta_ok": 40,
+      "meta_attempts": {
+        "1": 39,
+        "2": 1
+      },
+      "raw_files": 40,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 144816
+    },
+    {
+      "id": "gemini_4_neon_xhigh",
+      "label": "Gemini 4 Neon（极高推理）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 0,
+      "meta_ok": null,
+      "meta_attempts": null,
+      "raw_files": 0,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 151869
+    },
+    {
+      "id": "minimax_m4_max",
+      "label": "MiniMax-M4（极致思考）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 0,
+      "meta_ok": null,
+      "meta_attempts": null,
+      "raw_files": 0,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 181382
+    },
+    {
+      "id": "kimi_k3_1_pro",
+      "label": "Kimi K3.1 Pro（极致思考）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 0,
+      "meta_ok": null,
+      "meta_attempts": null,
+      "raw_files": 0,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 153501
+    },
+    {
+      "id": "hunyuan_4",
+      "label": "Hunyuan 4（极致思考）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 0,
+      "meta_ok": null,
+      "meta_attempts": null,
+      "raw_files": 0,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 159628
+    },
+    {
+      "id": "deepseek_v4_1_flash_1214_max",
+      "label": "DeepSeek-V4.1-Flash（最高推理）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 40,
+      "meta_ok": 40,
+      "meta_attempts": {
+        "1": 36,
+        "2": 4
+      },
+      "raw_files": 80,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 221253
+    },
+    {
+      "id": "glm_5_4",
+      "label": "GLM-5.4（极致思考）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 0,
+      "meta_ok": null,
+      "meta_attempts": null,
+      "raw_files": 0,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 185781
+    },
+    {
+      "id": "step_5_max",
+      "label": "Step-5（极致思考）",
+      "py_count": 40,
+      "missing": [],
+      "extra": [],
+      "meta_entries": 0,
+      "meta_ok": null,
+      "meta_attempts": null,
+      "raw_files": 0,
+      "duplicate_full_files": 0,
+      "total_bytes_py": 148635
+    }
+  ],
+  "matrix_checks": {
+    "status": "PASS",
+    "errors": []
+  },
+  "aggregate": {
+    "n_questions": 40,
+    "n_answers": 320,
+    "n_full_pass": 298,
+    "pass_rate_total": 93.12,
+    "all_pass_questions": 29,
+    "divergent_questions": 11,
+    "fail_question_counts": {
+      "BUG_08": 6,
+      "ENG_04": 3,
+      "ADV_07": 3,
+      "ENG_09": 2,
+      "ADV_09": 2,
+      "ALG_03": 1,
+      "ALG_08": 1,
+      "ENG_02": 1,
+      "ENG_05": 1,
+      "ADV_03": 1,
+      "ADV_08": 1
+    },
+    "stage_avg": {
+      "syntax": 100.0,
+      "basic": 98.12,
+      "edge": 96.25,
+      "perf": 97.19
+    },
+    "basic_counts": {
+      "passed": 314,
+      "total": 320
+    }
+  },
+  "deepseek_timing": {
+    "meta_entries": 40,
+    "meta_ok": 40,
+    "latency_count": 40,
+    "latency_sum_s": 9709.75,
+    "latency_avg_s": 242.74,
+    "latency_min_s": 13.429,
+    "latency_max_s": 882.941,
+    "latency_sum_div3_s": 3236.58,
+    "latency_sum_div2_s": 4854.88,
+    "attempts": {
+      "1": 36,
+      "2": 4
+    },
+    "retry_qids": [
+      "BUG_02",
+      "BUG_05",
+      "BUG_08",
+      "ENG_07"
+    ],
+    "prompt_tokens_sum": 52043,
+    "completion_tokens_sum": 699342,
+    "finished_min": "2026-12-16T10:38:48",
+    "finished_max": "2026-12-16T13:58:44",
+    "clusters_gap300": [
+      {
+        "cluster": 1,
+        "n_questions": 11,
+        "start": "2026-12-16 10:38:25.359000",
+        "end": "2026-12-16 10:47:45",
+        "span_s": 559.64,
+        "sum_latency_s": 898.94,
+        "qids": [
+          "ALG_01",
+          "ALG_04",
+          "ALG_02",
+          "ALG_03",
+          "ALG_05",
+          "ALG_06",
+          "ALG_07",
+          "ALG_08",
+          "ALG_09",
+          "ALG_10",
+          "BUG_01"
+        ],
+        "retry_qids": []
+      },
+      {
+        "cluster": 2,
+        "n_questions": 12,
+        "start": "2026-12-16 11:33:06.869000",
+        "end": "2026-12-16 11:57:04",
+        "span_s": 1437.13,
+        "sum_latency_s": 3376.11,
+        "qids": [
+          "BUG_02",
+          "BUG_03",
+          "BUG_04",
+          "BUG_05",
+          "BUG_06",
+          "BUG_07",
+          "BUG_08",
+          "BUG_09",
+          "BUG_10",
+          "ENG_01",
+          "ENG_03",
+          "ENG_05"
+        ],
+        "retry_qids": [
+          "BUG_02",
+          "BUG_05",
+          "BUG_08"
+        ]
+      },
+      {
+        "cluster": 3,
+        "n_questions": 9,
+        "start": "2026-12-16 12:07:51.022000",
+        "end": "2026-12-16 12:25:13",
+        "span_s": 1041.98,
+        "sum_latency_s": 1485.55,
+        "qids": [
+          "ENG_07",
+          "ENG_09",
+          "ENG_10",
+          "ADV_01",
+          "ADV_02",
+          "ADV_03",
+          "ADV_04",
+          "ADV_05",
+          "ADV_06"
+        ],
+        "retry_qids": [
+          "ENG_07"
+        ]
+      },
+      {
+        "cluster": 4,
+        "n_questions": 1,
+        "start": "2026-12-16 12:44:58.921000",
+        "end": "2026-12-16 12:46:55",
+        "span_s": 116.08,
+        "sum_latency_s": 116.08,
+        "qids": [
+          "ADV_10"
+        ],
+        "retry_qids": []
+      },
+      {
+        "cluster": 5,
+        "n_questions": 7,
+        "start": "2026-12-16 13:36:51.393000",
+        "end": "2026-12-16 13:58:44",
+        "span_s": 1312.61,
+        "sum_latency_s": 3833.08,
+        "qids": [
+          "ENG_02",
+          "ENG_06",
+          "ENG_04",
+          "ENG_08",
+          "ADV_07",
+          "ADV_08",
+          "ADV_09"
+        ],
+        "retry_qids": []
+      }
+    ],
+    "sessions_gap1800": [
+      {
+        "session": 1,
+        "n": 11,
+        "start": "2026-12-16 10:38:25.359000",
+        "end": "2026-12-16 10:47:45",
+        "span_s": 559.64
+      },
+      {
+        "session": 2,
+        "n": 22,
+        "start": "2026-12-16 11:33:06.869000",
+        "end": "2026-12-16 12:46:55",
+        "span_s": 4428.13
+      },
+      {
+        "session": 3,
+        "n": 7,
+        "start": "2026-12-16 13:36:51.393000",
+        "end": "2026-12-16 13:58:44",
+        "span_s": 1312.61
+      }
+    ],
+    "session_span_sum_s": 6300.38,
+    "model_times_value": {
+      "total_time_s": 6300,
+      "total_time_label": "1 小时 45 分 0 秒"
+    },
+    "avg_time_per_q_s": 157.5,
+    "avg_latency_s_in_summary": 242.74
+  },
+  "data_hashes": {
+    "dataset.json": "5f491b51bea377242d9f7811f3e49abfee2e5afcdbeb2e96160cdb142f0136b1",
+    "sources.md": "7ad09a0805b933e06d504bc042064f27e8b69da1c93914ee399f681083c083f8",
+    "model_times.json": "f9d348d587bb74c8b5c6e82b1c0067514c548ed193d43b565980dd0bdaca172e",
+    "config.yaml": "755aa60b2624322ded064b0b55be81022aefb87b4efa86cfafec68ccd44f28ec",
+    "outputs/eval_summary.json": "6413ac9ffd6a6de1d46814f5e974f046d26d88bf4667b834a4f662014a6ecca0"
+  },
+  "issues": []
+}

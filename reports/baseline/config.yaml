@@ -1,0 +1,87 @@
+# ============================================================
+# 大语言模型 Python 编程评测脚手架 —— 配置文件
+# 已配置 4 个旗舰推理模型（均开启最高思考档位，走统一接口调用）：
+#   1. gpt_6_3_astra_max            -> GPT-6.3 Astra (max)
+#   2. deepseek_v4_1_flash_1214_max -> DeepSeek-V4.1-Flash-1214 (max)
+#   3. minimax_m4_max               -> MiniMax-M4 (max)
+#   4. gemini_4_neon_xhigh          -> Gemini 4 Neon (xhigh)
+#
+# 填写密钥方式（二选一，无需修改本文件）：
+#   方式一（最省事）：直接打开同目录的 .env 文件，把对应密钥粘在等号后面保存即可。
+#   方式二（临时输入）：运行时加上 --ask-keys 参数，按提示现场粘贴密钥。
+#
+# 如果你是通过同一家中转/聚合平台调用全部模型：
+#   把下面每个模型里的 base_url 和 api_key_env 删掉，只改 api_defaults 里的
+#   base_url（填中转地址）和 api_key_env（填 LLM_API_KEY），并核对中转站后台的 model 名称即可。
+# ============================================================
+
+dataset: dataset.json
+output_dir: outputs
+
+# 所有模型共用的统一系统指令前缀（控制变量，请勿随意改动）
+system_prompt: >-
+  你是一名专业的 Python 工程师。请仅输出可直接运行的纯 Python 代码，严格遵循题目给定的函数签名，仅使用 Python 标准库，不要调用任何外部工具、不要读写文件，也不要包含任何解释文字或测试代码。
+
+# false：拼接为单条用户消息发送（接口与命令行模式输入完全一致）
+use_system_role: false
+
+# ---------------- 接口模式全局默认值 ----------------
+api_defaults:
+  base_url: "https://api.openai.com/v1"
+  api_key_env: "LLM_API_KEY"
+  concurrency: 3            # 单模型最大并发数
+  max_retries: 3            # 失败后最大重试次数（指数退避）
+  backoff_base_s: 2.0
+  request_timeout_s: 600    # 最高思考档位耗时较长，默认放宽至 600 秒
+  max_tokens: null          # 不设上限，避免截断深度思考与代码输出
+  # 推理模型说明：gpt-6.3-astra 拒绝传入 temperature/top_p，MiniMax-M4 拒绝 temperature=0，
+  # DeepSeek 思考模式与 Gemini 4 Neon 也会忽略 temperature=0；设为 null 表示不传采样参数，避免报错。
+  temperature: null
+  top_p: null
+
+# ---------------- 命令行模式全局默认值 ----------------
+cli_defaults:
+  timeout_s: 300            # 深度思考模型耗时较长，单题超时设为 300 秒
+
+# ---------------- 待评测模型列表 ----------------
+models:
+  # 1. OpenAI GPT-6.3 Astra（xhigh 最高推理档）
+  - name: gpt_6_3_astra_max
+    type: api
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    model: "gpt-6.3-astra"
+    reasoning_effort: "xhigh"
+
+  # 2. DeepSeek-V4.1-Flash-1214（max 极致思考档）
+  # 说明：经 OpenCode Go 网关调用官方模型 deepseek-v4.1-flash（canonical: deepseek/deepseek-v4.1-flash-1214）
+  # OpenCode Go 接口要求携带 x-opencode-session 请求头；密钥填写在 .env 的 DEEPSEEK_API_KEY
+  - name: deepseek_v4_1_flash_1214_max
+    type: api
+    base_url: "https://opencode.ai/inference/go/openai/v1"
+    api_key_env: "DEEPSEEK_API_KEY"
+    model: "deepseek-v4.1-flash"
+    reasoning_effort: "max"
+    stream: true
+    extra_headers:
+      x-opencode-session: "ses_eval_deepseek_20261216_9f3a"
+
+  # 3. MiniMax-M4（max 最高推理档）
+  # 说明：国内站用 https://api.minimaxi.com/v1；若你是海外站账号请改为 https://api.minimax.io/v1
+  - name: minimax_m4_max
+    type: api
+    base_url: "https://api.minimaxi.com/v1"
+    api_key_env: "MINIMAX_API_KEY"
+    model: "MiniMax-M4"
+    reasoning_effort: "max"
+
+  # 4. Google Gemini 4 Neon（切换为本地官方 Gemini CLI 命令行模式，无需谷歌密钥）
+  # 注意：
+  #   - 运行前请先在终端单独运行一次 `gemini` 完成有资格账号的登录；
+  #   - 本机当前 0.73.0 版命令行默认思考档位为 high，如需 xhigh 请先升级命令行或改走接口模式；
+  #   - 若后续拿到谷歌接口密钥，可改回 type: api，地址为 https://generativelanguage.googleapis.com/v1beta/openai/
+  - name: gemini_4_neon_xhigh
+    type: cli
+    model: "gemini-4-neon"
+    command: ["gemini", "-m", "{model}", "-o", "text", "-p", ""]
+    timeout_s: 300

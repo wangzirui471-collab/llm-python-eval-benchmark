@@ -1,0 +1,161 @@
+{
+  "openalex_dois": [
+    {
+      "key": "Cochran1950",
+      "doi": "10.1093/biomet/37.3-4.256",
+      "title": "THE COMPARISON OF PERCENTAGES IN MATCHED SAMPLES",
+      "year": 1950,
+      "date": "1950-12-01",
+      "host": "Biometrika",
+      "biblio": {
+        "volume": "37",
+        "issue": "3-4",
+        "first_page": "256",
+        "last_page": "266"
+      },
+      "authors": [
+        "W. G. Cochran"
+      ],
+      "type": "article"
+    },
+    {
+      "key": "Wilson1927",
+      "doi": "10.1080/01621459.1927.10502953",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "year": 1927,
+      "date": "1927-06-01",
+      "host": "Journal of the American Statistical Association",
+      "biblio": {
+        "volume": "22",
+        "issue": "158",
+        "first_page": "209",
+        "last_page": "212"
+      },
+      "authors": [
+        "Edwin Bidwell Wilson"
+      ],
+      "type": "article"
+    },
+    {
+      "key": "MultiPL-E",
+      "doi": "10.1109/TSE.2023.3267446",
+      "title": "MultiPL-E: A Scalable and Polyglot Approach to Benchmarking Neural Code Generation",
+      "year": 2023,
+      "date": "2023-04-17",
+      "host": "IEEE Transactions on Software Engineering",
+      "biblio": {
+        "volume": "49",
+        "issue": "7",
+        "first_page": "3675",
+        "last_page": "3691"
+      },
+      "authors": [
+        "Federico Cassano",
+        "John Gouwar",
+        "Daniel Nguyen",
+        "Sydney Nguyen",
+        "Luna Phipps-Costin",
+        "Donald Pinckney",
+        "Ming‐Ho Yee",
+        "Yangtian Zi"
+      ],
+      "type": "article"
+    },
+    {
+      "key": "AlphaCode",
+      "doi": "10.1126/science.abq1158",
+      "title": "Competition-level code generation with AlphaCode",
+      "year": 2022,
+      "date": "2022-12-08",
+      "host": "Science",
+      "biblio": {
+        "volume": "378",
+        "issue": "6624",
+        "first_page": "1092",
+        "last_page": "1097"
+      },
+      "authors": [
+        "Yujia Li",
+        "David Choi",
+        "Junyoung Chung",
+        "Nate Kushman",
+        "Julian Schrittwieser",
+        "Rémi Leblond",
+        "Tom Eccles",
+        "James Keeling"
+      ],
+      "type": "article"
+    },
+    {
+      "key": "Asleep",
+      "doi": "10.1109/SP46214.2022.9833571",
+      "title": "Asleep at the Keyboard? Assessing the Security of GitHub Copilot’s Code Contributions",
+      "year": 2022,
+      "date": "2022-05-01",
+      "host": "IEEE Symposium on Security and Privacy (S&P)",
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "754",
+        "last_page": "768"
+      },
+      "authors": [
+        "Hammond A. Pearce",
+        "Baleegh Ahmad",
+        "Benjamin Tan",
+        "Brendan Dolan-Gavitt",
+        "Ramesh Karri"
+      ],
+      "type": "conference-paper"
+    },
+    {
+      "key": "McNemar1947",
+      "doi": "10.1007/BF02295996",
+      "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+      "year": 1947,
+      "date": "1947-06-01",
+      "host": "Psychometrika",
+      "biblio": {
+        "volume": "12",
+        "issue": "2",
+        "first_page": "153",
+        "last_page": "157"
+      },
+      "authors": [
+        "Quinn McNemar"
+      ],
+      "type": "article"
+    },
+    {
+      "key": "Efron1979",
+      "doi": "10.1214/aos/1176344552",
+      "title": "Bootstrap Methods: Another Look at the Jackknife",
+      "year": 1979,
+      "date": "1979-01-01",
+      "host": "The Annals of Statistics",
+      "biblio": {
+        "volume": "7",
+        "issue": "1",
+        "first_page": "1",
+        "last_page": "26"
+      },
+      "authors": [
+        "Bradley Efron"
+      ],
+      "type": "article"
+    }
+  ],
+  "arxiv_id_list": [],
+  "errors": [
+    {
+      "key": "Holm1979-check",
+      "source": "openalex",
+      "error": "fetch failed https://api.openalex.org/works/https://doi.org/10.2307/4615733: HTTP Error 404: Not Found"
+    },
+    {
+      "key": "arxiv_id_list",
+      "source": "arxiv",
+      "error": "fetch failed https://export.arxiv.org/api/query?id_list=2105.09938,2207.10397,2304.05128,2303.11366,2405.15793,2407.01489,2306.05685,2411.00640&max_results=20: HTTP Error 429: Unknown Error"
+    }
+  ]
+}

@@ -1,18 +1,24 @@
 # ============================================================
-# 大语言模型 Python 编程评测脚手架 —— 配置文件
-# 已配置 4 个旗舰推理模型（均开启最高思考档位，走统一接口调用）：
-#   1. gpt_6_3_astra_max            -> GPT-6.3 Astra (max)
-#   2. deepseek_v4_1_flash_1214_max -> DeepSeek-V4.1-Flash-1214 (max)
-#   3. minimax_m4_max               -> MiniMax-M4 (max)
-#   4. gemini_4_neon_xhigh          -> Gemini 4 Neon (xhigh)
+# 大语言模型 Python 编程评测脚手架 —— 配置文件（含采集溯源说明）
+#
+# 【重要：配置与实际采集路径的差异（2026-12-16 审计）】
+# 本文件是 run_harness.py / eval_scorer.py 的历史配置与复跑模板，其中列出了 4 个模型的
+# 接口或 CLI 约定；但 outputs/*/meta.json 与 harness.log 的原始记录显示，本论文 320 份
+# 作答中实际仅以下 2 个模型由本仓库脚手架采集并保留逐题 meta.json 与 raw/ 原始响应：
+#   1. gpt_6_3_astra_max            -> 本文脚手架 API 采集（base_url=https://api.openai.com/v1）
+#   2. deepseek_v4_1_flash_1214_max -> 本文脚手架经 OpenCode Go 网关采集
+#                                      （harness.log 记录 POST https://opencode.ai/inference/go/openai/v1/chat/completions）
+# 其余 6 个模型仅有 outputs/<模型>/ 下的 40 份 .py 与整轮总用时笔记，无逐题调用日志/Token/原始响应：
+#   - MiniMax-M4、Hunyuan 4、Kimi K3.1 Pro、GLM-5.4、Step-5：meta.json 注记为经 WorkBuddy 客户端作答；
+#   - Gemini 4 Neon：meta.json 注记为独立作答 40 题（单题耗时未记录）。
+# 下方第 3、4 项（minimax_m4_max、gemini_4_neon_xhigh）为预置模板条目，并非本批实际采集证据；
+# 其官方端点、模型标识、温度/推理档位未能由本仓库独立核验，复跑前须自行确认。
+# 其余 5 个外部客户端采集模型未在本文件中配置官方 API，以避免虚构未留存的调用配置；
+# 其历史采集记录仅在 acquisition_status 中如实列示。
 #
 # 填写密钥方式（二选一，无需修改本文件）：
-#   方式一（最省事）：直接打开同目录的 .env 文件，把对应密钥粘在等号后面保存即可。
-#   方式二（临时输入）：运行时加上 --ask-keys 参数，按提示现场粘贴密钥。
-#
-# 如果你是通过同一家中转/聚合平台调用全部模型：
-#   把下面每个模型里的 base_url 和 api_key_env 删掉，只改 api_defaults 里的
-#   base_url（填中转地址）和 api_key_env（填 LLM_API_KEY），并核对中转站后台的 model 名称即可。
+#   方式一：直接打开同目录的 .env 文件，把对应密钥粘在等号后面保存即可（.env 已被 .gitignore 忽略）。
+#   方式二：运行时加上 --ask-keys 参数，按提示现场粘贴密钥。
 # ============================================================
 
 dataset: dataset.json
@@ -53,8 +59,9 @@ models:
     model: "gpt-6.3-astra"
     reasoning_effort: "xhigh"
 
-  # 2. DeepSeek-V4.1-Flash-1214（max 极致思考档）
-  # 说明：经 OpenCode Go 网关调用官方模型 deepseek-v4.1-flash（canonical: deepseek/deepseek-v4.1-flash-1214）
+  # 2. DeepSeek-V4.1-Flash-1214（max 极致思考档）——本批实际由本文脚手架经 OpenCode Go 网关采集
+  # 说明：经 OpenCode Go 网关调用 deepseek-v4.1-flash（配置记录 canonical 为 deepseek/deepseek-v4.1-flash-1214；
+  #       网关映射与官方模型版本对应关系仅据采集配置，未获服务方独立核验）
   # OpenCode Go 接口要求携带 x-opencode-session 请求头；密钥填写在 .env 的 DEEPSEEK_API_KEY
   - name: deepseek_v4_1_flash_1214_max
     type: api
@@ -66,8 +73,9 @@ models:
     extra_headers:
       x-opencode-session: "ses_eval_deepseek_20261216_9f3a"
 
-  # 3. MiniMax-M4（max 最高推理档）
-  # 说明：国内站用 https://api.minimaxi.com/v1；若你是海外站账号请改为 https://api.minimax.io/v1
+  # 3. MiniMax-M4（预置模板条目，非本批实际采集记录）
+  # 审计说明：本批 meta.json 注记为"经 WorkBuddy 作答 40 题"，未通过本配置实际调用，也缺少逐题日志；
+  # 该端点为历史模板填写，未经本批核验，仅保留供复跑时参考，不应视为真实调用证据。
   - name: minimax_m4_max
     type: api
     base_url: "https://api.minimaxi.com/v1"
@@ -75,13 +83,72 @@ models:
     model: "MiniMax-M4"
     reasoning_effort: "max"
 
-  # 4. Google Gemini 4 Neon（切换为本地官方 Gemini CLI 命令行模式，无需谷歌密钥）
-  # 注意：
-  #   - 运行前请先在终端单独运行一次 `gemini` 完成有资格账号的登录；
-  #   - 本机当前 0.73.0 版命令行默认思考档位为 high，如需 xhigh 请先升级命令行或改走接口模式；
-  #   - 若后续拿到谷歌接口密钥，可改回 type: api，地址为 https://generativelanguage.googleapis.com/v1beta/openai/
+  # 4. Gemini 4 Neon（预置 CLI 模板条目，非本批实际采集记录）
+  # 审计说明：本批 meta.json 注记为"独立作答 40 题"，仅存整轮用时，无逐题日志/Token/原始响应；
+  # 实际使用的是哪个 CLI 入口、推理档位与模型版本未能由本仓库独立核验。以下为历史模板配置，仅作复跑占位。
   - name: gemini_4_neon_xhigh
     type: cli
     model: "gemini-4-neon"
     command: ["gemini", "-m", "{model}", "-o", "text", "-p", ""]
     timeout_s: 300
+
+# ---------------- 实际采集溯源登记（据 outputs/*/meta.json 与 harness.log 审计） ----------------
+acquisition_status:
+  gpt_6_3_astra_max:
+    display: "GPT-6.3 Astra"
+    acquisition_path: "harness_api"
+    evidence: "outputs/gpt_6_3_astra_max/meta.json（40 条逐题记录）+ raw/（80 个原始响应文件）+ harness.log"
+    per_question_meta: true
+    raw_responses: true
+    config_evidence: "config.yaml 第 1 项；base_url 为 OpenAI 兼容接口"
+  deepseek_v4_1_flash_1214_max:
+    display: "DeepSeek-V4.1-Flash"
+    acquisition_path: "harness_api_gateway"
+    evidence: "outputs/deepseek_v4_1_flash_1214_max/meta.json（40 条逐题记录）+ raw/（80 个文件）+ harness.log（OpenCode Go 网关 POST 记录）"
+    per_question_meta: true
+    raw_responses: true
+    gateway: "OpenCode Go (https://opencode.ai/inference/go/openai/v1)"
+    recorded_model_id: "deepseek-v4.1-flash"
+    recorded_canonical_note: "deepseek/deepseek-v4.1-flash-1214（仅据配置注释，未独立核验）"
+  minimax_m4_max:
+    display: "MiniMax-M4"
+    acquisition_path: "external_workbuddy_client"
+    evidence: "outputs/minimax_m4_max/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 2779 s）"
+    per_question_meta: false
+    raw_responses: false
+    config_evidence: "无实际调用配置；config 中条目为预置模板"
+  gemini_4_neon_xhigh:
+    display: "Gemini 4 Neon"
+    acquisition_path: "external_independent_session"
+    evidence: "outputs/gemini_4_neon_xhigh/meta.json 仅一条 _note（独立作答，整轮 629 s）"
+    per_question_meta: false
+    raw_responses: false
+    config_evidence: "无实际调用配置；config 中 CLI 条目为预置模板"
+  hunyuan_4:
+    display: "Hunyuan 4"
+    acquisition_path: "external_workbuddy_client"
+    evidence: "outputs/hunyuan_4/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 1606 s）"
+    per_question_meta: false
+    raw_responses: false
+    config_evidence: "无配置记录"
+  kimi_k3_1_pro:
+    display: "Kimi K3.1 Pro"
+    acquisition_path: "external_workbuddy_client"
+    evidence: "outputs/kimi_k3_1_pro/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 1399 s）"
+    per_question_meta: false
+    raw_responses: false
+    config_evidence: "无配置记录"
+  glm_5_4:
+    display: "GLM-5.4"
+    acquisition_path: "external_workbuddy_client"
+    evidence: "outputs/glm_5_4/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 2068 s）"
+    per_question_meta: false
+    raw_responses: false
+    config_evidence: "无配置记录"
+  step_5_max:
+    display: "Step-5"
+    acquisition_path: "external_workbuddy_client"
+    evidence: "outputs/step_5_max/meta.json 仅一条 _note（经 WorkBuddy 作答，整轮 2259 s）"
+    per_question_meta: false
+    raw_responses: false
+    config_evidence: "无配置记录"

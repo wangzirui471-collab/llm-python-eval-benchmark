@@ -115,15 +115,15 @@ def fig_harness_arch() -> None:
             "Algorithm / BugFix / Engineering / Adversarial；sources.md：35 条已核验 GitHub 链接、31 个开源仓库",
         ]),
         ("② 自动化\n评测脚手架", "#EAF2EC", "#3E6B52", [
-            "run_harness.py（本文脚手架）：统一题面与提示词 · 单轮零样本 · 仅输出纯 Python 代码",
-            "API 后端：OpenAI 兼容（并发 3、指数退避、流式、600 s 超时）｜ CLI 后端：stdin 非交互（并发 1）",
+            "run_harness.py（本文脚手架）：统一题面与输出约束 · 单轮零样本 · 仅输出纯 Python 代码",
+            "API 后端：并发 3、指数退避、流式、600 s 超时；实际采集并留存逐题 meta/raw 的仅 2 个模型",
         ]),
         ("③ 受测模型\n作答", "#F5EFE4", "#8A6D3B", [
-            "8 个模型快照（7 个 API + 1 个本地 CLI）；均由本文脚手架统一调度",
-            "仅输出纯 Python 代码，禁用外部库/文件/工具 → outputs/<模型>/<题号>.py + meta.json + raw",
+            "8 模型快照：2 个经本文脚手架采集；5 个经外部 WorkBuddy 客户端、1 个经独立会话采集",
+            "后 6 个模型仅存 outputs/<模型>/<题号>.py 与整轮用时注记（无逐题日志/Token/raw）",
         ]),
-        ("④ 隔离沙箱\n判分", "#F3E8EA", "#8C4A5A", [
-            "eval_scorer.py：独立临时目录 + python -I 子进程，8 s 硬超时；按语法、基础、边界、性能四阶段判分",
+        ("④ 独立目录\n子进程判分", "#F3E8EA", "#8C4A5A", [
+            "eval_scorer.py：独立临时目录 + python -I 子进程（非完整安全沙箱），8 s 超时；四阶段独立判分",
             "性能与内存：最多 3 次、至少 2 次通过；单次超 2.5 s 终止重试；时间红线 0.5–1.2 s、内存 16–32 MB",
         ]),
         ("⑤ 汇总与\n公开复现", "#ECEEF2", "#4B5563", [
@@ -168,8 +168,8 @@ def fig_harness_arch() -> None:
     ax.add_patch(FancyBboxPatch((x0, band_y), x1 - x0, band_h, boxstyle="round,pad=0,rounding_size=0.9",
                                 linewidth=1.0, edgecolor="#9CA3AF", facecolor="#F8F9FB", zorder=2))
     ax.text(x0 + 1.4, band_y + band_h - 3.4,
-            "控制变量：统一中文题面 · 单轮零样本 · temperature=0 或接口默认 · 仅 Python 标准库、无外部工具与文件读写",
-            fontsize=8.8, fontweight="bold", color="#1F2937", va="center", zorder=3)
+            "控制变量：统一中文题面与输出约束 · 单轮零样本 · 仅 Python 标准库、无外部工具与文件读写；其余 6 模型接口参数未见原始记录",
+            fontsize=8.0, fontweight="bold", color="#1F2937", va="center", zorder=3)
     ax.text(x0 + 1.4, band_y + band_h - 7.8,
             "开源仓库：https://github.com/wangzirui471-collab/llm-python-eval-benchmark",
             fontsize=8.1, color="#374151", va="center", zorder=3)

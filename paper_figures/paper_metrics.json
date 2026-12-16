@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16 16:36:20",
+  "generated_at": "2026-12-16 19:47:00",
   "snapshot": "2026 年 12 月",
   "total_questions": 40,
   "categories": [
@@ -484,10 +484,10 @@
       "total_failures": 3,
       "avg_latency_s": 242.74,
       "avg_completion_tokens": 17484,
-      "total_time_s": 2203.0,
-      "total_time_label": "36 分 43 秒",
-      "avg_time_per_q_s": 55.08,
-      "t_raw_s": 55.075,
+      "total_time_s": 6300.0,
+      "total_time_label": "1 小时 45 分 0 秒",
+      "avg_time_per_q_s": 157.5,
+      "t_raw_s": 157.5,
       "style_stats": {
         "files": 40,
         "avg_lines": 186.0,
@@ -512,7 +512,7 @@
         "engineering": 90.0,
         "adversarial": 90.0,
         "robust": 96.25,
-        "speed": 28.552
+        "speed": 9.9841
       },
       "dims_raw": {
         "algorithm": 100.0,
@@ -520,10 +520,10 @@
         "engineering": 90.0,
         "adversarial": 90.0,
         "robust": 96.25,
-        "speed": 28.551974580118017
+        "speed": 9.984126984126984
       },
-      "composite_raw": 87.834158,
-      "composite": 87.83,
+      "composite_raw": 86.34873,
+      "composite": 86.35,
       "static": {
         "files": 40,
         "pylint_total_per_file": 9.15,
