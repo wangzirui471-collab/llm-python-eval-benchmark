@@ -1,262 +1,292 @@
 {
-  "token_usage": {
+  "token_predictions_method": "输入：40 题逐题取 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash meta.prompt_tokens 的平均并四舍五入，合计 52196 Token；输出：对每个模型 40 份最终 .py 作答用 tiktoken cl100k_base 计数（可见代码 token，不含未留存的隐藏推理/思考 token）；另按 GPT 实测 completion/visible 比值 3.7003 与 DeepSeek 比值 14.1860 给出折算参考。",
+  "tokens": {
     "gpt_6_3_astra_max": {
-      "n": 40,
-      "prompt_tokens_sum": 52354,
-      "completion_tokens_sum": 122612,
-      "total_tokens_sum": 174966,
-      "prompt_avg": 1308.85,
-      "prompt_max": 2995,
-      "completion_avg": 3065.3,
-      "completion_max": 17202,
-      "latency_sum_s": 2013.67,
-      "latency_avg_s": 50.34,
-      "latency_median_s": 23.39,
-      "latency_min_s": 5.974,
-      "latency_max_s": 552.389,
-      "retries": {
-        "ENG_08": {
-          "attempts": 2,
-          "latency_s": 552.389,
-          "prompt_tokens": 779,
-          "completion_tokens": 17202
-        }
-      }
+      "display": "GPT-6.3 Astra",
+      "mode": "实测（meta.json usage）",
+      "input_tokens": 52354,
+      "output_tokens_visible": 33136,
+      "completion_tokens_actual": 122612,
+      "total_tokens": 174966,
+      "code_chars": 144816,
+      "ratio_actual_to_visible": 3.7
     },
     "deepseek_v4_1_flash_1214_max": {
-      "n": 40,
-      "prompt_tokens_sum": 52043,
-      "completion_tokens_sum": 699342,
-      "total_tokens_sum": 751385,
-      "prompt_avg": 1301.08,
-      "prompt_max": 3070,
-      "completion_avg": 17483.55,
-      "completion_max": 63658,
-      "latency_sum_s": 9709.75,
-      "latency_avg_s": 242.74,
-      "latency_median_s": 179.39,
-      "latency_min_s": 13.429,
-      "latency_max_s": 882.941,
-      "retries": {
-        "BUG_02": {
-          "attempts": 2,
-          "latency_s": 510.131,
-          "prompt_tokens": 3001,
-          "completion_tokens": 15847
-        },
-        "BUG_05": {
-          "attempts": 2,
-          "latency_s": 556.301,
-          "prompt_tokens": 2855,
-          "completion_tokens": 19105
-        },
-        "BUG_08": {
-          "attempts": 2,
-          "latency_s": 562.747,
-          "prompt_tokens": 2512,
-          "completion_tokens": 19334
-        },
-        "ENG_07": {
-          "attempts": 2,
-          "latency_s": 586.978,
-          "prompt_tokens": 918,
-          "completion_tokens": 21395
-        }
-      }
+      "display": "DeepSeek-V4.1-Flash",
+      "mode": "实测（meta.json usage）",
+      "input_tokens": 52043,
+      "output_tokens_visible": 49298,
+      "completion_tokens_actual": 699342,
+      "total_tokens": 751385,
+      "code_chars": 221223,
+      "ratio_actual_to_visible": 14.19
     },
-    "other_six_models": "N/A（无逐题 Token 记录，未估算/未编造）"
-  },
-  "timing": {
-    "gpt": {
-      "total_time_s": 830.0,
-      "avg_time_per_q_s": 20.75,
-      "latency_sum_s": 2013.67,
-      "latency_avg_s": 50.34,
-      "latency_sum_div3_s": 671.22,
-      "first_start": null
+    "minimax_m4_max": {
+      "display": "MiniMax-M4",
+      "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+      "input_tokens": 52196,
+      "output_tokens_visible": 46249,
+      "total_tokens_visible_basis": 98445,
+      "code_chars": 176292,
+      "gpt_ratio_reference": 3.7003,
+      "output_tokens_gpt_ratio_est": 171134,
+      "total_tokens_gpt_ratio_basis": 223330,
+      "deepseek_ratio_reference": 14.186
     },
-    "deepseek": {
-      "total_time_s": 6300.0,
-      "avg_time_per_q_s": 157.5,
-      "latency_sum_s": 9709.75,
-      "latency_avg_s": 242.74,
-      "latency_sum_div3_s": 3236.58,
-      "latency_sum_div2_s": 4854.88,
-      "active_union_s": 4434.51,
-      "sessions": [
-        {
-          "session": 1,
-          "n": 11,
-          "start": "2026-12-16 10:38:25.359000",
-          "end": "2026-12-16 10:47:45",
-          "span_s": 559.64
-        },
-        {
-          "session": 2,
-          "n": 22,
-          "start": "2026-12-16 11:33:06.869000",
-          "end": "2026-12-16 12:46:55",
-          "span_s": 4428.13
-        },
-        {
-          "session": 3,
-          "n": 7,
-          "start": "2026-12-16 13:36:51.393000",
-          "end": "2026-12-16 13:58:44",
-          "span_s": 1312.61
-        }
-      ],
-      "session_span_sum_s": 6300.38
+    "gemini_4_neon_xhigh": {
+      "display": "Gemini 4 Neon",
+      "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+      "input_tokens": 52196,
+      "output_tokens_visible": 37765,
+      "total_tokens_visible_basis": 89961,
+      "code_chars": 151869,
+      "gpt_ratio_reference": 3.7003,
+      "output_tokens_gpt_ratio_est": 139741,
+      "total_tokens_gpt_ratio_basis": 191937,
+      "deepseek_ratio_reference": 14.186
+    },
+    "glm_5_4": {
+      "display": "GLM-5.4",
+      "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+      "input_tokens": 52196,
+      "output_tokens_visible": 45528,
+      "total_tokens_visible_basis": 97724,
+      "code_chars": 185603,
+      "gpt_ratio_reference": 3.7003,
+      "output_tokens_gpt_ratio_est": 168466,
+      "total_tokens_gpt_ratio_basis": 220662,
+      "deepseek_ratio_reference": 14.186
+    },
+    "hunyuan_4": {
+      "display": "Hunyuan 4",
+      "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+      "input_tokens": 52196,
+      "output_tokens_visible": 39249,
+      "total_tokens_visible_basis": 91445,
+      "code_chars": 157819,
+      "gpt_ratio_reference": 3.7003,
+      "output_tokens_gpt_ratio_est": 145232,
+      "total_tokens_gpt_ratio_basis": 197428,
+      "deepseek_ratio_reference": 14.186
+    },
+    "kimi_k3_1_pro": {
+      "display": "Kimi K3.1 Pro",
+      "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+      "input_tokens": 52196,
+      "output_tokens_visible": 34169,
+      "total_tokens_visible_basis": 86365,
+      "code_chars": 153501,
+      "gpt_ratio_reference": 3.7003,
+      "output_tokens_gpt_ratio_est": 126434,
+      "total_tokens_gpt_ratio_basis": 178630,
+      "deepseek_ratio_reference": 14.186
+    },
+    "step_5_max": {
+      "display": "Step-5",
+      "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+      "input_tokens": 52196,
+      "output_tokens_visible": 33436,
+      "total_tokens_visible_basis": 85632,
+      "code_chars": 148635,
+      "gpt_ratio_reference": 3.7003,
+      "output_tokens_gpt_ratio_est": 123722,
+      "total_tokens_gpt_ratio_basis": 175918,
+      "deepseek_ratio_reference": 14.186
     }
   },
-  "actual_cost_scenarios_RMB": [
+  "aggregate": {
+    "A_input": 417573,
+    "A_output": 1058350,
+    "A_total": 1475923,
+    "B_input": 417573,
+    "B_output": 1696683,
+    "B_total": 2114256,
+    "measured_two_total": 926351
+  },
+  "cost_rows": [
     {
       "price_in_per_M": 1,
       "price_out_per_M": 3,
       "gpt": 0.42,
       "deepseek": 2.15,
-      "observed_two_models_total": 2.57
+      "all8_A_visible_basis": 3.59,
+      "all8_B_gpt_ratio_basis": 5.51,
+      "two_measured_total": 2.57
     },
     {
       "price_in_per_M": 2,
       "price_out_per_M": 8,
-      "gpt": 1.086,
-      "deepseek": 5.699,
-      "observed_two_models_total": 6.784
+      "gpt": 1.09,
+      "deepseek": 5.7,
+      "all8_A_visible_basis": 9.3,
+      "all8_B_gpt_ratio_basis": 14.41,
+      "two_measured_total": 6.78
     },
     {
       "price_in_per_M": 5,
       "price_out_per_M": 20,
-      "gpt": 2.714,
-      "deepseek": 14.247,
-      "observed_two_models_total": 16.961
+      "gpt": 2.71,
+      "deepseek": 14.25,
+      "all8_A_visible_basis": 23.25,
+      "all8_B_gpt_ratio_basis": 36.02,
+      "two_measured_total": 16.96
     },
     {
       "price_in_per_M": 10,
       "price_out_per_M": 40,
-      "gpt": 5.428,
-      "deepseek": 28.494,
-      "observed_two_models_total": 33.922
+      "gpt": 5.43,
+      "deepseek": 28.49,
+      "all8_A_visible_basis": 46.51,
+      "all8_B_gpt_ratio_basis": 72.04,
+      "two_measured_total": 33.92
     },
     {
       "price_in_per_M": 20,
       "price_out_per_M": 80,
-      "gpt": 10.856,
-      "deepseek": 56.988,
-      "observed_two_models_total": 67.844
+      "gpt": 10.86,
+      "deepseek": 56.99,
+      "all8_A_visible_basis": 93.02,
+      "all8_B_gpt_ratio_basis": 144.09,
+      "two_measured_total": 67.84
     }
   ],
-  "future_plans": [
+  "deepseek_time": {
+    "display": "DeepSeek-V4.1-Flash",
+    "recorded_time_s": 6300.0,
+    "file_span": {
+      "n": 40,
+      "min_time": "10:38:48",
+      "max_time": "13:58:44",
+      "span_s": 11995.4,
+      "distinct_timestamps": 40
+    },
+    "verified": true,
+    "note": null,
+    "audit_status": "原始记录 6300 s 为 3 段会话跨度合计，含 OpenCode Go 网关长等待/失败重跑；前 11 题经 api.deepseek.com 直接 API 完成，活跃跨度 559.64 s，按 40/11 外推 40 题估计 2035.06 s（33 分 55 秒，均 50.88 s/题）；后 29 题经 OpenCode Go 网关均值 303.82 s 不用于外推",
+    "raw_recorded_time_s": 6300.0,
+    "first11_qids_by_finish": [
+      "ALG_01",
+      "ALG_02",
+      "ALG_04",
+      "ALG_05",
+      "ALG_06",
+      "ALG_08",
+      "ALG_03",
+      "ALG_07",
+      "ALG_09",
+      "ALG_10",
+      "BUG_01"
+    ],
+    "first11_wall_span_s": 559.641,
+    "first11_latency_sum_s": 898.94,
+    "first11_latency_mean_s": 81.72,
+    "first11_latency_median_s": 39.01,
+    "rest29_latency_sum_s": 8810.81,
+    "rest29_latency_mean_s": 303.82,
+    "estimated_total_time_s": 2035.06,
+    "estimated_avg_time_per_q_s": 50.88,
+    "estimation_method": "以 11 道直接 API 题（ALG_01–ALG_10、BUG_01）从最早请求开始到最晚完成的活动跨度 559.641 s 为基准，按 40/11 外推：559.641/11×40 = 2035.06 s；保留原始 6300 s 作为网关阶段记录"
+  },
+  "gpt_time": {
+    "display": "GPT-6.3 Astra",
+    "recorded_time_s": 830.0,
+    "file_span": {
+      "n": 40,
+      "min_time": "10:39:09",
+      "max_time": "10:52:53",
+      "span_s": 823.6,
+      "distinct_timestamps": 40
+    },
+    "verified": true,
+    "note": null,
+    "audit_status": "已验证：逐题 meta 首请求开始至末请求完成跨度 829.97 s ≈ 记录值 830 s（差 0.03 s）；逐题 latency 合计 2013.67 s",
+    "meta_wall_span_s": 829.97,
+    "meta_latency_sum_s": 2013.67,
+    "meta_latency_mean_s": 50.34
+  },
+  "harness_log_audit": {
+    "endpoint_counts": {
+      "api.deepseek.com": 69,
+      "opencode.ai": 29,
+      "api.openai.com": 41
+    },
+    "endpoint_first_last": {
+      "api.deepseek.com": [
+        "2026-12-16 10:38:26",
+        "2026-12-16 11:19:59"
+      ],
+      "opencode.ai": [
+        "2026-12-16 11:34:06",
+        "2026-12-16 13:53:03"
+      ],
+      "api.openai.com": [
+        "2026-12-16 10:38:28",
+        "2026-12-16 10:52:53"
+      ]
+    },
+    "deepseek_direct_first_phase_first11_qids": [
+      "ALG_01",
+      "ALG_02",
+      "ALG_04",
+      "ALG_05",
+      "ALG_06",
+      "ALG_08",
+      "ALG_03",
+      "ALG_07",
+      "ALG_09",
+      "ALG_10",
+      "BUG_01"
+    ],
+    "deepseek_opencode_phase_qids": [
+      "BUG_04",
+      "BUG_03",
+      "BUG_06",
+      "BUG_02",
+      "BUG_05",
+      "BUG_07",
+      "BUG_09",
+      "BUG_10",
+      "ENG_01",
+      "BUG_08",
+      "ENG_03",
+      "ENG_05",
+      "ENG_07",
+      "ENG_10",
+      "ADV_01",
+      "ADV_02",
+      "ENG_09",
+      "ADV_04",
+      "ADV_05",
+      "ADV_03",
+      "ADV_06",
+      "ADV_10",
+      "ENG_06",
+      "ENG_04",
+      "ENG_02",
+      "ADV_07",
+      "ENG_08",
+      "ADV_08",
+      "ADV_09"
+    ],
+    "observation": "harness.log 显示 DeepSeek 前 11 题成功请求发往 api.deepseek.com；其余 29 题在直连阶段收到 402 Insufficient Balance / 401 Authentication 失败后改经 OpenCode Go 网关（首次 opencode 请求 11:34:06，对应 BUG_04 完成 11:34:06），网关阶段逐题平均延迟 303.82 s。"
+  },
+  "rerun_6_models_240_calls_cost": [
     {
-      "key": "offline_rescore",
-      "name": "方案 A：仅复用现有 320 份作答离线重判/统计分析",
-      "calls": 0,
-      "note": "不调用付费 API，本次整改已执行；费用 0 元",
-      "gpt_like_tokens_M": 0.0,
-      "deepseek_like_tokens_M": 0.0,
-      "cost_gpt_like_RMB": {
-        "1/3": 0.0,
-        "2/8": 0.0,
-        "5/20": 0.0,
-        "10/40": 0.0,
-        "20/80": 0.0
-      },
-      "cost_ds_like_RMB": {
-        "1/3": 0.0,
-        "2/8": 0.0,
-        "5/20": 0.0,
-        "10/40": 0.0,
-        "20/80": 0.0
-      }
+      "price_in_per_M": 2,
+      "price_out_per_M": 8,
+      "range_low_high": [
+        6.51,
+        34.19
+      ]
     },
     {
-      "key": "expand80_pass1",
-      "name": "方案 B：扩题至 80 题、8 模型各生成 1 次（新增 40 题×8 模型）",
-      "calls": 320,
-      "note": "保留现有 320 份 40 题作答；新增 320 次调用",
-      "gpt_like_tokens_M": 1.4,
-      "deepseek_like_tokens_M": 6.011,
-      "cost_gpt_like_RMB": {
-        "1/3": 3.36,
-        "2/8": 8.68,
-        "5/20": 21.71,
-        "10/40": 43.42,
-        "20/80": 86.85
-      },
-      "cost_ds_like_RMB": {
-        "1/3": 17.2,
-        "2/8": 45.59,
-        "5/20": 113.98,
-        "10/40": 227.95,
-        "20/80": 455.91
-      }
-    },
-    {
-      "key": "expand120_pass1",
-      "name": "方案 C：扩题至 120 题、8 模型各生成 1 次（新增 80 题×8 模型）",
-      "calls": 640,
-      "note": "保留现有 320 份；新增 640 次调用",
-      "gpt_like_tokens_M": 2.799,
-      "deepseek_like_tokens_M": 12.022,
-      "cost_gpt_like_RMB": {
-        "1/3": 6.72,
-        "2/8": 17.37,
-        "5/20": 43.42,
-        "10/40": 86.85,
-        "20/80": 173.7
-      },
-      "cost_ds_like_RMB": {
-        "1/3": 34.4,
-        "2/8": 91.18,
-        "5/20": 227.95,
-        "10/40": 455.91,
-        "20/80": 911.81
-      }
-    },
-    {
-      "key": "pass3_40_existing",
-      "name": "方案 D：现有 40 题补足每模型 3 次生成（每模型再采 2 次，共 80 次）",
-      "calls": 640,
-      "note": "补齐 Pass@3 需新增 640 次调用（若要求 3 次全部独立新采样则为 960 次）",
-      "gpt_like_tokens_M": 2.799,
-      "deepseek_like_tokens_M": 12.022,
-      "cost_gpt_like_RMB": {
-        "1/3": 6.72,
-        "2/8": 17.37,
-        "5/20": 43.42,
-        "10/40": 86.85,
-        "20/80": 173.7
-      },
-      "cost_ds_like_RMB": {
-        "1/3": 34.4,
-        "2/8": 91.18,
-        "5/20": 227.95,
-        "10/40": 455.91,
-        "20/80": 911.81
-      }
-    },
-    {
-      "key": "full_new_120_pass3",
-      "name": "方案 E：全新基线 120 题 × 8 模型 × 3 次独立生成",
-      "calls": 2880,
-      "note": "不依赖旧作答的完整新基线，共 2880 次调用",
-      "gpt_like_tokens_M": 12.598,
-      "deepseek_like_tokens_M": 54.1,
-      "cost_gpt_like_RMB": {
-        "1/3": 30.25,
-        "2/8": 78.16,
-        "5/20": 195.41,
-        "10/40": 390.82,
-        "20/80": 781.63
-      },
-      "cost_ds_like_RMB": {
-        "1/3": 154.8,
-        "2/8": 410.32,
-        "5/20": 1025.79,
-        "10/40": 2051.58,
-        "20/80": 4103.15
-      }
+      "price_in_per_M": 10,
+      "price_out_per_M": 40,
+      "range_low_high": [
+        32.57,
+        170.96
+      ]
     }
   ],
-  "price_note": "所有单价仅为参数化情景假设（元/百万 Token，非任何厂商官方报价）；正式付费前须以厂商账单/实测 usage 复核。"
+  "price_note": "所有单价仅为参数化情景假设（元/百万 Token，非任何厂商官方报价）；无新增题目计划，40 题保持不变。"
 }

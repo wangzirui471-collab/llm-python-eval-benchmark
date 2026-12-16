@@ -79,7 +79,7 @@ HEADER_BREAKS = {
 FORBIDDEN_PHRASES = ["综上所述", "值得注意的是", "总而言之", "无疑", "赋能", "画龙点睛"]
 FORBIDDEN_SENSITIVE = ["代理", "梯子", "科学上网", "翻墙", "中转站"]
 PLACEHOLDERS = ["TBD", "TODO", "占位"]
-STALE_TERMS = ["7 个模型", "翻车", "MCALEY", "K3.8", "k3_8", "作者自建", "全部模型均由本文",
+STALE_TERMS = ["共 7 个模型", "评测 7 个模型", "翻车", "MCALEY", "K3.8", "k3_8", "作者自建", "全部模型均由本文",
                "在隔离沙箱中", "统一调度", "均采用最高推理"]
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 

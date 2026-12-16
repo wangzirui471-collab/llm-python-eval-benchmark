@@ -1,0 +1,764 @@
+{
+  "generated_at": "2026-12-16 23:32:53",
+  "time_audit": {
+    "gpt_6_3_astra_max": {
+      "display": "GPT-6.3 Astra",
+      "recorded_time_s": 830.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "10:39:09",
+        "max_time": "10:52:53",
+        "span_s": 823.6,
+        "distinct_timestamps": 40
+      },
+      "verified": true,
+      "note": null,
+      "audit_status": "已验证：逐题 meta 首请求开始至末请求完成跨度 829.97 s ≈ 记录值 830 s（差 0.03 s）；逐题 latency 合计 2013.67 s",
+      "meta_wall_span_s": 829.97,
+      "meta_latency_sum_s": 2013.67,
+      "meta_latency_mean_s": 50.34
+    },
+    "deepseek_v4_1_flash_1214_max": {
+      "display": "DeepSeek-V4.1-Flash",
+      "recorded_time_s": 6300.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "10:38:48",
+        "max_time": "13:58:44",
+        "span_s": 11995.4,
+        "distinct_timestamps": 40
+      },
+      "verified": true,
+      "note": null,
+      "audit_status": "原始记录 6300 s 为 3 段会话跨度合计，含 OpenCode Go 网关长等待/失败重跑；前 11 题经 api.deepseek.com 直接 API 完成，活跃跨度 559.64 s，按 40/11 外推 40 题估计 2035.06 s（33 分 55 秒，均 50.88 s/题）；后 29 题经 OpenCode Go 网关均值 303.82 s 不用于外推",
+      "raw_recorded_time_s": 6300.0,
+      "first11_qids_by_finish": [
+        "ALG_01",
+        "ALG_02",
+        "ALG_04",
+        "ALG_05",
+        "ALG_06",
+        "ALG_08",
+        "ALG_03",
+        "ALG_07",
+        "ALG_09",
+        "ALG_10",
+        "BUG_01"
+      ],
+      "first11_wall_span_s": 559.641,
+      "first11_latency_sum_s": 898.94,
+      "first11_latency_mean_s": 81.72,
+      "first11_latency_median_s": 39.01,
+      "rest29_latency_sum_s": 8810.81,
+      "rest29_latency_mean_s": 303.82,
+      "estimated_total_time_s": 2035.06,
+      "estimated_avg_time_per_q_s": 50.88,
+      "estimation_method": "以 11 道直接 API 题（ALG_01–ALG_10、BUG_01）从最早请求开始到最晚完成的活动跨度 559.641 s 为基准，按 40/11 外推：559.641/11×40 = 2035.06 s；保留原始 6300 s 作为网关阶段记录"
+    },
+    "minimax_m4_max": {
+      "display": "MiniMax-M4",
+      "recorded_time_s": 2779.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "01:20:17",
+        "max_time": "01:20:17",
+        "span_s": 0.1,
+        "distinct_timestamps": 2
+      },
+      "verified": false,
+      "note": "MiniMax 4 经 WorkBuddy 作答 40 题，总计用时 46 分 19 秒（2779 秒）；单题耗时未分别记录。",
+      "audit_status": "仅有整轮用时注记；输出 .py 文件时间戳为同批拷贝（distinct=2），无法从本地文件复核，主口径保留记录值"
+    },
+    "gemini_4_neon_xhigh": {
+      "display": "Gemini 4 Neon",
+      "recorded_time_s": 629.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "10:46:01",
+        "max_time": "10:46:01",
+        "span_s": 0.1,
+        "distinct_timestamps": 1
+      },
+      "verified": false,
+      "note": "Gemini 4 Neon 独立作答 40 题，用时约 10 分钟（单题耗时未分别记录）。",
+      "audit_status": "仅有整轮用时注记；输出 .py 文件时间戳为同批拷贝（distinct=1），无法从本地文件复核，主口径保留记录值"
+    },
+    "glm_5_4": {
+      "display": "GLM-5.4",
+      "recorded_time_s": 2068.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "00:04:43",
+        "max_time": "00:42:52",
+        "span_s": 2289.3,
+        "distinct_timestamps": 40
+      },
+      "verified": false,
+      "note": "GLM-5.4 经 WorkBuddy 作答 40 题，总计用时 34 分 28 秒（2068 秒）；单题耗时未分别记录。",
+      "audit_status": "仅有整轮用时注记 + 本地文件时间戳可部分核对：文件跨度 2289.3 s（00:04:43–00:42:52），与记录值差 +221.3 s；无逐题日志，主口径保留记录值"
+    },
+    "hunyuan_4": {
+      "display": "Hunyuan 4",
+      "recorded_time_s": 1606.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "00:05:21",
+        "max_time": "00:28:24",
+        "span_s": 1383.3,
+        "distinct_timestamps": 40
+      },
+      "verified": false,
+      "note": "HY-4 经 WorkBuddy 作答 40 题，总计用时 26 分 46 秒（1606 秒）；单题耗时未分别记录。",
+      "audit_status": "仅有整轮用时注记 + 本地文件时间戳可部分核对：文件跨度 1383.3 s（00:05:21–00:28:24），与记录值差 -222.7 s；无逐题日志，主口径保留记录值"
+    },
+    "kimi_k3_1_pro": {
+      "display": "Kimi K3.1 Pro",
+      "recorded_time_s": 1399.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "00:08:38",
+        "max_time": "00:31:07",
+        "span_s": 1349.8,
+        "distinct_timestamps": 40
+      },
+      "verified": false,
+      "note": "Kimi K3.1 Pro 经 WorkBuddy 作答 40 题，总计用时 23 分 19 秒（1399 秒）；单题耗时未分别记录。",
+      "audit_status": "仅有整轮用时注记 + 本地文件时间戳可部分核对：文件跨度 1349.8 s（00:08:38–00:31:07），与记录值差 -49.2 s；无逐题日志，主口径保留记录值"
+    },
+    "step_5_max": {
+      "display": "Step-5",
+      "recorded_time_s": 2259.0,
+      "file_span": {
+        "n": 40,
+        "min_time": "09:15:27",
+        "max_time": "09:15:27",
+        "span_s": 0.2,
+        "distinct_timestamps": 4
+      },
+      "verified": false,
+      "note": "Step-5（阶跃星辰，思考强度：极致）经 WorkBuddy 独立作答 40 题，总计用时 37 分 39 秒（2259 秒）；单题耗时未分别记录。",
+      "audit_status": "仅有整轮用时注记；输出 .py 文件时间戳为同批拷贝（distinct=4），无法从本地文件复核，主口径保留记录值"
+    }
+  },
+  "harness_log_audit": {
+    "endpoint_counts": {
+      "api.deepseek.com": 69,
+      "opencode.ai": 29,
+      "api.openai.com": 41
+    },
+    "endpoint_first_last": {
+      "api.deepseek.com": [
+        "2026-12-16 10:38:26",
+        "2026-12-16 11:19:59"
+      ],
+      "opencode.ai": [
+        "2026-12-16 11:34:06",
+        "2026-12-16 13:53:03"
+      ],
+      "api.openai.com": [
+        "2026-12-16 10:38:28",
+        "2026-12-16 10:52:53"
+      ]
+    },
+    "deepseek_direct_first_phase_first11_qids": [
+      "ALG_01",
+      "ALG_02",
+      "ALG_04",
+      "ALG_05",
+      "ALG_06",
+      "ALG_08",
+      "ALG_03",
+      "ALG_07",
+      "ALG_09",
+      "ALG_10",
+      "BUG_01"
+    ],
+    "deepseek_opencode_phase_qids": [
+      "BUG_04",
+      "BUG_03",
+      "BUG_06",
+      "BUG_02",
+      "BUG_05",
+      "BUG_07",
+      "BUG_09",
+      "BUG_10",
+      "ENG_01",
+      "BUG_08",
+      "ENG_03",
+      "ENG_05",
+      "ENG_07",
+      "ENG_10",
+      "ADV_01",
+      "ADV_02",
+      "ENG_09",
+      "ADV_04",
+      "ADV_05",
+      "ADV_03",
+      "ADV_06",
+      "ADV_10",
+      "ENG_06",
+      "ENG_04",
+      "ENG_02",
+      "ADV_07",
+      "ENG_08",
+      "ADV_08",
+      "ADV_09"
+    ],
+    "observation": "harness.log 显示 DeepSeek 前 11 题成功请求发往 api.deepseek.com；其余 29 题在直连阶段收到 402 Insufficient Balance / 401 Authentication 失败后改经 OpenCode Go 网关（首次 opencode 请求 11:34:06，对应 BUG_04 完成 11:34:06），网关阶段逐题平均延迟 303.82 s。"
+  },
+  "deepseek_adjustment": {
+    "raw_recorded_total_s": 6300.0,
+    "adjusted_total_s": 2035.06,
+    "adjusted_total_rounded_s": 2035,
+    "label": "33 分 55 秒",
+    "avg_per_q_s": 50.88
+  },
+  "token_predictions": {
+    "method": "输入：40 题逐题取 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash meta.prompt_tokens 的平均并四舍五入，合计 52196 Token；输出：对每个模型 40 份最终 .py 作答用 tiktoken cl100k_base 计数（可见代码 token，不含未留存的隐藏推理/思考 token）；另按 GPT 实测 completion/visible 比值 3.7003 与 DeepSeek 比值 14.1860 给出折算参考。",
+    "prompt_est_total": 52196,
+    "prompt_est_per_question": {
+      "ALG_01": 1052,
+      "ALG_02": 1104,
+      "ALG_03": 1304,
+      "ALG_04": 829,
+      "ALG_05": 1222,
+      "ALG_06": 991,
+      "ALG_07": 1332,
+      "ALG_08": 970,
+      "ALG_09": 1201,
+      "ALG_10": 908,
+      "BUG_01": 3032,
+      "BUG_02": 2945,
+      "BUG_03": 2344,
+      "BUG_04": 2396,
+      "BUG_05": 2790,
+      "BUG_06": 2534,
+      "BUG_07": 2128,
+      "BUG_08": 2449,
+      "BUG_09": 2526,
+      "BUG_10": 2404,
+      "ENG_01": 636,
+      "ENG_02": 753,
+      "ENG_03": 1032,
+      "ENG_04": 992,
+      "ENG_05": 924,
+      "ENG_06": 910,
+      "ENG_07": 930,
+      "ENG_08": 758,
+      "ENG_09": 950,
+      "ENG_10": 930,
+      "ADV_01": 471,
+      "ADV_02": 536,
+      "ADV_03": 529,
+      "ADV_04": 732,
+      "ADV_05": 816,
+      "ADV_06": 640,
+      "ADV_07": 955,
+      "ADV_08": 669,
+      "ADV_09": 862,
+      "ADV_10": 710
+    },
+    "gpt_actual_completion_total": 122612,
+    "deepseek_actual_completion_total": 699342,
+    "gpt_actual_total": 174966,
+    "deepseek_actual_total": 751385,
+    "gpt_completion_to_visible_ratio": 3.7003,
+    "deepseek_completion_to_visible_ratio": 14.186,
+    "models": {
+      "gpt_6_3_astra_max": {
+        "display": "GPT-6.3 Astra",
+        "mode": "实测（meta.json usage）",
+        "input_tokens": 52354,
+        "output_tokens_visible": 33136,
+        "completion_tokens_actual": 122612,
+        "total_tokens": 174966,
+        "code_chars": 144816,
+        "ratio_actual_to_visible": 3.7
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "display": "DeepSeek-V4.1-Flash",
+        "mode": "实测（meta.json usage）",
+        "input_tokens": 52043,
+        "output_tokens_visible": 49298,
+        "completion_tokens_actual": 699342,
+        "total_tokens": 751385,
+        "code_chars": 221223,
+        "ratio_actual_to_visible": 14.19
+      },
+      "minimax_m4_max": {
+        "display": "MiniMax-M4",
+        "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+        "input_tokens": 52196,
+        "output_tokens_visible": 46249,
+        "total_tokens_visible_basis": 98445,
+        "code_chars": 176292,
+        "gpt_ratio_reference": 3.7003,
+        "output_tokens_gpt_ratio_est": 171134,
+        "total_tokens_gpt_ratio_basis": 223330,
+        "deepseek_ratio_reference": 14.186
+      },
+      "gemini_4_neon_xhigh": {
+        "display": "Gemini 4 Neon",
+        "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+        "input_tokens": 52196,
+        "output_tokens_visible": 37765,
+        "total_tokens_visible_basis": 89961,
+        "code_chars": 151869,
+        "gpt_ratio_reference": 3.7003,
+        "output_tokens_gpt_ratio_est": 139741,
+        "total_tokens_gpt_ratio_basis": 191937,
+        "deepseek_ratio_reference": 14.186
+      },
+      "glm_5_4": {
+        "display": "GLM-5.4",
+        "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+        "input_tokens": 52196,
+        "output_tokens_visible": 45528,
+        "total_tokens_visible_basis": 97724,
+        "code_chars": 185603,
+        "gpt_ratio_reference": 3.7003,
+        "output_tokens_gpt_ratio_est": 168466,
+        "total_tokens_gpt_ratio_basis": 220662,
+        "deepseek_ratio_reference": 14.186
+      },
+      "hunyuan_4": {
+        "display": "Hunyuan 4",
+        "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+        "input_tokens": 52196,
+        "output_tokens_visible": 39249,
+        "total_tokens_visible_basis": 91445,
+        "code_chars": 157819,
+        "gpt_ratio_reference": 3.7003,
+        "output_tokens_gpt_ratio_est": 145232,
+        "total_tokens_gpt_ratio_basis": 197428,
+        "deepseek_ratio_reference": 14.186
+      },
+      "kimi_k3_1_pro": {
+        "display": "Kimi K3.1 Pro",
+        "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+        "input_tokens": 52196,
+        "output_tokens_visible": 34169,
+        "total_tokens_visible_basis": 86365,
+        "code_chars": 153501,
+        "gpt_ratio_reference": 3.7003,
+        "output_tokens_gpt_ratio_est": 126434,
+        "total_tokens_gpt_ratio_basis": 178630,
+        "deepseek_ratio_reference": 14.186
+      },
+      "step_5_max": {
+        "display": "Step-5",
+        "mode": "预测（输入=题面同题双模型均值；输出=cl100k 对最终作答代码计数）",
+        "input_tokens": 52196,
+        "output_tokens_visible": 33436,
+        "total_tokens_visible_basis": 85632,
+        "code_chars": 148635,
+        "gpt_ratio_reference": 3.7003,
+        "output_tokens_gpt_ratio_est": 123722,
+        "total_tokens_gpt_ratio_basis": 175918,
+        "deepseek_ratio_reference": 14.186
+      }
+    },
+    "per_question_visible_tokens": {
+      "ALG_01": {
+        "gpt_6_3_astra_max": 252,
+        "deepseek_v4_1_flash_1214_max": 339,
+        "minimax_m4_max": 605,
+        "gemini_4_neon_xhigh": 328,
+        "glm_5_4": 553,
+        "hunyuan_4": 364,
+        "kimi_k3_1_pro": 657,
+        "step_5_max": 395
+      },
+      "ALG_02": {
+        "gpt_6_3_astra_max": 457,
+        "deepseek_v4_1_flash_1214_max": 555,
+        "minimax_m4_max": 490,
+        "gemini_4_neon_xhigh": 536,
+        "glm_5_4": 564,
+        "hunyuan_4": 500,
+        "kimi_k3_1_pro": 409,
+        "step_5_max": 375
+      },
+      "ALG_03": {
+        "gpt_6_3_astra_max": 1007,
+        "deepseek_v4_1_flash_1214_max": 1436,
+        "minimax_m4_max": 1412,
+        "gemini_4_neon_xhigh": 1285,
+        "glm_5_4": 1457,
+        "hunyuan_4": 1302,
+        "kimi_k3_1_pro": 1056,
+        "step_5_max": 1205
+      },
+      "ALG_04": {
+        "gpt_6_3_astra_max": 485,
+        "deepseek_v4_1_flash_1214_max": 658,
+        "minimax_m4_max": 641,
+        "gemini_4_neon_xhigh": 669,
+        "glm_5_4": 642,
+        "hunyuan_4": 662,
+        "kimi_k3_1_pro": 548,
+        "step_5_max": 596
+      },
+      "ALG_05": {
+        "gpt_6_3_astra_max": 576,
+        "deepseek_v4_1_flash_1214_max": 967,
+        "minimax_m4_max": 1115,
+        "gemini_4_neon_xhigh": 1025,
+        "glm_5_4": 1134,
+        "hunyuan_4": 1133,
+        "kimi_k3_1_pro": 929,
+        "step_5_max": 872
+      },
+      "ALG_06": {
+        "gpt_6_3_astra_max": 484,
+        "deepseek_v4_1_flash_1214_max": 710,
+        "minimax_m4_max": 818,
+        "gemini_4_neon_xhigh": 808,
+        "glm_5_4": 700,
+        "hunyuan_4": 733,
+        "kimi_k3_1_pro": 694,
+        "step_5_max": 740
+      },
+      "ALG_07": {
+        "gpt_6_3_astra_max": 720,
+        "deepseek_v4_1_flash_1214_max": 1248,
+        "minimax_m4_max": 1124,
+        "gemini_4_neon_xhigh": 1200,
+        "glm_5_4": 1317,
+        "hunyuan_4": 1057,
+        "kimi_k3_1_pro": 894,
+        "step_5_max": 1057
+      },
+      "ALG_08": {
+        "gpt_6_3_astra_max": 388,
+        "deepseek_v4_1_flash_1214_max": 673,
+        "minimax_m4_max": 1115,
+        "gemini_4_neon_xhigh": 766,
+        "glm_5_4": 976,
+        "hunyuan_4": 635,
+        "kimi_k3_1_pro": 706,
+        "step_5_max": 827
+      },
+      "ALG_09": {
+        "gpt_6_3_astra_max": 701,
+        "deepseek_v4_1_flash_1214_max": 1536,
+        "minimax_m4_max": 947,
+        "gemini_4_neon_xhigh": 967,
+        "glm_5_4": 1207,
+        "hunyuan_4": 1072,
+        "kimi_k3_1_pro": 996,
+        "step_5_max": 1061
+      },
+      "ALG_10": {
+        "gpt_6_3_astra_max": 352,
+        "deepseek_v4_1_flash_1214_max": 721,
+        "minimax_m4_max": 760,
+        "gemini_4_neon_xhigh": 889,
+        "glm_5_4": 635,
+        "hunyuan_4": 704,
+        "kimi_k3_1_pro": 695,
+        "step_5_max": 843
+      },
+      "BUG_01": {
+        "gpt_6_3_astra_max": 1559,
+        "deepseek_v4_1_flash_1214_max": 2423,
+        "minimax_m4_max": 2434,
+        "gemini_4_neon_xhigh": 1819,
+        "glm_5_4": 2155,
+        "hunyuan_4": 1904,
+        "kimi_k3_1_pro": 1558,
+        "step_5_max": 1170
+      },
+      "BUG_02": {
+        "gpt_6_3_astra_max": 1733,
+        "deepseek_v4_1_flash_1214_max": 1853,
+        "minimax_m4_max": 2193,
+        "gemini_4_neon_xhigh": 1797,
+        "glm_5_4": 1841,
+        "hunyuan_4": 1781,
+        "kimi_k3_1_pro": 1623,
+        "step_5_max": 1464
+      },
+      "BUG_03": {
+        "gpt_6_3_astra_max": 820,
+        "deepseek_v4_1_flash_1214_max": 1562,
+        "minimax_m4_max": 1864,
+        "gemini_4_neon_xhigh": 1004,
+        "glm_5_4": 1418,
+        "hunyuan_4": 1301,
+        "kimi_k3_1_pro": 749,
+        "step_5_max": 709
+      },
+      "BUG_04": {
+        "gpt_6_3_astra_max": 1307,
+        "deepseek_v4_1_flash_1214_max": 1430,
+        "minimax_m4_max": 1601,
+        "gemini_4_neon_xhigh": 763,
+        "glm_5_4": 1380,
+        "hunyuan_4": 1384,
+        "kimi_k3_1_pro": 633,
+        "step_5_max": 638
+      },
+      "BUG_05": {
+        "gpt_6_3_astra_max": 1721,
+        "deepseek_v4_1_flash_1214_max": 1897,
+        "minimax_m4_max": 2064,
+        "gemini_4_neon_xhigh": 1671,
+        "glm_5_4": 1810,
+        "hunyuan_4": 1731,
+        "kimi_k3_1_pro": 1422,
+        "step_5_max": 1127
+      },
+      "BUG_06": {
+        "gpt_6_3_astra_max": 827,
+        "deepseek_v4_1_flash_1214_max": 1664,
+        "minimax_m4_max": 2343,
+        "gemini_4_neon_xhigh": 1326,
+        "glm_5_4": 1563,
+        "hunyuan_4": 1454,
+        "kimi_k3_1_pro": 1157,
+        "step_5_max": 947
+      },
+      "BUG_07": {
+        "gpt_6_3_astra_max": 376,
+        "deepseek_v4_1_flash_1214_max": 598,
+        "minimax_m4_max": 1095,
+        "gemini_4_neon_xhigh": 703,
+        "glm_5_4": 1127,
+        "hunyuan_4": 1300,
+        "kimi_k3_1_pro": 533,
+        "step_5_max": 506
+      },
+      "BUG_08": {
+        "gpt_6_3_astra_max": 982,
+        "deepseek_v4_1_flash_1214_max": 1454,
+        "minimax_m4_max": 1564,
+        "gemini_4_neon_xhigh": 1098,
+        "glm_5_4": 1427,
+        "hunyuan_4": 1413,
+        "kimi_k3_1_pro": 1044,
+        "step_5_max": 954
+      },
+      "BUG_09": {
+        "gpt_6_3_astra_max": 1000,
+        "deepseek_v4_1_flash_1214_max": 882,
+        "minimax_m4_max": 1345,
+        "gemini_4_neon_xhigh": 898,
+        "glm_5_4": 1257,
+        "hunyuan_4": 1434,
+        "kimi_k3_1_pro": 833,
+        "step_5_max": 721
+      },
+      "BUG_10": {
+        "gpt_6_3_astra_max": 393,
+        "deepseek_v4_1_flash_1214_max": 1100,
+        "minimax_m4_max": 1160,
+        "gemini_4_neon_xhigh": 663,
+        "glm_5_4": 1036,
+        "hunyuan_4": 1241,
+        "kimi_k3_1_pro": 775,
+        "step_5_max": 605
+      },
+      "ENG_01": {
+        "gpt_6_3_astra_max": 530,
+        "deepseek_v4_1_flash_1214_max": 737,
+        "minimax_m4_max": 703,
+        "gemini_4_neon_xhigh": 523,
+        "glm_5_4": 670,
+        "hunyuan_4": 549,
+        "kimi_k3_1_pro": 508,
+        "step_5_max": 595
+      },
+      "ENG_02": {
+        "gpt_6_3_astra_max": 1847,
+        "deepseek_v4_1_flash_1214_max": 3618,
+        "minimax_m4_max": 2604,
+        "gemini_4_neon_xhigh": 1937,
+        "glm_5_4": 2619,
+        "hunyuan_4": 1993,
+        "kimi_k3_1_pro": 1832,
+        "step_5_max": 1707
+      },
+      "ENG_03": {
+        "gpt_6_3_astra_max": 795,
+        "deepseek_v4_1_flash_1214_max": 1269,
+        "minimax_m4_max": 1113,
+        "gemini_4_neon_xhigh": 1118,
+        "glm_5_4": 1197,
+        "hunyuan_4": 971,
+        "kimi_k3_1_pro": 1017,
+        "step_5_max": 1067
+      },
+      "ENG_04": {
+        "gpt_6_3_astra_max": 1081,
+        "deepseek_v4_1_flash_1214_max": 1107,
+        "minimax_m4_max": 986,
+        "gemini_4_neon_xhigh": 951,
+        "glm_5_4": 1170,
+        "hunyuan_4": 893,
+        "kimi_k3_1_pro": 822,
+        "step_5_max": 815
+      },
+      "ENG_05": {
+        "gpt_6_3_astra_max": 718,
+        "deepseek_v4_1_flash_1214_max": 1107,
+        "minimax_m4_max": 626,
+        "gemini_4_neon_xhigh": 665,
+        "glm_5_4": 776,
+        "hunyuan_4": 559,
+        "kimi_k3_1_pro": 583,
+        "step_5_max": 632
+      },
+      "ENG_06": {
+        "gpt_6_3_astra_max": 1398,
+        "deepseek_v4_1_flash_1214_max": 1580,
+        "minimax_m4_max": 1031,
+        "gemini_4_neon_xhigh": 1156,
+        "glm_5_4": 1336,
+        "hunyuan_4": 1025,
+        "kimi_k3_1_pro": 983,
+        "step_5_max": 1015
+      },
+      "ENG_07": {
+        "gpt_6_3_astra_max": 885,
+        "deepseek_v4_1_flash_1214_max": 1253,
+        "minimax_m4_max": 1074,
+        "gemini_4_neon_xhigh": 970,
+        "glm_5_4": 1132,
+        "hunyuan_4": 1037,
+        "kimi_k3_1_pro": 988,
+        "step_5_max": 887
+      },
+      "ENG_08": {
+        "gpt_6_3_astra_max": 1845,
+        "deepseek_v4_1_flash_1214_max": 3433,
+        "minimax_m4_max": 1648,
+        "gemini_4_neon_xhigh": 1381,
+        "glm_5_4": 1600,
+        "hunyuan_4": 1168,
+        "kimi_k3_1_pro": 1339,
+        "step_5_max": 1239
+      },
+      "ENG_09": {
+        "gpt_6_3_astra_max": 1557,
+        "deepseek_v4_1_flash_1214_max": 2519,
+        "minimax_m4_max": 1891,
+        "gemini_4_neon_xhigh": 1413,
+        "glm_5_4": 2014,
+        "hunyuan_4": 1154,
+        "kimi_k3_1_pro": 1268,
+        "step_5_max": 1248
+      },
+      "ENG_10": {
+        "gpt_6_3_astra_max": 658,
+        "deepseek_v4_1_flash_1214_max": 759,
+        "minimax_m4_max": 740,
+        "gemini_4_neon_xhigh": 708,
+        "glm_5_4": 761,
+        "hunyuan_4": 600,
+        "kimi_k3_1_pro": 639,
+        "step_5_max": 642
+      },
+      "ADV_01": {
+        "gpt_6_3_astra_max": 240,
+        "deepseek_v4_1_flash_1214_max": 308,
+        "minimax_m4_max": 280,
+        "gemini_4_neon_xhigh": 237,
+        "glm_5_4": 280,
+        "hunyuan_4": 265,
+        "kimi_k3_1_pro": 207,
+        "step_5_max": 236
+      },
+      "ADV_02": {
+        "gpt_6_3_astra_max": 352,
+        "deepseek_v4_1_flash_1214_max": 337,
+        "minimax_m4_max": 414,
+        "gemini_4_neon_xhigh": 409,
+        "glm_5_4": 360,
+        "hunyuan_4": 299,
+        "kimi_k3_1_pro": 281,
+        "step_5_max": 394
+      },
+      "ADV_03": {
+        "gpt_6_3_astra_max": 614,
+        "deepseek_v4_1_flash_1214_max": 735,
+        "minimax_m4_max": 555,
+        "gemini_4_neon_xhigh": 573,
+        "glm_5_4": 945,
+        "hunyuan_4": 537,
+        "kimi_k3_1_pro": 600,
+        "step_5_max": 554
+      },
+      "ADV_04": {
+        "gpt_6_3_astra_max": 505,
+        "deepseek_v4_1_flash_1214_max": 605,
+        "minimax_m4_max": 653,
+        "gemini_4_neon_xhigh": 630,
+        "glm_5_4": 778,
+        "hunyuan_4": 590,
+        "kimi_k3_1_pro": 533,
+        "step_5_max": 608
+      },
+      "ADV_05": {
+        "gpt_6_3_astra_max": 591,
+        "deepseek_v4_1_flash_1214_max": 832,
+        "minimax_m4_max": 807,
+        "gemini_4_neon_xhigh": 821,
+        "glm_5_4": 890,
+        "hunyuan_4": 705,
+        "kimi_k3_1_pro": 690,
+        "step_5_max": 704
+      },
+      "ADV_06": {
+        "gpt_6_3_astra_max": 234,
+        "deepseek_v4_1_flash_1214_max": 311,
+        "minimax_m4_max": 368,
+        "gemini_4_neon_xhigh": 319,
+        "glm_5_4": 483,
+        "hunyuan_4": 328,
+        "kimi_k3_1_pro": 388,
+        "step_5_max": 304
+      },
+      "ADV_07": {
+        "gpt_6_3_astra_max": 920,
+        "deepseek_v4_1_flash_1214_max": 1237,
+        "minimax_m4_max": 1105,
+        "gemini_4_neon_xhigh": 1218,
+        "glm_5_4": 1305,
+        "hunyuan_4": 1037,
+        "kimi_k3_1_pro": 929,
+        "step_5_max": 1015
+      },
+      "ADV_08": {
+        "gpt_6_3_astra_max": 974,
+        "deepseek_v4_1_flash_1214_max": 2032,
+        "minimax_m4_max": 1605,
+        "gemini_4_neon_xhigh": 1077,
+        "glm_5_4": 1430,
+        "hunyuan_4": 1201,
+        "kimi_k3_1_pro": 1183,
+        "step_5_max": 1695
+      },
+      "ADV_09": {
+        "gpt_6_3_astra_max": 763,
+        "deepseek_v4_1_flash_1214_max": 1161,
+        "minimax_m4_max": 770,
+        "gemini_4_neon_xhigh": 826,
+        "glm_5_4": 878,
+        "hunyuan_4": 675,
+        "kimi_k3_1_pro": 858,
+        "step_5_max": 747
+      },
+      "ADV_10": {
+        "gpt_6_3_astra_max": 489,
+        "deepseek_v4_1_flash_1214_max": 652,
+        "minimax_m4_max": 586,
+        "gemini_4_neon_xhigh": 618,
+        "glm_5_4": 705,
+        "hunyuan_4": 558,
+        "kimi_k3_1_pro": 610,
+        "step_5_max": 520
+      }
+    }
+  }
+}

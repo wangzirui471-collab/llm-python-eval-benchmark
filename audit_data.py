@@ -167,6 +167,10 @@ session_info = []
 for i, c in enumerate(sessions, 1):
     st = min(x[0] for x in c); en = max(x[1] for x in c)
     session_info.append({"session": i, "n": len(c), "start": str(st), "end": str(en), "span_s": round((en - st).total_seconds(), 2)})
+tt_audit = {}
+if (REP / "data" / "time_token_audit.json").is_file():
+    tt_audit = json.loads((REP / "data" / "time_token_audit.json").read_text(encoding="utf-8"))
+ds_ta = tt_audit.get("time_audit", {}).get("deepseek_v4_1_flash_1214_max", {})
 info["deepseek_timing"] = {
     "meta_entries": len(ds_meta), "meta_ok": sum(1 for v in ds_meta.values() if v.get("status") == "ok"),
     "latency_count": len(lats), "latency_sum_s": round(sum(lats), 2),
@@ -184,6 +188,15 @@ info["deepseek_timing"] = {
     "model_times_value": model_times.get("deepseek_v4_1_flash_1214_max"),
     "avg_time_per_q_s": by_summary["deepseek_v4_1_flash_1214_max"].get("avg_time_per_q_s"),
     "avg_latency_s_in_summary": by_summary["deepseek_v4_1_flash_1214_max"].get("avg_latency_s"),
+    "current_total_time_s": by_summary["deepseek_v4_1_flash_1214_max"].get("total_time_s"),
+    "first11_wall_span_s": ds_ta.get("first11_wall_span_s"),
+    "first11_qids": ds_ta.get("first11_qids_by_finish"),
+    "first11_latency_mean_s": ds_ta.get("first11_latency_mean_s"),
+    "first11_latency_median_s": ds_ta.get("first11_latency_median_s"),
+    "rest29_latency_mean_s": ds_ta.get("rest29_latency_mean_s"),
+    "estimated_total_time_s": ds_ta.get("estimated_total_time_s"),
+    "estimation_method": ds_ta.get("estimation_method"),
+    "harness_log_audit": tt_audit.get("harness_log_audit"),
 }
 # expected conclusion strings
 info["data_hashes"] = {
@@ -204,7 +217,7 @@ L.append("| 模型 | .py数 | meta记录 | meta ok | 重试记录(attempts) | ra
 L.append("| :--- | :---: | :---: | :---: | :--- | :---: | :---: | ---: |")
 for r in file_rows:
     L.append(f"| {r['label']} | {r['py_count']} | {r['meta_entries'] or '无单题meta'} | {r['meta_ok'] if r['meta_ok'] is not None else 'N/A'} | {r['meta_attempts'] or 'N/A'} | {r['raw_files']} | {r['duplicate_full_files']} | {r['total_bytes_py']} |")
-L.append("\n注：仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 提供逐题 meta.json 及原始响应留存；其余 6 个模型仅有 40 份 .py 与整轮总用时笔记，无逐题 Token、延迟与重试记录（已在论文中标记为缺失，未补造）。")
+L.append("\n注：仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 提供逐题 meta.json 及原始响应留存；其余 6 个模型仅有 40 份 .py 与整轮总用时笔记，无逐题 Token、延迟与重试记录（Token 已在报告 07/11 中按输入输出量预测并标注为预测值，未冒充实测）。")
 L.append("\n## 2. 矩阵重算校验与问题清单\n")
 if issues:
     for it in issues: L.append(f"- 问题：{it}")
@@ -217,15 +230,19 @@ L.append(f"- `outputs/deepseek_v4_1_flash_1214_max/meta.json` 共 {dt['meta_entr
 L.append(f"- attempts 分布：{dt['attempts']}；存在重试的题目：{', '.join(dt['retry_qids']) or '无'}。")
 L.append(f"- 完成时间跨度：{dt['finished_min']} 至 {dt['finished_max']}。")
 L.append(f"- 按声明并发度 3 的理论下界 `sum(latency)/3 = {dt['latency_sum_div3_s']:.2f} s`（若并发度 2 为 {dt['latency_sum_div2_s']:.2f} s），确实高于此前人工写入的 2203 s（36 分 43 秒）。\n")
-L.append("### 3.2 会话拆分与真实原因")
-L.append("| 会话 | 题数 | 开始时间 | 结束时间 | 会话跨度(s) |")
+L.append("### 3.2 阶段拆分、harness.log 复核与二次修正（前 11 题直接 API 外推）")
+ha = dt.get("harness_log_audit") or {}
+if ha:
+    L.append(f"- `harness.log` 端点统计：{ha.get('endpoint_counts')}；DeepSeek 前 11 题（{', '.join(ha.get('deepseek_direct_first_phase_first11_qids', []))}）发往 `api.deepseek.com` 成功；其余 29 题在直连阶段遇到 402 Insufficient Balance / 401 Authentication 后改经 OpenCode Go 网关完成，日志中 opencode 请求 29 次（首条 11:34:06）。")
+L.append(f"- 前 11 题直接 API 阶段：最早请求开始至最晚完成的活动跨度 **{dt.get('first11_wall_span_s')} s**，逐题 latency 均值 {dt.get('first11_latency_mean_s')} s（中位数 {dt.get('first11_latency_median_s')} s）；后 29 题 OpenCode Go 网关阶段逐题 latency 均值 **{dt.get('rest29_latency_mean_s')} s**（受网关排队/连接重试/失败重跑影响）。")
+L.append(f"- **计分用时口径修正**：按用户指示，以 DeepSeek 前 11 题（11 道直接 API 题）活动跨度 559.641 s 按 40/11 外推 40 题：`559.641/11×40 = {dt.get('estimated_total_time_s')} s`（约 33 分 55 秒，平均 50.88 s/题），作为 `model_times.json` / `eval_summary.json` 的计分用时；原始网关阶段累计 6300 s 保留为 `raw_recorded_total_time_s`，不删除、可追溯。")
+L.append(f"- 汇总中 `avg_latency_s` 仍为原始逐题请求延迟均值 242.74 s（前 11 题均值 81.72 s 与后 29 题均值 303.82 s 的混合口径），与计分总用时 2035.06 s 含义不同，报告中分别说明。")
+L.append("| 会话（原始 6300 s 口径） | 题数 | 开始时间 | 结束时间 | 会话跨度(s) |")
 L.append("| :---: | :---: | :--- | :--- | ---: |")
 for s in dt["sessions_gap1800"]:
     L.append(f"| {s['session']} | {s['n']} | {s['start']} | {s['end']} | {s['span_s']:.2f} |")
-L.append(f"\n- 三个活跃时段的会话跨度合计 **{dt['session_span_sum_s']:.2f} s ≈ {dt['session_span_sum_s']/60:.1f} 分钟（1 小时 45 分 0 秒，即 6300 s）**。")
-L.append("- `2203 s（36 分 43 秒）` 是后一轮改稿时人工写入的数字，在原始 `meta.json`、会话时间戳或总耗时记录中均无对应依据，且低于 `sum(latency)/3` 的理论下界，无法成立。")
-L.append("- `3236.58 s` 的理论下界仅假定了“单一连续批次且并发度恒为 3”；实际记录显示 40 题分属 **3 个独立活跃时段**、含 4 次重试（BUG_02、BUG_05、BUG_08、ENG_07），且会话内存在请求启动间隙与接口等待，因此实际会话跨度（6300 s）大于理论下界，两者并不矛盾。")
-L.append("- **整改结论**：已将 `model_times.json` 恢复为有原始证据支持的 6300 s（1 小时 45 分 0 秒，平均 157.50 s/题），并明确其为“三段活跃时段合计、含会话内等待与重试”的端到端批量吞吐用时，**不**将其等同于单题平均请求延迟（242.74 s）；论文、图表与网站同步更新并在局限性中说明计时口径差异。")
+L.append(f"\n- 原始 3 段会话跨度合计 {dt['session_span_sum_s']:.2f} s；此前人工写入的 2203 s（36 分 43 秒）无原始记录依据（且低于并发下界 3236.58 s），已废弃；6300 s 保留为网关阶段原始记录值。")
+L.append("- **最终结论**：DeepSeek 计分用时采用 **2035.06 s（33 分 55 秒，平均 50.88 s/题）**，由前 11 题直接 API 活动跨度外推；原始逐题 meta 的请求延迟（整体均值 242.74 s）与原始网关会话跨度（6300 s）均保留于本报告与 `model_times.json` 的追溯字段，不混用。")
 L.append("\n## 4. 数据校验值（SHA-256）\n")
 for f, h in info["data_hashes"].items():
     L.append(f"- `{f}`：`{h}`")

@@ -484,10 +484,10 @@
       "total_failures": 3,
       "avg_latency_s": 242.74,
       "avg_completion_tokens": 17484,
-      "total_time_s": 6300.0,
-      "total_time_label": "1 小时 45 分 0 秒",
-      "avg_time_per_q_s": 157.5,
-      "t_raw_s": 157.5,
+      "total_time_s": 2035.06,
+      "total_time_label": "33 分 55 秒",
+      "avg_time_per_q_s": 50.88,
+      "t_raw_s": 50.8765,
       "style_stats": {
         "files": 40,
         "avg_lines": 186.0,
@@ -512,7 +512,7 @@
         "engineering": 90.0,
         "adversarial": 90.0,
         "robust": 96.25,
-        "speed": 9.9841
+        "speed": 30.9082
       },
       "dims_raw": {
         "algorithm": 100.0,
@@ -520,10 +520,10 @@
         "engineering": 90.0,
         "adversarial": 90.0,
         "robust": 96.25,
-        "speed": 9.984126984126984
+        "speed": 30.908179611411946
       },
-      "composite_raw": 86.34873,
-      "composite": 86.35,
+      "composite_raw": 88.022654,
+      "composite": 88.02,
       "static": {
         "files": 40,
         "pylint_total_per_file": 9.15,
