@@ -489,7 +489,7 @@
       );
     }
     parts.push(
-      `<text x="${pad.left}" y="18" font-size="11.5" font-weight="600" fill="#52525b">综合通过率（一次性通过基础 + 边界 + 性能三阶段）</text>`
+      `<text x="${pad.left}" y="18" font-size="11.5" font-weight="600" fill="#52525b">综合通过率（一次性通过语法 + 基础 + 边界 + 性能四阶段）</text>`
     );
 
     models.forEach((m, i) => {
