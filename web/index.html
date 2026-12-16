@@ -123,9 +123,9 @@
     <section class="view-section is-active" id="view-overview">
       <div class="method-grid" aria-label="评测方法与测试方式">
         <div class="method-card">
-          <span class="method-kicker">自建评测脚手架</span>
-          <h3>作者自建 Harness 自动化调用</h3>
-          <p>全部受测模型均由作者自建的 harness 评测脚手架统一调度与采集：API 模型通过 AsyncOpenAI 兼容接口并发调用，CLI 模型通过 stdin 非交互式命令行调用，统一超时、重试与输出清洗。</p>
+          <span class="method-kicker">自动化评测脚手架</span>
+          <h3>自动化评测脚手架（Harness）统一调度</h3>
+          <p>全部受测模型均由本项目构建的自动化评测脚手架（Harness）统一调度与采集：API 模型通过 AsyncOpenAI 兼容接口并发调用，CLI 模型通过 stdin 非交互式命令行调用，统一超时、重试与输出清洗。</p>
         </div>
         <div class="method-card">
           <span class="method-kicker">控制变量</span>
@@ -143,7 +143,7 @@
           <p>覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度，共 40 道防污染高难题，取消 Easy/Medium 难度以降低天花板效应。</p>
         </div>
       </div>
-      <p class="method-note">指标口径参考主流评测榜单的常见方法论：一次性 Pass@1、分维度/分难度拆解、速度—准确率效率前沿、分阶段通过率与错误归因，并补充答题方式、速度与代码风格画像。全部 8 个受测模型均由作者自建的 harness 评测脚手架统一调度，通过标准 API 或本地 CLI 非交互方式调用，并在隔离沙箱中自动判分；总用时为完成整轮 40 题的实际作答时长，其中 DeepSeek-V4.1-Flash 为 36 分 43 秒（平均 55.08 秒/题）。</p>
+      <p class="method-note">指标口径参考主流评测榜单的常见方法论：一次性 Pass@1、分维度/分难度拆解、速度—准确率效率前沿、分阶段通过率与错误归因，并补充答题方式、速度与代码风格画像。全部 8 个受测模型均由本项目构建的自动化评测脚手架（Harness）统一调度，通过标准 API 或本地 CLI 非交互方式调用，并在隔离沙箱中自动判分；总用时为完成整轮 40 题的实际作答时长，其中 DeepSeek-V4.1-Flash 为 36 分 43 秒（平均 55.08 秒/题）。</p>
 
       <div class="block">
         <div class="block-head">

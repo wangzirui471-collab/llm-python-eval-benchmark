@@ -64,7 +64,7 @@ SHORT = {
     "gemini_4_neon_xhigh": "Gemini 4 Neon",
     "minimax_m4_max": "MiniMax-M4",
     "deepseek_v4_1_flash_1214_max": "DeepSeek-V4.1-Flash",
-    "hunyuan_4": "Hunyuan 4（HY-4）",
+    "hunyuan_4": "Hunyuan 4",
     "kimi_k3_1_pro": "Kimi K3.1 Pro",
     "glm_5_4": "GLM-5.4",
     "step_5_max": "Step-5",
@@ -114,12 +114,12 @@ def fig_harness_arch() -> None:
             "40 道原创高难中文题：4 类 × 10 题（各 4 Hard + 6 Extreme）；原创中文题面、参考解与隔离测试",
             "Algorithm / BugFix / Engineering / Adversarial；sources.md：35 条已核验 GitHub 链接、31 个开源仓库",
         ]),
-        ("② 统一评测\n脚手架", "#EAF2EC", "#3E6B52", [
-            "run_harness.py（作者自建 harness）：统一中文题面与提示词 · 单轮零样本 · 固定签名 · 仅输出纯 Python 代码",
-            "API 后端：OpenAI 兼容（并发 3、指数退避、流式、600 s 超时）｜ CLI 后端：stdin 非交互调用",
+        ("② 自动化\n评测脚手架", "#EAF2EC", "#3E6B52", [
+            "run_harness.py（本文脚手架）：统一题面与提示词 · 单轮零样本 · 仅输出纯 Python 代码",
+            "API 后端：OpenAI 兼容（并发 3、指数退避、流式、600 s 超时）｜ CLI 后端：stdin 非交互（并发 1）",
         ]),
         ("③ 受测模型\n作答", "#F5EFE4", "#8A6D3B", [
-            "8 个模型快照（7 个 API + 1 个本地 CLI）；全部由作者自建的 harness 评测脚手架统一调度",
+            "8 个模型快照（7 个 API + 1 个本地 CLI）；均由本文脚手架统一调度",
             "仅输出纯 Python 代码，禁用外部库/文件/工具 → outputs/<模型>/<题号>.py + meta.json + raw",
         ]),
         ("④ 隔离沙箱\n判分", "#F3E8EA", "#8C4A5A", [
@@ -155,9 +155,9 @@ def fig_harness_arch() -> None:
         # 两行内容，左对齐
         tx = x0 + head_w + 1.8
         ax.text(tx, y0 + row_h * 0.68, lines[0], ha="left", va="center",
-                fontsize=8.35, color="#111827", zorder=4)
+                fontsize=8.05, color="#111827", zorder=4)
         ax.text(tx, y0 + row_h * 0.29, lines[1], ha="left", va="center",
-                fontsize=8.35, color="#374151", zorder=4)
+                fontsize=8.05, color="#374151", zorder=4)
         if i < len(stages) - 1:
             ax.add_patch(FancyArrowPatch((50, y0 - 0.15), (50, y0 - gap + 0.15),
                                          arrowstyle="-|>", mutation_scale=14, linewidth=1.7,
@@ -224,7 +224,7 @@ def fig_category_pass1() -> None:
     fig.text(0.5, 0.008,
              "注：数值为该类别 10 道题的一次性通过率（Pass@1，%）；柱体颜色与填充纹理同时区分 8 个模型，便于黑白印刷识别。",
              ha="center", va="bottom", fontsize=8.6, color="#4B5563")
-    fig.subplots_adjust(left=0.190, right=0.985, top=0.955, bottom=0.072, hspace=0.34, wspace=0.52)
+    fig.subplots_adjust(left=0.175, right=0.985, top=0.955, bottom=0.072, hspace=0.34, wspace=0.85)
     save(fig, "fig2_category_pass1.png")
 
 
@@ -238,7 +238,7 @@ def fig_radar_6dim() -> None:
         ("engineering", "工程实践"),
         ("adversarial", "对抗专题"),
         ("robust", "稳健性与性能"),
-        ("speed", "时间效率"),
+        ("speed", "整轮吞吐效率"),
     ]
     angles = np.linspace(0, 2 * math.pi, len(dims), endpoint=False).tolist()
     angles += angles[:1]
@@ -274,10 +274,13 @@ def fig_radar_6dim() -> None:
         ax.set_title(title, fontsize=11.8, fontweight="bold", pad=20, color="#1F2937")
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.105), ncol=2, frameon=False,
                   fontsize=8.3, handlelength=2.0, columnspacing=0.9, labelspacing=0.45)
-    fig.text(0.5, 0.015,
-             "注：六维均为 0–100 百分制；时间效率得分 = 最短平均单题用时 / 本模型平均单题用时 × 100；综合得分权重为四类题型各 0.20、稳健性 0.12、时间效率 0.08。",
-             ha="center", va="bottom", fontsize=8.1, color="#4B5563")
-    fig.subplots_adjust(left=0.045, right=0.955, top=0.875, bottom=0.205, wspace=0.32)
+    fig.text(0.5, 0.025,
+             "注：六维均为 0–100 百分制；整轮端到端吞吐效率得分 = 最短平均单题用时 / 本模型平均单题用时 × 100，受并发策略与接口限流影响；",
+             ha="center", va="bottom", fontsize=7.6, color="#4B5563")
+    fig.text(0.5, 0.004,
+             "综合得分权重为四类题型各 0.20、稳健性 0.12、整轮吞吐效率 0.08；中间量 R、E 不舍入，仅最终 S 保留 2 位小数。",
+             ha="center", va="bottom", fontsize=7.6, color="#4B5563")
+    fig.subplots_adjust(left=0.045, right=0.955, top=0.875, bottom=0.225, wspace=0.32)
     save(fig, "fig3_radar_6dim.png")
 
 

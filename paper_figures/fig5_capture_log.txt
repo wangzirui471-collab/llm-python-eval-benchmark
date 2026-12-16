@@ -1,31 +1,38 @@
 {
-  "method": "playwright-headless",
-  "browser": "C:\\Users\\21203\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
-  "url": "http://127.0.0.1:64703/?print=1",
-  "viewport": "1920x1080",
-  "device_scale_factor": 2,
-  "raw_size": [
-    3840,
-    2160
-  ],
+  "method": "matplotlib-heatmap",
+  "output": "fig5_web_heatmap.png",
+  "rows": 11,
+  "cols": 8,
   "final_size": [
-    3653,
-    1417
+    2940,
+    1710
   ],
-  "sharpness": 1172.88,
-  "dom": {
-    "rows": 11,
-    "cols": 11,
-    "pills": 88,
-    "divergent": true,
-    "countText": "显示 11 / 40 题",
-    "title": "逐题通过状态矩阵",
-    "bodyBg": "rgb(255, 255, 255)"
-  },
-  "exists": true,
-  "file_size_kb": 545.4,
-  "dpi": [
-    299.9994,
-    299.9994
+  "aspect": 1.719,
+  "dpi_metadata": [
+    300,
+    300
+  ],
+  "row_ids": [
+    "ALG_03",
+    "ALG_08",
+    "BUG_08",
+    "ENG_02",
+    "ENG_04",
+    "ENG_05",
+    "ENG_09",
+    "ADV_03",
+    "ADV_07",
+    "ADV_08",
+    "ADV_09"
+  ],
+  "models": [
+    "gpt_6_3_astra_max",
+    "gemini_4_neon_xhigh",
+    "minimax_m4_max",
+    "kimi_k3_1_pro",
+    "hunyuan_4",
+    "deepseek_v4_1_flash_1214_max",
+    "glm_5_4",
+    "step_5_max"
   ]
 }

@@ -12,7 +12,7 @@
     "Hard",
     "Extreme"
   ],
-  "min_avg_time_s": 15.72,
+  "min_avg_time_s": 15.725,
   "weights": {
     "algorithm": 0.2,
     "bugfix": 0.2,
@@ -61,6 +61,7 @@
       "total_time_s": 830.0,
       "total_time_label": "13 分 50 秒",
       "avg_time_per_q_s": 20.75,
+      "t_raw_s": 20.75,
       "style_stats": {
         "files": 40,
         "avg_lines": 125.7,
@@ -85,8 +86,17 @@
         "engineering": 100.0,
         "adversarial": 100.0,
         "robust": 100.0,
-        "speed": 75.8
+        "speed": 75.7831
       },
+      "dims_raw": {
+        "algorithm": 100.0,
+        "bugfix": 100.0,
+        "engineering": 100.0,
+        "adversarial": 100.0,
+        "robust": 100.0,
+        "speed": 75.78313253012048
+      },
+      "composite_raw": 98.062651,
       "composite": 98.06,
       "static": {
         "files": 40,
@@ -136,6 +146,7 @@
       "total_time_s": 629.0,
       "total_time_label": "10 分 29 秒",
       "avg_time_per_q_s": 15.72,
+      "t_raw_s": 15.725,
       "style_stats": {
         "files": 40,
         "avg_lines": 111.5,
@@ -159,10 +170,19 @@
         "bugfix": 90.0,
         "engineering": 100.0,
         "adversarial": 100.0,
-        "robust": 98.8,
+        "robust": 98.75,
         "speed": 100.0
       },
-      "composite": 97.86,
+      "dims_raw": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 100.0,
+        "adversarial": 100.0,
+        "robust": 98.75,
+        "speed": 100.0
+      },
+      "composite_raw": 97.85,
+      "composite": 97.85,
       "static": {
         "files": 40,
         "pylint_total_per_file": 7.35,
@@ -211,6 +231,7 @@
       "total_time_s": 2779.0,
       "total_time_label": "46 分 19 秒",
       "avg_time_per_q_s": 69.47,
+      "t_raw_s": 69.475,
       "style_stats": {
         "files": 40,
         "avg_lines": 143.1,
@@ -236,8 +257,17 @@
         "engineering": 90.0,
         "adversarial": 100.0,
         "robust": 97.5,
-        "speed": 22.6
+        "speed": 22.634
       },
+      "dims_raw": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 100.0,
+        "robust": 97.5,
+        "speed": 22.634041021950342
+      },
+      "composite_raw": 89.510723,
       "composite": 89.51,
       "static": {
         "files": 40,
@@ -287,6 +317,7 @@
       "total_time_s": 1399.0,
       "total_time_label": "23 分 19 秒",
       "avg_time_per_q_s": 34.98,
+      "t_raw_s": 34.975,
       "style_stats": {
         "files": 40,
         "avg_lines": 102.6,
@@ -310,10 +341,19 @@
         "bugfix": 90.0,
         "engineering": 90.0,
         "adversarial": 100.0,
-        "robust": 96.2,
-        "speed": 44.9
+        "robust": 96.25,
+        "speed": 44.9607
       },
-      "composite": 89.14,
+      "dims_raw": {
+        "algorithm": 90.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 100.0,
+        "robust": 96.25,
+        "speed": 44.96068620443173
+      },
+      "composite_raw": 89.146855,
+      "composite": 89.15,
       "static": {
         "files": 40,
         "pylint_total_per_file": 7.78,
@@ -325,10 +365,10 @@
     },
     {
       "id": "hunyuan_4",
-      "display": "Hunyuan 4（HY-4）",
+      "display": "Hunyuan 4",
       "version": "hunyuan_4",
       "mode": "API",
-      "effort": "极致思考",
+      "effort": "深度思考模式",
       "effort_raw": "极致思考",
       "total": 40,
       "passed": 37,
@@ -362,6 +402,7 @@
       "total_time_s": 1606.0,
       "total_time_label": "26 分 46 秒",
       "avg_time_per_q_s": 40.15,
+      "t_raw_s": 40.15,
       "style_stats": {
         "files": 40,
         "avg_lines": 119.7,
@@ -385,9 +426,18 @@
         "bugfix": 90.0,
         "engineering": 100.0,
         "adversarial": 80.0,
-        "robust": 96.2,
-        "speed": 39.2
+        "robust": 96.25,
+        "speed": 39.1656
       },
+      "dims_raw": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 100.0,
+        "adversarial": 80.0,
+        "robust": 96.25,
+        "speed": 39.16562889165629
+      },
+      "composite_raw": 88.68325,
       "composite": 88.68,
       "static": {
         "files": 40,
@@ -400,10 +450,10 @@
     },
     {
       "id": "deepseek_v4_1_flash_1214_max",
-      "display": "DeepSeek-V4.1-Flash-1214",
+      "display": "DeepSeek-V4.1-Flash",
       "version": "deepseek-v4.1-flash",
       "mode": "API",
-      "effort": "max（极致思考）",
+      "effort": "max（深度思考模式）",
       "effort_raw": "max",
       "total": 40,
       "passed": 37,
@@ -437,6 +487,7 @@
       "total_time_s": 2203.0,
       "total_time_label": "36 分 43 秒",
       "avg_time_per_q_s": 55.08,
+      "t_raw_s": 55.075,
       "style_stats": {
         "files": 40,
         "avg_lines": 186.0,
@@ -460,10 +511,19 @@
         "bugfix": 90.0,
         "engineering": 90.0,
         "adversarial": 90.0,
-        "robust": 96.2,
-        "speed": 28.5
+        "robust": 96.25,
+        "speed": 28.552
       },
-      "composite": 87.82,
+      "dims_raw": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 90.0,
+        "robust": 96.25,
+        "speed": 28.551974580118017
+      },
+      "composite_raw": 87.834158,
+      "composite": 87.83,
       "static": {
         "files": 40,
         "pylint_total_per_file": 9.15,
@@ -512,6 +572,7 @@
       "total_time_s": 2068.0,
       "total_time_label": "34 分 28 秒",
       "avg_time_per_q_s": 51.7,
+      "t_raw_s": 51.7,
       "style_stats": {
         "files": 40,
         "avg_lines": 136.2,
@@ -535,10 +596,19 @@
         "bugfix": 90.0,
         "engineering": 90.0,
         "adversarial": 70.0,
-        "robust": 93.8,
-        "speed": 30.4
+        "robust": 93.75,
+        "speed": 30.4159
       },
-      "composite": 83.69,
+      "dims_raw": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 70.0,
+        "robust": 93.75,
+        "speed": 30.41586073500967
+      },
+      "composite_raw": 83.683269,
+      "composite": 83.68,
       "static": {
         "files": 40,
         "pylint_total_per_file": 9.05,
@@ -587,6 +657,7 @@
       "total_time_s": 2259.0,
       "total_time_label": "37 分 39 秒",
       "avg_time_per_q_s": 56.48,
+      "t_raw_s": 56.475,
       "style_stats": {
         "files": 40,
         "avg_lines": 97.1,
@@ -611,9 +682,18 @@
         "engineering": 70.0,
         "adversarial": 90.0,
         "robust": 95.0,
-        "speed": 27.8
+        "speed": 27.8442
       },
-      "composite": 83.62,
+      "dims_raw": {
+        "algorithm": 90.0,
+        "bugfix": 100.0,
+        "engineering": 70.0,
+        "adversarial": 90.0,
+        "robust": 95.0,
+        "speed": 27.84417884019478
+      },
+      "composite_raw": 83.627534,
+      "composite": 83.63,
       "static": {
         "files": 40,
         "pylint_total_per_file": 14.28,

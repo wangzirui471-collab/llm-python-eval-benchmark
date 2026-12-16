@@ -34,8 +34,8 @@ VERSION_IDS = {
     "gpt_6_3_astra_max": {"display": "GPT-6.3 Astra", "version": "gpt-6.3-astra", "mode": "API", "effort": "xhigh（最高推理档）"},
     "gemini_4_neon_xhigh": {"display": "Gemini 4 Neon", "version": "gemini-4-neon", "mode": "CLI", "effort": "命令行默认高推理档"},
     "minimax_m4_max": {"display": "MiniMax-M4", "version": "MiniMax-M4", "mode": "API", "effort": "max（极致思考）"},
-    "deepseek_v4_1_flash_1214_max": {"display": "DeepSeek-V4.1-Flash-1214", "version": "deepseek-v4.1-flash", "mode": "API", "effort": "max（极致思考）"},
-    "hunyuan_4": {"display": "Hunyuan 4（HY-4）", "version": "hunyuan_4", "mode": "API", "effort": "极致思考"},
+    "deepseek_v4_1_flash_1214_max": {"display": "DeepSeek-V4.1-Flash", "version": "deepseek-v4.1-flash", "mode": "API", "effort": "max（深度思考模式）"},
+    "hunyuan_4": {"display": "Hunyuan 4", "version": "hunyuan_4", "mode": "API", "effort": "深度思考模式"},
     "kimi_k3_1_pro": {"display": "Kimi K3.1 Pro", "version": "kimi_k3_1_pro", "mode": "API", "effort": "极致思考"},
     "glm_5_4": {"display": "GLM-5.4", "version": "glm_5_4", "mode": "API", "effort": "极致思考"},
     "step_5_max": {"display": "Step-5", "version": "step_5_max", "mode": "API", "effort": "极致思考"},
@@ -109,34 +109,37 @@ def main() -> None:
     assert set(raw_models) == set(MODEL_ORDER), f"模型列表与预期不一致: {sorted(raw_models)}"
     static = compute_static_tools()
 
-    # 六维百分制口径：
+    # 六维百分制口径（严格按要求：中间量 R、E 不四舍五入，仅最终 S 保留 2 位小数）：
     # D1~D4 = 算法/缺陷修复/工程实践/对抗专题的类别 Pass@1（%）
-    # D5 = 稳健性综合（边界通过率 50% + 性能达标率 50%）
-    # D6 = 时间效率得分（最短平均单题用时 / 本模型平均单题用时 × 100）
-    min_avg_t = min(raw_models[m]["avg_time_per_q_s"] for m in MODEL_ORDER)
+    # D5 = 稳健性 R = 边界通过率与性能达标率的算术平均（原始浮点）
+    # D6 = 整轮端到端吞吐效率 E = 最短平均单题用时 / 本模型平均单题用时 × 100（原始浮点）
+    #      T_i 取 total_time_s / 40 的未舍入浮点值
+    raw_T = {mid: float(raw_models[mid]["total_time_s"]) / 40.0 for mid in MODEL_ORDER}
+    min_avg_t = min(raw_T.values())
     models = []
     for mid in MODEL_ORDER:
         m = raw_models[mid]
         bc = m["by_category"]
-        avg_t = m["avg_time_per_q_s"]
-        dims = {
-            "algorithm": bc["Algorithm"],
-            "bugfix": bc["BugFix"],
-            "engineering": bc["Engineering"],
-            "adversarial": bc["Adversarial"],
-            "robust": round(0.5 * m["edge_rate"] + 0.5 * m["perf_rate"], 1),
-            "speed": round(min_avg_t / avg_t * 100.0, 1),
+        avg_t = raw_T[mid]
+        raw_dims = {
+            "algorithm": float(bc["Algorithm"]),
+            "bugfix": float(bc["BugFix"]),
+            "engineering": float(bc["Engineering"]),
+            "adversarial": float(bc["Adversarial"]),
+            "robust": 0.5 * float(m["edge_rate"]) + 0.5 * float(m["perf_rate"]),
+            "speed": min_avg_t / avg_t * 100.0,
         }
-        # 权重：四类题型各 0.20，稳健性 0.12，时间效率 0.08，合计 1.00
-        composite = round(
-            0.20 * dims["algorithm"]
-            + 0.20 * dims["bugfix"]
-            + 0.20 * dims["engineering"]
-            + 0.20 * dims["adversarial"]
-            + 0.12 * dims["robust"]
-            + 0.08 * dims["speed"],
-            2,
+        # 权重：四类题型各 0.20，稳健性 0.12，整轮端到端吞吐效率 0.08，合计 1.00
+        composite_raw = (
+            0.20 * raw_dims["algorithm"]
+            + 0.20 * raw_dims["bugfix"]
+            + 0.20 * raw_dims["engineering"]
+            + 0.20 * raw_dims["adversarial"]
+            + 0.12 * raw_dims["robust"]
+            + 0.08 * raw_dims["speed"]
         )
+        composite = round(composite_raw, 2)
+        dims = {k: round(v, 4) for k, v in raw_dims.items()}
         err = m["error_counts"]
         models.append({
             "id": mid,
@@ -157,9 +160,12 @@ def main() -> None:
             "avg_completion_tokens": m.get("avg_completion_tokens"),
             "total_time_s": m.get("total_time_s"),
             "total_time_label": m.get("total_time_label"),
-            "avg_time_per_q_s": avg_t,
+            "avg_time_per_q_s": m.get("avg_time_per_q_s"),
+            "t_raw_s": round(avg_t, 6),
             "style_stats": m.get("style_stats"),
             "dims": dims,
+            "dims_raw": raw_dims,
+            "composite_raw": round(composite_raw, 6),
             "composite": composite,
             "static": static[mid],
         })

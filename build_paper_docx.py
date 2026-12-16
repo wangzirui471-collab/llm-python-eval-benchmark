@@ -11,6 +11,7 @@ V2 更新：
 from __future__ import annotations
 
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -47,8 +48,8 @@ FIGURE_WIDTH_CM = {
 }
 
 TABLE_WIDTHS = {
-    "表 1": [0.70, 3.40, 1.05, 1.20, 0.85, 0.85, 0.85, 0.85, 1.00, 1.00, 2.50, 1.50],
-    "表 2": [2.80, 1.80, 1.80, 1.80, 1.80, 1.35, 4.85],
+    "表 1": [3.60, 1.10, 1.30, 0.85, 0.85, 0.85, 0.85, 1.00, 1.00, 2.45, 1.45],
+    "表 2": [2.90, 1.65, 1.65, 1.65, 1.65, 1.35, 5.30],
 }
 
 HEADER_BREAKS = {
@@ -72,6 +73,7 @@ HEADER_BREAKS = {
 FORBIDDEN_PHRASES = ["综上所述", "值得注意的是", "总而言之", "无疑", "赋能", "画龙点睛"]
 FORBIDDEN_SENSITIVE = ["代理", "梯子", "科学上网", "翻墙", "中转站"]
 PLACEHOLDERS = ["TBD", "TODO", "占位"]
+STALE_TERMS = ["7 个模型", "翻车", "MCALEY", "K3.8", "k3_8", "作者自建"]
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 
 
@@ -718,20 +720,25 @@ def validate() -> dict:
         issues.append("敏感词：" + "、".join(s_hits))
     if "opencode" in all_text.lower() or "网关" in all_text:
         issues.append("文中仍出现 OpenCode/网关字样")
+    stale_hits = [w for w in STALE_TERMS if w in all_text]
+    if stale_hits:
+        issues.append("残留旧表述/错误： " + "、".join(stale_hits))
     info["forbidden_phrases"] = f_hits or "无"
     info["sensitive_words"] = s_hits or "无"
+    info["stale_terms"] = stale_hits or "无（无“7 个模型”“翻车”“MCALEY”等）"
     info["opencode_mentions"] = "无" if ("opencode" not in all_text.lower() and "网关" not in all_text) else "存在"
 
     # metadata / bibliographic elements
     meta_checks = {
         "中文作者": bool(re.search(r"^作者：王子睿", para_text, re.M)),
-        "中文作者单位": "作者单位" in para_text or "××大学" in para_text,
+        "中文作者单位": "请替换为真实学校、学院、省市及邮编" in para_text,
         "英文标题": "A Multi-Dimensional Automated Evaluation" in all_text,
         "英文作者": "WANG Zirui" in all_text,
-        "英文单位": "School of" in all_text and "China" in all_text,
+        "英文单位": "Please replace with the real school" in all_text,
         "中图分类号": "中图分类号" in all_text and "TP311" in all_text,
         "文献标志码": "文献标志码" in all_text and re.search(r"文献标志码\W*A", all_text) is not None,
-        "首页作者简介": "作者简介" in sec.first_page_footer.paragraphs[0].text,
+        "首页作者简介": "作者简介：王子睿" in sec.first_page_footer.paragraphs[0].text
+        and "软件工程与大语言模型应用" in sec.first_page_footer.paragraphs[0].text,
     }
     missing_meta = [k for k, v in meta_checks.items() if not v]
     if missing_meta:
@@ -748,12 +755,24 @@ def validate() -> dict:
         img_info.append(f"图{idx}: {w_cm:.1f}×{h_cm:.1f} cm")
         if not (13.4 <= w_cm <= 15.05):
             issues.append(f"第 {idx} 张图片宽度 {w_cm:.2f} cm 不在 13.5–15.0 cm 区间")
+    png_info = []
     for f in ["fig1_harness_arch.png", "fig2_category_pass1.png", "fig3_radar_6dim.png",
               "fig4_error_dist.png", "fig5_web_heatmap.png"]:
         fp = FIG_DIR / f
         if not fp.is_file() or fp.stat().st_size < 20_000:
             issues.append(f"图片文件缺失或过小：{f}")
+            png_info.append(f"{f}: 缺失")
+            continue
+        try:
+            from PIL import Image
+            im = Image.open(fp)
+            png_info.append(f"{f}: 存在，{im.width}×{im.height}px，{fp.stat().st_size / 1024:.1f}KB")
+            if im.width < 1800:
+                issues.append(f"图片宽度不足 1800px：{f} ({im.width}px)")
+        except Exception as e:
+            issues.append(f"图片无法读取：{f} ({type(e).__name__})")
     info["images"] = img_info
+    info["figures_png"] = png_info
 
     body_children = list(doc.element.body.iterchildren())
     ns_w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -809,12 +828,25 @@ def validate() -> dict:
     if len(doc.tables) >= 1:
         cols = len(doc.tables[0].columns)
         hdr_text = " ".join(c.text for c in doc.tables[0].rows[0].cells)
-        if cols != 12:
-            issues.append(f"表 1 列数应为 12（已移除总用时列），实际 {cols}")
-        if "总用时" in hdr_text:
-            issues.append("表 1 仍包含总用时列")
-        if "图 4 与表 2 所示" not in para_text:
-            pass
+        if cols != 11:
+            issues.append(f"表 1 列数应为 11（已删除排名列），实际 {cols}")
+        if "总用时" in hdr_text or "排名" in hdr_text:
+            issues.append("表 1 仍包含已删除列（排名或总用时）")
+    # 表 1 表注必须明确口径
+    table_note_texts = [p.text for p in doc.paragraphs if p.text.strip().startswith("注：表格按综合 Pass@1")]
+    if not table_note_texts:
+        issues.append("未找到表 1 表注")
+    else:
+        tn = table_note_texts[0]
+        if "四个判分阶段（语法、基础、边界、性能）独立运行统计、不短路" not in tn:
+            issues.append("表 1 表注缺少“四阶段独立运行统计、不短路”说明")
+        if "表 2 仅按判分优先级归入首个触发的失效阶段" not in tn:
+            issues.append("表 1 表注缺少“表 2 按判分优先级归入首个失效阶段”说明")
+    if "四个判分阶段（语法、基础、边界、性能）独立运行统计、不短路" not in para_text:
+        issues.append("2.2 节缺少“四阶段独立运行统计、不短路”说明")
+    if "表 2 仅按判分优先级归入首个触发的失效阶段" not in para_text:
+        issues.append("2.2 节缺少“表 2 按判分优先级归入首个失效阶段”说明")
+    info["stage_caliber"] = "2.2 与表 1 表注均含四阶段独立、不短路及表 2 首个失效阶段口径"
     found_tbl_caps = []
     for idx, el in enumerate(body_children):
         if el.tag == ns_w + "p":
@@ -937,9 +969,9 @@ def validate() -> dict:
     cn_count = len(re.findall(r"[\u4e00-\u9fff]", body_all))
     total_chars = len(body_all)
     no_space_chars = len(re.sub(r"\s", "", body_all))
-    info["body_chars"] = f"纯中文汉字 {cn_count} 字；总字符数 {total_chars}（含空白/标点，去空白 {no_space_chars}）"
-    if not (5500 <= total_chars <= 6600):
-        issues.append(f"正文总字符数 {total_chars} 超出约 5500–6500 字符的目标范围（允许 100 字符排版容差）")
+    info["body_chars"] = f"纯中文汉字 {cn_count} 字；总字符数 {total_chars}（计空格，不含表格/图题/参考文献，去空白 {no_space_chars}）"
+    if not (5200 <= total_chars <= 6200):
+        issues.append(f"正文总字符数（计空格）{total_chars} 超出 5200–6200 字符目标范围")
 
     # abstract chars
     for p in doc.paragraphs:
@@ -961,31 +993,72 @@ def validate() -> dict:
     # references list and in-text citation order (顺序编码制)
     refs = [p.text.strip() for p in doc.paragraphs if re.match(r"^\[\d+\]\s", p.text.strip())]
     info["references"] = f"{len(refs)} 篇"
-    if not (10 <= len(refs) <= 15):
-        issues.append(f"参考文献数量 {len(refs)} 不在 10–15 篇")
+    if not (10 <= len(refs) <= 20):
+        issues.append(f"参考文献数量 {len(refs)} 超出合理范围（应包含新增中文文献）")
     ref_order_ok = all(re.match(rf"^\[{k}\]\s", refs[k - 1]) for k in range(1, len(refs) + 1)) if refs else False
     if not ref_order_ok:
         issues.append("参考文献编号顺序不连续")
-    body_start = para_texts.index("1 引言") if "1 引言" in para_texts else 0
-    body_end = para_texts.index("参考文献") if "参考文献" in para_texts else len(para_texts)
     body_prose = "\n".join(body_texts)
     first_seen = []
-    for grp in re.findall(r"\[([0-9,\s]+)\]", body_prose):
-        for num in grp.split(","):
-            num = num.strip()
-            if num.isdigit():
-                n = int(num)
-                if 1 <= n <= 14 and n not in first_seen:
+    for grp in re.findall(r"\[([0-9,\-\s]+)\]", body_prose):
+        for token in grp.split(","):
+            token = token.strip()
+            nums = []
+            if "-" in token:
+                a, b = token.split("-", 1)
+                if a.strip().isdigit() and b.strip().isdigit():
+                    nums = list(range(int(a), int(b) + 1))
+            elif token.isdigit():
+                nums = [int(token)]
+            for n in nums:
+                if 1 <= n <= len(refs) and n not in first_seen:
                     first_seen.append(n)
-    expected_first = list(range(1, 15))
+    expected_first = list(range(1, len(refs) + 1))
     if first_seen != expected_first:
         issues.append(f"正文参考文献首次引用顺序异常：{first_seen}")
     info["citation_order"] = "正文首次引用顺序 " + "→".join(map(str, first_seen))
 
-    # harness wording check
-    if "作者自建的 harness" not in para_text:
-        issues.append("正文缺少“作者自建的 harness”相关表述")
-    info["harness_mentions"] = f"“作者自建的 harness”出现 {para_text.count('作者自建的 harness')} 次"
+    # harness wording check（首次完整表述，后文简称）
+    first_full = "本文构建的自动化评测脚手架（Harness）"
+    full_count = para_text.count(first_full)
+    if full_count != 1:
+        issues.append(f"“本文构建的自动化评测脚手架（Harness）”应仅在首次出现 1 次，实际 {full_count} 次")
+    if "作者自建" in all_text:
+        issues.append("文中仍出现“作者自建”机械表述")
+    info["harness_mentions"] = f"首次完整表述出现 {full_count} 次；“作者自建”0 次；后文统一用“本文评测脚手架/本文脚手架”"
+
+    # 重新核算 S_i 明细并与表 1 对照
+    try:
+        metrics = json.loads((FIG_DIR / "paper_metrics.json").read_text(encoding="utf-8"))
+        metric_models = metrics["models"]
+        score_lines = []
+        for m in metric_models:
+            raw = m["dims_raw"]
+            line = (
+                f"{m['display']}：T_i={m['t_raw_s']:.3f}s，A/B/G/V="
+                f"{raw['algorithm']:.1f}/{raw['bugfix']:.1f}/{raw['engineering']:.1f}/{raw['adversarial']:.1f}，"
+                f"R={raw['robust']:.2f}，E={raw['speed']:.4f}，S_raw={m['composite_raw']:.6f} → S_i={m['composite']:.2f}"
+            )
+            score_lines.append(line)
+        info["scores_detail"] = score_lines
+        if len(doc.tables) >= 1:
+            row_by_name = {}
+            for r in doc.tables[0].rows[1:]:
+                cells = [c.text.strip() for c in r.cells]
+                if cells:
+                    row_by_name[cells[0]] = cells
+            for m in metric_models:
+                cells = row_by_name.get(m["display"])
+                if not cells:
+                    issues.append(f"表 1 缺少模型行：{m['display']}")
+                    continue
+                if cells[1] != f"{m['composite']:.2f}":
+                    issues.append(f"表 1 综合得分与重算不一致：{m['display']} 表内 {cells[1]} vs 重算 {m['composite']:.2f}")
+                avg_display = f"{float(m['avg_time_per_q_s']):.2f}"
+                if cells[-1] != avg_display:
+                    issues.append(f"表 1 平均用时与汇总不一致：{m['display']} 表内 {cells[-1]} vs {avg_display}")
+    except Exception as e:
+        issues.append(f"综合得分重算校验失败：{type(e).__name__}: {e}")
 
     info["tables_detail"] = "；".join(tbl_info)
     info["figures_detail"] = "；".join(img_info)
@@ -1000,11 +1073,14 @@ def write_report(result: dict) -> str:
     lines.append("paper_final.docx 自动验收报告")
     lines.append("=" * 68)
     lines.append(f"验收结论：{'PASS（全部检查通过）' if not issues else 'FAIL（存在 ' + str(len(issues)) + ' 项问题）'}")
+    lines.append("")
+    lines.append("【一、字符统计、格式与合规验收】")
     for k, label in [
-        ("page", "页面与页边距"), ("fonts", "字体分离"), ("body_chars", "正文字符统计"),
+        ("page", "页面与页边距"), ("fonts", "字体分离"), ("body_chars", "正文字符统计（计空格）"),
         ("abstract_chars", "中文摘要长度"), ("keywords", "关键词数量"), ("references", "参考文献数量"),
         ("bibliographic", "标准题录要素"), ("citation_order", "引文首次引用顺序"),
-        ("harness_mentions", "自建 harness 表述"), ("opencode_mentions", "OpenCode/网关提及"),
+        ("harness_mentions", "脚手架表述规范"), ("opencode_mentions", "OpenCode/网关提及"),
+        ("stage_caliber", "四阶段统计口径"), ("stale_terms", "旧表述/错误检查"),
         ("figures_detail", "嵌入图片尺寸"), ("figure_captions", "图题与图片顺序"),
         ("figure_citation_order", "图 4/图 5 正文引用顺序"), ("tables_detail", "三线表"),
         ("equations", "公式"), ("footer", "页脚"), ("markdown_residue", "Markdown 残留"),
@@ -1015,7 +1091,18 @@ def write_report(result: dict) -> str:
             if isinstance(val, list):
                 val = "；".join(val) if val else "无"
             lines.append(f"- {label}：{val}")
+    if "figures_png" in info:
+        lines.append("")
+        lines.append("【二、5 张 PNG 尺寸与存在性检查】")
+        for ln in info["figures_png"]:
+            lines.append(f"- {ln}")
+    if "scores_detail" in info:
+        lines.append("")
+        lines.append("【三、8 个模型未舍入浮点重算综合得分 S_i 明细】")
+        for ln in info["scores_detail"]:
+            lines.append(f"- {ln}")
     if issues:
+        lines.append("")
         lines.append("需修复问题：")
         for it in issues:
             lines.append(f"  * {it}")
