@@ -121,11 +121,34 @@
 
     <!-- 视图一：实验总览（论文三线表 + 分维度对比 + 能力雷达） -->
     <section class="view-section is-active" id="view-overview">
+      <div class="method-grid" aria-label="评测方法与测试方式">
+        <div class="method-card">
+          <span class="method-kicker">统一评测脚手架</span>
+          <h3>Harness 自动化调用</h3>
+          <p>所有受测模型均由同一套自建评测脚手架调度与采集：API 模型通过 AsyncOpenAI 兼容接口并发调用，CLI 模型通过 stdin 非交互式命令行调用，统一超时、重试与输出清洗。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-kicker">控制变量</span>
+          <h3>统一指令 · 零样本单轮</h3>
+          <p>所有模型共享完全相同的系统指令前缀与完整中文题面，零样本、单轮、纯文本生成，仅允许使用 Python 3.10+ 标准库，不提供额外提示或测试用例。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-kicker">隔离判分</span>
+          <h3>三阶段沙箱自动判分</h3>
+          <p>每题在独立临时目录子进程中依次执行语法检查、常规与边界断言、大规模性能压测（含时间红线与峰值内存限制），自动归因失败类型，不依赖人工印象。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-kicker">题库构成</span>
+          <h3>40 题 · 四类 × 4 Hard + 6 Extreme</h3>
+          <p>覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度，共 40 道防污染高难题，取消 Easy/Medium 难度以降低天花板效应。</p>
+        </div>
+      </div>
+
       <div class="block">
         <div class="block-head">
           <div>
             <h2 class="block-title">表 1　各模型综合评测结果对比（论文标准三线表）</h2>
-            <p class="block-desc">表中粗体数值表示该项指标的最优表现，综合通过率要求单题同时通过基础用例、边界用例与性能压力测试。</p>
+            <p class="block-desc">按综合通过率降序排列；粗体表示该项指标最优。综合通过率要求单题同时通过常规用例、极端边界与性能压力测试。</p>
           </div>
           <div class="block-tools">
             <button class="mini-btn" id="btnCopyTableMd">复制表格文本</button>
@@ -137,6 +160,7 @@
           <table class="three-line-table" id="summaryTable">
             <thead>
               <tr>
+                <th class="col-rank">排名</th>
                 <th class="col-left">受测模型</th>
                 <th>调用方式</th>
                 <th>完成题数</th>
@@ -146,6 +170,7 @@
                 <th>性能达标率</th>
                 <th>语法正确率</th>
                 <th>平均耗时（秒）</th>
+                <th>总用时</th>
               </tr>
             </thead>
             <tbody id="summaryTableBody"></tbody>
@@ -153,35 +178,33 @@
         </div>
       </div>
 
-      <div class="chart-grid-two">
-        <figure class="figure-box">
-          <div class="figure-head">
-            <div>
-              <h3 class="figure-title">图 1　各维度综合通过率对比</h3>
-              <p class="figure-caption">展示各模型在总体与不同题型类别上的一次性通过比例（单位：百分比）。</p>
-            </div>
-            <div class="figure-actions">
-              <button class="mini-btn" data-export-png="chartCategory" data-filename="图1_各维度通过率对比">高清图</button>
-              <button class="mini-btn" data-export-svg="chartCategory" data-filename="图1_各维度通过率对比">矢量图</button>
-            </div>
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 1　各模型综合通过率排行榜</h3>
+            <p class="figure-caption">按综合通过率降序排列；条形长度表示一次性通过 40 题全部三阶段测试的比例（单位：%），右侧标注实际得分与完成题数。</p>
           </div>
-          <div class="chart-canvas" id="chartCategory"></div>
-        </figure>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartCategory" data-filename="图1_综合通过率排行榜">高清图</button>
+            <button class="mini-btn" data-export-svg="chartCategory" data-filename="图1_综合通过率排行榜">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartCategory"></div>
+      </figure>
 
-        <figure class="figure-box">
-          <div class="figure-head">
-            <div>
-              <h3 class="figure-title">图 2　六维编程能力结构雷达图</h3>
-              <p class="figure-caption">从题型表现、边界鲁棒性、性能达标与语法规范六个维度刻画能力均衡度。</p>
-            </div>
-            <div class="figure-actions">
-              <button class="mini-btn" data-export-png="chartRadar" data-filename="图2_六维能力雷达图">高清图</button>
-              <button class="mini-btn" data-export-svg="chartRadar" data-filename="图2_六维能力雷达图">矢量图</button>
-            </div>
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 2　多维编程能力热力矩阵</h3>
+            <p class="figure-caption">行按综合通过率排序，列覆盖综合、算法推理、缺陷修复、工程实践、对抗专题、边界鲁棒、性能达标与语法规范八个维度（单位：%）。</p>
           </div>
-          <div class="chart-canvas" id="chartRadar"></div>
-        </figure>
-      </div>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartRadar" data-filename="图2_多维能力热力矩阵">高清图</button>
+            <button class="mini-btn" data-export-svg="chartRadar" data-filename="图2_多维能力热力矩阵">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartRadar"></div>
+      </figure>
     </section>
 
     <!-- 视图二：多维剖析（难度衰减 + 耗时效率前沿 + 错误归因） -->
@@ -190,12 +213,12 @@
         <figure class="figure-box">
           <div class="figure-head">
             <div>
-              <h3 class="figure-title">图 3　不同难度梯度通过率变化曲线</h3>
-              <p class="figure-caption">检验题目难度递增时各模型的推理稳定性与高难场景区分度。</p>
+              <h3 class="figure-title">图 3　不同难度梯度通过率对比</h3>
+              <p class="figure-caption">哑铃图：浅色圆点表示困难（Hard）通过率，彩色圆点表示极难（Extreme）通过率；连线越短说明高难场景下通过率衰减越小。</p>
             </div>
             <div class="figure-actions">
-              <button class="mini-btn" data-export-png="chartDifficulty" data-filename="图3_难度梯度变化曲线">高清图</button>
-              <button class="mini-btn" data-export-svg="chartDifficulty" data-filename="图3_难度梯度变化曲线">矢量图</button>
+              <button class="mini-btn" data-export-png="chartDifficulty" data-filename="图3_难度梯度对比">高清图</button>
+              <button class="mini-btn" data-export-svg="chartDifficulty" data-filename="图3_难度梯度对比">矢量图</button>
             </div>
           </div>
           <div class="chart-canvas" id="chartDifficulty"></div>
@@ -204,8 +227,8 @@
         <figure class="figure-box">
           <div class="figure-head">
             <div>
-              <h3 class="figure-title">图 4　响应耗时与通过率效率前沿</h3>
-              <p class="figure-caption">越靠近左上角代表在更短响应时间内取得更高的综合通过率。</p>
+              <h3 class="figure-title">图 4　综合通过率与作答总用时效率前沿</h3>
+              <p class="figure-caption">横轴为整轮作答总用时（分钟），纵轴为综合通过率；越靠近左上角代表在更短时间内取得更高通过率。</p>
             </div>
             <div class="figure-actions">
               <button class="mini-btn" data-export-png="chartScatter" data-filename="图4_耗时与通过率散点图">高清图</button>

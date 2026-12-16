@@ -273,6 +273,17 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
     if dataset_path.is_file():
         questions_raw = json.loads(dataset_path.read_text(encoding="utf-8-sig"))
 
+    # 读取模型总用时口径（人工/批量整轮作答总时长，秒）
+    model_times: dict[str, dict[str, Any]] = {}
+    times_path = root / "model_times.json"
+    if times_path.is_file():
+        try:
+            loaded_times = json.loads(times_path.read_text(encoding="utf-8-sig"))
+            if isinstance(loaded_times, dict):
+                model_times = loaded_times
+        except Exception:
+            model_times = {}
+
     # 收集模型名单（配置里的 + outputs 下已存在的）
     model_entries: list[dict[str, str]] = []
     seen_models: set[str] = set()
@@ -435,6 +446,17 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
                     "error_detail": "尚未运行该题",
                 }
 
+        timing = model_times.get(mid) if isinstance(model_times.get(mid), dict) else {}
+        total_time_s = timing.get("total_time_s")
+        if not isinstance(total_time_s, (int, float)):
+            total_time_s = None
+        total_time_label = timing.get("total_time_label")
+        if not isinstance(total_time_label, str) or not total_time_label.strip():
+            if total_time_s is not None:
+                sec = int(round(total_time_s))
+                total_time_label = f"{sec // 60} 分 {sec % 60} 秒"
+            else:
+                total_time_label = None
         models_report.append({
             **m,
             "total": n_total,
@@ -447,6 +469,8 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
             "perf_rate": _rate(n_perf, n_total),
             "avg_latency_s": round(sum(latencies) / len(latencies), 2) if latencies else None,
             "avg_completion_tokens": round(sum(comp_tokens_list) / len(comp_tokens_list)) if comp_tokens_list else None,
+            "total_time_s": round(float(total_time_s), 1) if total_time_s is not None else None,
+            "total_time_label": total_time_label,
             "by_category": {c: _rate(v["passed"], v["total"]) for c, v in cat_stats.items()},
             "by_difficulty": {d: _rate(v["passed"], v["total"]) for d, v in diff_stats.items()},
             "error_counts": error_counts,

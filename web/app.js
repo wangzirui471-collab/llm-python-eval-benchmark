@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const PALETTE = ["#1d4ed8", "#0f766e", "#b45309", "#7e22ce", "#0369a1", "#be123c"];
+  const PALETTE = ["#1d4ed8", "#0f766e", "#b45309", "#7e22ce", "#0369a1", "#be123c", "#4d7c0f", "#a21caf"];
 
   const CAT_LABEL = {
     Algorithm: "算法推理",
@@ -68,6 +68,26 @@
 
   function modelColor(idx) {
     return PALETTE[idx % PALETTE.length];
+  }
+
+  function rankedModels() {
+    return [...state.data.models].sort(
+      (a, b) =>
+        (b.pass_rate - a.pass_rate) ||
+        ((b.completed || 0) - (a.completed || 0)) ||
+        ((a.avg_latency_s ?? 9e9) - (b.avg_latency_s ?? 9e9))
+    );
+  }
+
+  function colorForModel(m) {
+    const idx = state.data.models.findIndex((x) => x.id === m.id);
+    return modelColor(idx < 0 ? 0 : idx);
+  }
+
+  function modelTotalMinutes(m) {
+    if (typeof m.total_time_s === "number") return m.total_time_s / 60;
+    if (typeof m.avg_latency_s === "number") return m.avg_latency_s;
+    return null;
   }
 
   function shortModelLabel(label) {
@@ -244,10 +264,10 @@
 
   /* ---------------- 论文标准三线表 ---------------- */
   function renderSummaryTable() {
-    const models = state.data.models;
+    const models = rankedModels();
     const tbody = $("summaryTableBody");
     if (!models.length) {
-      tbody.innerHTML = '<tr><td colspan="9" class="col-left">暂无受测模型配置</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="11" class="col-left">暂无受测模型配置</td></tr>';
       return;
     }
 
@@ -274,10 +294,12 @@
           typeof m.avg_latency_s === "number" && m.avg_latency_s === minLat
             ? `<span class="best-num">${latStr}</span>`
             : latStr;
+        const timeCell = m.total_time_label ? escHtml(m.total_time_label) : "—";
         return `<tr>
+          <td class="cell-center" style="font-weight:${idx === 0 ? 700 : 500};color:${idx === 0 ? "#b45309" : "#71717a"};">${idx + 1}</td>
           <td class="col-left">
             <span class="model-cell">
-              <i class="model-dot" style="background:${modelColor(idx)}"></i>
+              <i class="model-dot" style="background:${colorForModel(m)}"></i>
               <span>${escHtml(m.label)}</span>
             </span>
           </td>
@@ -289,6 +311,7 @@
           <td>${fmtPct(m.perf_rate, bestPerf)}</td>
           <td>${fmtPct(m.syntax_rate, bestSyntax)}</td>
           <td>${latCell}</td>
+          <td>${timeCell}</td>
         </tr>`;
       })
       .join("");
@@ -350,54 +373,52 @@
     return { svg: items.join(""), topPad: rows > 1 ? 62 : 44 };
   }
 
-  /* ---------------- 图 1：各维度分组柱状图 ---------------- */
+  /* ---------------- 图 1：综合通过率排行榜（Leaderboard 横向条形图） ---------------- */
   function renderCategoryChart() {
-    const d = state.data;
-    const models = d.models;
-    const groups = [{ key: "_overall", label: "综合总评" }].concat(
-      (d.categories || []).map((c) => ({ key: c, label: catName(c) }))
-    );
-
-    const W = 560;
-    const legend = layoutLegend(models, 44, W - 62, "rect");
-    const H = 310 + (legend.topPad - 44);
-    const pad = { top: legend.topPad, right: 18, bottom: 40, left: 44 };
+    const models = rankedModels();
+    const W = 1120;
+    const rowH = 44;
+    const pad = { top: 34, right: 96, bottom: 34, left: 300 };
+    const H = pad.top + pad.bottom + Math.max(models.length, 1) * rowH;
     const plotW = W - pad.left - pad.right;
-    const plotH = H - pad.top - pad.bottom;
+    const parts = [];
 
-    let parts = [legend.svg];
-
-    // 纵轴网格（0~100%）
     for (let v = 0; v <= 100; v += 25) {
-      const y = pad.top + plotH - (v / 100) * plotH;
+      const x = pad.left + (v / 100) * plotW;
       parts.push(
-        `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${v === 0 ? "#18181b" : "#e5e7eb"}" stroke-width="${v === 0 ? 1.2 : 1}"/>`,
-        `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#71717a">${v}%</text>`
+        `<line x1="${x.toFixed(1)}" y1="${pad.top}" x2="${x.toFixed(1)}" y2="${H - pad.bottom}" stroke="${v === 0 ? "#a1a1aa" : "#eef0f3"}" stroke-width="1"${v > 0 ? ' stroke-dasharray="3,3"' : ""}/>`,
+        `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#71717a">${v}%</text>`
       );
     }
+    parts.push(
+      `<text x="${pad.left}" y="18" font-size="11.5" font-weight="600" fill="#52525b">综合通过率（一次性通过基础 + 边界 + 性能三阶段）</text>`
+    );
 
-    // 分组柱
-    const gW = plotW / groups.length;
-    const innerW = gW * 0.72;
-    const barGap = 4;
-    const barW = Math.max(8, (innerW - barGap * (models.length - 1)) / Math.max(models.length, 1));
-
-    groups.forEach((g, gi) => {
-      const gx = pad.left + gi * gW + (gW - innerW) / 2;
-      models.forEach((m, mi) => {
-        const val = g.key === "_overall" ? m.pass_rate : (m.by_category[g.key] ?? 0);
-        const bh = Math.max(0, (val / 100) * plotH);
-        const bx = gx + mi * (barW + barGap);
-        const by = pad.top + plotH - bh;
-        const tip = `<b>${escHtml(m.label)}</b><br/>${escHtml(g.label)}：${val.toFixed(1)}%`;
-        parts.push(
-          `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${modelColor(mi)}" data-tip="${escHtml(tip)}"/>`,
-          `<text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#3f3f46">${val > 0 ? Math.round(val) : ""}</text>`
-        );
-      });
+    models.forEach((m, i) => {
+      const y = pad.top + i * rowH;
+      const cy = y + 16;
+      const color = colorForModel(m);
+      const val = Number(m.pass_rate || 0);
+      const bw = Math.max(0, Math.min(plotW, (val / 100) * plotW));
+      const incomplete = (m.completed || 0) < (m.total || 0);
+      const tip = `<b>${escHtml(m.label)}</b><br/>综合通过率：${val.toFixed(1)}%（${m.passed || 0}/${m.total || 0} 题）<br/>调用方式：${escHtml(MODE_LABEL[m.mode] || m.mode)} · ${escHtml(m.effort || "标准")}<br/>总用时：${escHtml(m.total_time_label || "—")}`;
+      if (i % 2 === 1) {
+        parts.push(`<rect x="14" y="${y + 2}" width="${W - 28}" height="${rowH - 4}" rx="4" fill="#fafafa"/>`);
+      }
       parts.push(
-        `<text x="${(pad.left + gi * gW + gW / 2).toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="12" font-weight="500" fill="#18181b">${escHtml(g.label)}</text>`
+        `<text x="42" y="${cy + 5}" text-anchor="end" font-size="12" font-weight="700" fill="${i === 0 ? "#b45309" : "#71717a"}">#${i + 1}</text>`,
+        `<text x="56" y="${cy + 1}" font-size="12.5" font-weight="600" fill="#18181b" data-tip="${escHtml(tip)}">${escHtml(shortModelLabel(m.label))}</text>`
       );
+      const sub = `${MODE_LABEL[m.mode] || m.mode} · ${m.effort || "标准"} · ${m.completed}/${m.total} 题`;
+      parts.push(`<text x="56" y="${cy + 16}" font-size="10.5" fill="${incomplete ? "#b45309" : "#71717a"}">${escHtml(sub)}</text>`);
+      parts.push(
+        `<rect x="${pad.left}" y="${y + 10}" width="${plotW}" height="18" rx="4" fill="#f1f5f9"/>`,
+        `<rect x="${pad.left}" y="${y + 10}" width="${bw.toFixed(1)}" height="18" rx="4" fill="${color}" fill-opacity="${incomplete ? 0.45 : 1}" data-tip="${escHtml(tip)}"/>`,
+        `<text x="${W - 18}" y="${cy + 5}" text-anchor="end" font-size="13.5" font-weight="700" fill="#18181b">${val.toFixed(1)}%</text>`
+      );
+      if (incomplete) {
+        parts.push(`<text x="${W - 18}" y="${cy + 19}" text-anchor="end" font-size="9.5" fill="#b45309">未完赛</text>`);
+      }
     });
 
     const el = $("chartCategory");
@@ -405,133 +426,128 @@
     bindSvgTooltips(el);
   }
 
-  /* ---------------- 图 2：六维能力雷达图 ---------------- */
+  /* ---------------- 图 2：多维编程能力热力矩阵 ---------------- */
   function renderRadarChart() {
     const d = state.data;
-    const models = d.models;
-    const axes = [
-      ...((d.categories || []).map((c) => ({ label: catName(c), get: (m) => m.by_category[c] ?? 0 }))),
-      { label: "边界鲁棒", get: (m) => m.edge_rate ?? 0 },
-      { label: "性能达标", get: (m) => m.perf_rate ?? 0 },
-      { label: "语法规范", get: (m) => m.syntax_rate ?? 0 },
+    const models = rankedModels();
+    const cols = [
+      { key: "_overall", label: "综合", get: (m) => m.pass_rate ?? 0 },
+      ...((d.categories || []).map((c) => ({ key: c, label: catName(c), get: (m) => m.by_category?.[c] ?? 0 }))),
+      { key: "_edge", label: "边界鲁棒", get: (m) => m.edge_rate ?? 0 },
+      { key: "_perf", label: "性能达标", get: (m) => m.perf_rate ?? 0 },
+      { key: "_syntax", label: "语法规范", get: (m) => m.syntax_rate ?? 0 },
     ];
-
-    const W = 560;
-    const H = 320;
-    const cx = 235;
-    const cy = 166;
-    const R = 112;
-    const count = axes.length;
+    const W = 1120;
+    const rowH = 38;
+    const pad = { top: 44, left: 238, right: 24 };
+    const H = pad.top + Math.max(models.length, 1) * rowH + 30;
+    const plotW = W - pad.left - pad.right;
+    const cellW = plotW / cols.length;
     const parts = [];
 
-    // 同心多边形参考网格
-    [25, 50, 75, 100].forEach((lv) => {
-      const r = (lv / 100) * R;
-      const pts = [];
-      for (let i = 0; i < count; i++) {
-        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / count;
-        pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+    const heat = (v) => {
+      if (v >= 93) return ["#1d4ed8", "#ffffff"];
+      if (v >= 85) return ["#60a5fa", "#ffffff"];
+      if (v >= 75) return ["#bfdbfe", "#1e3a8a"];
+      if (v >= 60) return ["#dbeafe", "#1e3a8a"];
+      return ["#f1f5f9", "#475569"];
+    };
+
+    cols.forEach((col, ci) => {
+      const cx = pad.left + ci * cellW + cellW / 2;
+      parts.push(`<text x="${cx.toFixed(1)}" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#52525b">${escHtml(col.label)}</text>`);
+    });
+
+    models.forEach((m, i) => {
+      const y = pad.top + i * rowH;
+      const cy = y + rowH / 2;
+      const color = colorForModel(m);
+      if (i % 2 === 1) {
+        parts.push(`<rect x="14" y="${y + 2}" width="${W - 28}" height="${rowH - 4}" rx="4" fill="#fafafa"/>`);
       }
-      parts.push(`<polygon points="${pts.join(" ")}" fill="none" stroke="${lv === 100 ? "#d4d4d8" : "#eceef1"}" stroke-width="1"/>`);
-      parts.push(`<text x="${cx + 4}" y="${(cy - r + 4).toFixed(1)}" font-size="9.5" fill="#a1a1aa">${lv}%</text>`);
-    });
-
-    // 轴线与中文标签
-    axes.forEach((ax, i) => {
-      const ang = -Math.PI / 2 + (i * 2 * Math.PI) / count;
-      const x2 = cx + R * Math.cos(ang);
-      const y2 = cy + R * Math.sin(ang);
-      const lx = cx + (R + 22) * Math.cos(ang);
-      const ly = cy + (R + 20) * Math.sin(ang);
-      const anchor = Math.abs(Math.cos(ang)) < 0.2 ? "middle" : Math.cos(ang) > 0 ? "start" : "end";
       parts.push(
-        `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e5e7eb" stroke-width="1"/>`,
-        `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="500" fill="#18181b">${escHtml(ax.label)}</text>`
+        `<text x="38" y="${cy + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="${i === 0 ? "#b45309" : "#71717a"}">#${i + 1}</text>`,
+        `<circle cx="52" cy="${cy}" r="4" fill="${color}"/>`,
+        `<text x="62" y="${cy + 4}" font-size="12.5" font-weight="600" fill="#18181b">${escHtml(shortModelLabel(m.label))}</text>`
       );
-    });
-
-    // 模型多边形
-    models.forEach((m, mi) => {
-      const color = modelColor(mi);
-      const pts = [];
-      const dots = [];
-      axes.forEach((ax, i) => {
-        const val = ax.get(m);
-        const r = (val / 100) * R;
-        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / count;
-        const px = cx + r * Math.cos(ang);
-        const py = cy + r * Math.sin(ang);
-        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
-        const tip = `<b>${escHtml(m.label)}</b><br/>${escHtml(ax.label)}：${val.toFixed(1)}%`;
-        dots.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="${color}" stroke="#ffffff" stroke-width="1.2" data-tip="${escHtml(tip)}"/>`);
+      cols.forEach((col, ci) => {
+        const val = Number(col.get(m) || 0);
+        const [bg, fg] = heat(val);
+        const cx = pad.left + ci * cellW + 1.5;
+        const tip = `<b>${escHtml(m.label)}</b><br/>${escHtml(col.label)}：${val.toFixed(1)}%`;
+        parts.push(
+          `<rect x="${cx.toFixed(1)}" y="${y + 4}" width="${(cellW - 3).toFixed(1)}" height="${rowH - 8}" rx="4" fill="${bg}" data-tip="${escHtml(tip)}"/>`,
+          `<text x="${(cx + cellW / 2 - 1.5).toFixed(1)}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${fg}" pointer-events="none">${val.toFixed(1)}</text>`
+        );
       });
-      parts.push(
-        `<polygon points="${pts.join(" ")}" fill="${color}" fill-opacity="0.09" stroke="${color}" stroke-width="2"/>`,
-        ...dots
-      );
     });
 
-    // 右侧纵排图例
-    models.forEach((m, mi) => {
-      const ly = 72 + mi * 34;
-      parts.push(
-        `<rect x="415" y="${ly}" width="10" height="10" rx="2" fill="${modelColor(mi)}"/>`,
-        `<text x="431" y="${ly + 9}" font-size="11.5" font-weight="500" fill="#18181b">${escHtml(shortModelLabel(m.label))}</text>`,
-        `<text x="431" y="${ly + 23}" font-size="10.5" fill="#71717a">综合 ${m.pass_rate.toFixed(1)}%</text>`
-      );
+    // 底部图例
+    const ly = H - 10;
+    parts.push(`<text x="24" y="${ly}" font-size="10.5" fill="#71717a">低</text>`);
+    ["#f1f5f9", "#dbeafe", "#bfdbfe", "#60a5fa", "#1d4ed8"].forEach((c, idx) => {
+      parts.push(`<rect x="${44 + idx * 18}" y="${ly - 9}" width="16" height="10" rx="2" fill="${c}" stroke="#e5e7eb" stroke-width="0.6"/>`);
     });
+    parts.push(`<text x="${44 + 5 * 18}" y="${ly}" font-size="10.5" fill="#71717a">高（%）</text>`);
 
     const el = $("chartRadar");
     el.innerHTML = makeSvg(W, H, parts.join(""));
     bindSvgTooltips(el);
   }
 
-  /* ---------------- 图 3：难度梯度变化曲线 ---------------- */
+  /* ---------------- 图 3：难度梯度对比（哑铃图） ---------------- */
   function renderDifficultyChart() {
     const d = state.data;
-    const models = d.models;
+    const models = rankedModels();
     const diffs = d.difficulties && d.difficulties.length ? d.difficulties : ["Hard", "Extreme"];
-
+    const hardKey = diffs.includes("Hard") ? "Hard" : diffs[0];
+    const extremeKey = diffs.find((x) => x !== hardKey) || hardKey;
     const W = 560;
-    const legend = layoutLegend(models, 46, W - 70, "line");
-    const H = 304 + (legend.topPad - 44);
-    const pad = { top: legend.topPad, right: 32, bottom: 40, left: 46 };
+    const rowH = 34;
+    const pad = { top: 54, right: 34, bottom: 34, left: 156 };
+    const H = pad.top + Math.max(models.length, 1) * rowH + pad.bottom;
     const plotW = W - pad.left - pad.right;
-    const plotH = H - pad.top - pad.bottom;
-    const parts = [legend.svg];
+    const parts = [];
+    const xOf = (v) => pad.left + (Math.max(0, Math.min(100, v)) / 100) * plotW;
+
+    // 图例
+    parts.push(
+      `<circle cx="${pad.left + 4}" cy="17" r="4.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>`,
+      `<text x="${pad.left + 14}" y="21" font-size="11" fill="#52525b">${escHtml(diffName(hardKey))}（Hard）</text>`,
+      `<circle cx="${pad.left + 116}" cy="17" r="4.5" fill="#1d4ed8"/>`,
+      `<text x="${pad.left + 126}" y="21" font-size="11" fill="#52525b">${escHtml(diffName(extremeKey))}（Extreme）</text>`
+    );
 
     for (let v = 0; v <= 100; v += 25) {
-      const y = pad.top + plotH - (v / 100) * plotH;
+      const x = xOf(v);
       parts.push(
-        `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${v === 0 ? "#18181b" : "#e5e7eb"}" stroke-width="${v === 0 ? 1.2 : 1}"/>`,
-        `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#71717a">${v}%</text>`
+        `<line x1="${x.toFixed(1)}" y1="${pad.top - 6}" x2="${x.toFixed(1)}" y2="${H - pad.bottom}" stroke="${v === 0 ? "#a1a1aa" : "#eef0f3"}" stroke-width="1"${v > 0 ? ' stroke-dasharray="3,3"' : ""}/>`,
+        `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#71717a">${v}%</text>`
       );
     }
 
-    const xs = diffs.map((_, i) =>
-      diffs.length === 1 ? pad.left + plotW / 2 : pad.left + (i / (diffs.length - 1)) * plotW
-    );
-
-    diffs.forEach((df, i) => {
+    models.forEach((m, i) => {
+      const y = pad.top + i * rowH;
+      const cy = y + rowH / 2;
+      const color = colorForModel(m);
+      const hardVal = Number(m.by_difficulty?.[hardKey] ?? 0);
+      const extVal = Number(m.by_difficulty?.[extremeKey] ?? 0);
+      const xh = xOf(hardVal);
+      const xe = xOf(extVal);
+      if (i % 2 === 1) {
+        parts.push(`<rect x="12" y="${y + 1}" width="${W - 24}" height="${rowH - 2}" rx="4" fill="#fafafa"/>`);
+      }
+      parts.push(`<text x="${pad.left - 12}" y="${cy + 4}" text-anchor="end" font-size="11.5" font-weight="500" fill="#27272a">${escHtml(shortModelLabel(m.label))}</text>`);
+      parts.push(`<line x1="${xh.toFixed(1)}" y1="${cy}" x2="${xe.toFixed(1)}" y2="${cy}" stroke="#d4d4d8" stroke-width="2.5"/>`);
+      const tip = `<b>${escHtml(m.label)}</b><br/>${escHtml(diffName(hardKey))}：${hardVal.toFixed(1)}%<br/>${escHtml(diffName(extremeKey))}：${extVal.toFixed(1)}%`;
       parts.push(
-        `<line x1="${xs[i].toFixed(1)}" y1="${pad.top}" x2="${xs[i].toFixed(1)}" y2="${pad.top + plotH}" stroke="#f3f4f6" stroke-dasharray="3,3"/>`,
-        `<text x="${xs[i].toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="12" font-weight="500" fill="#18181b">${escHtml(diffName(df))}</text>`
+        `<circle cx="${xh.toFixed(1)}" cy="${cy}" r="4.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2" data-tip="${escHtml(tip)}"/>`,
+        `<circle cx="${xe.toFixed(1)}" cy="${cy}" r="5" fill="${color}" stroke="#ffffff" stroke-width="1.4" data-tip="${escHtml(tip)}"/>`
       );
-    });
-
-    models.forEach((m, mi) => {
-      const color = modelColor(mi);
-      const pts = diffs.map((df, i) => {
-        const val = m.by_difficulty[df] ?? 0;
-        const y = pad.top + plotH - (val / 100) * plotH;
-        return { x: xs[i], y, val, df };
-      });
-      const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-      parts.push(`<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.3"/>`);
-      pts.forEach((p) => {
-        const tip = `<b>${escHtml(m.label)}</b><br/>${escHtml(diffName(p.df))}难度通过率：${p.val.toFixed(1)}%`;
-        parts.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${color}" stroke="#ffffff" stroke-width="1.5" data-tip="${escHtml(tip)}"/>`);
-      });
+      if (Math.abs(xe - xh) > 34) {
+        parts.push(`<text x="${(xh - 8).toFixed(1)}" y="${cy + 4}" text-anchor="end" font-size="10" fill="#71717a">${hardVal.toFixed(1)}</text>`);
+      }
+      parts.push(`<text x="${(xe + 8).toFixed(1)}" y="${cy + 4}" text-anchor="start" font-size="10" fill="#3f3f46">${extVal.toFixed(1)}</text>`);
     });
 
     const el = $("chartDifficulty");
@@ -539,75 +555,57 @@
     bindSvgTooltips(el);
   }
 
-  /* ---------------- 图 4：耗时与通过率效率前沿 ---------------- */
+  /* ---------------- 图 4：通过率与总用时效率前沿 ---------------- */
   function renderScatterChart() {
-    const models = state.data.models;
+    const models = rankedModels();
     const W = 560;
-    const H = 310;
-    const pad = { top: 30, right: 32, bottom: 46, left: 48 };
+    const H = 320;
+    const pad = { top: 34, right: 32, bottom: 48, left: 50 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
-
-    const valid = models.filter((m) => typeof m.avg_latency_s === "number");
+    const valid = models
+      .map((m, idx) => ({ m, t: modelTotalMinutes(m), color: colorForModel(m), rank: idx + 1 }))
+      .filter((x) => typeof x.t === "number");
     const el = $("chartScatter");
     if (!valid.length) {
-      el.innerHTML = makeSvg(
-        W,
-        H,
-        `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="#71717a">暂无端到端耗时数据，完成评测后自动绘制效率前沿图</text>`
-      );
+      el.innerHTML = makeSvg(W, H, `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="#71717a">暂无作答总用时数据，完成评测后自动绘制效率前沿图</text>`);
       return;
     }
 
-    const maxLat = Math.max(10, Math.ceil((Math.max(...valid.map((m) => m.avg_latency_s)) * 1.2) / 5) * 5);
+    const maxT = Math.max(10, Math.ceil((Math.max(...valid.map((v) => v.t)) * 1.15) / 10) * 10);
     const parts = [];
-
-    // 理想方向提示
-    parts.push(
-      `<text x="${pad.left + 8}" y="${pad.top + 14}" font-size="11" fill="#15803d">理想区域：更快且更准</text>`
-    );
+    parts.push(`<rect x="${pad.left}" y="${pad.top}" width="${plotW * 0.5}" height="${plotH * 0.5}" fill="#f0fdf4" opacity="0.7"/>`);
+    parts.push(`<text x="${pad.left + 8}" y="${pad.top + 15}" font-size="11" fill="#15803d">理想区域：用时更短且通过率更高</text>`);
 
     for (let v = 0; v <= 100; v += 25) {
       const y = pad.top + plotH - (v / 100) * plotH;
       parts.push(
-        `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${v === 0 ? "#18181b" : "#e5e7eb"}" stroke-width="${v === 0 ? 1.2 : 1}"/>`,
+        `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${v === 0 ? "#a1a1aa" : "#e5e7eb"}" stroke-width="1"/>`,
         `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#71717a">${v}%</text>`
       );
     }
-
     for (let step = 0; step <= 4; step++) {
-      const lv = (maxLat * step) / 4;
+      const lv = (maxT * step) / 4;
       const x = pad.left + (step / 4) * plotW;
       parts.push(
-        `<line x1="${x.toFixed(1)}" y1="${pad.top}" x2="${x.toFixed(1)}" y2="${pad.top + plotH}" stroke="${step === 0 ? "#18181b" : "#f1f3f5"}"/>`,
-        `<text x="${x.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" fill="#71717a">${lv.toFixed(0)} 秒</text>`
+        `<line x1="${x.toFixed(1)}" y1="${pad.top}" x2="${x.toFixed(1)}" y2="${pad.top + plotH}" stroke="${step === 0 ? "#a1a1aa" : "#f1f3f5"}"/>`,
+        `<text x="${x.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" fill="#71717a">${lv.toFixed(lv % 1 === 0 ? 0 : 1)}</text>`
       );
     }
-    parts.push(
-      `<text x="${pad.left + plotW / 2}" y="${H - 4}" text-anchor="middle" font-size="11.5" fill="#52525b">单题平均响应耗时（秒）</text>`
-    );
+    parts.push(`<text x="${pad.left + plotW / 2}" y="${H - 4}" text-anchor="middle" font-size="11.5" fill="#52525b">整轮作答总用时（分钟）</text>`);
 
-    const points = models
-      .map((m, mi) => {
-        if (typeof m.avg_latency_s !== "number") return null;
-        return {
-          m,
-          mi,
-          x: pad.left + (m.avg_latency_s / maxLat) * plotW,
-          y: pad.top + plotH - (m.pass_rate / 100) * plotH,
-          label: shortModelLabel(m.label),
-          color: modelColor(mi),
-        };
-      })
-      .filter(Boolean);
+    const points = valid.map((v) => {
+      const x = pad.left + (Math.min(maxT, v.t) / maxT) * plotW;
+      const y = pad.top + plotH - (v.m.pass_rate / 100) * plotH;
+      const label = `#${v.rank} ${shortModelLabel(v.m.label)}`;
+      return { ...v, x, y, label };
+    });
 
-    // 碰撞避让放置标签：依次测试正上、正下、右侧、左侧以及错开偏移
     const placedBoxes = [];
     const hitBox = (b1, b2) =>
       !(b1.x2 + 4 < b2.x1 || b1.x1 - 4 > b2.x2 || b1.y2 + 3 < b2.y1 || b1.y1 - 3 > b2.y2);
-
     points.forEach((p) => {
-      const tw = estimateTextWidth(p.label, 11.5);
+      const tw = estimateTextWidth(p.label, 11);
       const th = 15;
       const candidates = [
         { tx: p.x, ty: p.y - 14, anchor: "middle" },
@@ -625,23 +623,24 @@
         const box = { x1, y1: cand.ty - 12, x2: x1 + tw, y2: cand.ty + (th - 12) };
         const inBounds = box.x1 >= pad.left + 2 && box.x2 <= W - pad.right + 14 && box.y1 >= pad.top + 16 && box.y2 <= pad.top + plotH - 2;
         const collidesLabel = placedBoxes.some((b) => hitBox(box, b));
-        const collidesDot = points.some(
-          (o) => o !== p && hitBox(box, { x1: o.x - 9, y1: o.y - 9, x2: o.x + 9, y2: o.y + 9 })
-        );
+        const collidesDot = points.some((o) => o !== p && hitBox(box, { x1: o.x - 9, y1: o.y - 9, x2: o.x + 9, y2: o.y + 9 }));
         if (inBounds && !collidesLabel && !collidesDot) {
           chosen = cand;
           placedBoxes.push(box);
           break;
         }
       }
-      if (!placedBoxes.length || chosen === candidates[0]) {
-        const x1 = chosen.anchor === "middle" ? chosen.tx - tw / 2 : chosen.anchor === "end" ? chosen.tx - tw : chosen.tx;
-        placedBoxes.push({ x1, y1: chosen.ty - 12, x2: x1 + tw, y2: chosen.ty + 3 });
-      }
-      const tip = `<b>${escHtml(p.m.label)}</b><br/>综合通过率：${p.m.pass_rate.toFixed(1)}%<br/>平均耗时：${p.m.avg_latency_s.toFixed(2)} 秒`;
+      const tipParts = [
+        `<b>${escHtml(p.m.label)}</b>`,
+        `综合通过率：${p.m.pass_rate.toFixed(1)}%（${p.m.passed || 0}/${p.m.total || 0}）`,
+        `总用时：${escHtml(p.m.total_time_label || p.t.toFixed(1) + " 分钟")}`,
+      ];
+      if (typeof p.m.avg_latency_s === "number") tipParts.push(`平均单题耗时：${p.m.avg_latency_s.toFixed(2)} 秒`);
+      if ((p.m.completed || 0) < (p.m.total || 0)) tipParts.push("状态：未完赛");
+      const tip = tipParts.join("<br/>");
       parts.push(
-        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7.5" fill="${p.color}" fill-opacity="0.88" stroke="#ffffff" stroke-width="2" data-tip="${escHtml(tip)}"/>`,
-        `<text x="${chosen.tx.toFixed(1)}" y="${chosen.ty.toFixed(1)}" text-anchor="${chosen.anchor}" font-size="11.5" font-weight="500" fill="#18181b">${escHtml(p.label)}</text>`
+        `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${p.color}" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"${(p.m.completed || 0) < (p.m.total || 0) ? ' stroke-dasharray="2,2"' : ""} data-tip="${escHtml(tip)}"/>`,
+        `<text x="${chosen.tx.toFixed(1)}" y="${chosen.ty.toFixed(1)}" text-anchor="${chosen.anchor}" font-size="11" font-weight="500" fill="#18181b">${escHtml(p.label)}</text>`
       );
     });
 
@@ -651,32 +650,39 @@
 
   /* ---------------- 图 5：错误归因堆叠条形图 ---------------- */
   function renderErrorsChart() {
-    const models = state.data.models;
+    const models = rankedModels();
     const W = 1120;
-    const rowH = 44;
-    const pad = { top: 44, right: 64, bottom: 18, left: 220 };
+    const rowH = 42;
+    const pad = { top: 46, right: 88, bottom: 18, left: 220 };
     const H = pad.top + pad.bottom + Math.max(models.length, 1) * rowH;
     const plotW = W - pad.left - pad.right;
-
     const totals = models.map((m) =>
       ERROR_ITEMS.reduce((acc, it) => acc + ((m.error_counts && m.error_counts[it.key]) || 0), 0)
     );
     const maxErr = Math.max(1, ...totals);
     const parts = [];
 
-    // 顶部错误类别图例
     let lx = pad.left;
     ERROR_ITEMS.forEach((it) => {
+      const w = estimateTextWidth(it.label, 12) + 38;
       parts.push(
-        `<rect x="${lx}" y="12" width="10" height="10" rx="2" fill="${it.color}"/>`,
-        `<text x="${lx + 14}" y="21" font-size="12" fill="#3f3f46">${it.label}</text>`
+        `<rect x="${lx}" y="14" width="10" height="10" rx="2" fill="${it.color}"/>`,
+        `<text x="${lx + 14}" y="23" font-size="12" fill="#3f3f46">${it.label}</text>`
       );
-      lx += it.label.length * 13 + 34;
+      lx += w;
     });
+
+    for (let v = 0; v <= 100; v += 25) {
+      const x = pad.left + (v / 100) * plotW;
+      parts.push(`<line x1="${x.toFixed(1)}" y1="${pad.top - 4}" x2="${x.toFixed(1)}" y2="${H - pad.bottom}" stroke="#eef0f3" stroke-dasharray="3,3"/>`);
+    }
 
     models.forEach((m, mi) => {
       const y = pad.top + mi * rowH + 8;
       const barH = 22;
+      if (mi % 2 === 1) {
+        parts.push(`<rect x="14" y="${y - 6}" width="${W - 28}" height="${rowH - 4}" rx="4" fill="#fafafa"/>`);
+      }
       parts.push(
         `<text x="${pad.left - 14}" y="${y + 15}" text-anchor="end" font-size="12.5" font-weight="500" fill="#18181b">${escHtml(shortModelLabel(m.label))}</text>`,
         `<rect x="${pad.left}" y="${y}" width="${plotW}" height="${barH}" rx="3" fill="#f4f4f5"/>`
@@ -688,19 +694,13 @@
         if (!cnt) return;
         const w = (cnt / maxErr) * plotW;
         const tip = `<b>${escHtml(m.label)}</b><br/>${it.label}：${cnt} 题`;
-        parts.push(
-          `<rect x="${cx.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${barH}" fill="${it.color}" data-tip="${escHtml(tip)}"/>`
-        );
-        if (w >= 24) {
-          parts.push(
-            `<text x="${(cx + w / 2).toFixed(1)}" y="${y + 15}" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">${cnt}</text>`
-          );
+        parts.push(`<rect x="${cx.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${barH}" fill="${it.color}" data-tip="${escHtml(tip)}"/>`);
+        if (w >= 22) {
+          parts.push(`<text x="${(cx + w / 2).toFixed(1)}" y="${y + 15}" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">${cnt}</text>`);
         }
         cx += w;
       });
-      parts.push(
-        `<text x="${(cx + 8).toFixed(1)}" y="${y + 15}" font-size="12" fill="#52525b">${tot} 题未满分</text>`
-      );
+      parts.push(`<text x="${(cx + 8).toFixed(1)}" y="${y + 15}" font-size="12" fill="#52525b">${tot} 题未满分</text>`);
     });
 
     const el = $("chartErrors");
@@ -1136,29 +1136,29 @@
   }
 
   function exportTableMarkdown() {
-    const models = state.data.models;
-    const header = "| 受测模型 | 完成题数 | 综合通过率 | 基础通过率 | 边界通过率 | 性能达标率 | 语法正确率 | 平均耗时（秒） |";
-    const sep = "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |";
-    const rows = models.map((m) => {
+    const models = rankedModels();
+    const header = "| 排名 | 受测模型 | 完成题数 | 综合通过率 | 基础通过率 | 边界通过率 | 性能达标率 | 语法正确率 | 平均耗时（秒） | 总用时 |";
+    const sep = "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |";
+    const rows = models.map((m, i) => {
       const lat = typeof m.avg_latency_s === "number" ? m.avg_latency_s.toFixed(2) : "-";
-      return `| ${m.label} | ${m.completed}/${m.total} | ${m.pass_rate.toFixed(1)}% | ${m.basic_rate.toFixed(1)}% | ${m.edge_rate.toFixed(1)}% | ${m.perf_rate.toFixed(1)}% | ${m.syntax_rate.toFixed(1)}% | ${lat} |`;
+      return `| ${i + 1} | ${m.label} | ${m.completed}/${m.total} | ${m.pass_rate.toFixed(1)}% | ${m.basic_rate.toFixed(1)}% | ${m.edge_rate.toFixed(1)}% | ${m.perf_rate.toFixed(1)}% | ${m.syntax_rate.toFixed(1)}% | ${lat} | ${m.total_time_label || "-"} |`;
     });
     copyText([header, sep, ...rows].join("\n"), "已复制三线表纯文本，可直接粘贴至论文草稿");
   }
 
   function exportTableLatex() {
-    const models = state.data.models;
+    const models = rankedModels();
     const lines = [
       "\\begin{table}[htbp]",
       "\\centering",
       "\\caption{主流大语言模型编程能力多维评测综合对比}",
-      "\\begin{tabular}{lccccccc}",
+      "\\begin{tabular}{clcccccccc}",
       "\\toprule",
-      "受测模型 & 完成题数 & 综合通过率 & 基础通过率 & 边界通过率 & 性能达标率 & 语法正确率 & 平均耗时(秒) \\\\",
+      "排名 & 受测模型 & 完成题数 & 综合通过率 & 基础通过率 & 边界通过率 & 性能达标率 & 语法正确率 & 平均耗时(秒) & 总用时 \\\\",
       "\\midrule",
-      ...models.map((m) => {
+      ...models.map((m, i) => {
         const lat = typeof m.avg_latency_s === "number" ? m.avg_latency_s.toFixed(2) : "--";
-        return `${m.label} & ${m.completed}/${m.total} & ${m.pass_rate.toFixed(1)}\\% & ${m.basic_rate.toFixed(1)}\\% & ${m.edge_rate.toFixed(1)}\\% & ${m.perf_rate.toFixed(1)}\\% & ${m.syntax_rate.toFixed(1)}\\% & ${lat} \\\\`;
+        return `${i + 1} & ${m.label} & ${m.completed}/${m.total} & ${m.pass_rate.toFixed(1)}\\% & ${m.basic_rate.toFixed(1)}\\% & ${m.edge_rate.toFixed(1)}\\% & ${m.perf_rate.toFixed(1)}\\% & ${m.syntax_rate.toFixed(1)}\\% & ${lat} & ${m.total_time_label || "--"} \\\\`;
       }),
       "\\bottomrule",
       "\\end{tabular}",

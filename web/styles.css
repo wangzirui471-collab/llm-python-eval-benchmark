@@ -1001,6 +1001,66 @@ select:focus-visible {
   flex-wrap: wrap;
 }
 
+/* ---------------- 评测方法与测试方式 ---------------- */
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.method-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 14px 16px 13px;
+}
+
+.method-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin-bottom: 8px;
+}
+
+.method-card h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.method-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.col-rank {
+  width: 48px;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------------- 论文题目视图 ---------------- */
 .problem-search {
   width: 240px;
