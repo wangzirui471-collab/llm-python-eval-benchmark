@@ -1,0 +1,627 @@
+{
+  "generated_at": "2026-12-16 16:10:54",
+  "snapshot": "2026 年 12 月",
+  "total_questions": 40,
+  "categories": [
+    "Algorithm",
+    "BugFix",
+    "Engineering",
+    "Adversarial"
+  ],
+  "difficulties": [
+    "Hard",
+    "Extreme"
+  ],
+  "min_avg_time_s": 15.72,
+  "weights": {
+    "algorithm": 0.2,
+    "bugfix": 0.2,
+    "engineering": 0.2,
+    "adversarial": 0.2,
+    "robust": 0.12,
+    "speed": 0.08
+  },
+  "models": [
+    {
+      "id": "gpt_6_3_astra_max",
+      "display": "GPT-6.3 Astra",
+      "version": "gpt-6.3-astra",
+      "mode": "API",
+      "effort": "xhigh（最高推理档）",
+      "effort_raw": "xhigh",
+      "total": 40,
+      "passed": 40,
+      "pass_rate": 100.0,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 100.0,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 100.0,
+        "Engineering": 100.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 100.0,
+        "Extreme": 100.0
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 0,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      },
+      "total_failures": 0,
+      "avg_latency_s": 50.34,
+      "avg_completion_tokens": 3065,
+      "total_time_s": 830.0,
+      "total_time_label": "13 分 50 秒",
+      "avg_time_per_q_s": 20.75,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 125.7,
+        "avg_nonempty_lines": 98.7,
+        "comment_ratio": 0.0,
+        "avg_defs": 4.17,
+        "avg_classes": 0.35,
+        "tech_counts": {
+          "二分查找": 6,
+          "堆/优先队列": 6,
+          "正则解析": 6,
+          "双端队列": 4,
+          "十进制精度": 3,
+          "并发/异步": 3,
+          "二进制结构": 1,
+          "弱引用": 1
+        }
+      },
+      "dims": {
+        "algorithm": 100.0,
+        "bugfix": 100.0,
+        "engineering": 100.0,
+        "adversarial": 100.0,
+        "robust": 100.0,
+        "speed": 75.8
+      },
+      "composite": 98.06,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 6.2,
+        "pylint_warn_err_per_file": 0.17,
+        "mypy_errors_per_file": 1.45,
+        "bandit_issues_per_file": 0.1,
+        "bandit_issues_total": 4
+      }
+    },
+    {
+      "id": "gemini_4_neon_xhigh",
+      "display": "Gemini 4 Neon",
+      "version": "gemini-4-neon",
+      "mode": "CLI",
+      "effort": "命令行默认高推理档",
+      "effort_raw": "高（命令行默认）",
+      "total": 40,
+      "passed": 39,
+      "pass_rate": 97.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 97.5,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 100.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 100.0,
+        "Extreme": 95.8
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      },
+      "total_failures": 1,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "total_time_s": 629.0,
+      "total_time_label": "10 分 29 秒",
+      "avg_time_per_q_s": 15.72,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 111.5,
+        "avg_nonempty_lines": 100.8,
+        "comment_ratio": 0.82,
+        "avg_defs": 4.08,
+        "avg_classes": 0.25,
+        "tech_counts": {
+          "双端队列": 9,
+          "正则解析": 6,
+          "二进制结构": 4,
+          "堆/优先队列": 4,
+          "并发/异步": 3,
+          "二分查找": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "dims": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 100.0,
+        "adversarial": 100.0,
+        "robust": 98.8,
+        "speed": 100.0
+      },
+      "composite": 97.86,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 7.35,
+        "pylint_warn_err_per_file": 0.17,
+        "mypy_errors_per_file": 1.18,
+        "bandit_issues_per_file": 0.0,
+        "bandit_issues_total": 0
+      }
+    },
+    {
+      "id": "minimax_m4_max",
+      "display": "MiniMax-M4",
+      "version": "MiniMax-M4",
+      "mode": "API",
+      "effort": "max（极致思考）",
+      "effort_raw": "极致思考",
+      "total": 40,
+      "passed": 38,
+      "pass_rate": 95.0,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 97.5,
+      "perf_rate": 97.5,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 90.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 93.8,
+        "Extreme": 95.8
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      },
+      "total_failures": 2,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "total_time_s": 2779.0,
+      "total_time_label": "46 分 19 秒",
+      "avg_time_per_q_s": 69.47,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 143.1,
+        "avg_nonempty_lines": 126.6,
+        "comment_ratio": 1.5,
+        "avg_defs": 6.03,
+        "avg_classes": 0.55,
+        "tech_counts": {
+          "正则解析": 5,
+          "双端队列": 4,
+          "堆/优先队列": 3,
+          "并发/异步": 3,
+          "二分查找": 1,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1,
+          "缓存/记忆化": 1
+        }
+      },
+      "dims": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 100.0,
+        "robust": 97.5,
+        "speed": 22.6
+      },
+      "composite": 89.51,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 8.78,
+        "pylint_warn_err_per_file": 0.45,
+        "mypy_errors_per_file": 1.9,
+        "bandit_issues_per_file": 0.0,
+        "bandit_issues_total": 0
+      }
+    },
+    {
+      "id": "kimi_k3_8_pro",
+      "display": "Kimi K3.8-pro",
+      "version": "kimi_k3_8_pro",
+      "mode": "API",
+      "effort": "极致思考",
+      "effort_raw": "极致思考",
+      "total": 40,
+      "passed": 37,
+      "pass_rate": 92.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 92.5,
+      "by_category": {
+        "Algorithm": 90.0,
+        "BugFix": 90.0,
+        "Engineering": 90.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 100.0,
+        "Extreme": 87.5
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 3,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      },
+      "total_failures": 3,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "total_time_s": 1399.0,
+      "total_time_label": "23 分 19 秒",
+      "avg_time_per_q_s": 34.98,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 102.6,
+        "avg_nonempty_lines": 96.3,
+        "comment_ratio": 0.0,
+        "avg_defs": 4.6,
+        "avg_classes": 0.42,
+        "tech_counts": {
+          "双端队列": 5,
+          "正则解析": 5,
+          "堆/优先队列": 3,
+          "并发/异步": 3,
+          "二分查找": 2,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "dims": {
+        "algorithm": 90.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 100.0,
+        "robust": 96.2,
+        "speed": 44.9
+      },
+      "composite": 89.14,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 7.78,
+        "pylint_warn_err_per_file": 0.15,
+        "mypy_errors_per_file": 1.62,
+        "bandit_issues_per_file": 0.1,
+        "bandit_issues_total": 4
+      }
+    },
+    {
+      "id": "hunyuan_4",
+      "display": "Hunyuan 4（HY-4）",
+      "version": "hunyuan_4",
+      "mode": "API",
+      "effort": "极致思考",
+      "effort_raw": "极致思考",
+      "total": 40,
+      "passed": 37,
+      "pass_rate": 92.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 95.0,
+      "perf_rate": 97.5,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 100.0,
+        "Adversarial": 80.0
+      },
+      "by_difficulty": {
+        "Hard": 93.8,
+        "Extreme": 91.7
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 1,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      },
+      "total_failures": 3,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "total_time_s": 1606.0,
+      "total_time_label": "26 分 46 秒",
+      "avg_time_per_q_s": 40.15,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 119.7,
+        "avg_nonempty_lines": 110.5,
+        "comment_ratio": 0.32,
+        "avg_defs": 5.83,
+        "avg_classes": 0.42,
+        "tech_counts": {
+          "双端队列": 9,
+          "正则解析": 6,
+          "堆/优先队列": 3,
+          "并发/异步": 3,
+          "二分查找": 2,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "dims": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 100.0,
+        "adversarial": 80.0,
+        "robust": 96.2,
+        "speed": 39.2
+      },
+      "composite": 88.68,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 8.03,
+        "pylint_warn_err_per_file": 0.4,
+        "mypy_errors_per_file": 1.1,
+        "bandit_issues_per_file": 0.03,
+        "bandit_issues_total": 1
+      }
+    },
+    {
+      "id": "deepseek_v4_1_flash_1214_max",
+      "display": "DeepSeek-V4.1-Flash-1214",
+      "version": "deepseek-v4.1-flash",
+      "mode": "API",
+      "effort": "max（极致思考）",
+      "effort_raw": "max",
+      "total": 40,
+      "passed": 37,
+      "pass_rate": 92.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 97.5,
+      "edge_rate": 95.0,
+      "perf_rate": 97.5,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 90.0,
+        "Adversarial": 90.0
+      },
+      "by_difficulty": {
+        "Hard": 93.8,
+        "Extreme": 91.7
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 2,
+        "api_error": 0
+      },
+      "total_failures": 3,
+      "avg_latency_s": 242.74,
+      "avg_completion_tokens": 17484,
+      "total_time_s": 2203.0,
+      "total_time_label": "36 分 43 秒",
+      "avg_time_per_q_s": 55.08,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 186.0,
+        "avg_nonempty_lines": 154.4,
+        "comment_ratio": 0.02,
+        "avg_defs": 5.78,
+        "avg_classes": 0.45,
+        "tech_counts": {
+          "双端队列": 5,
+          "堆/优先队列": 5,
+          "二分查找": 3,
+          "并发/异步": 3,
+          "正则解析": 3,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "dims": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 90.0,
+        "robust": 96.2,
+        "speed": 28.5
+      },
+      "composite": 87.82,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 9.15,
+        "pylint_warn_err_per_file": 0.28,
+        "mypy_errors_per_file": 2.27,
+        "bandit_issues_per_file": 0.05,
+        "bandit_issues_total": 2
+      }
+    },
+    {
+      "id": "glm_5_4",
+      "display": "GLM-5.4",
+      "version": "glm_5_4",
+      "mode": "API",
+      "effort": "极致思考",
+      "effort_raw": "极致思考",
+      "total": 40,
+      "passed": 35,
+      "pass_rate": 87.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 97.5,
+      "edge_rate": 90.0,
+      "perf_rate": 97.5,
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 90.0,
+        "Adversarial": 70.0
+      },
+      "by_difficulty": {
+        "Hard": 87.5,
+        "Extreme": 87.5
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 1,
+        "edge_failed": 3,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      },
+      "total_failures": 5,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "total_time_s": 2068.0,
+      "total_time_label": "34 分 28 秒",
+      "avg_time_per_q_s": 51.7,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 136.2,
+        "avg_nonempty_lines": 125.2,
+        "comment_ratio": 3.68,
+        "avg_defs": 5.9,
+        "avg_classes": 0.42,
+        "tech_counts": {
+          "正则解析": 6,
+          "双端队列": 4,
+          "并发/异步": 3,
+          "堆/优先队列": 2,
+          "二分查找": 1,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "dims": {
+        "algorithm": 100.0,
+        "bugfix": 90.0,
+        "engineering": 90.0,
+        "adversarial": 70.0,
+        "robust": 93.8,
+        "speed": 30.4
+      },
+      "composite": 83.69,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 9.05,
+        "pylint_warn_err_per_file": 0.57,
+        "mypy_errors_per_file": 0.93,
+        "bandit_issues_per_file": 0.03,
+        "bandit_issues_total": 1
+      }
+    },
+    {
+      "id": "step_5_max",
+      "display": "Step-5",
+      "version": "step_5_max",
+      "mode": "API",
+      "effort": "极致思考",
+      "effort_raw": "极致思考",
+      "total": 40,
+      "passed": 35,
+      "pass_rate": 87.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 90.0,
+      "edge_rate": 92.5,
+      "perf_rate": 97.5,
+      "by_category": {
+        "Algorithm": 90.0,
+        "BugFix": 100.0,
+        "Engineering": 70.0,
+        "Adversarial": 90.0
+      },
+      "by_difficulty": {
+        "Hard": 81.2,
+        "Extreme": 91.7
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 3,
+        "edge_failed": 1,
+        "perf_failed": 0,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      },
+      "total_failures": 5,
+      "avg_latency_s": null,
+      "avg_completion_tokens": null,
+      "total_time_s": 2259.0,
+      "total_time_label": "37 分 39 秒",
+      "avg_time_per_q_s": 56.48,
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 97.1,
+        "avg_nonempty_lines": 91.5,
+        "comment_ratio": 1.17,
+        "avg_defs": 3.55,
+        "avg_classes": 0.15,
+        "tech_counts": {
+          "堆/优先队列": 13,
+          "并发/异步": 10,
+          "双端队列": 8,
+          "正则解析": 5,
+          "二进制结构": 4,
+          "二分查找": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "dims": {
+        "algorithm": 90.0,
+        "bugfix": 100.0,
+        "engineering": 70.0,
+        "adversarial": 90.0,
+        "robust": 95.0,
+        "speed": 27.8
+      },
+      "composite": 83.62,
+      "static": {
+        "files": 40,
+        "pylint_total_per_file": 14.28,
+        "pylint_warn_err_per_file": 7.35,
+        "mypy_errors_per_file": 2.77,
+        "bandit_issues_per_file": 0.1,
+        "bandit_issues_total": 4
+      }
+    }
+  ]
+}

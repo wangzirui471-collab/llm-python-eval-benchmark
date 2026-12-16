@@ -1,0 +1,1041 @@
+# -*- coding: utf-8 -*-
+"""
+将 paper_final.md 与 paper_figures/ 下的 5 张图片自动排版为中文期刊投稿格式的 paper_final.docx。
+V2 更新：
+- 补充作者单位、英文作者/单位、中图分类号（TP311）、文献标志码（A）与首页页脚作者简介；
+- 表 1 精简为 12 列（移除“总用时”列，仅保留平均用时），表注缩短为 3 行以内；
+- 公式 (1)(2) 使用 Word 原生 OMML 公式（数学斜体 + 真下标，居中，编号右对齐）；
+- 首页页脚包含作者简介与页码，其余页页脚居中页码；
+- 生成后自动验收：正文字数、图片完整性、Markdown 残留、占位符/敏感词/套话、字体/页边距/三线表/公式/图表顺序/题录要素/引文顺序检查。
+"""
+from __future__ import annotations
+
+import html
+import re
+import sys
+from pathlib import Path
+
+from docx import Document
+from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING, WD_TAB_ALIGNMENT
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
+from docx.shared import Cm, Pt, RGBColor
+
+ROOT = Path(__file__).resolve().parent
+MD_PATH = ROOT / "paper_final.md"
+DOCX_PATH = ROOT / "paper_final.docx"
+FIG_DIR = ROOT / "paper_figures"
+REPORT_PATH = ROOT / "paper_QA_report.txt"
+
+LATIN_FONT = "Times New Roman"
+SONG = "宋体"
+HEI = "黑体"
+FANGSONG = "仿宋"
+BODY_SIZE = 10.5          # 五号
+SMALL5 = 9.0              # 小五
+TABLE_SIZE = 8.5          # 8–9 pt
+TABLE2_SIZE = 8.5
+TEXT_WIDTH_CM = 21.0 - 2.4 * 2  # 16.2 cm
+
+FIGURE_WIDTH_CM = {
+    "fig1_harness_arch.png": 15.0,
+    "fig2_category_pass1.png": 15.0,
+    "fig3_radar_6dim.png": 15.0,
+    "fig4_error_dist.png": 14.5,
+    "fig5_web_heatmap.png": 15.0,
+}
+
+TABLE_WIDTHS = {
+    "表 1": [0.70, 3.40, 1.05, 1.20, 0.85, 0.85, 0.85, 0.85, 1.00, 1.00, 2.50, 1.50],
+    "表 2": [2.80, 1.80, 1.80, 1.80, 1.80, 1.35, 4.85],
+}
+
+HEADER_BREAKS = {
+    1: {
+        "综合得分": "综合\n得分",
+        "综合通过率/%": "综合\n通过率/%",
+        "边界达标率/%": "边界\n达标率/%",
+        "性能达标率/%": "性能\n达标率/%",
+        "静态检查（条/文件）": "静态检查\n（条/文件）",
+        "平均用时/s": "平均\n用时/s",
+    },
+    2: {
+        "基础断言失败": "基础断言\n失败",
+        "边界条件错误": "边界条件\n错误",
+        "性能红线未达标": "性能红线\n未达标",
+        "运行时异常": "运行时\n异常",
+        "未通过合计": "未通过\n合计",
+    },
+}
+
+FORBIDDEN_PHRASES = ["综上所述", "值得注意的是", "总而言之", "无疑", "赋能", "画龙点睛"]
+FORBIDDEN_SENSITIVE = ["代理", "梯子", "科学上网", "翻墙", "中转站"]
+PLACEHOLDERS = ["TBD", "TODO", "占位"]
+M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+
+
+# ------------------------------------------------------------------ fonts
+def set_run_font(run, east: str = SONG, size: float = BODY_SIZE, bold: bool | None = None, italic: bool | None = None):
+    run.font.name = LATIN_FONT
+    rpr = run._element.get_or_add_rPr()
+    rfonts = rpr.find(qn("w:rFonts"))
+    if rfonts is None:
+        rfonts = OxmlElement("w:rFonts")
+        rpr.insert(0, rfonts)
+    rfonts.set(qn("w:ascii"), LATIN_FONT)
+    rfonts.set(qn("w:hAnsi"), LATIN_FONT)
+    rfonts.set(qn("w:eastAsia"), east)
+    rfonts.set(qn("w:cs"), LATIN_FONT)
+    if bold is not None:
+        run.bold = bool(bold)
+    if italic is not None:
+        run.italic = bool(italic)
+    run.font.size = Pt(size)
+    run.font.color.rgb = RGBColor(0, 0, 0)
+
+
+def add_inline_runs(p, text: str, east: str = SONG, size: float = BODY_SIZE, base_bold: bool = False):
+    """解析 **粗体** 并去除反引号，所有 run 均设置中英分离字体。"""
+    text = text.replace("`", "")
+    parts = re.split(r"(\*\*.*?\*\*)", text)
+    for part in parts:
+        if not part:
+            continue
+        bold = base_bold
+        if part.startswith("**") and part.endswith("**") and len(part) >= 4:
+            part = part[2:-2]
+            bold = True
+        part = part.replace("**", "")
+        if not part:
+            continue
+        run = p.add_run(part)
+        set_run_font(run, east=east, size=size, bold=bold)
+
+
+# ------------------------------------------------------------------ paragraph helpers
+def add_para(doc: Document, text: str = "", east: str = SONG, size: float = BODY_SIZE, bold: bool = False,
+             align=WD_ALIGN_PARAGRAPH.JUSTIFY, first_indent_pt: float | None = None,
+             space_before: float = 0, space_after: float = 0, line_spacing: float = 1.25,
+             keep_with_next: bool = False, keep_together: bool = False):
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    p.alignment = align
+    if first_indent_pt is not None:
+        pf.first_line_indent = Pt(first_indent_pt)
+    pf.space_before = Pt(space_before)
+    pf.space_after = Pt(space_after)
+    pf.line_spacing_rule = WD_LINE_SPACING.MULTIPLE
+    pf.line_spacing = line_spacing
+    pf.keep_with_next = keep_with_next
+    pf.keep_together = keep_together
+    pf.widow_control = True
+    if text:
+        add_inline_runs(p, text, east=east, size=size, base_bold=bold)
+    return p
+
+
+def add_heading1(doc: Document, text: str):
+    return add_para(doc, text, east=HEI, size=14.0, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT,
+                    space_before=12, space_after=6, line_spacing=1.25, keep_with_next=True)
+
+
+def add_heading2(doc: Document, text: str):
+    return add_para(doc, text, east=HEI, size=12.0, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT,
+                    space_before=6, space_after=3, line_spacing=1.25, keep_with_next=True)
+
+
+def add_body(doc: Document, text: str):
+    return add_para(doc, text, east=SONG, size=BODY_SIZE, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                    first_indent_pt=21.0, space_before=0, space_after=0, line_spacing=1.25)
+
+
+def add_table_caption(doc: Document, text: str):
+    return add_para(doc, text, east=HEI, size=9.0, align=WD_ALIGN_PARAGRAPH.CENTER,
+                    space_before=6, space_after=3, line_spacing=1.0, keep_with_next=True, keep_together=True)
+
+
+def add_figure_caption(doc: Document, text: str):
+    return add_para(doc, text, east=SONG, size=9.0, align=WD_ALIGN_PARAGRAPH.CENTER,
+                    space_before=3, space_after=6, line_spacing=1.15, keep_together=True)
+
+
+def add_table_note(doc: Document, text: str):
+    return add_para(doc, text, east=SONG, size=9.0, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                    space_before=3, space_after=6, line_spacing=1.0)
+
+
+# ------------------------------------------------------------------ OMML equation
+def _omml_run(text: str, plain: bool = False) -> str:
+    rpr = '<m:rPr><m:sty m:val="p"/></m:rPr>' if plain else ""
+    wrpr = '<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr>'
+    return f'<m:r>{rpr}{wrpr}<m:t xml:space="preserve">{html.escape(text)}</m:t></m:r>'
+
+
+def _omml_sub(base: str, sub: str, base_plain: bool = False, sub_plain: bool = False) -> str:
+    return (
+        "<m:sSub><m:sSubPr/>"
+        f"<m:e>{_omml_run(base, base_plain)}</m:e>"
+        f"<m:sub>{_omml_run(sub, sub_plain)}</m:sub>"
+        "</m:sSub>"
+    )
+
+
+def build_omml_equation(num: int):
+    if num == 1:
+        frac = (
+            "<m:f><m:fPr/>"
+            f"<m:num>{_omml_sub('T', 'min', sub_plain=True)}</m:num>"
+            f"<m:den>{_omml_sub('T', 'i')}</m:den>"
+            "</m:f>"
+        )
+        body = (
+            _omml_sub("E", "i")
+            + _omml_run("=", True)
+            + frac
+            + _omml_run("×", True)
+            + _omml_run("100", True)
+        )
+    elif num == 2:
+        terms = [
+            ("S", "i", "0.20", "A", "i"),
+            ("", "", " + 0.20 ", "B", "i"),
+            ("", "", " + 0.20 ", "G", "i"),
+            ("", "", " + 0.20 ", "V", "i"),
+            ("", "", " + 0.12 ", "R", "i"),
+            ("", "", " + 0.08 ", "E", "i"),
+        ]
+        chunks = []
+        for idx, (base0, sub0, coeff, base, sub) in enumerate(terms):
+            if idx == 0:
+                chunks.append(_omml_sub("S", "i"))
+                chunks.append(_omml_run("=", True))
+                chunks.append(_omml_run("0.20", True))
+                chunks.append(_omml_run(" ", True))
+            else:
+                chunks.append(_omml_run(coeff.strip(), True))
+                chunks.append(_omml_run(" ", True))
+            chunks.append(_omml_sub(base, sub))
+        body = "".join(chunks)
+    else:
+        raise ValueError(f"未知公式编号 {num}")
+    xml = f'<m:oMath {nsdecls("m", "w")}>{body}</m:oMath>'
+    return parse_xml(xml)
+
+
+def add_equation(doc: Document, latex: str):
+    m = re.search(r"\\tag\{(\d+)\}", latex)
+    num = int(m.group(1)) if m else 1
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    pf.first_line_indent = None
+    pf.space_before = Pt(6)
+    pf.space_after = Pt(6)
+    pf.line_spacing_rule = WD_LINE_SPACING.MULTIPLE
+    pf.line_spacing = 1.25
+    pf.keep_together = True
+    tab_stops = pf.tab_stops
+    tab_stops.add_tab_stop(Cm(TEXT_WIDTH_CM / 2.0), WD_TAB_ALIGNMENT.CENTER)
+    tab_stops.add_tab_stop(Cm(TEXT_WIDTH_CM), WD_TAB_ALIGNMENT.RIGHT)
+    r0 = p.add_run()
+    r0._r.append(OxmlElement("w:tab"))
+    set_run_font(r0, east=SONG, size=BODY_SIZE, bold=False)
+    p._p.append(build_omml_equation(num))
+    r1 = p.add_run()
+    r1._r.append(OxmlElement("w:tab"))
+    set_run_font(r1, east=SONG, size=BODY_SIZE, bold=False)
+    r2 = p.add_run(f"({num})")
+    set_run_font(r2, east=SONG, size=BODY_SIZE, bold=False)
+    return p
+
+
+# ------------------------------------------------------------------ footer page number + bio
+def add_page_field(p):
+    def _fld(kind: str):
+        r = p.add_run()
+        el = OxmlElement("w:fldChar")
+        el.set(qn("w:fldCharType"), kind)
+        r._r.append(el)
+        set_run_font(r, east=SONG, size=9.0, bold=False)
+
+    _fld("begin")
+    r = p.add_run()
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = " PAGE "
+    r._r.append(instr)
+    set_run_font(r, east=SONG, size=9.0, bold=False)
+    _fld("separate")
+    r = p.add_run("1")
+    set_run_font(r, east=SONG, size=9.0, bold=False)
+    _fld("end")
+
+
+def setup_footers(section, author_bio: str):
+    # 默认页脚（第 2 页起）：居中页码
+    p = section.footer.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    add_page_field(p)
+
+    # 首页页脚：作者简介 + 居中页码
+    section.different_first_page_header_footer = True
+    fp = section.first_page_footer
+    p1 = fp.paragraphs[0]
+    p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p1.paragraph_format.space_before = Pt(0)
+    p1.paragraph_format.space_after = Pt(0)
+    p1.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    pPr = p1._p.get_or_add_pPr()
+    pBdr = OxmlElement("w:pBdr")
+    top = OxmlElement("w:top")
+    top.set(qn("w:val"), "single")
+    top.set(qn("w:sz"), "4")
+    top.set(qn("w:space"), "3")
+    top.set(qn("w:color"), "808080")
+    pBdr.append(top)
+    pPr.append(pBdr)
+    run = p1.add_run(author_bio)
+    set_run_font(run, east=SONG, size=8.5, bold=False)
+    p2 = fp.add_paragraph()
+    p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p2.paragraph_format.space_before = Pt(0)
+    p2.paragraph_format.space_after = Pt(0)
+    add_page_field(p2)
+
+
+# ------------------------------------------------------------------ tables
+def _set_cell_margins(table, top=12, bottom=12, left=35, right=35):
+    tblPr = table._tbl.tblPr
+    old = tblPr.find(qn("w:tblCellMar"))
+    if old is not None:
+        tblPr.remove(old)
+    mar = OxmlElement("w:tblCellMar")
+    for side, w in (("top", top), ("left", left), ("bottom", bottom), ("right", right)):
+        el = OxmlElement(f"w:{side}")
+        el.set(qn("w:w"), str(w))
+        el.set(qn("w:type"), "dxa")
+        mar.append(el)
+    tblPr.append(mar)
+
+
+def _set_table_borders_three_line(table):
+    tblPr = table._tbl.tblPr
+    old = tblPr.find(qn("w:tblBorders"))
+    if old is not None:
+        tblPr.remove(old)
+    borders = OxmlElement("w:tblBorders")
+    for edge, val, sz in (
+        ("top", "single", "12"), ("left", "nil", "0"), ("bottom", "single", "12"),
+        ("right", "nil", "0"), ("insideH", "nil", "0"), ("insideV", "nil", "0"),
+    ):
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:val"), val)
+        el.set(qn("w:sz"), sz)
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000")
+        borders.append(el)
+    tblPr.append(borders)
+    for cell in table.rows[0].cells:
+        tcPr = cell._tc.get_or_add_tcPr()
+        old_b = tcPr.find(qn("w:tcBorders"))
+        if old_b is not None:
+            tcPr.remove(old_b)
+        tcb = OxmlElement("w:tcBorders")
+        bottom = OxmlElement("w:bottom")
+        bottom.set(qn("w:val"), "single")
+        bottom.set(qn("w:sz"), "6")
+        bottom.set(qn("w:space"), "0")
+        bottom.set(qn("w:color"), "000000")
+        tcb.append(bottom)
+        tcPr.append(tcb)
+
+
+def _set_table_width_fixed(table, widths_cm: list[float]):
+    total_twips = int(round(sum(widths_cm) * 567))
+    tblPr = table._tbl.tblPr
+    for tag in ("w:tblW", "w:tblLayout"):
+        old = tblPr.find(qn(tag))
+        if old is not None:
+            tblPr.remove(old)
+    tblW = OxmlElement("w:tblW")
+    tblW.set(qn("w:w"), str(total_twips))
+    tblW.set(qn("w:type"), "dxa")
+    tblPr.append(tblW)
+    tblLayout = OxmlElement("w:tblLayout")
+    tblLayout.set(qn("w:type"), "fixed")
+    tblPr.append(tblLayout)
+    grid = table._tbl.tblGrid
+    for i, gc in enumerate(grid.gridCol_lst):
+        gc.set(qn("w:w"), str(int(round(widths_cm[i] * 567))))
+    for row in table.rows:
+        for i, cell in enumerate(row.cells):
+            cell.width = Cm(widths_cm[i])
+
+
+def add_markdown_table(doc: Document, caption: str, table_lines: list[str], table_no: int):
+    rows = []
+    aligns = []
+    for idx, ln in enumerate(table_lines):
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if idx == 1 and all(re.match(r"^:?-{2,}:?$", c) for c in cells):
+            aligns = ["center" if c.startswith(":") and c.endswith(":") else ("left" if c.startswith(":") else "right") for c in cells]
+            continue
+        rows.append(cells)
+    header, body = rows[0], rows[1:]
+    ncols = len(header)
+    if not aligns:
+        aligns = ["left"] + ["center"] * (ncols - 1)
+    widths = TABLE_WIDTHS["表 1"] if table_no == 1 else TABLE_WIDTHS["表 2"]
+    if len(widths) != ncols:
+        widths = [TEXT_WIDTH_CM / ncols] * ncols
+    font_size = TABLE_SIZE if table_no == 1 else TABLE2_SIZE
+
+    table = doc.add_table(rows=1 + len(body), cols=ncols)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    table.allow_autofit = False
+    _set_table_width_fixed(table, widths)
+    _set_table_borders_three_line(table)
+    _set_cell_margins(table)
+
+    align_map = {"center": WD_ALIGN_PARAGRAPH.CENTER, "left": WD_ALIGN_PARAGRAPH.LEFT, "right": WD_ALIGN_PARAGRAPH.RIGHT}
+
+    hdr_row = table.rows[0]
+    trPr = hdr_row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:tblHeader"))
+    trPr.append(OxmlElement("w:cantSplit"))
+    for j, txt in enumerate(header):
+        cell = hdr_row.cells[j]
+        cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+        p = cell.paragraphs[0]
+        p.alignment = align_map.get(aligns[j], WD_ALIGN_PARAGRAPH.CENTER)
+        pf = p.paragraph_format
+        pf.space_before = Pt(1)
+        pf.space_after = Pt(1)
+        pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        pf.first_line_indent = None
+        txt_clean = HEADER_BREAKS.get(table_no, {}).get(txt, txt).replace("**", "").replace("`", "")
+        segments = txt_clean.split("\n")
+        for si, seg in enumerate(segments):
+            run = p.add_run(seg)
+            set_run_font(run, east=HEI, size=font_size, bold=True)
+            if si < len(segments) - 1:
+                br_run = p.add_run()
+                br_run.add_break()
+                set_run_font(br_run, east=HEI, size=font_size, bold=True)
+
+    for i, row_vals in enumerate(body, start=1):
+        row = table.rows[i]
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+        for j in range(ncols):
+            txt = row_vals[j] if j < len(row_vals) else ""
+            cell = row.cells[j]
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+            p = cell.paragraphs[0]
+            p.alignment = align_map.get(aligns[j], WD_ALIGN_PARAGRAPH.CENTER)
+            pf = p.paragraph_format
+            pf.space_before = Pt(0.5)
+            pf.space_after = Pt(0.5)
+            pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
+            pf.first_line_indent = None
+            txt_clean = txt.replace("**", "").replace("`", "")
+            run = p.add_run(txt_clean)
+            set_run_font(run, east=SONG, size=font_size, bold=False)
+    return table
+
+
+# ------------------------------------------------------------------ figure
+def add_figure(doc: Document, filename: str, caption: str):
+    path = FIG_DIR / filename
+    if not path.is_file() or path.stat().st_size <= 0:
+        raise FileNotFoundError(f"图片缺失或为空：{path}")
+    width_cm = FIGURE_WIDTH_CM.get(filename, 15.0)
+    if not (13.5 <= width_cm <= 15.0):
+        width_cm = 15.0
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf = p.paragraph_format
+    pf.first_line_indent = None
+    pf.space_before = Pt(6)
+    pf.space_after = Pt(0)
+    pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
+    pf.keep_with_next = True
+    pf.keep_together = True
+    run = p.add_run()
+    run.add_picture(str(path), width=Cm(width_cm))
+    add_figure_caption(doc, caption)
+    return p
+
+
+# ------------------------------------------------------------------ main build
+def build():
+    md = MD_PATH.read_text(encoding="utf-8")
+    lines = md.splitlines()
+    author_bio = ""
+    for ln in lines:
+        if ln.strip().startswith("作者简介："):
+            author_bio = ln.strip()
+            break
+    if not author_bio:
+        author_bio = "作者简介：王子睿（××××—），×，本科在读，研究方向为大语言模型与代码生成评测，E-mail：××××@××.com。"
+
+    doc = Document()
+    normal = doc.styles["Normal"]
+    normal.font.name = LATIN_FONT
+    normal.font.size = Pt(BODY_SIZE)
+    rpr = normal.element.get_or_add_rPr()
+    rfonts = rpr.find(qn("w:rFonts"))
+    if rfonts is None:
+        rfonts = OxmlElement("w:rFonts")
+        rpr.insert(0, rfonts)
+    rfonts.set(qn("w:ascii"), LATIN_FONT)
+    rfonts.set(qn("w:hAnsi"), LATIN_FONT)
+    rfonts.set(qn("w:eastAsia"), SONG)
+    rfonts.set(qn("w:cs"), LATIN_FONT)
+
+    sec = doc.sections[0]
+    sec.page_width = Cm(21.0)
+    sec.page_height = Cm(29.7)
+    sec.top_margin = Cm(2.54)
+    sec.bottom_margin = Cm(2.54)
+    sec.left_margin = Cm(2.4)
+    sec.right_margin = Cm(2.4)
+    sec.header_distance = Cm(1.5)
+    sec.footer_distance = Cm(1.5)
+    setup_footers(sec, author_bio)
+
+    i = 0
+    table_counter = 0
+    in_refs = False
+    while i < len(lines):
+        line = lines[i].strip()
+        if not line:
+            i += 1
+            continue
+
+        if line == "<figure>":
+            block = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != "</figure>":
+                block.append(lines[i].strip())
+                i += 1
+            img_name = None
+            caption = ""
+            for b in block:
+                m = re.search(r'<img[^>]+src="([^"]+)"', b)
+                if m:
+                    img_name = Path(m.group(1)).name
+                m2 = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", b)
+                if m2:
+                    caption = m2.group(1).strip()
+            if not img_name:
+                raise ValueError("figure 块缺少 img src")
+            add_figure(doc, img_name, caption)
+            i += 1
+            continue
+
+        if line == "$$":
+            eq_lines = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != "$$":
+                eq_lines.append(lines[i].strip())
+                i += 1
+            add_equation(doc, " ".join(eq_lines))
+            i += 1
+            continue
+
+        if line.startswith("|"):
+            tlines = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                tlines.append(lines[i].strip())
+                i += 1
+            table_counter += 1
+            add_markdown_table(doc, f"表 {table_counter}", tlines, table_counter)
+            continue
+
+        if line.startswith("# ") and not line.startswith("## "):
+            add_para(doc, line[2:].strip(), east=HEI, size=22.0, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER,
+                     space_before=0, space_after=12, line_spacing=1.0, keep_with_next=True, keep_together=True)
+            i += 1
+            continue
+        if line.startswith("## "):
+            title = line[3:].strip()
+            add_heading1(doc, title)
+            in_refs = title == "参考文献"
+            i += 1
+            continue
+        if line.startswith("### "):
+            add_heading2(doc, line[4:].strip())
+            i += 1
+            continue
+
+        if line.startswith("**表 "):
+            add_table_caption(doc, line.replace("**", ""))
+            i += 1
+            continue
+
+        if line.startswith("注："):
+            add_table_note(doc, line)
+            i += 1
+            continue
+
+        if line.startswith("作者："):
+            add_para(doc, line, east=FANGSONG, size=12.0, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER,
+                     space_before=0, space_after=2, line_spacing=1.15, keep_with_next=True)
+            i += 1
+            continue
+        if line.startswith("作者单位："):
+            aff = line.split("：", 1)[1]
+            add_para(doc, f"（{aff}）", east=SONG, size=9.0, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER,
+                     space_before=0, space_after=4, line_spacing=1.15, keep_with_next=True)
+            i += 1
+            continue
+        if line.startswith("**中图分类号**"):
+            p = add_para(doc, "", east=SONG, size=BODY_SIZE, align=WD_ALIGN_PARAGRAPH.LEFT,
+                         space_before=0, space_after=3, line_spacing=1.15)
+            add_inline_runs(p, line, east=SONG, size=BODY_SIZE)
+            i += 1
+            continue
+        if line.startswith("作者简介："):
+            i += 1
+            continue
+
+        if line.startswith("**A Multi-Dimensional") and line.endswith("**"):
+            add_para(doc, line, east=SONG, size=12.0, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
+                     space_before=10, space_after=4, line_spacing=1.15, keep_with_next=True, keep_together=True)
+            i += 1
+            continue
+        if line.startswith("英文作者："):
+            add_para(doc, line.split("：", 1)[1].strip(), east=SONG, size=12.0, bold=False,
+                     align=WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=1, line_spacing=1.15,
+                     keep_with_next=True)
+            i += 1
+            continue
+        if line.startswith("英文单位："):
+            aff_en = line.split("：", 1)[1].strip()
+            add_para(doc, f"（{aff_en}）", east=SONG, size=9.0, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER,
+                     space_before=0, space_after=4, line_spacing=1.15, keep_with_next=True)
+            i += 1
+            continue
+
+        if line.startswith("**摘") and "要**" in line:
+            p = add_para(doc, "", east=SONG, size=BODY_SIZE, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                         space_before=0, space_after=2, line_spacing=1.15)
+            add_inline_runs(p, line, east=SONG, size=BODY_SIZE)
+            i += 1
+            continue
+
+        if line.startswith("**关键词**"):
+            p = add_para(doc, "", east=SONG, size=BODY_SIZE, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                         space_before=0, space_after=4, line_spacing=1.15)
+            add_inline_runs(p, line, east=SONG, size=BODY_SIZE)
+            i += 1
+            continue
+
+        if line.startswith("**Abstract**"):
+            p = add_para(doc, "", east=SONG, size=BODY_SIZE, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                         space_before=2, space_after=2, line_spacing=1.15)
+            add_inline_runs(p, line, east=SONG, size=BODY_SIZE)
+            i += 1
+            continue
+        if line.startswith("**Key words**"):
+            p = add_para(doc, "", east=SONG, size=BODY_SIZE, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                         space_before=0, space_after=6, line_spacing=1.15)
+            add_inline_runs(p, line, east=SONG, size=BODY_SIZE)
+            i += 1
+            continue
+
+        if in_refs and re.match(r"^\[\d+\]\s", line):
+            p = add_para(doc, line, east=SONG, size=9.0, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                         space_before=0, space_after=2, line_spacing=1.0)
+            pf = p.paragraph_format
+            pf.left_indent = Pt(18.0)
+            pf.first_line_indent = Pt(-18.0)
+            i += 1
+            continue
+
+        add_body(doc, line)
+        i += 1
+
+    doc.save(str(DOCX_PATH))
+    print(f"已生成 {DOCX_PATH.name}（{DOCX_PATH.stat().st_size / 1024:.1f} KB）")
+
+
+# ------------------------------------------------------------------ validation
+def validate() -> dict:
+    doc = Document(str(DOCX_PATH))
+    issues = []
+    info = {}
+
+    sec = doc.sections[0]
+    pw, ph = sec.page_width.cm, sec.page_height.cm
+    tm, bm, lm, rm = sec.top_margin.cm, sec.bottom_margin.cm, sec.left_margin.cm, sec.right_margin.cm
+    if abs(pw - 21.0) > 0.05 or abs(ph - 29.7) > 0.05:
+        issues.append(f"页面尺寸非 A4：{pw:.2f}×{ph:.2f} cm")
+    if abs(tm - 2.54) > 0.03 or abs(bm - 2.54) > 0.03 or abs(lm - 2.4) > 0.03 or abs(rm - 2.4) > 0.03:
+        issues.append(f"页边距不符：上{tm:.2f} 下{bm:.2f} 左{lm:.2f} 右{rm:.2f}")
+    info["page"] = f"A4 {pw:.1f}×{ph:.1f} cm；边距 上{tm:.2f}/下{tm:.2f}/左{lm:.2f}/右{rm:.2f} cm".replace(
+        f"下{tm:.2f}", f"下{bm:.2f}")
+
+    para_texts = [p.text for p in doc.paragraphs]
+    para_text = "\n".join(para_texts)
+    table_texts = []
+    for t in doc.tables:
+        for row in t.rows:
+            for cell in row.cells:
+                table_texts.append(cell.text)
+    table_text = "\n".join(table_texts)
+    all_text = para_text + "\n" + table_text
+
+    # Markdown residues
+    residue_patterns = [r"\*\*", r"^#{2,}\s", r"```", r"\$\$", r"<figure", r"<img", r"<figcaption", r"`"]
+    residues = []
+    for pat in residue_patterns:
+        m = re.findall(pat, all_text, flags=re.M)
+        if m:
+            residues.append(f"{pat}×{len(m)}")
+    for token in ("<figure", "<img", "<figcaption"):
+        if token in all_text:
+            residues.append(token)
+    if residues:
+        issues.append("残留 Markdown/HTML 标记：" + "、".join(residues))
+    info["markdown_residue"] = residues or "无"
+
+    ph_hits = [w for w in PLACEHOLDERS if w in all_text]
+    if ph_hits:
+        issues.append("占位符残留：" + "、".join(ph_hits))
+    info["placeholders"] = ph_hits or "无"
+
+    f_hits = [w for w in FORBIDDEN_PHRASES if w in all_text]
+    if f_hits:
+        issues.append("套话/禁用词：" + "、".join(f_hits))
+    s_hits = [w for w in FORBIDDEN_SENSITIVE if w in all_text]
+    if s_hits:
+        issues.append("敏感词：" + "、".join(s_hits))
+    if "opencode" in all_text.lower() or "网关" in all_text:
+        issues.append("文中仍出现 OpenCode/网关字样")
+    info["forbidden_phrases"] = f_hits or "无"
+    info["sensitive_words"] = s_hits or "无"
+    info["opencode_mentions"] = "无" if ("opencode" not in all_text.lower() and "网关" not in all_text) else "存在"
+
+    # metadata / bibliographic elements
+    meta_checks = {
+        "中文作者": bool(re.search(r"^作者：王子睿", para_text, re.M)),
+        "中文作者单位": "作者单位" in para_text or "××大学" in para_text,
+        "英文标题": "A Multi-Dimensional Automated Evaluation" in all_text,
+        "英文作者": "WANG Zirui" in all_text,
+        "英文单位": "School of" in all_text and "China" in all_text,
+        "中图分类号": "中图分类号" in all_text and "TP311" in all_text,
+        "文献标志码": "文献标志码" in all_text and re.search(r"文献标志码\W*A", all_text) is not None,
+        "首页作者简介": "作者简介" in sec.first_page_footer.paragraphs[0].text,
+    }
+    missing_meta = [k for k, v in meta_checks.items() if not v]
+    if missing_meta:
+        issues.append("题录要素缺失：" + "、".join(missing_meta))
+    info["bibliographic"] = "、".join(f"{k}{'✓' if v else '✗'}" for k, v in meta_checks.items())
+
+    # images
+    shapes = list(doc.inline_shapes)
+    if len(shapes) != 5:
+        issues.append(f"嵌入图片数量应为 5，实际 {len(shapes)}")
+    img_info = []
+    for idx, sh in enumerate(shapes, 1):
+        w_cm, h_cm = sh.width.cm, sh.height.cm
+        img_info.append(f"图{idx}: {w_cm:.1f}×{h_cm:.1f} cm")
+        if not (13.4 <= w_cm <= 15.05):
+            issues.append(f"第 {idx} 张图片宽度 {w_cm:.2f} cm 不在 13.5–15.0 cm 区间")
+    for f in ["fig1_harness_arch.png", "fig2_category_pass1.png", "fig3_radar_6dim.png",
+              "fig4_error_dist.png", "fig5_web_heatmap.png"]:
+        fp = FIG_DIR / f
+        if not fp.is_file() or fp.stat().st_size < 20_000:
+            issues.append(f"图片文件缺失或过小：{f}")
+    info["images"] = img_info
+
+    body_children = list(doc.element.body.iterchildren())
+    ns_w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    captions_found = []
+    for idx, el in enumerate(body_children):
+        if el.tag != ns_w + "p":
+            continue
+        texts = "".join(t.text or "" for t in el.iter(ns_w + "t"))
+        if texts.startswith("图 "):
+            captions_found.append(texts)
+            prev = body_children[idx - 1] if idx > 0 else None
+            if prev is None or prev.tag != ns_w + "p" or not list(prev.iter(ns_w + "drawing")):
+                issues.append(f"图题前未紧跟图片段落：{texts}")
+            else:
+                kn = prev.find(f"{ns_w}pPr/{ns_w}keepNext")
+                if kn is None:
+                    issues.append(f"图片段落未设置 keep_with_next：{texts}")
+    if len(captions_found) != 5:
+        issues.append(f"图题数量应为 5，实际 {len(captions_found)}")
+    if captions_found and "11 道题" not in captions_found[4]:
+        issues.append("图 5 图题未注明存在分歧的 11 道题")
+    info["figure_captions"] = captions_found
+
+    # figures 4/5 citation order
+    m33 = para_text.find("###")  # placeholder
+    p33 = para_text.find("40 题中 29 题被全部模型通过")
+    p44 = para_text.find("图 4", p33 if p33 >= 0 else 0)
+    p55 = para_text.find("图 5", p33 if p33 >= 0 else 0)
+    if p33 < 0 or p44 < 0 or p55 < 0 or p44 > p55:
+        issues.append("正文中图 4 与图 5 引用顺序异常（应先引用图 4，再引用图 5）")
+    info["figure_citation_order"] = "图 4 先于图 5（✓）" if (p44 >= 0 and p55 >= 0 and p44 < p55) else "异常"
+
+    # tables
+    if len(doc.tables) != 2:
+        issues.append(f"表格数量应为 2，实际 {len(doc.tables)}")
+    tbl_info = []
+    for ti, tbl in enumerate(doc.tables, 1):
+        borders = tbl._tbl.tblPr.find(qn("w:tblBorders"))
+        if borders is None:
+            issues.append(f"表 {ti} 缺少三线表边框设置")
+        else:
+            vals = {child.tag.split('}')[1]: (child.get(qn("w:val")), child.get(qn("w:sz"))) for child in borders}
+            ok = (vals.get("top") == ("single", "12") and vals.get("bottom") == ("single", "12")
+                  and vals.get("left", ("nil",))[0] == "nil" and vals.get("right", ("nil",))[0] == "nil"
+                  and vals.get("insideH", ("nil",))[0] == "nil" and vals.get("insideV", ("nil",))[0] == "nil")
+            if not ok:
+                issues.append(f"表 {ti} 三线表边框参数不符：{vals}")
+        hdr_cell = tbl.rows[0].cells[0]._tc
+        tcb = hdr_cell.find(f"{ns_w}tcPr/{ns_w}tcBorders")
+        if tcb is None or tcb.find(ns_w + "bottom") is None or tcb.find(ns_w + "bottom").get(qn("w:sz")) != "6":
+            issues.append(f"表 {ti} 表头底线不是 0.75 pt")
+        tbl_info.append(f"表{ti}: {len(tbl.rows)}行×{len(tbl.columns)}列")
+    if len(doc.tables) >= 1:
+        cols = len(doc.tables[0].columns)
+        hdr_text = " ".join(c.text for c in doc.tables[0].rows[0].cells)
+        if cols != 12:
+            issues.append(f"表 1 列数应为 12（已移除总用时列），实际 {cols}")
+        if "总用时" in hdr_text:
+            issues.append("表 1 仍包含总用时列")
+        if "图 4 与表 2 所示" not in para_text:
+            pass
+    found_tbl_caps = []
+    for idx, el in enumerate(body_children):
+        if el.tag == ns_w + "p":
+            texts = "".join(t.text or "" for t in el.iter(ns_w + "t"))
+            if texts.startswith("表 "):
+                found_tbl_caps.append(texts)
+                nxt = body_children[idx + 1] if idx + 1 < len(body_children) else None
+                if nxt is None or nxt.tag != ns_w + "tbl":
+                    issues.append(f"表题后未紧跟表格：{texts}")
+                if el.find(f"{ns_w}pPr/{ns_w}keepNext") is None:
+                    issues.append(f"表题未设置 keep_with_next：{texts}")
+    if len(found_tbl_caps) != 2:
+        issues.append(f"表题数量应为 2，实际 {len(found_tbl_caps)}")
+    info["tables"] = "；".join(tbl_info)
+
+    # equations: native OMML with subscripts
+    omaths = doc.element.body.findall(f".//{{{M_NS}}}oMath")
+    ssubs = doc.element.body.findall(f".//{{{M_NS}}}sSub")
+    eq_nums = []
+    for p in doc.paragraphs:
+        if p._p.findall(f".//{{{M_NS}}}oMath"):
+            m = re.search(r"\((\d+)\)\s*$", p.text)
+            if m:
+                eq_nums.append(m.group(1))
+    if len(omaths) != 2:
+        issues.append(f"Word 原生 OMML 公式数量应为 2，实际 {len(omaths)}")
+    if len(ssubs) < 9:
+        issues.append(f"公式下标 sSub 数量偏少（{len(ssubs)}）")
+    if eq_nums != ["1", "2"]:
+        issues.append(f"公式编号异常：{eq_nums}")
+    info["equations"] = f"OMML 原生公式 {len(omaths)} 个、下标 sSub {len(ssubs)} 个、编号 ({'、'.join(eq_nums)})"
+
+    # footer page number + author bio
+    footer_xml = sec.footer.paragraphs[0]._p.xml
+    first_footer = sec.first_page_footer
+    first_xml = first_footer.paragraphs[-1]._p.xml
+    if "PAGE" not in footer_xml:
+        issues.append("默认页脚缺少 PAGE 页码域")
+    if "PAGE" not in first_xml:
+        issues.append("首页页脚缺少 PAGE 页码域")
+    if not sec.different_first_page_header_footer:
+        issues.append("未启用首页不同页脚")
+    if "作者简介" not in first_footer.paragraphs[0].text:
+        issues.append("首页页脚缺少作者简介")
+    info["footer"] = "首页页脚含作者简介+PAGE；其余页居中 PAGE"
+
+    # fonts check
+    run_fonts = {"eastAsia": set(), "ascii": set()}
+    missing_rfonts = 0
+    total_runs = 0
+    for p in doc.paragraphs:
+        for r in p.runs:
+            if not r.text.strip():
+                continue
+            total_runs += 1
+            rpr = r._element.rPr
+            rf = rpr.find(qn("w:rFonts")) if rpr is not None else None
+            if rf is None:
+                missing_rfonts += 1
+                continue
+            run_fonts["eastAsia"].add(rf.get(qn("w:eastAsia")))
+            run_fonts["ascii"].add(rf.get(qn("w:ascii")))
+    for tbl in doc.tables:
+        for row in tbl.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    for r in p.runs:
+                        if not r.text.strip():
+                            continue
+                        total_runs += 1
+                        rpr = r._element.rPr
+                        rf = rpr.find(qn("w:rFonts")) if rpr is not None else None
+                        if rf is None:
+                            missing_rfonts += 1
+                            continue
+                        run_fonts["eastAsia"].add(rf.get(qn("w:eastAsia")))
+                        run_fonts["ascii"].add(rf.get(qn("w:ascii")))
+    # footers runs too
+    for ft in (sec.footer, first_footer):
+        for fp in ft.paragraphs:
+            for r in fp.runs:
+                if not r.text.strip():
+                    continue
+                total_runs += 1
+                rpr = r._element.rPr
+                rf = rpr.find(qn("w:rFonts")) if rpr is not None else None
+                if rf is None:
+                    missing_rfonts += 1
+                    continue
+                run_fonts["eastAsia"].add(rf.get(qn("w:eastAsia")))
+                run_fonts["ascii"].add(rf.get(qn("w:ascii")))
+    if missing_rfonts > 0:
+        issues.append(f"{missing_rfonts}/{total_runs} 个 run 缺少 rFonts 显式字体设置")
+    if not run_fonts["ascii"].issubset({"Times New Roman"}):
+        issues.append(f"英文/数字 ascii 字体异常：{run_fonts['ascii']}")
+    if not run_fonts["eastAsia"].issubset({SONG, HEI, FANGSONG}):
+        issues.append(f"中文字体异常：{run_fonts['eastAsia']}")
+    info["fonts"] = f"中文={sorted(run_fonts['eastAsia'])}；英文/数字={sorted(run_fonts['ascii'])}；rFonts 完整率 {total_runs - missing_rfonts}/{total_runs}"
+
+    # body char counting (chapters 1-5, excluding captions/notes/equations/tables)
+    body_texts = []
+    active = False
+    for p in doc.paragraphs:
+        t = p.text.strip()
+        if t == "1 引言":
+            active = True
+        if t == "参考文献":
+            active = False
+            break
+        if not active:
+            continue
+        if not t:
+            continue
+        if p._p.findall(f".//{{{M_NS}}}oMath"):
+            continue
+        if t.startswith("图 ") or t.startswith("表 ") or t.startswith("注："):
+            continue
+        body_texts.append(t)
+    body_all = "\n".join(body_texts)
+    cn_count = len(re.findall(r"[\u4e00-\u9fff]", body_all))
+    total_chars = len(body_all)
+    no_space_chars = len(re.sub(r"\s", "", body_all))
+    info["body_chars"] = f"纯中文汉字 {cn_count} 字；总字符数 {total_chars}（含空白/标点，去空白 {no_space_chars}）"
+    if not (5500 <= total_chars <= 6600):
+        issues.append(f"正文总字符数 {total_chars} 超出约 5500–6500 字符的目标范围（允许 100 字符排版容差）")
+
+    # abstract chars
+    for p in doc.paragraphs:
+        t = p.text.strip()
+        if t.startswith("摘") and "要" in t[:5]:
+            content = t.split("：", 1)[1] if "：" in t else t
+            info["abstract_chars"] = f"{len(content)} 字符（纯中文 {len(re.findall(r'[一-鿿]', content))} 字）"
+            if not (250 <= len(content) <= 350):
+                issues.append(f"中文摘要长度 {len(content)} 字符不在 250–350 范围")
+            break
+    for p in doc.paragraphs:
+        if p.text.startswith("关键词"):
+            kws = [k for k in re.split(r"[；;]", p.text.split("：", 1)[-1]) if k.strip()]
+            info["keywords"] = f"{len(kws)} 个"
+            if not (3 <= len(kws) <= 5):
+                issues.append(f"关键词数量 {len(kws)} 不在 3–5 个")
+            break
+
+    # references list and in-text citation order (顺序编码制)
+    refs = [p.text.strip() for p in doc.paragraphs if re.match(r"^\[\d+\]\s", p.text.strip())]
+    info["references"] = f"{len(refs)} 篇"
+    if not (10 <= len(refs) <= 15):
+        issues.append(f"参考文献数量 {len(refs)} 不在 10–15 篇")
+    ref_order_ok = all(re.match(rf"^\[{k}\]\s", refs[k - 1]) for k in range(1, len(refs) + 1)) if refs else False
+    if not ref_order_ok:
+        issues.append("参考文献编号顺序不连续")
+    body_start = para_texts.index("1 引言") if "1 引言" in para_texts else 0
+    body_end = para_texts.index("参考文献") if "参考文献" in para_texts else len(para_texts)
+    body_prose = "\n".join(body_texts)
+    first_seen = []
+    for grp in re.findall(r"\[([0-9,\s]+)\]", body_prose):
+        for num in grp.split(","):
+            num = num.strip()
+            if num.isdigit():
+                n = int(num)
+                if 1 <= n <= 14 and n not in first_seen:
+                    first_seen.append(n)
+    expected_first = list(range(1, 15))
+    if first_seen != expected_first:
+        issues.append(f"正文参考文献首次引用顺序异常：{first_seen}")
+    info["citation_order"] = "正文首次引用顺序 " + "→".join(map(str, first_seen))
+
+    # harness wording check
+    if "作者自建的 harness" not in para_text:
+        issues.append("正文缺少“作者自建的 harness”相关表述")
+    info["harness_mentions"] = f"“作者自建的 harness”出现 {para_text.count('作者自建的 harness')} 次"
+
+    info["tables_detail"] = "；".join(tbl_info)
+    info["figures_detail"] = "；".join(img_info)
+    return {"issues": issues, "info": info}
+
+
+def write_report(result: dict) -> str:
+    info = result["info"]
+    issues = result["issues"]
+    lines = []
+    lines.append("=" * 68)
+    lines.append("paper_final.docx 自动验收报告")
+    lines.append("=" * 68)
+    lines.append(f"验收结论：{'PASS（全部检查通过）' if not issues else 'FAIL（存在 ' + str(len(issues)) + ' 项问题）'}")
+    for k, label in [
+        ("page", "页面与页边距"), ("fonts", "字体分离"), ("body_chars", "正文字符统计"),
+        ("abstract_chars", "中文摘要长度"), ("keywords", "关键词数量"), ("references", "参考文献数量"),
+        ("bibliographic", "标准题录要素"), ("citation_order", "引文首次引用顺序"),
+        ("harness_mentions", "自建 harness 表述"), ("opencode_mentions", "OpenCode/网关提及"),
+        ("figures_detail", "嵌入图片尺寸"), ("figure_captions", "图题与图片顺序"),
+        ("figure_citation_order", "图 4/图 5 正文引用顺序"), ("tables_detail", "三线表"),
+        ("equations", "公式"), ("footer", "页脚"), ("markdown_residue", "Markdown 残留"),
+        ("placeholders", "占位符"), ("forbidden_phrases", "禁用套话"), ("sensitive_words", "敏感词"),
+    ]:
+        if k in info:
+            val = info[k]
+            if isinstance(val, list):
+                val = "；".join(val) if val else "无"
+            lines.append(f"- {label}：{val}")
+    if issues:
+        lines.append("需修复问题：")
+        for it in issues:
+            lines.append(f"  * {it}")
+    lines.append("=" * 68)
+    text = "\n".join(lines)
+    REPORT_PATH.write_text(text, encoding="utf-8")
+    return text
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    build()
+    result = validate()
+    if result["issues"] and any(("残留" in it) or ("占位符" in it) for it in result["issues"]):
+        cleaned = MD_PATH.read_text(encoding="utf-8").replace("`", "")
+        MD_PATH.write_text(cleaned, encoding="utf-8")
+        print("检测到 Markdown 残留，已自动清理 paper_final.md 中的行内反引号并重新生成 ...")
+        build()
+        result = validate()
+    report = write_report(result)
+    print(report)
+    if result["issues"]:
+        sys.exit(1)

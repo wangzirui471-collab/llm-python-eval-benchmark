@@ -1,6 +1,6 @@
 {
   "is_demo": false,
-  "generated_at": "2026-12-16 14:59:37",
+  "generated_at": "2026-12-16 16:10:54",
   "has_real_results": true,
   "total_questions": 40,
   "categories": [
@@ -86,10 +86,10 @@
       "edge_rate": 95.0,
       "perf_rate": 97.5,
       "avg_latency_s": 242.74,
-      "avg_time_per_q_s": 157.5,
+      "avg_time_per_q_s": 55.08,
       "avg_completion_tokens": 17484,
-      "total_time_s": 6300.0,
-      "total_time_label": "1 小时 45 分 0 秒",
+      "total_time_s": 2203.0,
+      "total_time_label": "36 分 43 秒",
       "style_stats": {
         "files": 40,
         "avg_lines": 186.0,
@@ -763,7 +763,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 5.974,
-        "perf_time_s": 0.1871,
+        "perf_time_s": 0.17,
         "error_type": null,
         "error_detail": ""
       },
@@ -774,7 +774,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 22.641,
-        "perf_time_s": 0.1456,
+        "perf_time_s": 0.1446,
         "error_type": null,
         "error_detail": ""
       },
@@ -785,7 +785,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4875,
+        "perf_time_s": 0.4803,
         "error_type": null,
         "error_detail": ""
       },
@@ -796,7 +796,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1209,
+        "perf_time_s": 0.1138,
         "error_type": null,
         "error_detail": ""
       },
@@ -807,7 +807,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5194,
+        "perf_time_s": 0.4924,
         "error_type": null,
         "error_detail": ""
       },
@@ -818,7 +818,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1714,
+        "perf_time_s": 0.1628,
         "error_type": null,
         "error_detail": ""
       },
@@ -829,7 +829,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 1.3228,
+        "perf_time_s": 1.2221,
         "error_type": null,
         "error_detail": ""
       },
@@ -840,7 +840,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1692,
+        "perf_time_s": 0.1605,
         "error_type": null,
         "error_detail": ""
       }
@@ -853,7 +853,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 19.829,
-        "perf_time_s": 0.1931,
+        "perf_time_s": 0.1788,
         "error_type": null,
         "error_detail": ""
       },
@@ -864,7 +864,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.429,
-        "perf_time_s": 0.3063,
+        "perf_time_s": 0.2879,
         "error_type": null,
         "error_detail": ""
       },
@@ -875,7 +875,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.32,
+        "perf_time_s": 0.3388,
         "error_type": null,
         "error_detail": ""
       },
@@ -886,7 +886,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4285,
+        "perf_time_s": 0.4108,
         "error_type": null,
         "error_detail": ""
       },
@@ -897,7 +897,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3999,
+        "perf_time_s": 0.3742,
         "error_type": null,
         "error_detail": ""
       },
@@ -908,7 +908,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5013,
+        "perf_time_s": 0.5089,
         "error_type": null,
         "error_detail": ""
       },
@@ -919,7 +919,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5529,
+        "perf_time_s": 0.5341,
         "error_type": null,
         "error_detail": ""
       },
@@ -930,7 +930,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5217,
+        "perf_time_s": 0.5232,
         "error_type": null,
         "error_detail": ""
       }
@@ -943,7 +943,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 35.064,
-        "perf_time_s": 0.0864,
+        "perf_time_s": 0.0797,
         "error_type": null,
         "error_detail": ""
       },
@@ -954,7 +954,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 112.249,
-        "perf_time_s": 0.1523,
+        "perf_time_s": 0.1437,
         "error_type": null,
         "error_detail": ""
       },
@@ -965,7 +965,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1509,
+        "perf_time_s": 0.1413,
         "error_type": null,
         "error_detail": ""
       },
@@ -976,7 +976,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1118,
+        "perf_time_s": 0.1125,
         "error_type": null,
         "error_detail": ""
       },
@@ -987,7 +987,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1316,
+        "perf_time_s": 0.1237,
         "error_type": null,
         "error_detail": ""
       },
@@ -998,7 +998,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.16,
+        "perf_time_s": 0.1498,
         "error_type": null,
         "error_detail": ""
       },
@@ -1009,7 +1009,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1147,
+        "perf_time_s": 0.1153,
         "error_type": null,
         "error_detail": ""
       },
@@ -1020,7 +1020,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1395,
+        "perf_time_s": 0.1388,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -1033,7 +1033,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 14.495,
-        "perf_time_s": 0.1705,
+        "perf_time_s": 0.1636,
         "error_type": null,
         "error_detail": ""
       },
@@ -1044,7 +1044,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 37.729,
-        "perf_time_s": 0.3075,
+        "perf_time_s": 0.2868,
         "error_type": null,
         "error_detail": ""
       },
@@ -1055,7 +1055,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3028,
+        "perf_time_s": 0.3116,
         "error_type": null,
         "error_detail": ""
       },
@@ -1066,7 +1066,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2956,
+        "perf_time_s": 0.2992,
         "error_type": null,
         "error_detail": ""
       },
@@ -1077,7 +1077,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2728,
+        "perf_time_s": 0.249,
         "error_type": null,
         "error_detail": ""
       },
@@ -1088,7 +1088,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2828,
+        "perf_time_s": 0.2554,
         "error_type": null,
         "error_detail": ""
       },
@@ -1099,7 +1099,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3907,
+        "perf_time_s": 0.3766,
         "error_type": null,
         "error_detail": ""
       },
@@ -1110,7 +1110,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.349,
+        "perf_time_s": 0.342,
         "error_type": null,
         "error_detail": ""
       }
@@ -1123,7 +1123,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 25.003,
-        "perf_time_s": 0.1769,
+        "perf_time_s": 0.1749,
         "error_type": null,
         "error_detail": ""
       },
@@ -1134,7 +1134,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 37.267,
-        "perf_time_s": 0.2612,
+        "perf_time_s": 0.2419,
         "error_type": null,
         "error_detail": ""
       },
@@ -1145,7 +1145,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3651,
+        "perf_time_s": 0.3414,
         "error_type": null,
         "error_detail": ""
       },
@@ -1156,7 +1156,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2733,
+        "perf_time_s": 0.2807,
         "error_type": null,
         "error_detail": ""
       },
@@ -1167,7 +1167,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3411,
+        "perf_time_s": 0.3072,
         "error_type": null,
         "error_detail": ""
       },
@@ -1178,7 +1178,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3515,
+        "perf_time_s": 0.3275,
         "error_type": null,
         "error_detail": ""
       },
@@ -1189,7 +1189,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3226,
+        "perf_time_s": 0.3065,
         "error_type": null,
         "error_detail": ""
       },
@@ -1200,7 +1200,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3025,
+        "perf_time_s": 0.2549,
         "error_type": null,
         "error_detail": ""
       }
@@ -1213,7 +1213,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 18.663,
-        "perf_time_s": 0.3614,
+        "perf_time_s": 0.359,
         "error_type": null,
         "error_detail": ""
       },
@@ -1224,7 +1224,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 19.885,
-        "perf_time_s": 0.4089,
+        "perf_time_s": 0.3775,
         "error_type": null,
         "error_detail": ""
       },
@@ -1235,7 +1235,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3855,
+        "perf_time_s": 0.3701,
         "error_type": null,
         "error_detail": ""
       },
@@ -1246,7 +1246,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2913,
+        "perf_time_s": 0.296,
         "error_type": null,
         "error_detail": ""
       },
@@ -1257,7 +1257,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3484,
+        "perf_time_s": 0.3257,
         "error_type": null,
         "error_detail": ""
       },
@@ -1268,7 +1268,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3276,
+        "perf_time_s": 0.2949,
         "error_type": null,
         "error_detail": ""
       },
@@ -1279,7 +1279,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3116,
+        "perf_time_s": 0.2876,
         "error_type": null,
         "error_detail": ""
       },
@@ -1290,7 +1290,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3748,
+        "perf_time_s": 0.3229,
         "error_type": null,
         "error_detail": ""
       }
@@ -1303,7 +1303,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.12,
-        "perf_time_s": 0.1789,
+        "perf_time_s": 0.1777,
         "error_type": null,
         "error_detail": ""
       },
@@ -1314,7 +1314,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 101.858,
-        "perf_time_s": 0.2016,
+        "perf_time_s": 0.2032,
         "error_type": null,
         "error_detail": ""
       },
@@ -1325,7 +1325,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.202,
+        "perf_time_s": 0.2062,
         "error_type": null,
         "error_detail": ""
       },
@@ -1336,7 +1336,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3799,
+        "perf_time_s": 0.378,
         "error_type": null,
         "error_detail": ""
       },
@@ -1347,7 +1347,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1814,
+        "perf_time_s": 0.1841,
         "error_type": null,
         "error_detail": ""
       },
@@ -1358,7 +1358,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2381,
+        "perf_time_s": 0.2277,
         "error_type": null,
         "error_detail": ""
       },
@@ -1369,7 +1369,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4391,
+        "perf_time_s": 0.4035,
         "error_type": null,
         "error_detail": ""
       },
@@ -1380,7 +1380,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5774,
+        "perf_time_s": 0.525,
         "error_type": null,
         "error_detail": ""
       }
@@ -1393,7 +1393,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 17.357,
-        "perf_time_s": 0.2285,
+        "perf_time_s": 0.2306,
         "error_type": null,
         "error_detail": ""
       },
@@ -1404,7 +1404,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 39.01,
-        "perf_time_s": 0.3085,
+        "perf_time_s": 0.3016,
         "error_type": null,
         "error_detail": ""
       },
@@ -1415,7 +1415,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.259,
+        "perf_time_s": 0.2616,
         "error_type": null,
         "error_detail": ""
       },
@@ -1426,7 +1426,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2893,
+        "perf_time_s": 0.2642,
         "error_type": null,
         "error_detail": ""
       },
@@ -1437,7 +1437,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3747,
+        "perf_time_s": 0.3616,
         "error_type": null,
         "error_detail": ""
       },
@@ -1448,7 +1448,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3073,
+        "perf_time_s": 0.2929,
         "error_type": null,
         "error_detail": ""
       },
@@ -1459,9 +1459,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 1.0235,
+        "perf_time_s": 0.9811,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 1.006s"
+        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.967s"
       },
       "step_5_max": {
         "status": "pass",
@@ -1470,7 +1470,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.7417,
+        "perf_time_s": 0.7276,
         "error_type": null,
         "error_detail": ""
       }
@@ -1483,7 +1483,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 19.443,
-        "perf_time_s": 0.1852,
+        "perf_time_s": 0.1812,
         "error_type": null,
         "error_detail": ""
       },
@@ -1494,7 +1494,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 69.374,
-        "perf_time_s": 0.2518,
+        "perf_time_s": 0.2541,
         "error_type": null,
         "error_detail": ""
       },
@@ -1505,7 +1505,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3553,
+        "perf_time_s": 0.3761,
         "error_type": null,
         "error_detail": ""
       },
@@ -1516,7 +1516,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3703,
+        "perf_time_s": 0.3473,
         "error_type": null,
         "error_detail": ""
       },
@@ -1527,7 +1527,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3098,
+        "perf_time_s": 0.3153,
         "error_type": null,
         "error_detail": ""
       },
@@ -1538,7 +1538,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4516,
+        "perf_time_s": 0.3951,
         "error_type": null,
         "error_detail": ""
       },
@@ -1549,7 +1549,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2926,
+        "perf_time_s": 0.2966,
         "error_type": null,
         "error_detail": ""
       },
@@ -1560,7 +1560,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.6038,
+        "perf_time_s": 0.5861,
         "error_type": null,
         "error_detail": ""
       }
@@ -1573,7 +1573,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.49,
-        "perf_time_s": 0.1502,
+        "perf_time_s": 0.1468,
         "error_type": null,
         "error_detail": ""
       },
@@ -1584,7 +1584,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 93.783,
-        "perf_time_s": 0.5989,
+        "perf_time_s": 0.589,
         "error_type": null,
         "error_detail": ""
       },
@@ -1595,7 +1595,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5147,
+        "perf_time_s": 0.5101,
         "error_type": null,
         "error_detail": ""
       },
@@ -1606,7 +1606,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.413,
+        "perf_time_s": 0.4124,
         "error_type": null,
         "error_detail": ""
       },
@@ -1617,7 +1617,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2401,
+        "perf_time_s": 0.2358,
         "error_type": null,
         "error_detail": ""
       },
@@ -1628,7 +1628,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5084,
+        "perf_time_s": 0.469,
         "error_type": null,
         "error_detail": ""
       },
@@ -1639,7 +1639,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.314,
+        "perf_time_s": 0.3062,
         "error_type": null,
         "error_detail": ""
       },
@@ -1650,7 +1650,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.8,
+        "perf_time_s": 0.7673,
         "error_type": null,
         "error_detail": ""
       }
@@ -1663,7 +1663,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 74.963,
-        "perf_time_s": 0.2916,
+        "perf_time_s": 0.2614,
         "error_type": null,
         "error_detail": ""
       },
@@ -1674,7 +1674,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 351.717,
-        "perf_time_s": 0.3854,
+        "perf_time_s": 0.3464,
         "error_type": null,
         "error_detail": ""
       },
@@ -1685,7 +1685,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2703,
+        "perf_time_s": 0.2917,
         "error_type": null,
         "error_detail": ""
       },
@@ -1696,7 +1696,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2206,
+        "perf_time_s": 0.2174,
         "error_type": null,
         "error_detail": ""
       },
@@ -1707,7 +1707,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2312,
+        "perf_time_s": 0.2014,
         "error_type": null,
         "error_detail": ""
       },
@@ -1718,7 +1718,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2695,
+        "perf_time_s": 0.2382,
         "error_type": null,
         "error_detail": ""
       },
@@ -1729,7 +1729,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2063,
+        "perf_time_s": 0.1927,
         "error_type": null,
         "error_detail": ""
       },
@@ -1740,7 +1740,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2765,
+        "perf_time_s": 0.2481,
         "error_type": null,
         "error_detail": ""
       }
@@ -1753,7 +1753,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 34.765,
-        "perf_time_s": 0.3247,
+        "perf_time_s": 0.2902,
         "error_type": null,
         "error_detail": ""
       },
@@ -1764,7 +1764,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 510.131,
-        "perf_time_s": 0.3307,
+        "perf_time_s": 0.3133,
         "error_type": null,
         "error_detail": ""
       },
@@ -1775,7 +1775,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1717,
+        "perf_time_s": 0.1541,
         "error_type": null,
         "error_detail": ""
       },
@@ -1786,7 +1786,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3232,
+        "perf_time_s": 0.3169,
         "error_type": null,
         "error_detail": ""
       },
@@ -1797,7 +1797,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.336,
+        "perf_time_s": 0.3019,
         "error_type": null,
         "error_detail": ""
       },
@@ -1808,7 +1808,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3737,
+        "perf_time_s": 0.3091,
         "error_type": null,
         "error_detail": ""
       },
@@ -1819,7 +1819,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3455,
+        "perf_time_s": 0.3232,
         "error_type": null,
         "error_detail": ""
       },
@@ -1830,7 +1830,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3506,
+        "perf_time_s": 0.3144,
         "error_type": null,
         "error_detail": ""
       }
@@ -1843,7 +1843,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.561,
-        "perf_time_s": 0.0903,
+        "perf_time_s": 0.091,
         "error_type": null,
         "error_detail": ""
       },
@@ -1854,7 +1854,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 258.646,
-        "perf_time_s": 0.0773,
+        "perf_time_s": 0.0762,
         "error_type": null,
         "error_detail": ""
       },
@@ -1865,7 +1865,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0551,
+        "perf_time_s": 0.0582,
         "error_type": null,
         "error_detail": ""
       },
@@ -1876,7 +1876,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0854,
+        "perf_time_s": 0.0846,
         "error_type": null,
         "error_detail": ""
       },
@@ -1887,7 +1887,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0845,
+        "perf_time_s": 0.0786,
         "error_type": null,
         "error_detail": ""
       },
@@ -1898,7 +1898,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0881,
+        "perf_time_s": 0.088,
         "error_type": null,
         "error_detail": ""
       },
@@ -1909,7 +1909,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0775,
+        "perf_time_s": 0.0752,
         "error_type": null,
         "error_detail": ""
       },
@@ -1920,7 +1920,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1241,
+        "perf_time_s": 0.1204,
         "error_type": null,
         "error_detail": ""
       }
@@ -1933,7 +1933,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 22.287,
-        "perf_time_s": 0.1174,
+        "perf_time_s": 0.1134,
         "error_type": null,
         "error_detail": ""
       },
@@ -1944,7 +1944,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 58.588,
-        "perf_time_s": 0.1163,
+        "perf_time_s": 0.1175,
         "error_type": null,
         "error_detail": ""
       },
@@ -1955,7 +1955,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1424,
+        "perf_time_s": 0.1419,
         "error_type": null,
         "error_detail": ""
       },
@@ -1966,7 +1966,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1719,
+        "perf_time_s": 0.1817,
         "error_type": null,
         "error_detail": ""
       },
@@ -1977,7 +1977,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1512,
+        "perf_time_s": 0.1077,
         "error_type": null,
         "error_detail": ""
       },
@@ -1988,7 +1988,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1305,
+        "perf_time_s": 0.1186,
         "error_type": null,
         "error_detail": ""
       },
@@ -1999,7 +1999,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1702,
+        "perf_time_s": 0.1539,
         "error_type": null,
         "error_detail": ""
       },
@@ -2010,7 +2010,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1964,
+        "perf_time_s": 0.1904,
         "error_type": null,
         "error_detail": ""
       }
@@ -2023,7 +2023,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 21.081,
-        "perf_time_s": 0.0193,
+        "perf_time_s": 0.0196,
         "error_type": null,
         "error_detail": ""
       },
@@ -2034,7 +2034,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 556.301,
-        "perf_time_s": 0.0207,
+        "perf_time_s": 0.0189,
         "error_type": null,
         "error_detail": ""
       },
@@ -2045,7 +2045,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0232,
+        "perf_time_s": 0.0209,
         "error_type": null,
         "error_detail": ""
       },
@@ -2056,7 +2056,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0197,
+        "perf_time_s": 0.0189,
         "error_type": null,
         "error_detail": ""
       },
@@ -2067,7 +2067,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0207,
+        "perf_time_s": 0.0174,
         "error_type": null,
         "error_detail": ""
       },
@@ -2078,7 +2078,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0201,
+        "perf_time_s": 0.0175,
         "error_type": null,
         "error_detail": ""
       },
@@ -2089,7 +2089,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0221,
+        "perf_time_s": 0.0185,
         "error_type": null,
         "error_detail": ""
       },
@@ -2100,7 +2100,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0214,
+        "perf_time_s": 0.0205,
         "error_type": null,
         "error_detail": ""
       }
@@ -2113,7 +2113,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 35.364,
-        "perf_time_s": 0.2593,
+        "perf_time_s": 0.2561,
         "error_type": null,
         "error_detail": ""
       },
@@ -2124,7 +2124,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 207.112,
-        "perf_time_s": 0.1155,
+        "perf_time_s": 0.1098,
         "error_type": null,
         "error_detail": ""
       },
@@ -2135,7 +2135,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0942,
+        "perf_time_s": 0.0842,
         "error_type": null,
         "error_detail": ""
       },
@@ -2146,7 +2146,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1164,
+        "perf_time_s": 0.1202,
         "error_type": null,
         "error_detail": ""
       },
@@ -2157,7 +2157,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2131,
+        "perf_time_s": 0.1848,
         "error_type": null,
         "error_detail": ""
       },
@@ -2168,7 +2168,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1765,
+        "perf_time_s": 0.1766,
         "error_type": null,
         "error_detail": ""
       },
@@ -2179,7 +2179,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1147,
+        "perf_time_s": 0.1071,
         "error_type": null,
         "error_detail": ""
       },
@@ -2190,7 +2190,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1382,
+        "perf_time_s": 0.1358,
         "error_type": null,
         "error_detail": ""
       }
@@ -2203,7 +2203,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.317,
-        "perf_time_s": 0.042,
+        "perf_time_s": 0.0449,
         "error_type": null,
         "error_detail": ""
       },
@@ -2214,7 +2214,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 157.048,
-        "perf_time_s": 0.0865,
+        "perf_time_s": 0.0873,
         "error_type": null,
         "error_detail": ""
       },
@@ -2225,7 +2225,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0824,
+        "perf_time_s": 0.0885,
         "error_type": null,
         "error_detail": ""
       },
@@ -2236,7 +2236,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0874,
+        "perf_time_s": 0.089,
         "error_type": null,
         "error_detail": ""
       },
@@ -2247,7 +2247,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1025,
+        "perf_time_s": 0.0915,
         "error_type": null,
         "error_detail": ""
       },
@@ -2258,7 +2258,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1076,
+        "perf_time_s": 0.1105,
         "error_type": null,
         "error_detail": ""
       },
@@ -2269,7 +2269,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1286,
+        "perf_time_s": 0.1162,
         "error_type": null,
         "error_detail": ""
       },
@@ -2280,7 +2280,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0823,
+        "perf_time_s": 0.0826,
         "error_type": null,
         "error_detail": ""
       }
@@ -2293,7 +2293,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 25.064,
-        "perf_time_s": 0.0223,
+        "perf_time_s": 0.0276,
         "error_type": null,
         "error_detail": ""
       },
@@ -2304,9 +2304,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": 562.747,
-        "perf_time_s": 2.3036,
+        "perf_time_s": 2.3831,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 2.366s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 2.404s"
       },
       "minimax_m4_max": {
         "status": "partial",
@@ -2315,9 +2315,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.0452,
+        "perf_time_s": 4.1663,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.042s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.163s"
       },
       "gemini_4_neon_xhigh": {
         "status": "partial",
@@ -2326,9 +2326,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.9396,
+        "perf_time_s": 3.8199,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.935s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.817s"
       },
       "glm_5_4": {
         "status": "partial",
@@ -2337,9 +2337,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.1834,
+        "perf_time_s": 3.9312,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.180s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.928s"
       },
       "hunyuan_4": {
         "status": "partial",
@@ -2348,9 +2348,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.1797,
+        "perf_time_s": 4.1079,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.176s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.104s"
       },
       "kimi_k3_8_pro": {
         "status": "partial",
@@ -2359,9 +2359,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.8754,
+        "perf_time_s": 3.811,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.872s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.808s"
       },
       "step_5_max": {
         "status": "pass",
@@ -2370,7 +2370,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0266,
+        "perf_time_s": 0.0278,
         "error_type": null,
         "error_detail": ""
       }
@@ -2383,7 +2383,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 46.284,
-        "perf_time_s": 0.14,
+        "perf_time_s": 0.1596,
         "error_type": null,
         "error_detail": ""
       },
@@ -2394,7 +2394,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 174.128,
-        "perf_time_s": 0.1398,
+        "perf_time_s": 0.141,
         "error_type": null,
         "error_detail": ""
       },
@@ -2405,7 +2405,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1523,
+        "perf_time_s": 0.1472,
         "error_type": null,
         "error_detail": ""
       },
@@ -2416,7 +2416,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1399,
+        "perf_time_s": 0.1443,
         "error_type": null,
         "error_detail": ""
       },
@@ -2427,7 +2427,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1456,
+        "perf_time_s": 0.137,
         "error_type": null,
         "error_detail": ""
       },
@@ -2438,7 +2438,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1425,
+        "perf_time_s": 0.1382,
         "error_type": null,
         "error_detail": ""
       },
@@ -2449,7 +2449,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1452,
+        "perf_time_s": 0.1361,
         "error_type": null,
         "error_detail": ""
       },
@@ -2460,7 +2460,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0567,
+        "perf_time_s": 0.0563,
         "error_type": null,
         "error_detail": ""
       }
@@ -2473,7 +2473,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 10.698,
-        "perf_time_s": 0.03,
+        "perf_time_s": 0.0322,
         "error_type": null,
         "error_detail": ""
       },
@@ -2484,7 +2484,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 244.069,
-        "perf_time_s": 0.0375,
+        "perf_time_s": 0.0398,
         "error_type": null,
         "error_detail": ""
       },
@@ -2495,7 +2495,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0368,
+        "perf_time_s": 0.0341,
         "error_type": null,
         "error_detail": ""
       },
@@ -2506,7 +2506,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0351,
+        "perf_time_s": 0.0361,
         "error_type": null,
         "error_detail": ""
       },
@@ -2517,7 +2517,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0369,
+        "perf_time_s": 0.0329,
         "error_type": null,
         "error_detail": ""
       },
@@ -2528,7 +2528,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0417,
+        "perf_time_s": 0.04,
         "error_type": null,
         "error_detail": ""
       },
@@ -2539,7 +2539,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0349,
+        "perf_time_s": 0.0342,
         "error_type": null,
         "error_detail": ""
       },
@@ -2550,7 +2550,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0338,
+        "perf_time_s": 0.0333,
         "error_type": null,
         "error_detail": ""
       }
@@ -2563,7 +2563,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 14.155,
-        "perf_time_s": 0.063,
+        "perf_time_s": 0.0644,
         "error_type": null,
         "error_detail": ""
       },
@@ -2574,7 +2574,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 184.655,
-        "perf_time_s": 0.0803,
+        "perf_time_s": 0.0813,
         "error_type": null,
         "error_detail": ""
       },
@@ -2585,7 +2585,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0905,
+        "perf_time_s": 0.0835,
         "error_type": null,
         "error_detail": ""
       },
@@ -2596,7 +2596,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0655,
+        "perf_time_s": 0.067,
         "error_type": null,
         "error_detail": ""
       },
@@ -2607,7 +2607,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0662,
+        "perf_time_s": 0.0643,
         "error_type": null,
         "error_detail": ""
       },
@@ -2618,7 +2618,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.077,
+        "perf_time_s": 0.0704,
         "error_type": null,
         "error_detail": ""
       },
@@ -2629,7 +2629,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0722,
+        "perf_time_s": 0.0677,
         "error_type": null,
         "error_detail": ""
       },
@@ -2640,7 +2640,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0805,
+        "perf_time_s": 0.0787,
         "error_type": null,
         "error_detail": ""
       }
@@ -2653,7 +2653,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 142.445,
-        "perf_time_s": 0.0147,
+        "perf_time_s": 0.0162,
         "error_type": null,
         "error_detail": ""
       },
@@ -2664,7 +2664,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 565.607,
-        "perf_time_s": 0.0239,
+        "perf_time_s": 0.0263,
         "error_type": null,
         "error_detail": ""
       },
@@ -2675,7 +2675,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0223,
+        "perf_time_s": 0.0213,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: AttributeError: '_ParseError' object has no attribute 'msg'"
       },
@@ -2686,7 +2686,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.021,
+        "perf_time_s": 0.0206,
         "error_type": null,
         "error_detail": ""
       },
@@ -2697,7 +2697,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0213,
+        "perf_time_s": 0.0209,
         "error_type": null,
         "error_detail": ""
       },
@@ -2708,7 +2708,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0202,
+        "perf_time_s": 0.0196,
         "error_type": null,
         "error_detail": ""
       },
@@ -2719,7 +2719,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0216,
+        "perf_time_s": 0.0197,
         "error_type": null,
         "error_detail": ""
       },
@@ -2730,7 +2730,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0241,
+        "perf_time_s": 0.0224,
         "error_type": null,
         "error_detail": ""
       }
@@ -2743,7 +2743,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.493,
-        "perf_time_s": 0.0238,
+        "perf_time_s": 0.0256,
         "error_type": null,
         "error_detail": ""
       },
@@ -2754,7 +2754,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 216.344,
-        "perf_time_s": 0.0243,
+        "perf_time_s": 0.0267,
         "error_type": null,
         "error_detail": ""
       },
@@ -2765,7 +2765,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0282,
+        "perf_time_s": 0.0278,
         "error_type": null,
         "error_detail": ""
       },
@@ -2776,7 +2776,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0269,
+        "perf_time_s": 0.0262,
         "error_type": null,
         "error_detail": ""
       },
@@ -2787,7 +2787,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0264,
+        "perf_time_s": 0.0249,
         "error_type": null,
         "error_detail": ""
       },
@@ -2798,7 +2798,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0309,
+        "perf_time_s": 0.0266,
         "error_type": null,
         "error_detail": ""
       },
@@ -2809,7 +2809,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0629,
+        "perf_time_s": 0.0559,
         "error_type": null,
         "error_detail": ""
       },
@@ -2820,7 +2820,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0288,
+        "perf_time_s": 0.026,
         "error_type": null,
         "error_detail": ""
       }
@@ -2833,7 +2833,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 49.957,
-        "perf_time_s": 0.1513,
+        "perf_time_s": 0.1542,
         "error_type": null,
         "error_detail": ""
       },
@@ -2844,7 +2844,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": 447.899,
-        "perf_time_s": 0.1673,
+        "perf_time_s": 0.1784,
         "error_type": "runtime_error",
         "error_detail": "�������������쳣: KeyError: 'remaining_tenant'"
       },
@@ -2855,7 +2855,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1296,
+        "perf_time_s": 0.1292,
         "error_type": null,
         "error_detail": ""
       },
@@ -2866,7 +2866,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1277,
+        "perf_time_s": 0.1301,
         "error_type": null,
         "error_detail": ""
       },
@@ -2877,7 +2877,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.8598,
+        "perf_time_s": 0.8238,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       },
@@ -2888,7 +2888,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1552,
+        "perf_time_s": 0.1486,
         "error_type": null,
         "error_detail": ""
       },
@@ -2899,7 +2899,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1431,
+        "perf_time_s": 0.1324,
         "error_type": null,
         "error_detail": ""
       },
@@ -2910,7 +2910,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1327,
+        "perf_time_s": 0.1248,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -2923,7 +2923,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.722,
-        "perf_time_s": 0.0791,
+        "perf_time_s": 0.0723,
         "error_type": null,
         "error_detail": ""
       },
@@ -2934,7 +2934,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 246.34,
-        "perf_time_s": 0.0343,
+        "perf_time_s": 0.0327,
         "error_type": null,
         "error_detail": ""
       },
@@ -2945,7 +2945,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0638,
+        "perf_time_s": 0.0631,
         "error_type": null,
         "error_detail": ""
       },
@@ -2956,7 +2956,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0697,
+        "perf_time_s": 0.0656,
         "error_type": null,
         "error_detail": ""
       },
@@ -2967,7 +2967,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0649,
+        "perf_time_s": 0.0613,
         "error_type": null,
         "error_detail": ""
       },
@@ -2978,7 +2978,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0648,
+        "perf_time_s": 0.061,
         "error_type": null,
         "error_detail": ""
       },
@@ -2989,7 +2989,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0662,
+        "perf_time_s": 0.0594,
         "error_type": null,
         "error_detail": ""
       },
@@ -3000,7 +3000,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0743,
+        "perf_time_s": 0.0653,
         "error_type": "runtime_error",
         "error_detail": "�������������쳣: UnboundLocalError: cannot access local variable 'expirations' where it is not associated with a value"
       }
@@ -3013,7 +3013,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 107.85,
-        "perf_time_s": 0.0287,
+        "perf_time_s": 0.0273,
         "error_type": null,
         "error_detail": ""
       },
@@ -3024,7 +3024,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 367.563,
-        "perf_time_s": 0.0404,
+        "perf_time_s": 0.0385,
         "error_type": null,
         "error_detail": ""
       },
@@ -3035,7 +3035,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0573,
+        "perf_time_s": 0.0558,
         "error_type": null,
         "error_detail": ""
       },
@@ -3046,7 +3046,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0783,
+        "perf_time_s": 0.0727,
         "error_type": null,
         "error_detail": ""
       },
@@ -3057,7 +3057,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1191,
+        "perf_time_s": 0.1146,
         "error_type": null,
         "error_detail": ""
       },
@@ -3068,7 +3068,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1056,
+        "perf_time_s": 0.1005,
         "error_type": null,
         "error_detail": ""
       },
@@ -3079,7 +3079,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0961,
+        "perf_time_s": 0.0869,
         "error_type": null,
         "error_detail": ""
       },
@@ -3090,7 +3090,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2134,
+        "perf_time_s": 0.1974,
         "error_type": null,
         "error_detail": ""
       }
@@ -3103,7 +3103,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 32.826,
-        "perf_time_s": 0.0654,
+        "perf_time_s": 0.0629,
         "error_type": null,
         "error_detail": ""
       },
@@ -3114,7 +3114,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 586.978,
-        "perf_time_s": 0.0492,
+        "perf_time_s": 0.0504,
         "error_type": null,
         "error_detail": ""
       },
@@ -3125,7 +3125,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.068,
+        "perf_time_s": 0.0652,
         "error_type": null,
         "error_detail": ""
       },
@@ -3136,7 +3136,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0636,
+        "perf_time_s": 0.0585,
         "error_type": null,
         "error_detail": ""
       },
@@ -3147,7 +3147,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0912,
+        "perf_time_s": 0.0914,
         "error_type": null,
         "error_detail": ""
       },
@@ -3158,7 +3158,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0672,
+        "perf_time_s": 0.0625,
         "error_type": null,
         "error_detail": ""
       },
@@ -3169,7 +3169,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0638,
+        "perf_time_s": 0.0568,
         "error_type": null,
         "error_detail": ""
       },
@@ -3180,7 +3180,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0573,
+        "perf_time_s": 0.0497,
         "error_type": null,
         "error_detail": ""
       }
@@ -3193,7 +3193,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 552.389,
-        "perf_time_s": 0.0093,
+        "perf_time_s": 0.0086,
         "error_type": null,
         "error_detail": ""
       },
@@ -3204,7 +3204,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 882.941,
-        "perf_time_s": 0.0149,
+        "perf_time_s": 0.0141,
         "error_type": null,
         "error_detail": ""
       },
@@ -3215,7 +3215,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0072,
+        "perf_time_s": 0.0069,
         "error_type": null,
         "error_detail": ""
       },
@@ -3226,7 +3226,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0079,
+        "perf_time_s": 0.0072,
         "error_type": null,
         "error_detail": ""
       },
@@ -3237,7 +3237,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0054,
+        "perf_time_s": 0.0056,
         "error_type": null,
         "error_detail": ""
       },
@@ -3248,7 +3248,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0082,
+        "perf_time_s": 0.0078,
         "error_type": null,
         "error_detail": ""
       },
@@ -3259,7 +3259,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0067,
+        "perf_time_s": 0.0055,
         "error_type": null,
         "error_detail": ""
       },
@@ -3270,7 +3270,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0049,
+        "perf_time_s": 0.0045,
         "error_type": null,
         "error_detail": ""
       }
@@ -3283,7 +3283,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 76.428,
-        "perf_time_s": 0.0985,
+        "perf_time_s": 0.0905,
         "error_type": null,
         "error_detail": ""
       },
@@ -3294,7 +3294,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 274.53,
-        "perf_time_s": 0.0854,
+        "perf_time_s": 0.0849,
         "error_type": null,
         "error_detail": ""
       },
@@ -3305,7 +3305,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1279,
+        "perf_time_s": 0.1249,
         "error_type": null,
         "error_detail": ""
       },
@@ -3316,7 +3316,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1088,
+        "perf_time_s": 0.0973,
         "error_type": null,
         "error_detail": ""
       },
@@ -3327,7 +3327,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2161,
+        "perf_time_s": 0.2153,
         "error_type": null,
         "error_detail": ""
       },
@@ -3338,7 +3338,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1054,
+        "perf_time_s": 0.0989,
         "error_type": null,
         "error_detail": ""
       },
@@ -3349,9 +3349,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 0.7848,
+        "perf_time_s": 0.6986,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.820s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.750s"
       },
       "step_5_max": {
         "status": "partial",
@@ -3360,7 +3360,7 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 0.0177,
+        "perf_time_s": 0.016,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -3373,7 +3373,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 14.888,
-        "perf_time_s": 0.0728,
+        "perf_time_s": 0.0756,
         "error_type": null,
         "error_detail": ""
       },
@@ -3384,7 +3384,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 83.272,
-        "perf_time_s": 0.07,
+        "perf_time_s": 0.0661,
         "error_type": null,
         "error_detail": ""
       },
@@ -3395,7 +3395,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0805,
+        "perf_time_s": 0.0788,
         "error_type": null,
         "error_detail": ""
       },
@@ -3406,7 +3406,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1056,
+        "perf_time_s": 0.0851,
         "error_type": null,
         "error_detail": ""
       },
@@ -3417,7 +3417,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0871,
+        "perf_time_s": 0.0892,
         "error_type": null,
         "error_detail": ""
       },
@@ -3428,7 +3428,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0677,
+        "perf_time_s": 0.0644,
         "error_type": null,
         "error_detail": ""
       },
@@ -3439,7 +3439,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0937,
+        "perf_time_s": 0.0947,
         "error_type": null,
         "error_detail": ""
       },
@@ -3450,7 +3450,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0953,
+        "perf_time_s": 0.0899,
         "error_type": null,
         "error_detail": ""
       }
@@ -3485,7 +3485,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0072,
+        "perf_time_s": 0.0066,
         "error_type": null,
         "error_detail": ""
       },
@@ -3496,7 +3496,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0081,
+        "perf_time_s": 0.0063,
         "error_type": null,
         "error_detail": ""
       },
@@ -3507,7 +3507,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0072,
+        "perf_time_s": 0.006,
         "error_type": null,
         "error_detail": ""
       },
@@ -3518,7 +3518,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0086,
+        "perf_time_s": 0.0067,
         "error_type": null,
         "error_detail": ""
       },
@@ -3529,7 +3529,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0074,
+        "perf_time_s": 0.0062,
         "error_type": null,
         "error_detail": ""
       },
@@ -3540,7 +3540,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0083,
+        "perf_time_s": 0.0065,
         "error_type": null,
         "error_detail": ""
       }
@@ -3553,7 +3553,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 9.63,
-        "perf_time_s": 0.3431,
+        "perf_time_s": 0.3342,
         "error_type": null,
         "error_detail": ""
       },
@@ -3564,7 +3564,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 92.49,
-        "perf_time_s": 0.3418,
+        "perf_time_s": 0.3117,
         "error_type": null,
         "error_detail": ""
       },
@@ -3575,7 +3575,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0224,
+        "perf_time_s": 0.023,
         "error_type": null,
         "error_detail": ""
       },
@@ -3586,7 +3586,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.369,
+        "perf_time_s": 0.3144,
         "error_type": null,
         "error_detail": ""
       },
@@ -3597,7 +3597,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3419,
+        "perf_time_s": 0.3281,
         "error_type": null,
         "error_detail": ""
       },
@@ -3608,7 +3608,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3633,
+        "perf_time_s": 0.3437,
         "error_type": null,
         "error_detail": ""
       },
@@ -3619,7 +3619,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3408,
+        "perf_time_s": 0.3072,
         "error_type": null,
         "error_detail": ""
       },
@@ -3630,7 +3630,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3378,
+        "perf_time_s": 0.3281,
         "error_type": null,
         "error_detail": ""
       }
@@ -3643,7 +3643,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 49.029,
-        "perf_time_s": 0.0038,
+        "perf_time_s": 0.0035,
         "error_type": null,
         "error_detail": ""
       },
@@ -3654,7 +3654,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 197.169,
-        "perf_time_s": 0.0044,
+        "perf_time_s": 0.0038,
         "error_type": null,
         "error_detail": ""
       },
@@ -3665,7 +3665,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0042,
+        "perf_time_s": 0.0038,
         "error_type": null,
         "error_detail": ""
       },
@@ -3676,7 +3676,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0035,
+        "perf_time_s": 0.0032,
         "error_type": null,
         "error_detail": ""
       },
@@ -3698,7 +3698,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.004,
+        "perf_time_s": 0.0034,
         "error_type": null,
         "error_detail": ""
       },
@@ -3709,7 +3709,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0055,
+        "perf_time_s": 0.0033,
         "error_type": null,
         "error_detail": ""
       },
@@ -3720,7 +3720,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0035,
+        "perf_time_s": 0.0034,
         "error_type": null,
         "error_detail": ""
       }
@@ -3733,7 +3733,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 12.01,
-        "perf_time_s": 0.1222,
+        "perf_time_s": 0.1216,
         "error_type": null,
         "error_detail": ""
       },
@@ -3744,7 +3744,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 42.152,
-        "perf_time_s": 0.1012,
+        "perf_time_s": 0.096,
         "error_type": null,
         "error_detail": ""
       },
@@ -3755,7 +3755,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1014,
+        "perf_time_s": 0.1045,
         "error_type": null,
         "error_detail": ""
       },
@@ -3766,7 +3766,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1011,
+        "perf_time_s": 0.0966,
         "error_type": null,
         "error_detail": ""
       },
@@ -3777,7 +3777,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1413,
+        "perf_time_s": 0.1416,
         "error_type": null,
         "error_detail": ""
       },
@@ -3788,7 +3788,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1032,
+        "perf_time_s": 0.1027,
         "error_type": null,
         "error_detail": ""
       },
@@ -3799,7 +3799,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2117,
+        "perf_time_s": 0.1745,
         "error_type": null,
         "error_detail": ""
       },
@@ -3810,7 +3810,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1097,
+        "perf_time_s": 0.109,
         "error_type": null,
         "error_detail": ""
       }
@@ -3823,7 +3823,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.78,
-        "perf_time_s": 0.0182,
+        "perf_time_s": 0.0178,
         "error_type": null,
         "error_detail": ""
       },
@@ -3834,7 +3834,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 106.127,
-        "perf_time_s": 0.0178,
+        "perf_time_s": 0.0163,
         "error_type": null,
         "error_detail": ""
       },
@@ -3845,7 +3845,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0165,
+        "perf_time_s": 0.0168,
         "error_type": null,
         "error_detail": ""
       },
@@ -3856,7 +3856,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0189,
+        "perf_time_s": 0.0174,
         "error_type": null,
         "error_detail": ""
       },
@@ -3867,7 +3867,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0208,
+        "perf_time_s": 0.0184,
         "error_type": null,
         "error_detail": ""
       },
@@ -3878,7 +3878,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0237,
+        "perf_time_s": 0.0233,
         "error_type": null,
         "error_detail": ""
       },
@@ -3889,7 +3889,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0251,
+        "perf_time_s": 0.0229,
         "error_type": null,
         "error_detail": ""
       },
@@ -3913,7 +3913,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 7.344,
-        "perf_time_s": 0.0482,
+        "perf_time_s": 0.0488,
         "error_type": null,
         "error_detail": ""
       },
@@ -3924,7 +3924,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 50.813,
-        "perf_time_s": 0.0546,
+        "perf_time_s": 0.0541,
         "error_type": null,
         "error_detail": ""
       },
@@ -3935,7 +3935,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0728,
+        "perf_time_s": 0.0761,
         "error_type": null,
         "error_detail": ""
       },
@@ -3946,7 +3946,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0585,
+        "perf_time_s": 0.0568,
         "error_type": null,
         "error_detail": ""
       },
@@ -3957,7 +3957,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1232,
+        "perf_time_s": 0.1188,
         "error_type": null,
         "error_detail": ""
       },
@@ -3968,7 +3968,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0752,
+        "perf_time_s": 0.0749,
         "error_type": null,
         "error_detail": ""
       },
@@ -3979,7 +3979,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1119,
+        "perf_time_s": 0.1066,
         "error_type": null,
         "error_detail": ""
       },
@@ -3990,7 +3990,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0632,
+        "perf_time_s": 0.061,
         "error_type": null,
         "error_detail": ""
       }
@@ -4003,7 +4003,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 46.587,
-        "perf_time_s": 0.0145,
+        "perf_time_s": 0.0158,
         "error_type": null,
         "error_detail": ""
       },
@@ -4014,7 +4014,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 520.332,
-        "perf_time_s": 0.0135,
+        "perf_time_s": 0.013,
         "error_type": null,
         "error_detail": ""
       },
@@ -4025,7 +4025,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0157,
+        "perf_time_s": 0.0146,
         "error_type": null,
         "error_detail": ""
       },
@@ -4036,7 +4036,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0152,
+        "perf_time_s": 0.0148,
         "error_type": null,
         "error_detail": ""
       },
@@ -4047,7 +4047,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0158,
+        "perf_time_s": 0.014,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4058,7 +4058,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.013,
+        "perf_time_s": 0.0123,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: TypeError: unsupported operand type(s) for +: 'NoneType' and 'list'"
       },
@@ -4069,7 +4069,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0197,
+        "perf_time_s": 0.0121,
         "error_type": null,
         "error_detail": ""
       },
@@ -4080,7 +4080,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0186,
+        "perf_time_s": 0.0195,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       }
@@ -4093,7 +4093,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 241.811,
-        "perf_time_s": 0.0043,
+        "perf_time_s": 0.0041,
         "error_type": null,
         "error_detail": ""
       },
@@ -4104,7 +4104,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": 705.282,
-        "perf_time_s": 0.0033,
+        "perf_time_s": 0.0032,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: ValueError: "
       },
@@ -4115,7 +4115,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1376,
+        "perf_time_s": 0.1323,
         "error_type": null,
         "error_detail": ""
       },
@@ -4126,7 +4126,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0297,
+        "perf_time_s": 0.0284,
         "error_type": null,
         "error_detail": ""
       },
@@ -4137,7 +4137,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.023,
+        "perf_time_s": 0.0222,
         "error_type": null,
         "error_detail": ""
       },
@@ -4148,7 +4148,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0877,
+        "perf_time_s": 0.0843,
         "error_type": null,
         "error_detail": ""
       },
@@ -4159,7 +4159,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0534,
+        "perf_time_s": 0.0487,
         "error_type": null,
         "error_detail": ""
       },
@@ -4170,7 +4170,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.002,
+        "perf_time_s": 0.0022,
         "error_type": null,
         "error_detail": ""
       }
@@ -4183,7 +4183,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 72.414,
-        "perf_time_s": 0.0097,
+        "perf_time_s": 0.01,
         "error_type": null,
         "error_detail": ""
       },
@@ -4194,7 +4194,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 343.453,
-        "perf_time_s": 0.1634,
+        "perf_time_s": 0.1598,
         "error_type": null,
         "error_detail": ""
       },
@@ -4205,7 +4205,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1384,
+        "perf_time_s": 0.1305,
         "error_type": null,
         "error_detail": ""
       },
@@ -4216,7 +4216,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0179,
+        "perf_time_s": 0.0164,
         "error_type": null,
         "error_detail": ""
       },
@@ -4227,7 +4227,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1813,
+        "perf_time_s": 0.1767,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4238,7 +4238,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2089,
+        "perf_time_s": 0.197,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4249,7 +4249,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1461,
+        "perf_time_s": 0.1292,
         "error_type": null,
         "error_detail": ""
       },
@@ -4260,7 +4260,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2166,
+        "perf_time_s": 0.2066,
         "error_type": null,
         "error_detail": ""
       }
@@ -4273,7 +4273,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.418,
-        "perf_time_s": 0.0394,
+        "perf_time_s": 0.0374,
         "error_type": null,
         "error_detail": ""
       },
@@ -4284,7 +4284,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 116.079,
-        "perf_time_s": 0.0459,
+        "perf_time_s": 0.0447,
         "error_type": null,
         "error_detail": ""
       },
@@ -4295,7 +4295,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0452,
+        "perf_time_s": 0.0404,
         "error_type": null,
         "error_detail": ""
       },
@@ -4306,7 +4306,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0504,
+        "perf_time_s": 0.0496,
         "error_type": null,
         "error_detail": ""
       },
@@ -4317,7 +4317,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.118,
+        "perf_time_s": 0.1197,
         "error_type": null,
         "error_detail": ""
       },
@@ -4328,7 +4328,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0499,
+        "perf_time_s": 0.0451,
         "error_type": null,
         "error_detail": ""
       },
@@ -4339,7 +4339,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0609,
+        "perf_time_s": 0.055,
         "error_type": null,
         "error_detail": ""
       },
@@ -4350,7 +4350,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0539,
+        "perf_time_s": 0.047,
         "error_type": null,
         "error_detail": ""
       }

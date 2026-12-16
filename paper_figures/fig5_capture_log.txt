@@ -1,0 +1,31 @@
+{
+  "method": "playwright-headless",
+  "browser": "C:\\Users\\21203\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
+  "url": "http://127.0.0.1:62589/?print=1",
+  "viewport": "1920x1080",
+  "device_scale_factor": 2,
+  "raw_size": [
+    3840,
+    2160
+  ],
+  "final_size": [
+    3653,
+    1417
+  ],
+  "sharpness": 1173.45,
+  "dom": {
+    "rows": 11,
+    "cols": 11,
+    "pills": 88,
+    "divergent": true,
+    "countText": "显示 11 / 40 题",
+    "title": "逐题通过状态矩阵",
+    "bodyBg": "rgb(255, 255, 255)"
+  },
+  "exists": true,
+  "file_size_kb": 546.3,
+  "dpi": [
+    299.9994,
+    299.9994
+  ]
+}

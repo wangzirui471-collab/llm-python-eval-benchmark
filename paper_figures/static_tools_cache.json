@@ -1,0 +1,66 @@
+{
+  "gpt_6_3_astra_max": {
+    "files": 40,
+    "pylint_total_per_file": 6.2,
+    "pylint_warn_err_per_file": 0.17,
+    "mypy_errors_per_file": 1.45,
+    "bandit_issues_per_file": 0.1,
+    "bandit_issues_total": 4
+  },
+  "gemini_4_neon_xhigh": {
+    "files": 40,
+    "pylint_total_per_file": 7.35,
+    "pylint_warn_err_per_file": 0.17,
+    "mypy_errors_per_file": 1.18,
+    "bandit_issues_per_file": 0.0,
+    "bandit_issues_total": 0
+  },
+  "minimax_m4_max": {
+    "files": 40,
+    "pylint_total_per_file": 8.78,
+    "pylint_warn_err_per_file": 0.45,
+    "mypy_errors_per_file": 1.9,
+    "bandit_issues_per_file": 0.0,
+    "bandit_issues_total": 0
+  },
+  "deepseek_v4_1_flash_1214_max": {
+    "files": 40,
+    "pylint_total_per_file": 9.15,
+    "pylint_warn_err_per_file": 0.28,
+    "mypy_errors_per_file": 2.27,
+    "bandit_issues_per_file": 0.05,
+    "bandit_issues_total": 2
+  },
+  "hunyuan_4": {
+    "files": 40,
+    "pylint_total_per_file": 8.03,
+    "pylint_warn_err_per_file": 0.4,
+    "mypy_errors_per_file": 1.1,
+    "bandit_issues_per_file": 0.03,
+    "bandit_issues_total": 1
+  },
+  "kimi_k3_8_pro": {
+    "files": 40,
+    "pylint_total_per_file": 7.78,
+    "pylint_warn_err_per_file": 0.15,
+    "mypy_errors_per_file": 1.62,
+    "bandit_issues_per_file": 0.1,
+    "bandit_issues_total": 4
+  },
+  "glm_5_4": {
+    "files": 40,
+    "pylint_total_per_file": 9.05,
+    "pylint_warn_err_per_file": 0.57,
+    "mypy_errors_per_file": 0.93,
+    "bandit_issues_per_file": 0.03,
+    "bandit_issues_total": 1
+  },
+  "step_5_max": {
+    "files": 40,
+    "pylint_total_per_file": 14.28,
+    "pylint_warn_err_per_file": 7.35,
+    "mypy_errors_per_file": 2.77,
+    "bandit_issues_per_file": 0.1,
+    "bandit_issues_total": 4
+  }
+}
