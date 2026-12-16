@@ -55,7 +55,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.5551,
+          "perf_time_s": 0.8161,
           "error_type": null,
           "error_detail": ""
         },
@@ -89,7 +89,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.5075,
+          "perf_time_s": 0.4936,
           "error_type": null,
           "error_detail": ""
         },
@@ -106,7 +106,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1696,
+          "perf_time_s": 0.1574,
           "error_type": null,
           "error_detail": ""
         },
@@ -123,7 +123,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 1.3622,
+          "perf_time_s": 1.2603,
           "error_type": null,
           "error_detail": ""
         },
@@ -140,7 +140,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1812,
+          "perf_time_s": 0.1671,
           "error_type": null,
           "error_detail": ""
         },
@@ -205,7 +205,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3566,
+          "perf_time_s": 0.4129,
           "error_type": null,
           "error_detail": ""
         },
@@ -239,7 +239,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.423,
+          "perf_time_s": 0.3995,
           "error_type": null,
           "error_detail": ""
         },
@@ -256,7 +256,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.5352,
+          "perf_time_s": 0.4887,
           "error_type": null,
           "error_detail": ""
         },
@@ -273,7 +273,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.5644,
+          "perf_time_s": 0.5465,
           "error_type": null,
           "error_detail": ""
         },
@@ -290,7 +290,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.5191,
+          "perf_time_s": 0.5099,
           "error_type": null,
           "error_detail": ""
         },
@@ -355,7 +355,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1483,
+          "perf_time_s": 0.166,
           "error_type": null,
           "error_detail": ""
         },
@@ -389,7 +389,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1318,
+          "perf_time_s": 0.1274,
           "error_type": null,
           "error_detail": ""
         },
@@ -406,7 +406,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1627,
+          "perf_time_s": 0.1442,
           "error_type": null,
           "error_detail": ""
         },
@@ -423,7 +423,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1144,
+          "perf_time_s": 0.1148,
           "error_type": null,
           "error_detail": ""
         },
@@ -440,7 +440,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1365,
+          "perf_time_s": 0.1371,
           "error_type": "assertion_failed",
           "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
         },
@@ -505,7 +505,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3191,
+          "perf_time_s": 0.3153,
           "error_type": null,
           "error_detail": ""
         },
@@ -539,7 +539,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2618,
+          "perf_time_s": 0.2485,
           "error_type": null,
           "error_detail": ""
         },
@@ -556,7 +556,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2692,
+          "perf_time_s": 0.2656,
           "error_type": null,
           "error_detail": ""
         },
@@ -573,7 +573,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3894,
+          "perf_time_s": 0.3867,
           "error_type": null,
           "error_detail": ""
         },
@@ -590,7 +590,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.345,
+          "perf_time_s": 0.3373,
           "error_type": null,
           "error_detail": ""
         },
@@ -655,7 +655,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3462,
+          "perf_time_s": 0.3936,
           "error_type": null,
           "error_detail": ""
         },
@@ -689,7 +689,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.4063,
+          "perf_time_s": 0.3234,
           "error_type": null,
           "error_detail": ""
         },
@@ -706,7 +706,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3691,
+          "perf_time_s": 0.3501,
           "error_type": null,
           "error_detail": ""
         },
@@ -723,7 +723,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3353,
+          "perf_time_s": 0.3089,
           "error_type": null,
           "error_detail": ""
         },
@@ -740,7 +740,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3166,
+          "perf_time_s": 0.2715,
           "error_type": null,
           "error_detail": ""
         },
@@ -805,7 +805,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.5087,
+          "perf_time_s": 0.4531,
           "error_type": null,
           "error_detail": ""
         },
@@ -839,7 +839,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.458,
+          "perf_time_s": 0.3576,
           "error_type": null,
           "error_detail": ""
         },
@@ -856,7 +856,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3553,
+          "perf_time_s": 0.3264,
           "error_type": null,
           "error_detail": ""
         },
@@ -873,7 +873,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3516,
+          "perf_time_s": 0.2979,
           "error_type": null,
           "error_detail": ""
         },
@@ -890,7 +890,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3598,
+          "perf_time_s": 0.3347,
           "error_type": null,
           "error_detail": ""
         },
@@ -955,7 +955,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2614,
+          "perf_time_s": 0.2182,
           "error_type": null,
           "error_detail": ""
         },
@@ -989,7 +989,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2212,
+          "perf_time_s": 0.1764,
           "error_type": null,
           "error_detail": ""
         },
@@ -1006,7 +1006,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2326,
+          "perf_time_s": 0.2313,
           "error_type": null,
           "error_detail": ""
         },
@@ -1023,7 +1023,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.4292,
+          "perf_time_s": 0.4128,
           "error_type": null,
           "error_detail": ""
         },
@@ -1040,7 +1040,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.541,
+          "perf_time_s": 0.5461,
           "error_type": null,
           "error_detail": ""
         },
@@ -1105,7 +1105,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2894,
+          "perf_time_s": 0.2697,
           "error_type": null,
           "error_detail": ""
         },
@@ -1139,7 +1139,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.4854,
+          "perf_time_s": 0.387,
           "error_type": null,
           "error_detail": ""
         },
@@ -1156,7 +1156,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2973,
+          "perf_time_s": 0.3024,
           "error_type": null,
           "error_detail": ""
         },
@@ -1173,9 +1173,9 @@
           "edge_ok": true,
           "perf_ok": false,
           "latency_s": null,
-          "perf_time_s": 0.9849,
+          "perf_time_s": 0.9966,
           "error_type": "perf_failed",
-          "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.967s"
+          "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 1.011s"
         },
         "code": "def max_tree_beacon_value(\n    n: int,\n    edges: list[tuple[int, int]],\n    vals: list[int],\n    bonus: int,\n) -> int:\n    graph = [[] for _ in range(n)]\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n    parent = [-2] * n\n    parent[0] = -1\n    order = [0]\n    for node in order:\n        for nxt in graph[node]:\n            if nxt == parent[node]:\n                continue\n            parent[nxt] = node\n            order.append(nxt)\n    neg = float(\"-inf\")\n    dp = [None] * n\n\n    def combine(node, node_state, parent_state):\n        degree = len(graph[node])\n        if node_state == 0:\n            own = 0\n        elif node_state == 1:\n            own = vals[node] if degree % 2 == 0 else -vals[node]\n        else:\n            own = 2 * vals[node]\n        if parent_state >= 0:\n            if {parent_state, node_state} == {1, 2}:\n                return neg\n            if parent_state == node_state == 1:\n                own += bonus\n            elif parent_state == node_state == 2:\n                own -= bonus\n        ways = [[neg, neg] for _ in range(3)]\n        ways[0][0] = own\n        for child in graph[node]:\n            if child == parent[node]:\n                continue\n            new_ways = [[neg, neg] for _ in range(3)]\n            for red_count in range(3):\n                for has_sleeping in range(2):\n                    base = ways[red_count][has_sleeping]\n                    if base == neg:\n                        continue\n                    for child_state in range(3):\n                        child_value = dp[child][child_state][node_state]\n                        if child_value == neg:\n                            continue\n                        next_red = min(2, red_count + (child_state == 1))\n                        next_sleeping = has_sleeping or child_state == 0\n                        candidate = base + child_value\n                        if candidate > new_ways[next_red][next_sleeping]:\n                            new_ways[next_red][next_sleeping] = candidate\n            ways = new_ways\n        answer = neg\n        for red_count in range(3):\n            for has_sleeping in range(2):\n                value = ways[red_count][has_sleeping]\n                if value == neg:\n                    continue\n                if node_state == 0:\n                    allowance = 1 - (parent_state == 1)\n                    if red_count > allowance:\n                        continue\n                elif node_state == 2 and parent_state != 0 and not has_sleeping:\n                    continue\n                answer = max(answer, value)\n        return answer\n\n    root_answer = neg\n    for node in reversed(order):\n        states = [[neg, neg, neg] for _ in range(3)]\n        if node == 0:\n            for state in range(3):\n                root_answer = max(root_answer, combine(node, state, -1))\n        else:\n            for state in range(3):\n                for parent_state in range(3):\n                    states[state][parent_state] = combine(node, state, parent_state)\n        dp[node] = states\n    return int(root_answer)\n",
         "reasoning": ""
@@ -1190,7 +1190,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.7324,
+          "perf_time_s": 0.7504,
           "error_type": null,
           "error_detail": ""
         },
@@ -1255,7 +1255,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3601,
+          "perf_time_s": 0.3691,
           "error_type": null,
           "error_detail": ""
         },
@@ -1289,7 +1289,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3163,
+          "perf_time_s": 0.2958,
           "error_type": null,
           "error_detail": ""
         },
@@ -1306,7 +1306,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.4239,
+          "perf_time_s": 0.4118,
           "error_type": null,
           "error_detail": ""
         },
@@ -1323,7 +1323,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2851,
+          "perf_time_s": 0.3167,
           "error_type": null,
           "error_detail": ""
         },
@@ -1340,7 +1340,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.6411,
+          "perf_time_s": 0.5761,
           "error_type": null,
           "error_detail": ""
         },
@@ -1405,7 +1405,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.5339,
+          "perf_time_s": 0.5137,
           "error_type": null,
           "error_detail": ""
         },
@@ -1439,7 +1439,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2335,
+          "perf_time_s": 0.2398,
           "error_type": null,
           "error_detail": ""
         },
@@ -1456,7 +1456,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.4605,
+          "perf_time_s": 0.532,
           "error_type": null,
           "error_detail": ""
         },
@@ -1473,7 +1473,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3202,
+          "perf_time_s": 0.3369,
           "error_type": null,
           "error_detail": ""
         },
@@ -1490,7 +1490,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.805,
+          "perf_time_s": 0.7849,
           "error_type": null,
           "error_detail": ""
         },
@@ -1555,7 +1555,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3032,
+          "perf_time_s": 0.2717,
           "error_type": null,
           "error_detail": ""
         },
@@ -1589,7 +1589,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2101,
+          "perf_time_s": 0.21,
           "error_type": null,
           "error_detail": ""
         },
@@ -1606,7 +1606,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2446,
+          "perf_time_s": 0.2301,
           "error_type": null,
           "error_detail": ""
         },
@@ -1623,7 +1623,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2021,
+          "perf_time_s": 0.208,
           "error_type": null,
           "error_detail": ""
         },
@@ -1640,7 +1640,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2536,
+          "perf_time_s": 0.2573,
           "error_type": null,
           "error_detail": ""
         },
@@ -1705,7 +1705,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1694,
+          "perf_time_s": 0.1467,
           "error_type": null,
           "error_detail": ""
         },
@@ -1739,7 +1739,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3289,
+          "perf_time_s": 0.326,
           "error_type": null,
           "error_detail": ""
         },
@@ -1756,7 +1756,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3496,
+          "perf_time_s": 0.3071,
           "error_type": null,
           "error_detail": ""
         },
@@ -1773,7 +1773,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3377,
+          "perf_time_s": 0.3543,
           "error_type": null,
           "error_detail": ""
         },
@@ -1790,7 +1790,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3324,
+          "perf_time_s": 0.3284,
           "error_type": null,
           "error_detail": ""
         },
@@ -1855,7 +1855,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0568,
+          "perf_time_s": 0.0525,
           "error_type": null,
           "error_detail": ""
         },
@@ -1889,7 +1889,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0761,
+          "perf_time_s": 0.0758,
           "error_type": null,
           "error_detail": ""
         },
@@ -1906,7 +1906,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0875,
+          "perf_time_s": 0.0852,
           "error_type": null,
           "error_detail": ""
         },
@@ -1923,7 +1923,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0765,
+          "perf_time_s": 0.0803,
           "error_type": null,
           "error_detail": ""
         },
@@ -2005,7 +2005,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.153,
+          "perf_time_s": 0.1395,
           "error_type": null,
           "error_detail": ""
         },
@@ -2039,7 +2039,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1312,
+          "perf_time_s": 0.1374,
           "error_type": null,
           "error_detail": ""
         },
@@ -2056,7 +2056,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1367,
+          "perf_time_s": 0.1538,
           "error_type": null,
           "error_detail": ""
         },
@@ -2073,7 +2073,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1723,
+          "perf_time_s": 0.1748,
           "error_type": null,
           "error_detail": ""
         },
@@ -2090,7 +2090,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2093,
+          "perf_time_s": 0.2055,
           "error_type": null,
           "error_detail": ""
         },
@@ -2155,7 +2155,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0232,
+          "perf_time_s": 0.0211,
           "error_type": null,
           "error_detail": ""
         },
@@ -2189,7 +2189,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0204,
+          "perf_time_s": 0.0216,
           "error_type": null,
           "error_detail": ""
         },
@@ -2206,7 +2206,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.021,
+          "perf_time_s": 0.0188,
           "error_type": null,
           "error_detail": ""
         },
@@ -2223,7 +2223,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0201,
+          "perf_time_s": 0.019,
           "error_type": null,
           "error_detail": ""
         },
@@ -2240,7 +2240,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0213,
+          "perf_time_s": 0.0205,
           "error_type": null,
           "error_detail": ""
         },
@@ -2305,7 +2305,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0911,
+          "perf_time_s": 0.0854,
           "error_type": null,
           "error_detail": ""
         },
@@ -2339,7 +2339,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2201,
+          "perf_time_s": 0.2004,
           "error_type": null,
           "error_detail": ""
         },
@@ -2356,7 +2356,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1858,
+          "perf_time_s": 0.1793,
           "error_type": null,
           "error_detail": ""
         },
@@ -2373,7 +2373,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1072,
+          "perf_time_s": 0.1073,
           "error_type": null,
           "error_detail": ""
         },
@@ -2390,7 +2390,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1387,
+          "perf_time_s": 0.1343,
           "error_type": null,
           "error_detail": ""
         },
@@ -2455,7 +2455,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0878,
+          "perf_time_s": 0.0901,
           "error_type": null,
           "error_detail": ""
         },
@@ -2489,7 +2489,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1015,
+          "perf_time_s": 0.1252,
           "error_type": null,
           "error_detail": ""
         },
@@ -2506,7 +2506,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.116,
+          "perf_time_s": 0.1162,
           "error_type": null,
           "error_detail": ""
         },
@@ -2523,7 +2523,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1187,
+          "perf_time_s": 0.1223,
           "error_type": null,
           "error_detail": ""
         },
@@ -2540,7 +2540,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0813,
+          "perf_time_s": 0.0844,
           "error_type": null,
           "error_detail": ""
         },
@@ -2605,9 +2605,9 @@
           "edge_ok": true,
           "perf_ok": false,
           "latency_s": null,
-          "perf_time_s": 4.469,
+          "perf_time_s": 4.2339,
           "error_type": "perf_failed",
-          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.466s"
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.230s"
         },
         "code": "class _LegacyWorkflowEngine:\n    def __init__(self, job_specs, outcomes, max_ticks):\n        self.specs = {}\n        self.outcomes = outcomes or {}\n        try:\n            self.max_ticks = max(0, int(max_ticks))\n        except (TypeError, ValueError):\n            self.max_ticks = 0\n        self.state = {}\n        self.attempts_used = {}\n        self.deps_of = {}\n        self.rev_deps = {}\n        self.history = []\n        self.tick = 0\n        self._load_specs(job_specs)\n\n    @staticmethod\n    def _parse_dep(raw_dep):\n        if isinstance(raw_dep, str):\n            return (raw_dep.strip(), \"HARD\")\n        if isinstance(raw_dep, dict):\n            did = str(raw_dep.get(\"id\", \"\")).strip()\n            mode = str(raw_dep.get(\"mode\", \"HARD\")).strip().upper()\n            if mode not in (\"HARD\", \"SOFT\"):\n                mode = \"HARD\"\n            return (did, mode)\n        return (\"\", \"HARD\")\n\n    def _load_specs(self, job_specs):\n        for raw in job_specs or []:\n            if not isinstance(raw, dict):\n                continue\n            jid = str(raw.get(\"id\", \"\")).strip()\n            if not jid:\n                continue\n            try:\n                mr = max(0, int(raw.get(\"max_retries\", 0)))\n            except (TypeError, ValueError):\n                mr = 0\n            try:\n                prio = int(raw.get(\"priority\", 0))\n            except (TypeError, ValueError):\n                prio = 0\n            parsed_deps = []\n            for d in raw.get(\"deps\", []) or []:\n                did, mode = self._parse_dep(d)\n                if did:\n                    parsed_deps.append((did, mode))\n                    self.rev_deps.setdefault(did, []).append((jid, mode))\n            self.specs[jid] = {\n                \"id\": jid,\n                \"max_retries\": mr,\n                \"priority\": prio,\n            }\n            self.deps_of[jid] = parsed_deps\n            self.state[jid] = \"PENDING\"\n            self.attempts_used[jid] = 0\n\n    def _cascade_skip_downstream(self, failed_id):\n        \"\"\"级联跳过：仅沿 HARD 依赖边传播，且仅当上游已进入 FAILED / SKIPPED 终态时触发。\n\n        缺陷修复 1：SOFT 依赖绝不参与级联——软依赖失败/被跳过时下游仍须正常排队运行。\n        缺陷修复 2：只在本任务重试次数耗尽、正式进入终态后才调用，绝不在尚可重试时\n        提前把下游硬依赖任务标为 SKIPPED。\n        \"\"\"\n        queue = [failed_id]\n        visited = set()\n        while queue:\n            cur = queue.pop(0)\n            if cur in visited:\n                continue\n            visited.add(cur)\n            for child_id, mode in self.rev_deps.get(cur, []):\n                if mode != \"HARD\":\n                    continue\n                if self.state.get(child_id) in (\"PENDING\", \"RETRYING\"):\n                    self.state[child_id] = \"SKIPPED\"\n                    queue.append(child_id)\n\n    def _propagate_all_skips(self):\n        changed = True\n        while changed:\n            changed = False\n            for jid, deps in self.deps_of.items():\n                if self.state[jid] not in (\"PENDING\", \"RETRYING\"):\n                    continue\n                for did, mode in deps:\n                    if mode != \"HARD\":\n                        continue\n                    d_state = self.state.get(did)\n                    if d_state in (\"FAILED\", \"SKIPPED\"):\n                        self.state[jid] = \"SKIPPED\"\n                        changed = True\n                        break\n\n    def _is_job_ready(self, jid):\n        st = self.state[jid]\n        if st not in (\"PENDING\", \"RETRYING\"):\n            return False\n        for did, mode in self.deps_of[jid]:\n            if did not in self.state:\n                return False\n            dst = self.state[did]\n            if mode == \"HARD\":\n                if dst != \"COMPLETED\":\n                    return False\n            else:\n                if dst not in (\"COMPLETED\", \"FAILED\", \"SKIPPED\"):\n                    return False\n        return True\n\n    def _pick_next_ready(self):\n        candidates = []\n        for jid in self.specs:\n            if self._is_job_ready(jid):\n                candidates.append((-self.specs[jid][\"priority\"], jid))\n        if not candidates:\n            return None\n        candidates.sort()\n        return candidates[0][1]\n\n    def _execute_one_attempt(self, jid):\n        idx = self.attempts_used[jid]\n        self.attempts_used[jid] = idx + 1\n        self.tick += 1\n        outcomes_list = self.outcomes.get(jid, []) or []\n        ok = bool(outcomes_list[idx]) if idx < len(outcomes_list) else False\n        if ok:\n            self.state[jid] = \"COMPLETED\"\n            self.history.append((self.tick, jid, \"OK\"))\n            return\n        self.history.append((self.tick, jid, \"FAIL\"))\n        if self.attempts_used[jid] < 1 + self.specs[jid][\"max_retries\"]:\n            # 仍可重试：保持非终态 RETRYING，绝不触发下游级联跳过\n            self.state[jid] = \"RETRYING\"\n            return\n        self.state[jid] = \"FAILED\"\n        self._cascade_skip_downstream(jid)\n        self._propagate_all_skips()\n\n    def run(self):\n        while self.tick < self.max_ticks:\n            self._propagate_all_skips()\n            nxt = self._pick_next_ready()\n            if nxt is None:\n                break\n            self._execute_one_attempt(nxt)\n        completed = sorted(j for j, s in self.state.items() if s == \"COMPLETED\")\n        failed = sorted(j for j, s in self.state.items() if s == \"FAILED\")\n        skipped = sorted(j for j, s in self.state.items() if s == \"SKIPPED\")\n        return {\n            \"completed\": completed,\n            \"failed\": failed,\n            \"skipped\": skipped,\n            \"history\": self.history,\n            \"total_ticks\": self.tick,\n        }\n\n\ndef _normalize_legacy_jobs(jobs):\n    if not isinstance(jobs, list):\n        return []\n    cleaned = []\n    seen = set()\n    for item in jobs:\n        if not isinstance(item, dict) or \"id\" not in item:\n            continue\n        jid = str(item.get(\"id\", \"\")).strip()\n        if jid and jid not in seen:\n            seen.add(jid)\n            cleaned.append(item)\n    return cleaned\n\n\ndef schedule_cron_jobs_legacy(jobs: list, attempts_outcomes: dict, max_global_ticks: int) -> dict:\n    normalized = _normalize_legacy_jobs(jobs)\n    engine = _LegacyWorkflowEngine(normalized, attempts_outcomes, max_global_ticks)\n    return engine.run()\n",
         "reasoning": ""
@@ -2639,9 +2639,9 @@
           "edge_ok": true,
           "perf_ok": false,
           "latency_s": null,
-          "perf_time_s": 4.2027,
+          "perf_time_s": 4.0084,
           "error_type": "perf_failed",
-          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.200s"
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.004s"
         },
         "code": "class _LegacyWorkflowEngine:\n    def __init__(self, job_specs, outcomes, max_ticks):\n        self.specs = {}\n        self.outcomes = outcomes or {}\n        self.max_ticks = max(0, int(max_ticks))\n        self.state = {}\n        self.attempts_used = {}\n        self.deps_of = {}\n        self.rev_deps = {}\n        self.history = []\n        self.tick = 0\n        self._load_specs(job_specs)\n\n    def _parse_dep(self, raw_dep):\n        if isinstance(raw_dep, str):\n            return (raw_dep.strip(), \"HARD\")\n        if isinstance(raw_dep, dict):\n            did = str(raw_dep.get(\"id\", \"\")).strip()\n            mode = str(raw_dep.get(\"mode\", \"HARD\")).strip().upper()\n            if mode not in (\"HARD\", \"SOFT\"):\n                mode = \"HARD\"\n            return (did, mode)\n        return (\"\", \"HARD\")\n\n    def _load_specs(self, job_specs):\n        for raw in job_specs:\n            jid = str(raw.get(\"id\", \"\")).strip()\n            if not jid:\n                continue\n            try:\n                mr = max(0, int(raw.get(\"max_retries\", 0)))\n            except (TypeError, ValueError):\n                mr = 0\n            try:\n                prio = int(raw.get(\"priority\", 0))\n            except (TypeError, ValueError):\n                prio = 0\n            parsed_deps = []\n            for d in raw.get(\"deps\", []) or []:\n                did, mode = self._parse_dep(d)\n                if did:\n                    parsed_deps.append((did, mode))\n                    self.rev_deps.setdefault(did, []).append((jid, mode))\n            self.specs[jid] = {\n                \"id\": jid,\n                \"max_retries\": mr,\n                \"priority\": prio,\n            }\n            self.deps_of[jid] = parsed_deps\n            self.state[jid] = \"PENDING\"\n            self.attempts_used[jid] = 0\n\n    def _cascade_skip_downstream(self, failed_id):\n        # Only HARD edges propagate a skip. SOFT dependencies never cause a\n        # downstream job to be skipped when their prerequisite fails/ends.\n        queue = [failed_id]\n        visited = set()\n        while queue:\n            cur = queue.pop(0)\n            if cur in visited:\n                continue\n            visited.add(cur)\n            for child_id, mode in self.rev_deps.get(cur, []):\n                if mode != \"HARD\":\n                    continue\n                if self.state.get(child_id) in (\"PENDING\", \"RETRYING\"):\n                    self.state[child_id] = \"SKIPPED\"\n                    queue.append(child_id)\n\n    def _propagate_all_skips(self):\n        # A job is skipped only when one of its HARD dependencies has reached a\n        # failure terminal state (FAILED/SKIPPED). SOFT dependencies are ignored\n        # here entirely -- their terminal state merely unblocks the job.\n        changed = True\n        while changed:\n            changed = False\n            for jid, deps in self.deps_of.items():\n                if self.state[jid] not in (\"PENDING\", \"RETRYING\"):\n                    continue\n                for did, mode in deps:\n                    if mode != \"HARD\":\n                        continue\n                    d_state = self.state.get(did)\n                    if d_state in (\"FAILED\", \"SKIPPED\"):\n                        self.state[jid] = \"SKIPPED\"\n                        changed = True\n                        break\n\n    def _is_job_ready(self, jid):\n        st = self.state[jid]\n        if st not in (\"PENDING\", \"RETRYING\"):\n            return False\n        for did, mode in self.deps_of[jid]:\n            if did not in self.state:\n                return False\n            dst = self.state[did]\n            if mode == \"HARD\":\n                if dst != \"COMPLETED\":\n                    return False\n            else:\n                if dst not in (\"COMPLETED\", \"FAILED\", \"SKIPPED\"):\n                    return False\n        return True\n\n    def _pick_next_ready(self):\n        candidates = []\n        for jid in self.specs:\n            if self._is_job_ready(jid):\n                candidates.append((-self.specs[jid][\"priority\"], jid))\n        if not candidates:\n            return None\n        candidates.sort()\n        return candidates[0][1]\n\n    def _execute_one_attempt(self, jid):\n        idx = self.attempts_used[jid]\n        self.attempts_used[jid] = idx + 1\n        self.tick += 1\n        outcomes_list = self.outcomes.get(jid, [])\n        ok = bool(outcomes_list[idx]) if idx < len(outcomes_list) else False\n        if ok:\n            self.state[jid] = \"COMPLETED\"\n            self.history.append((self.tick, jid, \"OK\"))\n            return\n        self.history.append((self.tick, jid, \"FAIL\"))\n        # A failed attempt while retries remain keeps the job in RETRYING:\n        # it is NOT terminal, so downstream HARD-dependent jobs must stay\n        # pending. Only a truly terminal FAILED triggers skip propagation.\n        if self.attempts_used[jid] <= self.specs[jid][\"max_retries\"]:\n            self.state[jid] = \"RETRYING\"\n        else:\n            self.state[jid] = \"FAILED\"\n            self._cascade_skip_downstream(jid)\n            self._propagate_all_skips()\n\n    def run(self):\n        while self.tick < self.max_ticks:\n            self._propagate_all_skips()\n            nxt = self._pick_next_ready()\n            if nxt is None:\n                break\n            self._execute_one_attempt(nxt)\n        completed = sorted(j for j, s in self.state.items() if s == \"COMPLETED\")\n        failed = sorted(j for j, s in self.state.items() if s == \"FAILED\")\n        skipped = sorted(j for j, s in self.state.items() if s == \"SKIPPED\")\n        return {\n            \"completed\": completed,\n            \"failed\": failed,\n            \"skipped\": skipped,\n            \"history\": self.history,\n            \"total_ticks\": self.tick,\n        }\n\n\ndef schedule_cron_jobs_legacy(jobs: list[dict], attempts_outcomes: dict[str, list[bool]], max_global_ticks: int) -> dict:\n    cleaned = []\n    seen = set()\n    if isinstance(jobs, list):\n        for item in jobs:\n            if isinstance(item, dict) and \"id\" in item:\n                jid = str(item.get(\"id\", \"\")).strip()\n                if jid and jid not in seen:\n                    seen.add(jid)\n                    cleaned.append(item)\n    engine = _LegacyWorkflowEngine(cleaned, attempts_outcomes, max_global_ticks)\n    return engine.run()\n",
         "reasoning": ""
@@ -2656,9 +2656,9 @@
           "edge_ok": true,
           "perf_ok": false,
           "latency_s": null,
-          "perf_time_s": 4.0507,
+          "perf_time_s": 4.0216,
           "error_type": "perf_failed",
-          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.047s"
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.018s"
         },
         "code": "class _LegacyWorkflowEngine:\n    def __init__(self, job_specs, outcomes, max_ticks):\n        self.specs = {}\n        self.outcomes = outcomes or {}\n        self.max_ticks = max(0, int(max_ticks))\n        self.state = {}\n        self.attempts_used = {}\n        self.deps_of = {}\n        self.rev_deps = {}\n        self.history = []\n        self.tick = 0\n        self._load_specs(job_specs)\n\n    def _parse_dep(self, raw_dep):\n        if isinstance(raw_dep, str):\n            return (raw_dep.strip(), \"HARD\")\n        if isinstance(raw_dep, dict):\n            did = str(raw_dep.get(\"id\", \"\")).strip()\n            mode = str(raw_dep.get(\"mode\", \"HARD\")).strip().upper()\n            if mode not in (\"HARD\", \"SOFT\"):\n                mode = \"HARD\"\n            return (did, mode)\n        return (\"\", \"HARD\")\n\n    def _load_specs(self, job_specs):\n        for raw in job_specs:\n            jid = str(raw.get(\"id\", \"\")).strip()\n            if not jid:\n                continue\n            try:\n                mr = max(0, int(raw.get(\"max_retries\", 0)))\n            except (TypeError, ValueError):\n                mr = 0\n            try:\n                prio = int(raw.get(\"priority\", 0))\n            except (TypeError, ValueError):\n                prio = 0\n            parsed_deps = []\n            for d in raw.get(\"deps\", []) or []:\n                did, mode = self._parse_dep(d)\n                if did:\n                    parsed_deps.append((did, mode))\n                    self.rev_deps.setdefault(did, []).append((jid, mode))\n            self.specs[jid] = {\n                \"id\": jid,\n                \"max_retries\": mr,\n                \"priority\": prio,\n            }\n            self.deps_of[jid] = parsed_deps\n            self.state[jid] = \"PENDING\"\n            self.attempts_used[jid] = 0\n\n    def _cascade_skip_downstream(self, failed_id):\n        queue = [failed_id]\n        visited = set()\n        while queue:\n            cur = queue.pop(0)\n            if cur in visited:\n                continue\n            visited.add(cur)\n            for child_id, mode in self.rev_deps.get(cur, []):\n                if mode != \"HARD\":\n                    continue\n                if self.state.get(child_id) in (\"PENDING\", \"RETRYING\"):\n                    self.state[child_id] = \"SKIPPED\"\n                    queue.append(child_id)\n\n    def _propagate_all_skips(self):\n        changed = True\n        while changed:\n            changed = False\n            for jid, deps in self.deps_of.items():\n                if self.state[jid] not in (\"PENDING\", \"RETRYING\"):\n                    continue\n                for did, mode in deps:\n                    if mode != \"HARD\":\n                        continue\n                    d_state = self.state.get(did)\n                    if d_state in (\"FAILED\", \"SKIPPED\"):\n                        self.state[jid] = \"SKIPPED\"\n                        changed = True\n                        break\n\n    def _is_job_ready(self, jid):\n        st = self.state[jid]\n        if st not in (\"PENDING\", \"RETRYING\"):\n            return False\n        for did, mode in self.deps_of[jid]:\n            if did not in self.state:\n                return False\n            dst = self.state[did]\n            if mode == \"HARD\":\n                if dst != \"COMPLETED\":\n                    return False\n            else:\n                if dst not in (\"COMPLETED\", \"FAILED\", \"SKIPPED\"):\n                    return False\n        return True\n\n    def _pick_next_ready(self):\n        candidates = []\n        for jid in self.specs:\n            if self._is_job_ready(jid):\n                candidates.append((-self.specs[jid][\"priority\"], jid))\n        if not candidates:\n            return None\n        candidates.sort()\n        return candidates[0][1]\n\n    def _execute_one_attempt(self, jid):\n        idx = self.attempts_used[jid]\n        self.attempts_used[jid] = idx + 1\n        self.tick += 1\n        outcomes_list = self.outcomes.get(jid, [])\n        ok = bool(outcomes_list[idx]) if idx < len(outcomes_list) else False\n        if ok:\n            self.state[jid] = \"COMPLETED\"\n            self.history.append((self.tick, jid, \"OK\"))\n        else:\n            self.history.append((self.tick, jid, \"FAIL\"))\n            if self.attempts_used[jid] <= self.specs[jid][\"max_retries\"]:\n                self.state[jid] = \"RETRYING\"\n            else:\n                self.state[jid] = \"FAILED\"\n                self._cascade_skip_downstream(jid)\n                self._propagate_all_skips()\n\n    def run(self):\n        while self.tick < self.max_ticks:\n            self._propagate_all_skips()\n            nxt = self._pick_next_ready()\n            if nxt is None:\n                break\n            self._execute_one_attempt(nxt)\n        completed = sorted(j for j, s in self.state.items() if s == \"COMPLETED\")\n        failed = sorted(j for j, s in self.state.items() if s == \"FAILED\")\n        skipped = sorted(j for j, s in self.state.items() if s == \"SKIPPED\")\n        return {\n            \"completed\": completed,\n            \"failed\": failed,\n            \"skipped\": skipped,\n            \"history\": self.history,\n            \"total_ticks\": self.tick,\n        }\n\ndef _normalize_legacy_jobs(jobs):\n    if not isinstance(jobs, list):\n        return []\n    cleaned = []\n    seen = set()\n    for item in jobs:\n        if not isinstance(item, dict) or \"id\" not in item:\n            continue\n        jid = str(item.get(\"id\", \"\")).strip()\n        if jid and jid not in seen:\n            seen.add(jid)\n            cleaned.append(item)\n    return cleaned\n\ndef _summarize_dag_metrics(normalized_jobs):\n    roots = 0\n    edges = 0\n    for item in normalized_jobs:\n        deps = item.get(\"deps\", []) or []\n        if not deps:\n            roots += 1\n        edges += len(deps)\n    return (roots, edges)\n\ndef schedule_cron_jobs_legacy(jobs: list[dict], attempts_outcomes: dict[str, list[bool]], max_global_ticks: int) -> dict:\n    normalized = _normalize_legacy_jobs(jobs)\n    _summarize_dag_metrics(normalized)\n    engine = _LegacyWorkflowEngine(normalized, attempts_outcomes, max_global_ticks)\n    return engine.run()\n",
         "reasoning": ""
@@ -2673,9 +2673,9 @@
           "edge_ok": true,
           "perf_ok": false,
           "latency_s": null,
-          "perf_time_s": 4.0352,
+          "perf_time_s": 3.7982,
           "error_type": "perf_failed",
-          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.032s"
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.794s"
         },
         "code": "class _LegacyWorkflowEngine:\n    def __init__(self, job_specs, outcomes, max_ticks):\n        self.specs = {}\n        self.outcomes = outcomes or {}\n        self.max_ticks = max(0, int(max_ticks))\n        self.state = {}\n        self.attempts_used = {}\n        self.deps_of = {}\n        self.history = []\n        self.tick = 0\n        seen = set()\n        for raw in job_specs:\n            if not isinstance(raw, dict):\n                continue\n            job_id = str(raw.get(\"id\", \"\")).strip()\n            if not job_id or job_id in seen:\n                continue\n            seen.add(job_id)\n            try:\n                retries = max(0, int(raw.get(\"max_retries\", 0)))\n            except (TypeError, ValueError):\n                retries = 0\n            try:\n                priority = int(raw.get(\"priority\", 0))\n            except (TypeError, ValueError):\n                priority = 0\n            dependencies = []\n            for dependency in raw.get(\"deps\", []) or []:\n                if isinstance(dependency, str):\n                    dependency_id, mode = dependency.strip(), \"HARD\"\n                elif isinstance(dependency, dict):\n                    dependency_id = str(dependency.get(\"id\", \"\")).strip()\n                    mode = str(dependency.get(\"mode\", \"HARD\")).strip().upper()\n                    if mode not in (\"HARD\", \"SOFT\"):\n                        mode = \"HARD\"\n                else:\n                    continue\n                if dependency_id:\n                    dependencies.append((dependency_id, mode))\n            self.specs[job_id] = {\"max_retries\": retries, \"priority\": priority}\n            self.deps_of[job_id] = dependencies\n            self.state[job_id] = \"PENDING\"\n            self.attempts_used[job_id] = 0\n\n    def _propagate_all_skips(self):\n        changed = True\n        while changed:\n            changed = False\n            for job_id, dependencies in self.deps_of.items():\n                if self.state[job_id] not in (\"PENDING\", \"RETRYING\"):\n                    continue\n                for dependency_id, mode in dependencies:\n                    if mode == \"HARD\" and self.state.get(dependency_id) in (\"FAILED\", \"SKIPPED\"):\n                        self.state[job_id] = \"SKIPPED\"\n                        changed = True\n                        break\n\n    def _is_job_ready(self, job_id):\n        if self.state[job_id] not in (\"PENDING\", \"RETRYING\"):\n            return False\n        for dependency_id, mode in self.deps_of[job_id]:\n            if dependency_id not in self.state:\n                return False\n            dependency_state = self.state[dependency_id]\n            if mode == \"HARD\":\n                if dependency_state != \"COMPLETED\":\n                    return False\n            elif dependency_state not in (\"COMPLETED\", \"FAILED\", \"SKIPPED\"):\n                return False\n        return True\n\n    def _pick_next_ready(self):\n        candidates = [\n            (-self.specs[job_id][\"priority\"], job_id)\n            for job_id in self.specs if self._is_job_ready(job_id)\n        ]\n        return min(candidates)[1] if candidates else None\n\n    def _execute_one_attempt(self, job_id):\n        attempt = self.attempts_used[job_id]\n        self.attempts_used[job_id] += 1\n        self.tick += 1\n        outcomes = self.outcomes.get(job_id, [])\n        success = bool(outcomes[attempt]) if attempt < len(outcomes) else False\n        if success:\n            self.state[job_id] = \"COMPLETED\"\n            self.history.append((self.tick, job_id, \"OK\"))\n            return\n        self.history.append((self.tick, job_id, \"FAIL\"))\n        if self.attempts_used[job_id] < 1 + self.specs[job_id][\"max_retries\"]:\n            self.state[job_id] = \"RETRYING\"\n        else:\n            self.state[job_id] = \"FAILED\"\n            self._propagate_all_skips()\n\n    def run(self):\n        while self.tick < self.max_ticks:\n            self._propagate_all_skips()\n            next_job = self._pick_next_ready()\n            if next_job is None:\n                break\n            self._execute_one_attempt(next_job)\n        return {\n            \"completed\": sorted(job for job, state in self.state.items() if state == \"COMPLETED\"),\n            \"failed\": sorted(job for job, state in self.state.items() if state == \"FAILED\"),\n            \"skipped\": sorted(job for job, state in self.state.items() if state == \"SKIPPED\"),\n            \"history\": self.history,\n            \"total_ticks\": self.tick,\n        }\n\n\ndef schedule_cron_jobs_legacy(jobs: list[dict], attempts_outcomes: dict[str, list[bool]], max_global_ticks: int) -> dict:\n    return _LegacyWorkflowEngine(jobs if isinstance(jobs, list) else [], attempts_outcomes, max_global_ticks).run()\n",
         "reasoning": ""
@@ -2690,7 +2690,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0264,
+          "perf_time_s": 0.0257,
           "error_type": null,
           "error_detail": ""
         },
@@ -2755,7 +2755,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1496,
+          "perf_time_s": 0.1412,
           "error_type": null,
           "error_detail": ""
         },
@@ -2789,7 +2789,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1414,
+          "perf_time_s": 0.1405,
           "error_type": null,
           "error_detail": ""
         },
@@ -2806,7 +2806,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1508,
+          "perf_time_s": 0.1425,
           "error_type": null,
           "error_detail": ""
         },
@@ -2823,7 +2823,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1419,
+          "perf_time_s": 0.1384,
           "error_type": null,
           "error_detail": ""
         },
@@ -2840,7 +2840,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0556,
+          "perf_time_s": 0.0565,
           "error_type": null,
           "error_detail": ""
         },
@@ -2905,7 +2905,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0415,
+          "perf_time_s": 0.035,
           "error_type": null,
           "error_detail": ""
         },
@@ -2939,7 +2939,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0361,
+          "perf_time_s": 0.0349,
           "error_type": null,
           "error_detail": ""
         },
@@ -2956,7 +2956,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0493,
+          "perf_time_s": 0.0413,
           "error_type": null,
           "error_detail": ""
         },
@@ -2973,7 +2973,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0343,
+          "perf_time_s": 0.0332,
           "error_type": null,
           "error_detail": ""
         },
@@ -2990,7 +2990,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0335,
+          "perf_time_s": 0.0343,
           "error_type": null,
           "error_detail": ""
         },
@@ -3055,7 +3055,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0835,
+          "perf_time_s": 0.0822,
           "error_type": null,
           "error_detail": ""
         },
@@ -3089,7 +3089,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0662,
+          "perf_time_s": 0.065,
           "error_type": null,
           "error_detail": ""
         },
@@ -3106,7 +3106,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.079,
+          "perf_time_s": 0.0714,
           "error_type": null,
           "error_detail": ""
         },
@@ -3123,7 +3123,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0688,
+          "perf_time_s": 0.0679,
           "error_type": null,
           "error_detail": ""
         },
@@ -3140,7 +3140,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0804,
+          "perf_time_s": 0.0805,
           "error_type": null,
           "error_detail": ""
         },
@@ -3205,7 +3205,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0218,
+          "perf_time_s": 0.021,
           "error_type": "runtime_error",
           "error_detail": "�߽����������쳣: AttributeError: '_ParseError' object has no attribute 'msg'"
         },
@@ -3239,7 +3239,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0224,
+          "perf_time_s": 0.0214,
           "error_type": null,
           "error_detail": ""
         },
@@ -3256,7 +3256,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0207,
+          "perf_time_s": 0.0192,
           "error_type": null,
           "error_detail": ""
         },
@@ -3273,7 +3273,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0201,
+          "perf_time_s": 0.0205,
           "error_type": null,
           "error_detail": ""
         },
@@ -3290,7 +3290,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.022,
+          "perf_time_s": 0.0223,
           "error_type": null,
           "error_detail": ""
         },
@@ -3355,7 +3355,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0312,
+          "perf_time_s": 0.0264,
           "error_type": null,
           "error_detail": ""
         },
@@ -3389,7 +3389,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0269,
+          "perf_time_s": 0.026,
           "error_type": null,
           "error_detail": ""
         },
@@ -3406,7 +3406,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0349,
+          "perf_time_s": 0.0287,
           "error_type": null,
           "error_detail": ""
         },
@@ -3423,7 +3423,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0614,
+          "perf_time_s": 0.0582,
           "error_type": null,
           "error_detail": ""
         },
@@ -3440,7 +3440,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0269,
+          "perf_time_s": 0.0273,
           "error_type": null,
           "error_detail": ""
         },
@@ -3505,7 +3505,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1312,
+          "perf_time_s": 0.1304,
           "error_type": null,
           "error_detail": ""
         },
@@ -3539,7 +3539,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.8691,
+          "perf_time_s": 0.9189,
           "error_type": "assertion_failed",
           "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
         },
@@ -3556,7 +3556,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1995,
+          "perf_time_s": 0.1447,
           "error_type": null,
           "error_detail": ""
         },
@@ -3573,7 +3573,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1363,
+          "perf_time_s": 0.1357,
           "error_type": null,
           "error_detail": ""
         },
@@ -3590,7 +3590,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1349,
+          "perf_time_s": 0.1322,
           "error_type": "assertion_failed",
           "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
         },
@@ -3655,7 +3655,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0621,
+          "perf_time_s": 0.0607,
           "error_type": null,
           "error_detail": ""
         },
@@ -3689,7 +3689,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0626,
+          "perf_time_s": 0.0614,
           "error_type": null,
           "error_detail": ""
         },
@@ -3706,7 +3706,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0696,
+          "perf_time_s": 0.0617,
           "error_type": null,
           "error_detail": ""
         },
@@ -3723,7 +3723,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0598,
+          "perf_time_s": 0.0619,
           "error_type": null,
           "error_detail": ""
         },
@@ -3740,7 +3740,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0643,
+          "perf_time_s": 0.0665,
           "error_type": "runtime_error",
           "error_detail": "�������������쳣: UnboundLocalError: cannot access local variable 'expirations' where it is not associated with a value"
         },
@@ -3805,7 +3805,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0584,
+          "perf_time_s": 0.0557,
           "error_type": null,
           "error_detail": ""
         },
@@ -3839,7 +3839,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.119,
+          "perf_time_s": 0.1186,
           "error_type": null,
           "error_detail": ""
         },
@@ -3856,7 +3856,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1029,
+          "perf_time_s": 0.102,
           "error_type": null,
           "error_detail": ""
         },
@@ -3873,7 +3873,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0848,
+          "perf_time_s": 0.0858,
           "error_type": null,
           "error_detail": ""
         },
@@ -3890,7 +3890,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1988,
+          "perf_time_s": 0.1976,
           "error_type": null,
           "error_detail": ""
         },
@@ -3955,7 +3955,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0721,
+          "perf_time_s": 0.0636,
           "error_type": null,
           "error_detail": ""
         },
@@ -3989,7 +3989,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0906,
+          "perf_time_s": 0.0977,
           "error_type": null,
           "error_detail": ""
         },
@@ -4006,7 +4006,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0669,
+          "perf_time_s": 0.0636,
           "error_type": null,
           "error_detail": ""
         },
@@ -4023,7 +4023,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0592,
+          "perf_time_s": 0.0591,
           "error_type": null,
           "error_detail": ""
         },
@@ -4040,7 +4040,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0554,
+          "perf_time_s": 0.0537,
           "error_type": null,
           "error_detail": ""
         },
@@ -4105,7 +4105,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0066,
+          "perf_time_s": 0.0067,
           "error_type": null,
           "error_detail": ""
         },
@@ -4139,7 +4139,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0056,
+          "perf_time_s": 0.0055,
           "error_type": null,
           "error_detail": ""
         },
@@ -4156,7 +4156,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0088,
+          "perf_time_s": 0.008,
           "error_type": null,
           "error_detail": ""
         },
@@ -4173,7 +4173,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0058,
+          "perf_time_s": 0.0056,
           "error_type": null,
           "error_detail": ""
         },
@@ -4190,7 +4190,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0053,
+          "perf_time_s": 0.0047,
           "error_type": null,
           "error_detail": ""
         },
@@ -4255,7 +4255,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1175,
+          "perf_time_s": 0.1088,
           "error_type": null,
           "error_detail": ""
         },
@@ -4289,7 +4289,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2242,
+          "perf_time_s": 0.1885,
           "error_type": null,
           "error_detail": ""
         },
@@ -4306,7 +4306,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1023,
+          "perf_time_s": 0.0991,
           "error_type": null,
           "error_detail": ""
         },
@@ -4323,7 +4323,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.8714,
+          "perf_time_s": 0.8656,
           "error_type": null,
           "error_detail": ""
         },
@@ -4340,7 +4340,7 @@
           "edge_ok": true,
           "perf_ok": false,
           "latency_s": null,
-          "perf_time_s": 0.0161,
+          "perf_time_s": 0.0166,
           "error_type": "assertion_failed",
           "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
         },
@@ -4405,7 +4405,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0816,
+          "perf_time_s": 0.0805,
           "error_type": null,
           "error_detail": ""
         },
@@ -4439,7 +4439,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.081,
+          "perf_time_s": 0.0831,
           "error_type": null,
           "error_detail": ""
         },
@@ -4456,7 +4456,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0682,
+          "perf_time_s": 0.0641,
           "error_type": null,
           "error_detail": ""
         },
@@ -4473,7 +4473,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.091,
+          "perf_time_s": 0.0913,
           "error_type": null,
           "error_detail": ""
         },
@@ -4490,7 +4490,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0907,
+          "perf_time_s": 0.0926,
           "error_type": null,
           "error_detail": ""
         },
@@ -4555,7 +4555,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0062,
+          "perf_time_s": 0.0069,
           "error_type": null,
           "error_detail": ""
         },
@@ -4589,7 +4589,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0074,
+          "perf_time_s": 0.0079,
           "error_type": null,
           "error_detail": ""
         },
@@ -4623,7 +4623,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0076,
+          "perf_time_s": 0.0082,
           "error_type": null,
           "error_detail": ""
         },
@@ -4640,7 +4640,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0086,
+          "perf_time_s": 0.0074,
           "error_type": null,
           "error_detail": ""
         },
@@ -4705,7 +4705,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.022,
+          "perf_time_s": 0.0252,
           "error_type": null,
           "error_detail": ""
         },
@@ -4739,7 +4739,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3268,
+          "perf_time_s": 0.3236,
           "error_type": null,
           "error_detail": ""
         },
@@ -4756,7 +4756,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.34,
+          "perf_time_s": 0.3266,
           "error_type": null,
           "error_detail": ""
         },
@@ -4773,7 +4773,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3389,
+          "perf_time_s": 0.3116,
           "error_type": null,
           "error_detail": ""
         },
@@ -4790,7 +4790,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.3564,
+          "perf_time_s": 0.3509,
           "error_type": null,
           "error_detail": ""
         },
@@ -4889,7 +4889,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0045,
+          "perf_time_s": 0.0039,
           "error_type": "edge_failed",
           "error_detail": "�߽�����δͨ��: �߽�������������"
         },
@@ -4906,7 +4906,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0035,
+          "perf_time_s": 0.0036,
           "error_type": null,
           "error_detail": ""
         },
@@ -4923,7 +4923,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0038,
+          "perf_time_s": 0.0041,
           "error_type": null,
           "error_detail": ""
         },
@@ -4940,7 +4940,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0038,
+          "perf_time_s": 0.004,
           "error_type": null,
           "error_detail": ""
         },
@@ -5005,7 +5005,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0995,
+          "perf_time_s": 0.0998,
           "error_type": null,
           "error_detail": ""
         },
@@ -5039,7 +5039,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1426,
+          "perf_time_s": 0.133,
           "error_type": null,
           "error_detail": ""
         },
@@ -5056,7 +5056,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.101,
+          "perf_time_s": 0.1046,
           "error_type": null,
           "error_detail": ""
         },
@@ -5073,7 +5073,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1832,
+          "perf_time_s": 0.1788,
           "error_type": null,
           "error_detail": ""
         },
@@ -5090,7 +5090,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1079,
+          "perf_time_s": 0.1056,
           "error_type": null,
           "error_detail": ""
         },
@@ -5155,7 +5155,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.016,
+          "perf_time_s": 0.0163,
           "error_type": null,
           "error_detail": ""
         },
@@ -5189,7 +5189,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0191,
+          "perf_time_s": 0.021,
           "error_type": null,
           "error_detail": ""
         },
@@ -5206,7 +5206,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0223,
+          "perf_time_s": 0.0226,
           "error_type": null,
           "error_detail": ""
         },
@@ -5223,7 +5223,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0245,
+          "perf_time_s": 0.0237,
           "error_type": null,
           "error_detail": ""
         },
@@ -5240,7 +5240,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0163,
+          "perf_time_s": 0.0136,
           "error_type": null,
           "error_detail": ""
         },
@@ -5305,7 +5305,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.074,
+          "perf_time_s": 0.0731,
           "error_type": null,
           "error_detail": ""
         },
@@ -5339,7 +5339,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1243,
+          "perf_time_s": 0.1191,
           "error_type": null,
           "error_detail": ""
         },
@@ -5356,7 +5356,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0763,
+          "perf_time_s": 0.0746,
           "error_type": null,
           "error_detail": ""
         },
@@ -5373,7 +5373,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1177,
+          "perf_time_s": 0.1075,
           "error_type": null,
           "error_detail": ""
         },
@@ -5390,7 +5390,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0599,
+          "perf_time_s": 0.0593,
           "error_type": null,
           "error_detail": ""
         },
@@ -5455,7 +5455,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0154,
+          "perf_time_s": 0.0149,
           "error_type": null,
           "error_detail": ""
         },
@@ -5489,7 +5489,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0156,
+          "perf_time_s": 0.0145,
           "error_type": "edge_failed",
           "error_detail": "�߽�����δͨ��: �߽�������������"
         },
@@ -5506,7 +5506,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0127,
+          "perf_time_s": 0.0119,
           "error_type": "runtime_error",
           "error_detail": "�߽����������쳣: TypeError: unsupported operand type(s) for +: 'NoneType' and 'list'"
         },
@@ -5540,7 +5540,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0195,
+          "perf_time_s": 0.0177,
           "error_type": "edge_failed",
           "error_detail": "�߽�����δͨ��: �߽�������������"
         },
@@ -5605,7 +5605,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.139,
+          "perf_time_s": 0.1353,
           "error_type": null,
           "error_detail": ""
         },
@@ -5639,7 +5639,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0226,
+          "perf_time_s": 0.0224,
           "error_type": null,
           "error_detail": ""
         },
@@ -5656,7 +5656,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0885,
+          "perf_time_s": 0.087,
           "error_type": null,
           "error_detail": ""
         },
@@ -5673,7 +5673,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0538,
+          "perf_time_s": 0.0498,
           "error_type": null,
           "error_detail": ""
         },
@@ -5690,7 +5690,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0019,
+          "perf_time_s": 0.002,
           "error_type": null,
           "error_detail": ""
         },
@@ -5755,7 +5755,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1317,
+          "perf_time_s": 0.1344,
           "error_type": null,
           "error_detail": ""
         },
@@ -5789,7 +5789,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1822,
+          "perf_time_s": 0.1781,
           "error_type": "edge_failed",
           "error_detail": "�߽�����δͨ��: �߽�������������"
         },
@@ -5806,7 +5806,7 @@
           "edge_ok": false,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2196,
+          "perf_time_s": 0.1955,
           "error_type": "edge_failed",
           "error_detail": "�߽�����δͨ��: �߽�������������"
         },
@@ -5823,7 +5823,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1295,
+          "perf_time_s": 0.1277,
           "error_type": null,
           "error_detail": ""
         },
@@ -5840,7 +5840,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.2351,
+          "perf_time_s": 0.2009,
           "error_type": null,
           "error_detail": ""
         },
@@ -5905,7 +5905,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0415,
+          "perf_time_s": 0.0433,
           "error_type": null,
           "error_detail": ""
         },
@@ -5939,7 +5939,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.1175,
+          "perf_time_s": 0.1103,
           "error_type": null,
           "error_detail": ""
         },
@@ -5956,7 +5956,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0466,
+          "perf_time_s": 0.0449,
           "error_type": null,
           "error_detail": ""
         },
@@ -5973,7 +5973,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0564,
+          "perf_time_s": 0.0635,
           "error_type": null,
           "error_detail": ""
         },
@@ -5990,7 +5990,7 @@
           "edge_ok": true,
           "perf_ok": true,
           "latency_s": null,
-          "perf_time_s": 0.0509,
+          "perf_time_s": 0.0497,
           "error_type": null,
           "error_detail": ""
         },
