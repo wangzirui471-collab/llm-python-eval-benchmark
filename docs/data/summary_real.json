@@ -1,6 +1,6 @@
 {
   "is_demo": false,
-  "generated_at": "2026-12-16 09:42:46",
+  "generated_at": "2026-12-16 10:59:26",
   "has_real_results": true,
   "total_questions": 40,
   "categories": [
@@ -19,26 +19,26 @@
       "label": "GPT-6.3 Astra（最高推理）",
       "mode": "api",
       "model_ref": "gpt-6.3-astra",
-      "effort": "max",
+      "effort": "xhigh",
       "total": 40,
-      "completed": 0,
-      "passed": 0,
-      "pass_rate": 0.0,
-      "syntax_rate": 0.0,
-      "basic_rate": 0.0,
-      "edge_rate": 0.0,
-      "perf_rate": 0.0,
-      "avg_latency_s": null,
-      "avg_completion_tokens": null,
+      "completed": 40,
+      "passed": 40,
+      "pass_rate": 100.0,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 100.0,
+      "avg_latency_s": 50.34,
+      "avg_completion_tokens": 3065,
       "by_category": {
-        "Algorithm": 0.0,
-        "BugFix": 0.0,
-        "Engineering": 0.0,
-        "Adversarial": 0.0
+        "Algorithm": 100.0,
+        "BugFix": 100.0,
+        "Engineering": 100.0,
+        "Adversarial": 100.0
       },
       "by_difficulty": {
-        "Hard": 0.0,
-        "Extreme": 0.0
+        "Hard": 100.0,
+        "Extreme": 100.0
       },
       "error_counts": {
         "syntax_error": 0,
@@ -57,24 +57,24 @@
       "model_ref": "deepseek-flash",
       "effort": "max",
       "total": 40,
-      "completed": 0,
-      "passed": 0,
-      "pass_rate": 0.0,
-      "syntax_rate": 0.0,
-      "basic_rate": 0.0,
-      "edge_rate": 0.0,
-      "perf_rate": 0.0,
-      "avg_latency_s": null,
-      "avg_completion_tokens": null,
+      "completed": 11,
+      "passed": 11,
+      "pass_rate": 27.5,
+      "syntax_rate": 27.5,
+      "basic_rate": 27.5,
+      "edge_rate": 27.5,
+      "perf_rate": 27.5,
+      "avg_latency_s": 22.78,
+      "avg_completion_tokens": 12910,
       "by_category": {
-        "Algorithm": 0.0,
-        "BugFix": 0.0,
+        "Algorithm": 100.0,
+        "BugFix": 10.0,
         "Engineering": 0.0,
         "Adversarial": 0.0
       },
       "by_difficulty": {
-        "Hard": 0.0,
-        "Extreme": 0.0
+        "Hard": 31.2,
+        "Extreme": 25.0
       },
       "error_counts": {
         "syntax_error": 0,
@@ -83,7 +83,7 @@
         "perf_failed": 0,
         "timeout": 0,
         "runtime_error": 0,
-        "api_error": 0
+        "api_error": 29
       }
     },
     {
@@ -129,30 +129,30 @@
       "model_ref": "gemini-4-neon",
       "effort": "高（命令行默认）",
       "total": 40,
-      "completed": 0,
-      "passed": 0,
-      "pass_rate": 0.0,
-      "syntax_rate": 0.0,
-      "basic_rate": 0.0,
-      "edge_rate": 0.0,
-      "perf_rate": 0.0,
+      "completed": 40,
+      "passed": 39,
+      "pass_rate": 97.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 97.5,
       "avg_latency_s": null,
       "avg_completion_tokens": null,
       "by_category": {
-        "Algorithm": 0.0,
-        "BugFix": 0.0,
-        "Engineering": 0.0,
-        "Adversarial": 0.0
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 100.0,
+        "Adversarial": 100.0
       },
       "by_difficulty": {
-        "Hard": 0.0,
-        "Extreme": 0.0
+        "Hard": 100.0,
+        "Extreme": 95.8
       },
       "error_counts": {
         "syntax_error": 0,
         "assertion_failed": 0,
         "edge_failed": 0,
-        "perf_failed": 0,
+        "perf_failed": 1,
         "timeout": 0,
         "runtime_error": 0,
         "api_error": 0
@@ -588,26 +588,26 @@
   "matrix": {
     "ALG_01": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 5.974,
+        "perf_time_s": 0.1845,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 22.641,
+        "perf_time_s": 0.152,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -616,20 +616,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5349,
+        "perf_time_s": 0.4859,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.1216,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -638,7 +638,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5532,
+        "perf_time_s": 0.5195,
         "error_type": null,
         "error_detail": ""
       },
@@ -649,7 +649,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1661,
+        "perf_time_s": 0.162,
         "error_type": null,
         "error_detail": ""
       },
@@ -660,7 +660,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 1.339,
+        "perf_time_s": 1.3523,
         "error_type": null,
         "error_detail": ""
       },
@@ -671,33 +671,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1856,
+        "perf_time_s": 0.1756,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_02": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.829,
+        "perf_time_s": 0.2181,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.429,
+        "perf_time_s": 0.3031,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -706,20 +706,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3572,
+        "perf_time_s": 0.3107,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.4535,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -728,7 +728,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4528,
+        "perf_time_s": 0.4107,
         "error_type": null,
         "error_detail": ""
       },
@@ -739,7 +739,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4843,
+        "perf_time_s": 0.5105,
         "error_type": null,
         "error_detail": ""
       },
@@ -750,7 +750,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5522,
+        "perf_time_s": 0.6044,
         "error_type": null,
         "error_detail": ""
       },
@@ -761,33 +761,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5929,
+        "perf_time_s": 0.5233,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_03": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 35.064,
+        "perf_time_s": 0.0865,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 112.249,
+        "perf_time_s": 0.1469,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -796,20 +796,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1452,
+        "perf_time_s": 0.1365,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.1124,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -818,7 +818,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1409,
+        "perf_time_s": 0.1276,
         "error_type": null,
         "error_detail": ""
       },
@@ -829,7 +829,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.145,
+        "perf_time_s": 0.155,
         "error_type": null,
         "error_detail": ""
       },
@@ -840,7 +840,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1149,
+        "perf_time_s": 0.1179,
         "error_type": null,
         "error_detail": ""
       },
@@ -851,33 +851,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1553,
+        "perf_time_s": 0.1424,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
     },
     "ALG_04": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.495,
+        "perf_time_s": 0.185,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 37.729,
+        "perf_time_s": 0.295,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -886,20 +886,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3118,
+        "perf_time_s": 0.2911,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.3062,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -908,7 +908,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2725,
+        "perf_time_s": 0.2747,
         "error_type": null,
         "error_detail": ""
       },
@@ -919,7 +919,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2656,
+        "perf_time_s": 0.2599,
         "error_type": null,
         "error_detail": ""
       },
@@ -930,7 +930,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3912,
+        "perf_time_s": 0.3808,
         "error_type": null,
         "error_detail": ""
       },
@@ -941,33 +941,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3992,
+        "perf_time_s": 0.3326,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_05": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 25.003,
+        "perf_time_s": 0.1905,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 37.267,
+        "perf_time_s": 0.2591,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -976,20 +976,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4129,
+        "perf_time_s": 0.3362,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.2887,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -998,7 +998,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4391,
+        "perf_time_s": 0.3754,
         "error_type": null,
         "error_detail": ""
       },
@@ -1009,7 +1009,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3395,
+        "perf_time_s": 0.3427,
         "error_type": null,
         "error_detail": ""
       },
@@ -1020,7 +1020,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3297,
+        "perf_time_s": 0.3152,
         "error_type": null,
         "error_detail": ""
       },
@@ -1031,33 +1031,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3141,
+        "perf_time_s": 0.2538,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_06": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.663,
+        "perf_time_s": 0.3895,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.885,
+        "perf_time_s": 0.3959,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1066,20 +1066,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4208,
+        "perf_time_s": 0.3619,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.2855,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1088,7 +1088,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4002,
+        "perf_time_s": 0.3807,
         "error_type": null,
         "error_detail": ""
       },
@@ -1099,7 +1099,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3598,
+        "perf_time_s": 0.3461,
         "error_type": null,
         "error_detail": ""
       },
@@ -1110,7 +1110,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3288,
+        "perf_time_s": 0.2958,
         "error_type": null,
         "error_detail": ""
       },
@@ -1121,33 +1121,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3996,
+        "perf_time_s": 0.3211,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_07": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.12,
+        "perf_time_s": 0.1856,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 101.858,
+        "perf_time_s": 0.2015,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1156,20 +1156,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2183,
+        "perf_time_s": 0.209,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.3887,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1178,7 +1178,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1977,
+        "perf_time_s": 0.1891,
         "error_type": null,
         "error_detail": ""
       },
@@ -1189,7 +1189,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2318,
+        "perf_time_s": 0.2402,
         "error_type": null,
         "error_detail": ""
       },
@@ -1200,7 +1200,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4142,
+        "perf_time_s": 0.4355,
         "error_type": null,
         "error_detail": ""
       },
@@ -1211,33 +1211,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5778,
+        "perf_time_s": 0.5441,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_08": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 17.357,
+        "perf_time_s": 0.241,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 39.01,
+        "perf_time_s": 0.3173,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1246,20 +1246,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2983,
+        "perf_time_s": 0.26,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.2907,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1268,7 +1268,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4325,
+        "perf_time_s": 0.384,
         "error_type": null,
         "error_detail": ""
       },
@@ -1279,7 +1279,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2998,
+        "perf_time_s": 0.3016,
         "error_type": null,
         "error_detail": ""
       },
@@ -1290,9 +1290,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 0.9719,
+        "perf_time_s": 0.9958,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.955s"
+        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.978s"
       },
       "step_5_max": {
         "status": "pass",
@@ -1301,33 +1301,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.8644,
+        "perf_time_s": 0.7216,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_09": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.443,
+        "perf_time_s": 0.1841,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 69.374,
+        "perf_time_s": 0.2632,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1336,20 +1336,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3951,
+        "perf_time_s": 0.3493,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.3741,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1358,7 +1358,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.332,
+        "perf_time_s": 0.3096,
         "error_type": null,
         "error_detail": ""
       },
@@ -1369,7 +1369,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3987,
+        "perf_time_s": 0.4099,
         "error_type": null,
         "error_detail": ""
       },
@@ -1380,7 +1380,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2945,
+        "perf_time_s": 0.2927,
         "error_type": null,
         "error_detail": ""
       },
@@ -1391,33 +1391,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.652,
+        "perf_time_s": 0.5812,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ALG_10": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.49,
+        "perf_time_s": 0.1479,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 93.783,
+        "perf_time_s": 0.5882,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1426,20 +1426,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5752,
+        "perf_time_s": 0.5177,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.4378,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1448,7 +1448,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2476,
+        "perf_time_s": 0.2392,
         "error_type": null,
         "error_detail": ""
       },
@@ -1459,7 +1459,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.456,
+        "perf_time_s": 0.4934,
         "error_type": null,
         "error_detail": ""
       },
@@ -1470,7 +1470,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3159,
+        "perf_time_s": 0.3125,
         "error_type": null,
         "error_detail": ""
       },
@@ -1481,33 +1481,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.8663,
+        "perf_time_s": 0.766,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_01": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 74.963,
+        "perf_time_s": 0.2806,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 351.717,
+        "perf_time_s": 0.355,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1516,20 +1516,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3061,
+        "perf_time_s": 0.2721,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.2254,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1538,7 +1538,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.247,
+        "perf_time_s": 0.2324,
         "error_type": null,
         "error_detail": ""
       },
@@ -1549,7 +1549,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2399,
+        "perf_time_s": 0.2471,
         "error_type": null,
         "error_detail": ""
       },
@@ -1560,7 +1560,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2074,
+        "perf_time_s": 0.1938,
         "error_type": null,
         "error_detail": ""
       },
@@ -1571,33 +1571,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.283,
+        "perf_time_s": 0.2484,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_02": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 34.765,
+        "perf_time_s": 0.3097,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.386,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 51346026-7775-4c91-8acb-092f412c0cc6)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1606,20 +1606,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.18,
+        "perf_time_s": 0.1448,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.3257,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1628,7 +1628,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3806,
+        "perf_time_s": 0.3584,
         "error_type": null,
         "error_detail": ""
       },
@@ -1639,7 +1639,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3222,
+        "perf_time_s": 0.3376,
         "error_type": null,
         "error_detail": ""
       },
@@ -1650,7 +1650,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3542,
+        "perf_time_s": 0.325,
         "error_type": null,
         "error_detail": ""
       },
@@ -1661,33 +1661,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3877,
+        "perf_time_s": 0.3266,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_03": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 24.561,
+        "perf_time_s": 0.0952,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.399,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 69e957b8-e4f8-44ac-8c84-dbc48b6746b5)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1696,20 +1696,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0598,
+        "perf_time_s": 0.0525,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0913,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1718,7 +1718,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0837,
+        "perf_time_s": 0.0833,
         "error_type": null,
         "error_detail": ""
       },
@@ -1729,7 +1729,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0864,
+        "perf_time_s": 0.0871,
         "error_type": null,
         "error_detail": ""
       },
@@ -1740,7 +1740,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.081,
+        "perf_time_s": 0.0743,
         "error_type": null,
         "error_detail": ""
       },
@@ -1751,33 +1751,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1323,
+        "perf_time_s": 0.1198,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_04": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 22.287,
+        "perf_time_s": 0.1242,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.397,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 85ce1af2-c0a7-408f-a25b-b9477218b490)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1786,20 +1786,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1487,
+        "perf_time_s": 0.1614,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.1824,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1808,7 +1808,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1478,
+        "perf_time_s": 0.1286,
         "error_type": null,
         "error_detail": ""
       },
@@ -1830,7 +1830,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2476,
+        "perf_time_s": 0.1683,
         "error_type": null,
         "error_detail": ""
       },
@@ -1841,33 +1841,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2287,
+        "perf_time_s": 0.1879,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_05": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 21.081,
+        "perf_time_s": 0.0212,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.396,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 8a06123d-298e-49ec-af65-0c2a49a6899b)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1876,33 +1876,22 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0247,
+        "perf_time_s": 0.0234,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "glm_5_4": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0205,
+        "perf_time_s": 0.0189,
         "error_type": null,
         "error_detail": ""
       },
-      "hunyuan_4": {
+      "glm_5_4": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
@@ -1913,6 +1902,17 @@
         "error_type": null,
         "error_detail": ""
       },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0192,
+        "error_type": null,
+        "error_detail": ""
+      },
       "kimi_k3_8_pro": {
         "status": "pass",
         "syntax_ok": true,
@@ -1920,7 +1920,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0244,
+        "perf_time_s": 0.0206,
         "error_type": null,
         "error_detail": ""
       },
@@ -1931,33 +1931,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0219,
+        "perf_time_s": 0.021,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_06": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 35.364,
+        "perf_time_s": 0.2438,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.47,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: f57bd76d-c2fe-49b6-9fc9-8319fc8c2ddb)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -1966,20 +1966,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0946,
+        "perf_time_s": 0.092,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.1165,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -1988,7 +1988,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2137,
+        "perf_time_s": 0.1936,
         "error_type": null,
         "error_detail": ""
       },
@@ -1999,7 +1999,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1817,
+        "perf_time_s": 0.1851,
         "error_type": null,
         "error_detail": ""
       },
@@ -2010,7 +2010,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1196,
+        "perf_time_s": 0.1059,
         "error_type": null,
         "error_detail": ""
       },
@@ -2021,33 +2021,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1457,
+        "perf_time_s": 0.1698,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_07": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.317,
+        "perf_time_s": 0.0413,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.392,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 7017c220-79e2-4ed7-a632-df86dddc7eb2)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2056,20 +2056,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0937,
+        "perf_time_s": 0.0889,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0926,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2078,7 +2078,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1184,
+        "perf_time_s": 0.0974,
         "error_type": null,
         "error_detail": ""
       },
@@ -2089,7 +2089,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1129,
+        "perf_time_s": 0.1106,
         "error_type": null,
         "error_detail": ""
       },
@@ -2100,7 +2100,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1466,
+        "perf_time_s": 0.1261,
         "error_type": null,
         "error_detail": ""
       },
@@ -2111,33 +2111,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0879,
+        "perf_time_s": 0.1004,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_08": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 25.064,
+        "perf_time_s": 0.0265,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.385,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: f448d414-fb84-45d3-9d04-18b2c6fe8d18)"
       },
       "minimax_m4_max": {
         "status": "partial",
@@ -2146,20 +2146,20 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.7189,
+        "perf_time_s": 4.3967,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.715s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.393s"
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "perf_time_s": 3.9716,
+        "error_type": "perf_failed",
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.965s"
       },
       "glm_5_4": {
         "status": "partial",
@@ -2168,9 +2168,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.9637,
+        "perf_time_s": 4.2357,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.960s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.233s"
       },
       "hunyuan_4": {
         "status": "partial",
@@ -2179,9 +2179,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.4258,
+        "perf_time_s": 4.2061,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.422s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.202s"
       },
       "kimi_k3_8_pro": {
         "status": "partial",
@@ -2190,9 +2190,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.7768,
+        "perf_time_s": 3.7834,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.772s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.780s"
       },
       "step_5_max": {
         "status": "pass",
@@ -2201,33 +2201,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0315,
+        "perf_time_s": 0.028,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_09": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 46.284,
+        "perf_time_s": 0.1451,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.407,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: a416a25e-67a4-426a-ba01-a281af8e20d9)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2236,20 +2236,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1481,
+        "perf_time_s": 0.1412,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.1394,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2258,7 +2258,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1557,
+        "perf_time_s": 0.1579,
         "error_type": null,
         "error_detail": ""
       },
@@ -2269,7 +2269,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1452,
+        "perf_time_s": 0.1383,
         "error_type": null,
         "error_detail": ""
       },
@@ -2280,7 +2280,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1484,
+        "perf_time_s": 0.1381,
         "error_type": null,
         "error_detail": ""
       },
@@ -2291,33 +2291,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0613,
+        "perf_time_s": 0.0584,
         "error_type": null,
         "error_detail": ""
       }
     },
     "BUG_10": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 10.698,
+        "perf_time_s": 0.0296,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.423,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: f36f042a-2de0-4277-8f12-6835ab5347ee)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2326,20 +2326,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.043,
+        "perf_time_s": 0.0368,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0358,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2348,7 +2348,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0398,
+        "perf_time_s": 0.0382,
         "error_type": null,
         "error_detail": ""
       },
@@ -2359,7 +2359,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0434,
+        "perf_time_s": 0.0429,
         "error_type": null,
         "error_detail": ""
       },
@@ -2370,7 +2370,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0385,
+        "perf_time_s": 0.0339,
         "error_type": null,
         "error_detail": ""
       },
@@ -2381,33 +2381,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.037,
+        "perf_time_s": 0.033,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ENG_01": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.155,
+        "perf_time_s": 0.0639,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.391,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 33f02698-f154-4f82-837c-05a0233c3381)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2416,20 +2416,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1069,
+        "perf_time_s": 0.0918,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0664,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2438,7 +2438,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0826,
+        "perf_time_s": 0.0721,
         "error_type": null,
         "error_detail": ""
       },
@@ -2449,7 +2449,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.076,
+        "perf_time_s": 0.081,
         "error_type": null,
         "error_detail": ""
       },
@@ -2460,7 +2460,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0737,
+        "perf_time_s": 0.0666,
         "error_type": null,
         "error_detail": ""
       },
@@ -2471,33 +2471,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0894,
+        "perf_time_s": 0.0834,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ENG_02": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 142.445,
+        "perf_time_s": 0.0157,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.39,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 74bf5ec5-e544-4687-8daf-f4626ca446e7)"
       },
       "minimax_m4_max": {
         "status": "partial",
@@ -2506,20 +2506,20 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0243,
+        "perf_time_s": 0.0221,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: AttributeError: '_ParseError' object has no attribute 'msg'"
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0204,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2528,7 +2528,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0238,
+        "perf_time_s": 0.0226,
         "error_type": null,
         "error_detail": ""
       },
@@ -2539,7 +2539,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0197,
+        "perf_time_s": 0.0207,
         "error_type": null,
         "error_detail": ""
       },
@@ -2550,7 +2550,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0263,
+        "perf_time_s": 0.0198,
         "error_type": null,
         "error_detail": ""
       },
@@ -2561,57 +2561,35 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0228,
+        "perf_time_s": 0.022,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ENG_03": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "minimax_m4_max": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0331,
+        "latency_s": 24.493,
+        "perf_time_s": 0.025,
         "error_type": null,
         "error_detail": ""
       },
-      "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.42,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 1aeccef4-4d4f-4439-9f20-8c9064ed2d79)"
       },
-      "glm_5_4": {
+      "minimax_m4_max": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
@@ -2622,6 +2600,28 @@
         "error_type": null,
         "error_detail": ""
       },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0274,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0304,
+        "error_type": null,
+        "error_detail": ""
+      },
       "hunyuan_4": {
         "status": "pass",
         "syntax_ok": true,
@@ -2629,7 +2629,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0293,
+        "perf_time_s": 0.0288,
         "error_type": null,
         "error_detail": ""
       },
@@ -2640,7 +2640,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0703,
+        "perf_time_s": 0.058,
         "error_type": null,
         "error_detail": ""
       },
@@ -2651,33 +2651,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0287,
+        "perf_time_s": 0.0292,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ENG_04": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 49.957,
+        "perf_time_s": 0.1454,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.393,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 2deae663-1c71-4ea1-a328-03b090cdaf3a)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2686,20 +2686,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1466,
+        "perf_time_s": 0.1468,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.1273,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "fail",
@@ -2708,7 +2708,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.8421,
+        "perf_time_s": 0.816,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       },
@@ -2719,7 +2719,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1591,
+        "perf_time_s": 0.1526,
         "error_type": null,
         "error_detail": ""
       },
@@ -2730,7 +2730,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1619,
+        "perf_time_s": 0.1285,
         "error_type": null,
         "error_detail": ""
       },
@@ -2741,33 +2741,33 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1456,
+        "perf_time_s": 0.136,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
     },
     "ENG_05": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 24.722,
+        "perf_time_s": 0.0736,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.417,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: aaba28d4-3902-49a4-be6a-37f27193ed34)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2776,20 +2776,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0648,
+        "perf_time_s": 0.063,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0636,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2798,7 +2798,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0618,
+        "perf_time_s": 0.0642,
         "error_type": null,
         "error_detail": ""
       },
@@ -2809,7 +2809,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0654,
+        "perf_time_s": 0.0624,
         "error_type": null,
         "error_detail": ""
       },
@@ -2820,7 +2820,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0668,
+        "perf_time_s": 0.0606,
         "error_type": null,
         "error_detail": ""
       },
@@ -2831,33 +2831,33 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0775,
+        "perf_time_s": 0.0689,
         "error_type": "runtime_error",
         "error_detail": "�������������쳣: UnboundLocalError: cannot access local variable 'expirations' where it is not associated with a value"
       }
     },
     "ENG_06": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 107.85,
+        "perf_time_s": 0.0267,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.412,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 10aa05a5-5032-47c6-9c54-810f590a5a4d)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2866,20 +2866,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0577,
+        "perf_time_s": 0.0576,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0795,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2888,7 +2888,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1192,
+        "perf_time_s": 0.1223,
         "error_type": null,
         "error_detail": ""
       },
@@ -2899,7 +2899,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1055,
+        "perf_time_s": 0.1051,
         "error_type": null,
         "error_detail": ""
       },
@@ -2910,7 +2910,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1054,
+        "perf_time_s": 0.0863,
         "error_type": null,
         "error_detail": ""
       },
@@ -2921,33 +2921,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2136,
+        "perf_time_s": 0.2002,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ENG_07": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 32.826,
+        "perf_time_s": 0.0606,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.405,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: c9ea8cbe-271e-4f5e-8a2f-221108c727eb)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -2956,20 +2956,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0877,
+        "perf_time_s": 0.0697,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0613,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -2978,7 +2978,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0908,
+        "perf_time_s": 0.0945,
         "error_type": null,
         "error_detail": ""
       },
@@ -2989,7 +2989,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0691,
+        "perf_time_s": 0.0686,
         "error_type": null,
         "error_detail": ""
       },
@@ -3000,7 +3000,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0667,
+        "perf_time_s": 0.0566,
         "error_type": null,
         "error_detail": ""
       },
@@ -3011,33 +3011,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0617,
+        "perf_time_s": 0.0535,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ENG_08": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 552.389,
+        "perf_time_s": 0.0082,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.376,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 3c0533cf-ea66-496b-83c9-62788b244cb0)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3046,20 +3046,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.007,
+        "perf_time_s": 0.0072,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0071,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -3079,7 +3079,277 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0077,
+        "perf_time_s": 0.0083,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_8_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0055,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0048,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ENG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 76.428,
+        "perf_time_s": 0.0933,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.391,
+        "perf_time_s": null,
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 68c8a4e1-55b9-4f80-a20f-61f2e7404d5a)"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1141,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1034,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2452,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1028,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_8_pro": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": null,
+        "perf_time_s": 0.7161,
+        "error_type": "perf_failed",
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.693s"
+      },
+      "step_5_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": null,
+        "perf_time_s": 0.0176,
+        "error_type": "assertion_failed",
+        "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
+      }
+    },
+    "ENG_10": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.888,
+        "perf_time_s": 0.0744,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.422,
+        "perf_time_s": null,
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 91f5ef74-27a9-4bfe-b8bd-1d80413d9281)"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0932,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0917,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0869,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0682,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_8_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0942,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0975,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ADV_01": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 10.671,
+        "perf_time_s": 0.0076,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.389,
+        "perf_time_s": null,
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 30fe8466-0d0e-47b9-aceb-a4e1823079a4)"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0066,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0083,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0075,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0079,
         "error_type": null,
         "error_detail": ""
       },
@@ -3101,276 +3371,6 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0051,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ENG_09": {
-      "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1331,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2238,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.103,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "partial",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": false,
-        "latency_s": null,
-        "perf_time_s": 0.8354,
-        "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.850s"
-      },
-      "step_5_max": {
-        "status": "partial",
-        "syntax_ok": true,
-        "basic_ok": false,
-        "edge_ok": true,
-        "perf_ok": false,
-        "latency_s": null,
-        "perf_time_s": 0.0176,
-        "error_type": "assertion_failed",
-        "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
-      }
-    },
-    "ENG_10": {
-      "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0929,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0852,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0644,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1082,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1025,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ADV_01": {
-      "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0082,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0076,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0082,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0082,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
         "perf_time_s": 0.0089,
         "error_type": null,
         "error_detail": ""
@@ -3378,26 +3378,26 @@
     },
     "ADV_02": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 9.63,
+        "perf_time_s": 0.3555,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.418,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: d9c59283-d4e5-4339-9a92-d23ef88fc1f2)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3406,20 +3406,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0247,
+        "perf_time_s": 0.0218,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.3841,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -3428,7 +3428,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3288,
+        "perf_time_s": 0.3284,
         "error_type": null,
         "error_detail": ""
       },
@@ -3439,7 +3439,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3305,
+        "perf_time_s": 0.3491,
         "error_type": null,
         "error_detail": ""
       },
@@ -3450,7 +3450,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3674,
+        "perf_time_s": 0.2987,
         "error_type": null,
         "error_detail": ""
       },
@@ -3461,33 +3461,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3777,
+        "perf_time_s": 0.3711,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ADV_03": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 49.029,
+        "perf_time_s": 0.0051,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.94,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: b1a603bf-ba9f-4b34-a4a3-6ad850a64509)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3496,20 +3496,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.005,
+        "perf_time_s": 0.0032,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0038,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "partial",
@@ -3518,7 +3518,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0047,
+        "perf_time_s": 0.0041,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -3529,7 +3529,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0051,
+        "perf_time_s": 0.004,
         "error_type": null,
         "error_detail": ""
       },
@@ -3540,7 +3540,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0043,
+        "perf_time_s": 0.0034,
         "error_type": null,
         "error_detail": ""
       },
@@ -3551,33 +3551,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0044,
+        "perf_time_s": 0.0047,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ADV_04": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 12.01,
+        "perf_time_s": 0.1283,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.437,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: fb7a0132-ead6-4f80-bfba-347bfe04e903)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3586,20 +3586,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1139,
+        "perf_time_s": 0.1014,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.1039,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -3608,7 +3608,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1415,
+        "perf_time_s": 0.1367,
         "error_type": null,
         "error_detail": ""
       },
@@ -3619,7 +3619,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.103,
+        "perf_time_s": 0.1027,
         "error_type": null,
         "error_detail": ""
       },
@@ -3630,7 +3630,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2054,
+        "perf_time_s": 0.1758,
         "error_type": null,
         "error_detail": ""
       },
@@ -3641,33 +3641,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1198,
+        "perf_time_s": 0.1248,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ADV_05": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 13.78,
+        "perf_time_s": 0.0195,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.417,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 629748f5-3bb1-4aae-8b1d-37d2a7dd0450)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3676,20 +3676,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0175,
+        "perf_time_s": 0.0165,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0191,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -3698,7 +3698,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0206,
+        "perf_time_s": 0.0182,
         "error_type": null,
         "error_detail": ""
       },
@@ -3709,7 +3709,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0239,
+        "perf_time_s": 0.0226,
         "error_type": null,
         "error_detail": ""
       },
@@ -3720,136 +3720,11 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.031,
+        "perf_time_s": 0.0231,
         "error_type": null,
         "error_detail": ""
       },
       "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0179,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ADV_06": {
-      "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0802,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1219,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0758,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1157,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.0656,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ADV_07": {
-      "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
-      },
-      "minimax_m4_max": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
@@ -3859,17 +3734,142 @@
         "perf_time_s": 0.0155,
         "error_type": null,
         "error_detail": ""
+      }
+    },
+    "ADV_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 7.344,
+        "perf_time_s": 0.0474,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.391,
+        "perf_time_s": null,
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: fd127600-37a4-40e1-bb6a-7a89ecd90d3d)"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0724,
+        "error_type": null,
+        "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.06,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1228,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0767,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_8_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1107,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0634,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ADV_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 46.587,
+        "perf_time_s": 0.0153,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.401,
+        "perf_time_s": null,
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 6008ab15-a123-40b8-be44-c36c250c2344)"
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0156,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0152,
+        "error_type": null,
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "partial",
@@ -3878,7 +3878,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0152,
+        "perf_time_s": 0.0149,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -3889,7 +3889,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0127,
+        "perf_time_s": 0.0122,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: TypeError: unsupported operand type(s) for +: 'NoneType' and 'list'"
       },
@@ -3900,7 +3900,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0153,
+        "perf_time_s": 0.012,
         "error_type": null,
         "error_detail": ""
       },
@@ -3911,33 +3911,33 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0199,
+        "perf_time_s": 0.018,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       }
     },
     "ADV_08": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 241.811,
+        "perf_time_s": 0.0041,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.41,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: eb6465d3-30d0-4446-9df6-74a73f5940a7)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -3946,20 +3946,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1582,
+        "perf_time_s": 0.1358,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0295,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -3968,7 +3968,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0223,
+        "perf_time_s": 0.0227,
         "error_type": null,
         "error_detail": ""
       },
@@ -3979,7 +3979,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0868,
+        "perf_time_s": 0.0877,
         "error_type": null,
         "error_detail": ""
       },
@@ -3990,7 +3990,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0553,
+        "perf_time_s": 0.0507,
         "error_type": null,
         "error_detail": ""
       },
@@ -4001,33 +4001,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0021,
+        "perf_time_s": 0.002,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ADV_09": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 72.414,
+        "perf_time_s": 0.0103,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.382,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: aa77fa36-65d3-4b39-8e5d-fa9ffc7186f6)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -4036,20 +4036,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1598,
+        "perf_time_s": 0.1346,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0188,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "partial",
@@ -4058,7 +4058,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.18,
+        "perf_time_s": 0.1866,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4069,7 +4069,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2032,
+        "perf_time_s": 0.2008,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4080,7 +4080,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1419,
+        "perf_time_s": 0.1247,
         "error_type": null,
         "error_detail": ""
       },
@@ -4091,33 +4091,33 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2283,
+        "perf_time_s": 0.2065,
         "error_type": null,
         "error_detail": ""
       }
     },
     "ADV_10": {
       "gpt_6_3_astra_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
-        "perf_time_s": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.418,
+        "perf_time_s": 0.0413,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "deepseek_v4_1_flash_1214_max": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
-        "latency_s": null,
+        "status": "fail",
+        "syntax_ok": false,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": 0.392,
         "perf_time_s": null,
-        "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_type": "api_error",
+        "error_detail": "APIStatusError: Error code: 402 - Insufficient Balance (request_id: 12ef7b94-7984-4cd7-9f02-1ebab6862460)"
       },
       "minimax_m4_max": {
         "status": "pass",
@@ -4126,20 +4126,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0528,
+        "perf_time_s": 0.046,
         "error_type": null,
         "error_detail": ""
       },
       "gemini_4_neon_xhigh": {
-        "status": "pending",
-        "syntax_ok": null,
-        "basic_ok": null,
-        "edge_ok": null,
-        "perf_ok": null,
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": null,
+        "perf_time_s": 0.0511,
         "error_type": null,
-        "error_detail": "尚未运行该题"
+        "error_detail": ""
       },
       "glm_5_4": {
         "status": "pass",
@@ -4148,7 +4148,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.123,
+        "perf_time_s": 0.1375,
         "error_type": null,
         "error_detail": ""
       },
@@ -4159,7 +4159,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.05,
+        "perf_time_s": 0.0468,
         "error_type": null,
         "error_detail": ""
       },
@@ -4170,7 +4170,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0962,
+        "perf_time_s": 0.0885,
         "error_type": null,
         "error_detail": ""
       },
@@ -4181,7 +4181,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0554,
+        "perf_time_s": 0.047,
         "error_type": null,
         "error_detail": ""
       }

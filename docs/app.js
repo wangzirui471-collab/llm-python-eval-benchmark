@@ -53,6 +53,7 @@
     selectedReviewQid: null,
     reviewTabCache: {},
     staticQuestionsCache: { real: null, demo: null },
+    problemDetailsCache: { real: null, demo: null },
   };
 
   const $ = (id) => document.getElementById(id);
@@ -973,6 +974,143 @@
     }
   }
 
+  /* ---------------- 视图五：论文题目 ---------------- */
+  async function ensureAllQuestionDetails() {
+    const mode = state.data.is_demo ? "demo" : "real";
+    if (state.problemDetailsCache[mode]) return state.problemDetailsCache[mode];
+    if (IS_STATIC) {
+      const file = mode === "demo" ? "./data/questions_demo.json" : "./data/questions_real.json";
+      const resp = await fetch(file, { cache: "no-store" });
+      if (!resp.ok) throw new Error("读取静态题库详情失败");
+      const map = await resp.json();
+      state.staticQuestionsCache[mode] = map;
+      state.problemDetailsCache[mode] = map;
+      return map;
+    }
+    const qids = state.data.questions.map((q) => q.id);
+    const fetched = await Promise.all(
+      qids.map(async (qid) => {
+        const resp = await fetch(`/api/question/${encodeURIComponent(qid)}?mode=${encodeURIComponent(mode)}`);
+        if (!resp.ok) throw new Error("获取题目详情失败");
+        return await resp.json();
+      })
+    );
+    const map = {};
+    fetched.forEach((detail) => {
+      map[detail.id] = detail;
+    });
+    state.problemDetailsCache[mode] = map;
+    state.staticQuestionsCache[mode] = map;
+    return map;
+  }
+
+  function syncProblemFilterOptions() {
+    const d = state.data;
+    const selCat = $("problemCategory");
+    const selDiff = $("problemDifficulty");
+    if (!selCat || !selDiff) return;
+    const curCat = selCat.value;
+    const curDiff = selDiff.value;
+    selCat.innerHTML =
+      '<option value="all">全部类别</option>' +
+      (d.categories || []).map((c) => `<option value="${escHtml(c)}">${escHtml(catName(c))}</option>`).join("");
+    selDiff.innerHTML =
+      '<option value="all">全部难度</option>' +
+      (d.difficulties || []).map((df) => `<option value="${escHtml(df)}">${escHtml(diffName(df))}</option>`).join("");
+    if ([...selCat.options].some((o) => o.value === curCat)) selCat.value = curCat;
+    if ([...selDiff.options].some((o) => o.value === curDiff)) selDiff.value = curDiff;
+  }
+
+  function problemToCopyText(detail) {
+    const title = detail.title ? `《${detail.title}》` : "";
+    let text = `【${detail.id}】${title}\n\n${detail.prompt || ""}`.trim();
+    if (detail.buggy_code && detail.buggy_code.trim()) {
+      text += `\n\n附带待修复代码（buggy_code）：\n${detail.buggy_code}`;
+    }
+    return text;
+  }
+
+  function paintProblemList(details) {
+    const d = state.data;
+    const listEl = $("problemList");
+    const kw = ($("problemSearch").value || "").trim().toLowerCase();
+    const catVal = $("problemCategory").value;
+    const diffVal = $("problemDifficulty").value;
+    const rows = d.questions.filter((q) => {
+      if (catVal !== "all" && q.category !== catVal) return false;
+      if (diffVal !== "all" && q.difficulty !== diffVal) return false;
+      if (kw) {
+        const hay = `${q.id} ${q.title} ${q.entry_point || ""}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+    $("problemCount").textContent = `显示 ${rows.length} / ${d.questions.length} 题`;
+    if (!rows.length) {
+      listEl.innerHTML = '<div class="empty-hint">当前筛选条件下没有匹配的题目</div>';
+      return;
+    }
+    const cats = d.categories && d.categories.length ? d.categories : [...new Set(rows.map((q) => q.category))];
+    const parts = [];
+    cats.forEach((cat) => {
+      const catRows = rows.filter((q) => q.category === cat);
+      if (!catRows.length) return;
+      parts.push(`<div class="problem-group-head"><h3>${escHtml(catName(cat))}</h3><span>${catRows.length} 题</span></div>`);
+      catRows.forEach((q) => {
+        const detail = details[q.id] || { prompt: "", buggy_code: "" };
+        const buggy = detail.buggy_code && detail.buggy_code.trim();
+        parts.push(`<details class="problem-card" open data-problem-qid="${escHtml(q.id)}">
+          <summary class="problem-summary">
+            <span class="problem-id">${escHtml(q.id)}</span>
+            <span class="problem-title">${escHtml(q.title)}</span>
+            <span class="meta-tag">${escHtml(diffName(q.difficulty))}</span>
+            <span class="problem-entry">入口函数：<code>${escHtml(q.entry_point)}</code></span>
+          </summary>
+          <div class="problem-body">
+            <pre class="problem-prompt">${escHtml(detail.prompt || "")}</pre>
+            ${buggy ? `<h4 class="problem-subtitle">附带待修复代码（buggy_code）</h4><pre class="code-box problem-buggy">${escHtml(detail.buggy_code)}</pre>` : ""}
+            <div class="problem-card-actions">
+              <button class="mini-btn" type="button" data-copy-problem="${escHtml(q.id)}">复制本题题面</button>
+            </div>
+          </div>
+        </details>`);
+      });
+    });
+    listEl.innerHTML = parts.join("");
+    listEl.querySelectorAll("[data-copy-problem]").forEach((btn) => {
+      btn.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        evt.stopPropagation();
+        const qid = btn.getAttribute("data-copy-problem");
+        const detail = details[qid];
+        if (!detail) return;
+        copyText(problemToCopyText(detail), `已复制 ${qid} 题面`);
+      });
+    });
+  }
+
+  function refreshProblemList() {
+    if (!state.data) return;
+    const mode = state.data.is_demo ? "demo" : "real";
+    const details = state.problemDetailsCache[mode];
+    if (details) paintProblemList(details);
+  }
+
+  async function renderProblemsSection() {
+    if (!state.data) return;
+    const listEl = $("problemList");
+    if (!listEl) return;
+    syncProblemFilterOptions();
+    listEl.innerHTML = '<div class="empty-hint">正在读取题目详情…</div>';
+    try {
+      const details = await ensureAllQuestionDetails();
+      if (!state.data) return;
+      paintProblemList(details);
+    } catch (err) {
+      listEl.innerHTML = `<div class="err-banner">${escHtml(err.message)}</div>`;
+    }
+  }
+
   /* ---------------- 论文表格复制与高清图导出 ---------------- */
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1086,7 +1224,9 @@
     document.querySelectorAll(".view-section").forEach((sec) => {
       sec.classList.toggle("is-active", sec.id === `view-${viewName}`);
     });
-    if (viewName === "review" && state.selectedReviewQid) {
+    if (viewName === "problems") {
+      renderProblemsSection();
+    } else if (viewName === "review" && state.selectedReviewQid) {
       loadReviewDetail(state.selectedReviewQid);
     }
   }
@@ -1103,6 +1243,9 @@
     syncFilterOptions();
     renderMatrix();
     renderReviewList();
+    if (state.activeView === "problems") {
+      renderProblemsSection();
+    }
   }
 
   function initEvents() {
@@ -1141,6 +1284,37 @@
     $("filterDifficulty").addEventListener("change", renderMatrix);
     $("filterDivergent").addEventListener("change", renderMatrix);
     $("reviewSearch").addEventListener("input", renderReviewList);
+
+    $("problemSearch").addEventListener("input", refreshProblemList);
+    $("problemCategory").addEventListener("change", refreshProblemList);
+    $("problemDifficulty").addEventListener("change", refreshProblemList);
+    $("btnExpandProblems").addEventListener("click", () => {
+      $("problemList").querySelectorAll("details.problem-card").forEach((el) => {
+        el.open = true;
+      });
+    });
+    $("btnCollapseProblems").addEventListener("click", () => {
+      $("problemList").querySelectorAll("details.problem-card").forEach((el) => {
+        el.open = false;
+      });
+    });
+    $("btnCopyAllProblems").addEventListener("click", () => {
+      const mode = state.data?.is_demo ? "demo" : "real";
+      const details = state.problemDetailsCache[mode] || {};
+      const cards = [...$("problemList").querySelectorAll("details[data-problem-qid]")];
+      if (!cards.length) {
+        showToast("当前没有可复制的题面");
+        return;
+      }
+      const text = cards
+        .map((card) => {
+          const detail = details[card.getAttribute("data-problem-qid")];
+          return detail ? problemToCopyText(detail) : "";
+        })
+        .filter(Boolean)
+        .join("\n\n" + "-".repeat(60) + "\n\n");
+      copyText(text, `已复制 ${cards.length} 道题面（当前筛选结果）`);
+    });
 
     $("btnCloseDrawer").addEventListener("click", closeDrawer);
     $("drawerBackdrop").addEventListener("click", closeDrawer);

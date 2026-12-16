@@ -45,13 +45,13 @@ cli_defaults:
 
 # ---------------- 待评测模型列表 ----------------
 models:
-  # 1. OpenAI GPT-6.3 Astra（max 最高推理档）
+  # 1. OpenAI GPT-6.3 Astra（xhigh 最高推理档）
   - name: gpt_6_3_astra_max
     type: api
     base_url: "https://api.openai.com/v1"
     api_key_env: "OPENAI_API_KEY"
     model: "gpt-6.3-astra"
-    reasoning_effort: "max"
+    reasoning_effort: "xhigh"
 
   # 2. DeepSeek-V4.1-Flash-1214（max 最高推理档）
   # 说明：官方接口使用 deepseek-flash 自动指向最新的 DeepSeek-V4.1-Flash-1214

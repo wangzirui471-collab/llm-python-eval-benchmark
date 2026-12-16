@@ -1001,6 +1001,133 @@ select:focus-visible {
   flex-wrap: wrap;
 }
 
+/* ---------------- 论文题目视图 ---------------- */
+.problem-search {
+  width: 240px;
+  padding: 5px 10px;
+}
+
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.problem-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 2px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+
+.problem-group-head:first-child {
+  margin-top: 0;
+}
+
+.problem-group-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.problem-group-head span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.problem-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.problem-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 11px 16px;
+  cursor: pointer;
+  background: var(--surface);
+  user-select: none;
+}
+
+.problem-summary::-webkit-details-marker {
+  display: none;
+}
+
+.problem-id {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.problem-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.problem-entry {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.problem-entry code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.problem-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.problem-prompt {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.problem-subtitle {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.problem-buggy {
+  max-height: 520px;
+}
+
+.problem-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
 /* ---------------- 响应式 ---------------- */
 @media (max-width: 960px) {
   .chart-grid-two {
@@ -1039,6 +1166,14 @@ select:focus-visible {
   .paper-title {
     font-size: 22px;
   }
+  .problem-search {
+    width: 100%;
+  }
+  .problem-entry {
+    margin-left: 0;
+    width: 100%;
+    white-space: normal;
+  }
 }
 
 /* ---------------- 论文打印友好样式 ---------------- */
@@ -1059,7 +1194,8 @@ select:focus-visible {
     display: block !important;
     page-break-inside: avoid;
   }
-  #view-review {
+  #view-review,
+  #view-problems {
     display: none !important;
   }
   .figure-box {

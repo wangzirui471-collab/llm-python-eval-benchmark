@@ -16,6 +16,7 @@
 
       <nav class="nav-tabs" aria-label="主视图导航">
         <button class="nav-tab is-active" data-view="overview">实验总览</button>
+        <button class="nav-tab" data-view="problems">论文题目</button>
         <button class="nav-tab" data-view="analysis">多维剖析</button>
         <button class="nav-tab" data-view="matrix">逐题矩阵</button>
         <button class="nav-tab" data-view="review">代码审阅</button>
@@ -73,6 +74,47 @@
           <div class="kpi-label">全模型平均耗时</div>
           <div class="kpi-value" id="kpiAvgLatency">--</div>
           <div class="kpi-note" id="kpiLatencyNote">单题端到端平均响应时长</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图五：论文题目（完整题面、分类筛选、一键复制/打印友好） -->
+    <section class="view-section" id="view-problems">
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">评测题目集（40 题）</h2>
+            <p class="block-desc">覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度。每题完整展示函数签名、类型注解、业务规则与边界约束，支持按类别/难度筛选与一键复制，便于论文写作与附录核对。</p>
+          </div>
+          <div class="block-tools">
+            <button class="mini-btn" id="btnExpandProblems">全部展开</button>
+            <button class="mini-btn" id="btnCollapseProblems">全部收起</button>
+            <button class="mini-btn" id="btnCopyAllProblems">复制当前题面</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <label class="filter-field">
+            <span>搜索题目</span>
+            <input type="search" id="problemSearch" class="search-input problem-search" placeholder="按题号、题名或入口函数筛选" />
+          </label>
+          <label class="filter-field">
+            <span>题目类别</span>
+            <select id="problemCategory">
+              <option value="all">全部类别</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>难度等级</span>
+            <select id="problemDifficulty">
+              <option value="all">全部难度</option>
+            </select>
+          </label>
+          <span class="filter-count" id="problemCount">共 0 题</span>
+        </div>
+
+        <div class="problem-list" id="problemList">
+          <div class="empty-hint">正在读取题目详情…</div>
         </div>
       </div>
     </section>
