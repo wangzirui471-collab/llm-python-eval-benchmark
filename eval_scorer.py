@@ -140,14 +140,23 @@ MODEL_DISPLAY_NAMES = {
     "gpt_6_3_max": "GPT-6.3 Max",
     "deepseek_v4_1_flash_1214_max": "DeepSeek-V4.1-Flash（最高推理）",
     "deepseek_v4_1_flash": "DeepSeek-V4.1-Flash",
-    "minimax_m4_max": "MiniMax-M4（最高推理）",
+    "minimax_m4_max": "MiniMax-M4（极致思考）",
     "minimax_m4": "MiniMax-M4",
     "gemini_4_neon_xhigh": "Gemini 4 Neon（极高推理）",
     "gemini_neon": "Gemini Neon",
-    "hunyuan_4": "Hunyuan 4（WorkBuddy）",
-    "kimi_k3_8_pro": "Kimi K3.8-pro（WorkBuddy）",
-    "glm_5_4": "GLM-5.4（WorkBuddy）",
+    "hunyuan_4": "Hunyuan 4（极致思考）",
+    "kimi_k3_8_pro": "Kimi K3.8-pro（极致思考）",
+    "glm_5_4": "GLM-5.4（极致思考）",
     "step_5_max": "Step-5（极致思考）",
+}
+
+# 本批实测已作答模型均使用各模型最高档“极致思考”，对应各自的推理上限
+MODEL_EFFORT_LABELS = {
+    "minimax_m4_max": "极致思考",
+    "hunyuan_4": "极致思考",
+    "kimi_k3_8_pro": "极致思考",
+    "glm_5_4": "极致思考",
+    "step_5_max": "极致思考",
 }
 
 
@@ -276,7 +285,7 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
                 "label": MODEL_DISPLAY_NAMES.get(name, name),
                 "mode": m.get("type", "api"),
                 "model_ref": m.get("model", ""),
-                "effort": m.get("reasoning_effort") or ("高（命令行默认）" if m.get("type") == "cli" else "标准"),
+                "effort": MODEL_EFFORT_LABELS.get(name) or m.get("reasoning_effort") or ("高（命令行默认）" if m.get("type") == "cli" else "标准"),
             })
     if out_root.is_dir():
         for child in sorted(out_root.iterdir()):
@@ -287,7 +296,7 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
                     "label": MODEL_DISPLAY_NAMES.get(child.name, child.name),
                     "mode": "api",
                     "model_ref": child.name,
-                    "effort": "标准",
+                    "effort": MODEL_EFFORT_LABELS.get(child.name, "标准"),
                 })
 
     questions_summary = [

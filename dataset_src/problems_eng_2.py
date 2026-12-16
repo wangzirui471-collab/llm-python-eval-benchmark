@@ -919,7 +919,7 @@ PROBLEMS_ENG_2 = [
             "    out = func(docs, queries, top_k=5)\n"
             "    dt = time.perf_counter() - t0\n"
             "    assert len(out) == 60 and len(out[0]) == 5\n"
-            "    assert dt < 0.8, f\"too slow: {dt:.3f}s\"\n"
+            "    assert dt < 0.5, f\"too slow: {dt:.3f}s\"\n"
             "    tracemalloc.start()\n"
             "    try:\n"
             "        _ = func(docs[:800], queries[:15], top_k=5)\n"
