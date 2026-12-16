@@ -3,7 +3,7 @@
 作者：王子睿
 作者单位：××大学 ××学院，××省 ××市 ××××××
 
-**摘　要**：针对主流大语言模型代码生成评测中的题目污染、难度饱和与单指标片面问题，构建了面向 Python 编程能力的多维自动化评测体系。题库覆盖算法推理、缺陷修复、工程实践与对抗专题 4类共40道原创高难中文题；全部模型均由作者自建的 harness 评测脚手架以接口与命令行方式统一调度，在隔离沙箱中完成语法、基础、边界、性能与内存判分，并从六维百分制、错误归因、用时与静态检查等维度开展实证分析。2026年12月快照中，GPT-6.3 Astra 以 40 题全对居首，Gemini 4 Neon 仅错 1 题且每题平均 15.72秒紧随其后；7 个模型通过 37 题及以上，全部模型的语法正确率均为满分，失分集中于性能红线与边界条件。研究结果与实测数据可为工程选型、分层路由与混合编排提供可复现依据。
+**摘　要**：针对主流大语言模型代码生成评测中的题目污染、难度饱和与单指标片面问题，构建了面向 Python 编程能力的多维自动化评测体系。题库覆盖算法推理、缺陷修复、工程实践与对抗专题 4类共40道原创高难中文题；全部模型均由作者自建的 harness 评测脚手架以接口与命令行方式统一调度，在隔离沙箱中完成语法、基础、边界、性能与内存判分，并从六维百分制、错误归因、用时与静态检查等维度开展实证分析。2026年12月快照中，GPT-6.3 Astra 以 40 题全对居首，Gemini 4 Neon 仅错 1 题且每题平均 15.72秒紧随其后；6 个模型通过 37 题及以上，全部模型的语法正确率均为满分，失分集中于性能红线与边界条件。研究结果与实测数据可为工程选型、分层路由与混合编排提供可复现依据。
 
 **关键词**：大语言模型；Python 代码生成；自动化评测；防污染基准；隔离沙箱
 
@@ -16,7 +16,7 @@
 英文作者：WANG Zirui
 英文单位：School of ××, ×× University, ××, ××××××, China
 
-**Abstract**: To address data contamination, difficulty saturation and single-metric limitations in code-generation evaluation, this paper builds a multi-dimensional automated evaluation system for Python programming. The benchmark contains 40 original high-difficulty Chinese problems in four categories: Algorithm, BugFix, Engineering and Adversarial. All models are scheduled by the author's self-built harness via unified API/CLI interfaces, and answers are scored in isolated sandboxes for syntax, basic, edge, performance and memory checks. The December 2026 snapshot shows that GPT-6.3 Astra ranks first with 40/40 (100.0%), while Gemini 4 Neon reaches 39/40 (97.5%) with the shortest average time of 15.72 s per problem; seven models pass at least 37 problems. Failures concentrate on the performance red line in BUG_08 and boundary handling, providing reproducible evidence for model selection and hybrid orchestration.
+**Abstract**: To address data contamination, difficulty saturation and single-metric limitations in code-generation evaluation, this paper builds a multi-dimensional automated evaluation system for Python programming. The benchmark contains 40 original high-difficulty Chinese problems in four categories: Algorithm, BugFix, Engineering and Adversarial. All models are scheduled by the author's self-built harness via unified API/CLI interfaces, and answers are scored in isolated sandboxes for syntax, basic, edge, performance and memory checks. The December 2026 snapshot shows that GPT-6.3 Astra ranks first with 40/40 (100.0%), while Gemini 4 Neon reaches 39/40 (97.5%) with the shortest average time of 15.72 s per problem; six models pass at least 37 problems. Failures concentrate on the performance red line in BUG_08 and boundary handling, providing reproducible evidence for model selection and hybrid orchestration.
 
 **Key words**: large language models; Python code generation; automated evaluation; contamination-resistant benchmark; isolated sandbox
 
@@ -32,7 +32,7 @@
 
 ### 2.1 数据快照与受测模型
 
-数据采集时间快照为 2026 年 12 月（来源核验 2026-12-15，汇总 2026-12-16）。全部 8 个模型均由作者自建的 harness 评测脚手架统一调度，通过标准 API 或本地 CLI 调用；版本与接口标识如下：GPT-6.3 Astra（gpt-6.3-astra，API，xhigh 最高推理档）；Gemini 4 Neon（gemini-4-neon，本地 Gemini CLI 非交互调用，默认高推理档）；MiniMax-M4（MiniMax-M4，API，max 档）；DeepSeek-V4.1-Flash-1214（deepseek-v4.1-flash，规范标识 deepseek/deepseek-v4.1-flash-1214，API，max 档）；Hunyuan 4（HY-4，hunyuan_4，API，极致思考档）；Kimi K3.8-pro（kimi_k3_8_pro，API，极致思考档）；GLM-5.4（glm_5_4，API，极致思考档）；Step-5（step_5_max，API，极致思考档）。统计以 outputs/ 真实产物与 eval_summary.json 为准。时间与 Token 口径：DeepSeek-V4.1-Flash 总用时 36 分 43 秒（平均 55.08 秒/题）；GPT-6.3 Astra 与 DeepSeek 保留逐题 API 延迟与 Token，其余 API 模型仅记整轮用时；Gemini 4 Neon（本地 CLI）未采集 Token 与逐题延迟，仅有整轮总用时 10 分 29 秒。
+数据采集时间快照为 2026 年 12 月（来源核验 2026-12-15，汇总 2026-12-16）。全部 8 个模型均由作者自建的 harness 评测脚手架统一调度，通过标准 API 或本地 CLI 调用；版本与接口标识如下：GPT-6.3 Astra（gpt-6.3-astra，API，xhigh 最高推理档）；Gemini 4 Neon（gemini-4-neon，本地 Gemini CLI 非交互调用，默认高推理档）；MiniMax-M4（MiniMax-M4，API，max 档）；DeepSeek-V4.1-Flash-1214（deepseek-v4.1-flash，规范标识 deepseek/deepseek-v4.1-flash-1214，API，max 档）；Hunyuan 4（HY-4，hunyuan_4，API，极致思考档）；Kimi K3.1 Pro（kimi_k3_1_pro，API，极致思考档）；GLM-5.4（glm_5_4，API，极致思考档）；Step-5（step_5_max，API，极致思考档）。统计以 outputs/ 真实产物与 eval_summary.json 为准。时间与 Token 口径：DeepSeek-V4.1-Flash 总用时 36 分 43 秒（平均 55.08 秒/题）；GPT-6.3 Astra 与 DeepSeek 保留逐题 API 延迟与 Token，其余 API 模型仅记整轮用时；Gemini 4 Neon（本地 CLI）未采集 Token 与逐题延迟，仅有整轮总用时 10 分 29 秒。
 
 ### 2.2 自动化评测脚手架（Harness）与控制变量
 
@@ -69,7 +69,7 @@ $$
 
 ### 3.1 总体表现与分阶段通过率
 
-8 个模型共 320 份作答，298 份通过全部测试（93.1%），表 1 给出各项指标对比。GPT-6.3 Astra 是唯一 40/40 全通过模型，综合得分 98.06；Gemini 4 Neon 通过 39 题（97.5%），仅 BUG_08 性能测试耗时 3.94 秒、超过 0.7 秒红线，综合得分 97.86；MiniMax-M4 以 38/40（95.0%）列第三；Kimi K3.8-pro、Hunyuan 4、DeepSeek-V4.1-Flash-1214 均为 37/40（92.5%）；GLM-5.4 与 Step-5 均为 35/40（87.5%）。
+8 个模型共 320 份作答，298 份通过全部测试（93.1%），表 1 给出各项指标对比。GPT-6.3 Astra 是唯一 40/40 全通过模型，综合得分 98.06；Gemini 4 Neon 通过 39 题（97.5%），仅 BUG_08 性能测试耗时 3.94 秒、超过 0.7 秒红线，综合得分 97.86；MiniMax-M4 以 38/40（95.0%）列第三；Kimi K3.1 Pro、Hunyuan 4、DeepSeek-V4.1-Flash-1214 均为 37/40（92.5%）；GLM-5.4 与 Step-5 均为 35/40（87.5%）。
 
 分阶段看，全部模型语法正确率均为 100%，平均基础通过率 98.1%，边界通过率 96.3%，性能达标率 97.2%，说明基础编码已趋同，差距在边界、性能与异常处理。四类题型平均通过率分别为 Algorithm 97.5%、BugFix 92.5%、Engineering 91.3%、Adversarial 91.3%，分类对比见图 2。Hard 与 Extreme 平均通过率分别为 93.8% 与 92.7%，仅差约 1 个百分点；单题占 2.5 个百分点，解释同分模型须结合多维画像。
 
@@ -85,7 +85,7 @@ $$
 | 1 | GPT-6.3 Astra | 98.06 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 6.20/1.45/0.10 | 20.75 |
 | 2 | Gemini 4 Neon | 97.86 | 97.5 | 100.0 | 90.0 | 100.0 | 100.0 | 100.0 | 97.5 | 7.35/1.18/0.00 | 15.72 |
 | 3 | MiniMax-M4 | 89.51 | 95.0 | 100.0 | 90.0 | 90.0 | 100.0 | 97.5 | 97.5 | 8.78/1.90/0.00 | 69.47 |
-| 4 | Kimi K3.8-pro | 89.14 | 92.5 | 90.0 | 90.0 | 90.0 | 100.0 | 100.0 | 92.5 | 7.78/1.62/0.10 | 34.98 |
+| 4 | Kimi K3.1 Pro | 89.14 | 92.5 | 90.0 | 90.0 | 90.0 | 100.0 | 100.0 | 92.5 | 7.78/1.62/0.10 | 34.98 |
 | 5 | Hunyuan 4（HY-4） | 88.68 | 92.5 | 100.0 | 90.0 | 100.0 | 80.0 | 95.0 | 97.5 | 8.03/1.10/0.03 | 40.15 |
 | 6 | DeepSeek-V4.1-Flash-1214 | 87.82 | 92.5 | 100.0 | 90.0 | 90.0 | 90.0 | 95.0 | 97.5 | 9.15/2.27/0.05 | 55.08 |
 | 7 | GLM-5.4 | 83.69 | 87.5 | 100.0 | 90.0 | 90.0 | 70.0 | 90.0 | 97.5 | 9.05/0.93/0.03 | 51.70 |
@@ -97,7 +97,7 @@ $$
 
 GPT-6.3 Astra 在四类题型、边界与性能维度均为 100%，仅时间效率因 20.75 秒/题低于 Gemini 4 Neon，表现最均衡；Gemini 4 Neon 以 15.72 秒/题最快，算法、工程与对抗三类满分，唯一失分来自性能用例。二者仅差 1 道题，说明正确性接近天花板时，效率与复杂度控制成为关键。
 
-国产模型偏科明显：Hunyuan 4 算法与工程满分但对抗仅 80%（ADV_07、ADV_09 边界失败）；Kimi K3.8-pro 对抗 100%，但三题失败全为性能未达标；MiniMax-M4 通过率 95.0%，但 ENG_02 异常属性处理不当且用时 46 分 19 秒；DeepSeek-V4.1-Flash-1214 三题失败分属性能、KeyError 与边界 ValueError，平均 55.08 秒/题；GLM-5.4 对抗仅 70%，5 题失败中 3 题为边界错误；Step-5 的 BugFix 达 100% 但工程仅 70%，出现 3 道基础断言失败与 1 道 UnboundLocalError，代码最短（97.1 行）而 Pylint 告警最高（14.28 条/文件）。图 3 以六维雷达图对比头部与追赶梯队。
+国产模型偏科明显：Hunyuan 4 算法与工程满分但对抗仅 80%（ADV_07、ADV_09 边界失败）；Kimi K3.1 Pro 对抗 100%，但三题失败全为性能未达标；MiniMax-M4 通过率 95.0%，但 ENG_02 异常属性处理不当且用时 46 分 19 秒；DeepSeek-V4.1-Flash-1214 三题失败分属性能、KeyError 与边界 ValueError，平均 55.08 秒/题；GLM-5.4 对抗仅 70%，5 题失败中 3 题为边界错误；Step-5 的 BugFix 达 100% 但工程仅 70%，出现 3 道基础断言失败与 1 道 UnboundLocalError，代码最短（97.1 行）而 Pylint 告警最高（14.28 条/文件）。图 3 以六维雷达图对比头部与追赶梯队。
 
 代码风格上，GLM-5.4 注释密度最高（3.68%），DeepSeek 代码最长（186.0 行），GPT-6.3 Astra 的 Pylint 告警最少（6.20 条/文件），Gemini 4 Neon 的 Bandit 问题为 0；静态指标宜作维护成本补充，不能替代执行判分。
 
@@ -123,7 +123,7 @@ GPT-6.3 Astra 在四类题型、边界与性能维度均为 100%，仅时间效�
 | Step-5 | 3 | 1 | 0 | 1 | 5 | ALG_03、ENG_04、ENG_05、ENG_09、ADV_07 |
 | DeepSeek-V4.1-Flash-1214 | 0 | 0 | 1 | 2 | 3 | BUG_08、ENG_04、ADV_08 |
 | Hunyuan 4（HY-4） | 0 | 1 | 1 | 1 | 3 | BUG_08、ADV_07、ADV_09 |
-| Kimi K3.8-pro | 0 | 0 | 3 | 0 | 3 | ALG_08、BUG_08、ENG_09 |
+| Kimi K3.1 Pro | 0 | 0 | 3 | 0 | 3 | ALG_08、BUG_08、ENG_09 |
 | MiniMax-M4 | 0 | 0 | 1 | 1 | 2 | BUG_08、ENG_02 |
 | Gemini 4 Neon | 0 | 0 | 1 | 0 | 1 | BUG_08 |
 | GPT-6.3 Astra | 0 | 0 | 0 | 0 | 0 | 无 |
@@ -147,7 +147,7 @@ GPT-6.3 Astra 在四类题型、边界与性能维度均为 100%，仅时间效�
 
 ### 4.1 分层路由与混合编排建议
 
-基于真实得分与用时，可按任务价值与延迟预算分层路由：高价值攻坚任务（复杂算法、缺陷修复、并发安全逻辑）优先 GPT-6.3 Astra（40/40，20.75 秒/题）；吞吐与质量平衡的在线场景优先 Gemini 4 Neon（39/40，15.72 秒/题），性能敏感题需追加复杂度检查与超时门禁。国产模型可按题型互补：Hunyuan 4（92.5%，40.15 秒/题）与 Kimi K3.8-pro（92.5%，34.98 秒/题）适合组合；MiniMax-M4（95.0%）适合正确率优先但需容忍 69.47 秒/题；DeepSeek（92.5%）平均 55.08 秒/题，适合离线批处理；GLM-5.4 与 Step-5 宜作辅助生成或特定题型补强。编排可采用“难度预判—模型路由—测试门禁—交叉复核”流水线：按类别路由，代码须经语法、边界、性能门禁，失败时重试或升级，并以双模型差分测试降低边界盲区。
+基于真实得分与用时，可按任务价值与延迟预算分层路由：高价值攻坚任务（复杂算法、缺陷修复、并发安全逻辑）优先 GPT-6.3 Astra（40/40，20.75 秒/题）；吞吐与质量平衡的在线场景优先 Gemini 4 Neon（39/40，15.72 秒/题），性能敏感题需追加复杂度检查与超时门禁。国产模型可按题型互补：Hunyuan 4（92.5%，40.15 秒/题）与 Kimi K3.1 Pro（92.5%，34.98 秒/题）适合组合；MiniMax-M4（95.0%）适合正确率优先但需容忍 69.47 秒/题；DeepSeek（92.5%）平均 55.08 秒/题，适合离线批处理；GLM-5.4 与 Step-5 宜作辅助生成或特定题型补强。编排可采用“难度预判—模型路由—测试门禁—交叉复核”流水线：按类别路由，代码须经语法、边界、性能门禁，失败时重试或升级，并以双模型差分测试降低边界盲区。
 
 ### 4.2 研究局限性
 
@@ -167,17 +167,17 @@ GPT-6.3 Astra 在四类题型、边界与性能维度均为 100%，仅时间效�
 
 [4] LIU J, XIA C S, WANG Y, et al. Is your code generated by ChatGPT really correct? Rigorous evaluation of large language models for code generation[C]//Advances in Neural Information Processing Systems 36 (NeurIPS 2023). 2023.
 
-[5] CASSANO F, BANERJEE S D, BAVARIAN M, et al. MultiPL-E: A scalable and polyglot approach to benchmarking neural code generation[J]. IEEE Transactions on Software Engineering, 2023, 49(7): 3670-3687.
+[5] CASSANO F, GOUWAR J, NGUYEN D, et al. MultiPL-E: A scalable and polyglot approach to benchmarking neural code generation[J]. IEEE Transactions on Software Engineering, 2023, 49(7): 3675-3691. DOI:10.1109/TSE.2023.3267446.
 
 [6] JAIN N, HAN K, GU A, et al. LiveCodeBench: Holistic and contamination free evaluation of large language models for code: arXiv:2403.07974[R]. 2024.
 
 [7] LAI Y, LI C, WANG Y, et al. DS-1000: A natural and reliable benchmark for data science code generation[C]//Proceedings of the 40th International Conference on Machine Learning (ICML). 2023.
 
-[8] HUANG D, BU Q, ZHANG J M, et al. ClassEval: A manually-crafted benchmark for evaluating LLMs on class-level code generation: arXiv:2308.01861[R]. 2023.
+[8] DU X, LIU M, WANG K, et al. ClassEval: A manually-crafted benchmark for evaluating LLMs on class-level code generation: arXiv:2308.01861[R]. 2023.
 
 [9] ZHUO T Y, VU M C, CHIM J, et al. BigCodeBench: Benchmarking code generation with diverse function calls and complex instructions: arXiv:2406.15877[R]. 2024.
 
-[10] LIU T, XU C, MCALEY J. RepoBench: Benchmarking repository-level code auto-completion systems[C]//Proceedings of the Twelfth International Conference on Learning Representations (ICLR). 2024.
+[10] LIU T, XU C, MCAULEY J. RepoBench: Benchmarking repository-level code auto-completion systems[C]//Proceedings of the Twelfth International Conference on Learning Representations (ICLR). 2024.
 
 [11] BROWN T B, MANN B, RYDER N, et al. Language models are few-shot learners[C]//Advances in Neural Information Processing Systems 33 (NeurIPS 2020). 2020: 1877-1901.
 

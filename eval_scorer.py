@@ -145,7 +145,7 @@ MODEL_DISPLAY_NAMES = {
     "gemini_4_neon_xhigh": "Gemini 4 Neon（极高推理）",
     "gemini_neon": "Gemini Neon",
     "hunyuan_4": "Hunyuan 4（极致思考）",
-    "kimi_k3_8_pro": "Kimi K3.8-pro（极致思考）",
+    "kimi_k3_1_pro": "Kimi K3.1 Pro（极致思考）",
     "glm_5_4": "GLM-5.4（极致思考）",
     "step_5_max": "Step-5（极致思考）",
 }
@@ -154,7 +154,7 @@ MODEL_DISPLAY_NAMES = {
 MODEL_EFFORT_LABELS = {
     "minimax_m4_max": "极致思考",
     "hunyuan_4": "极致思考",
-    "kimi_k3_8_pro": "极致思考",
+    "kimi_k3_1_pro": "极致思考",
     "glm_5_4": "极致思考",
     "step_5_max": "极致思考",
 }

@@ -3,7 +3,7 @@
 一套面向学术研究与论文展示的自动化编程评测工具集，围绕**算法推理**、**缺陷修复**、**工程实践**与**对抗专题**四大维度共 40 道高难题，在统一指令约束与隔离沙箱环境下对比主流大语言模型的生成质量、边界鲁棒性与算法性能表现。
 
 - **在线论文展示站点**：https://wangzirui471-collab.github.io/llm-python-eval-benchmark/
-- **评测执行方式**：全部 8 个受测模型（GPT-6.3 Astra、Gemini 4 Neon、MiniMax-M4、DeepSeek-V4.1-Flash-1214、Hunyuan 4、Kimi K3.8-pro、GLM-5.4、Step-5）均由作者自建的 **harness 评测脚手架**统一调度，通过标准 API 或本地 CLI 非交互方式完成 40 题作答，并在隔离沙箱中自动判分。
+- **评测执行方式**：全部 8 个受测模型（GPT-6.3 Astra、Gemini 4 Neon、MiniMax-M4、DeepSeek-V4.1-Flash-1214、Hunyuan 4、Kimi K3.1 Pro、GLM-5.4、Step-5）均由作者自建的 **harness 评测脚手架**统一调度，通过标准 API 或本地 CLI 非交互方式完成 40 题作答，并在隔离沙箱中自动判分。
 - **数据快照**：2026 年 12 月；DeepSeek-V4.1-Flash 整轮总用时为 36 分 43 秒（平均 55.08 秒/题）。
 - **论文与图表材料**：`paper_final.docx`（期刊排版成稿）、`paper_final.md`（Markdown 源稿）与 `paper_figures/`（5 张 300 DPI 图表）。
 

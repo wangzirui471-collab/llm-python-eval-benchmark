@@ -25,7 +25,7 @@ MODEL_ORDER = [
     "minimax_m4_max",
     "deepseek_v4_1_flash_1214_max",
     "hunyuan_4",
-    "kimi_k3_8_pro",
+    "kimi_k3_1_pro",
     "glm_5_4",
     "step_5_max",
 ]
@@ -36,7 +36,7 @@ VERSION_IDS = {
     "minimax_m4_max": {"display": "MiniMax-M4", "version": "MiniMax-M4", "mode": "API", "effort": "max（极致思考）"},
     "deepseek_v4_1_flash_1214_max": {"display": "DeepSeek-V4.1-Flash-1214", "version": "deepseek-v4.1-flash", "mode": "API", "effort": "max（极致思考）"},
     "hunyuan_4": {"display": "Hunyuan 4（HY-4）", "version": "hunyuan_4", "mode": "API", "effort": "极致思考"},
-    "kimi_k3_8_pro": {"display": "Kimi K3.8-pro", "version": "kimi_k3_8_pro", "mode": "API", "effort": "极致思考"},
+    "kimi_k3_1_pro": {"display": "Kimi K3.1 Pro", "version": "kimi_k3_1_pro", "mode": "API", "effort": "极致思考"},
     "glm_5_4": {"display": "GLM-5.4", "version": "glm_5_4", "mode": "API", "effort": "极致思考"},
     "step_5_max": {"display": "Step-5", "version": "step_5_max", "mode": "API", "effort": "极致思考"},
 }

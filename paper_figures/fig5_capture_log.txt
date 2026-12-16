@@ -1,7 +1,7 @@
 {
   "method": "playwright-headless",
   "browser": "C:\\Users\\21203\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
-  "url": "http://127.0.0.1:62589/?print=1",
+  "url": "http://127.0.0.1:64703/?print=1",
   "viewport": "1920x1080",
   "device_scale_factor": 2,
   "raw_size": [
@@ -12,7 +12,7 @@
     3653,
     1417
   ],
-  "sharpness": 1173.45,
+  "sharpness": 1172.88,
   "dom": {
     "rows": 11,
     "cols": 11,
@@ -23,7 +23,7 @@
     "bodyBg": "rgb(255, 255, 255)"
   },
   "exists": true,
-  "file_size_kb": 546.3,
+  "file_size_kb": 545.4,
   "dpi": [
     299.9994,
     299.9994

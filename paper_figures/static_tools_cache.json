@@ -39,7 +39,7 @@
     "bandit_issues_per_file": 0.03,
     "bandit_issues_total": 1
   },
-  "kimi_k3_8_pro": {
+  "kimi_k3_1_pro": {
     "files": 40,
     "pylint_total_per_file": 7.78,
     "pylint_warn_err_per_file": 0.15,

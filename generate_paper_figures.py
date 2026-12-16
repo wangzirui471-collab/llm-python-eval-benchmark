@@ -65,7 +65,7 @@ SHORT = {
     "minimax_m4_max": "MiniMax-M4",
     "deepseek_v4_1_flash_1214_max": "DeepSeek-V4.1-Flash",
     "hunyuan_4": "Hunyuan 4（HY-4）",
-    "kimi_k3_8_pro": "Kimi K3.8-pro",
+    "kimi_k3_1_pro": "Kimi K3.1 Pro",
     "glm_5_4": "GLM-5.4",
     "step_5_max": "Step-5",
 }
@@ -75,7 +75,7 @@ COLORS = {
     "minimax_m4_max": "#4F8A80",
     "deepseek_v4_1_flash_1214_max": "#3E6B52",
     "hunyuan_4": "#8064A2",
-    "kimi_k3_8_pro": "#C0853F",
+    "kimi_k3_1_pro": "#C0853F",
     "glm_5_4": "#A65A5A",
     "step_5_max": "#6B7280",
 }
@@ -85,7 +85,7 @@ HATCHES = {
     "minimax_m4_max": "...",
     "deepseek_v4_1_flash_1214_max": "xxx",
     "hunyuan_4": "+++",
-    "kimi_k3_8_pro": "ooo",
+    "kimi_k3_1_pro": "ooo",
     "glm_5_4": "***",
     "step_5_max": "---",
 }

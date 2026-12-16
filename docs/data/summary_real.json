@@ -1,6 +1,6 @@
 {
   "is_demo": false,
-  "generated_at": "2026-12-16 16:10:54",
+  "generated_at": "2026-12-16 16:36:20",
   "has_real_results": true,
   "total_questions": 40,
   "categories": [
@@ -358,10 +358,10 @@
       }
     },
     {
-      "id": "kimi_k3_8_pro",
-      "label": "Kimi K3.8-pro（极致思考）",
+      "id": "kimi_k3_1_pro",
+      "label": "Kimi K3.1 Pro（极致思考）",
       "mode": "api",
-      "model_ref": "kimi_k3_8_pro",
+      "model_ref": "kimi_k3_1_pro",
       "effort": "极致思考",
       "total": 40,
       "completed": 40,
@@ -763,7 +763,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 5.974,
-        "perf_time_s": 0.17,
+        "perf_time_s": 0.1771,
         "error_type": null,
         "error_detail": ""
       },
@@ -774,7 +774,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 22.641,
-        "perf_time_s": 0.1446,
+        "perf_time_s": 0.1379,
         "error_type": null,
         "error_detail": ""
       },
@@ -785,7 +785,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4803,
+        "perf_time_s": 0.4666,
         "error_type": null,
         "error_detail": ""
       },
@@ -796,7 +796,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1138,
+        "perf_time_s": 0.1145,
         "error_type": null,
         "error_detail": ""
       },
@@ -807,7 +807,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4924,
+        "perf_time_s": 0.4926,
         "error_type": null,
         "error_detail": ""
       },
@@ -818,18 +818,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1628,
+        "perf_time_s": 0.1599,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 1.2221,
+        "perf_time_s": 1.2134,
         "error_type": null,
         "error_detail": ""
       },
@@ -840,7 +840,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1605,
+        "perf_time_s": 0.1572,
         "error_type": null,
         "error_detail": ""
       }
@@ -853,7 +853,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 19.829,
-        "perf_time_s": 0.1788,
+        "perf_time_s": 0.1792,
         "error_type": null,
         "error_detail": ""
       },
@@ -864,7 +864,637 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.429,
-        "perf_time_s": 0.2879,
+        "perf_time_s": 0.2931,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2933,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4054,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3801,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4856,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_1_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.5324,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.5164,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_03": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 35.064,
+        "perf_time_s": 0.0821,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 112.249,
+        "perf_time_s": 0.1445,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.133,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1118,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1263,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1444,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_1_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1179,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1381,
+        "error_type": "assertion_failed",
+        "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
+      }
+    },
+    "ALG_04": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.495,
+        "perf_time_s": 0.1626,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 37.729,
+        "perf_time_s": 0.2961,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2768,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.306,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2541,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2538,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_1_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3867,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3459,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_05": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 25.003,
+        "perf_time_s": 0.1892,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 37.267,
+        "perf_time_s": 0.2473,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3095,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2809,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3204,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3257,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_1_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2993,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2776,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_06": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 18.663,
+        "perf_time_s": 0.3457,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.885,
+        "perf_time_s": 0.3699,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.344,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2598,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3353,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2972,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_1_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.288,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3147,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_07": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 15.12,
+        "perf_time_s": 0.1795,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 101.858,
+        "perf_time_s": 0.2065,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2057,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3657,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1768,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2288,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_1_pro": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3984,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.5345,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_08": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 17.357,
+        "perf_time_s": 0.2337,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 39.01,
+        "perf_time_s": 0.294,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "minimax_m4_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2555,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_4_neon_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2703,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "glm_5_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3811,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hunyuan_4": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3032,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_1_pro": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": null,
+        "perf_time_s": 0.9712,
+        "error_type": "perf_failed",
+        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.954s"
+      },
+      "step_5_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.7242,
+        "error_type": null,
+        "error_detail": ""
+      }
+    },
+    "ALG_09": {
+      "gpt_6_3_astra_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 19.443,
+        "perf_time_s": 0.183,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "deepseek_v4_1_flash_1214_max": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 69.374,
+        "perf_time_s": 0.2416,
         "error_type": null,
         "error_detail": ""
       },
@@ -886,7 +1516,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4108,
+        "perf_time_s": 0.3387,
         "error_type": null,
         "error_detail": ""
       },
@@ -897,7 +1527,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3742,
+        "perf_time_s": 0.3088,
         "error_type": null,
         "error_detail": ""
       },
@@ -908,18 +1538,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5089,
+        "perf_time_s": 0.3883,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5341,
+        "perf_time_s": 0.2971,
         "error_type": null,
         "error_detail": ""
       },
@@ -930,637 +1560,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5232,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ALG_03": {
-      "gpt_6_3_astra_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 35.064,
-        "perf_time_s": 0.0797,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 112.249,
-        "perf_time_s": 0.1437,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1413,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1125,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1237,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1498,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1153,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "partial",
-        "syntax_ok": true,
-        "basic_ok": false,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1388,
-        "error_type": "assertion_failed",
-        "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
-      }
-    },
-    "ALG_04": {
-      "gpt_6_3_astra_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 14.495,
-        "perf_time_s": 0.1636,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 37.729,
-        "perf_time_s": 0.2868,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3116,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2992,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.249,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2554,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3766,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.342,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ALG_05": {
-      "gpt_6_3_astra_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 25.003,
-        "perf_time_s": 0.1749,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 37.267,
-        "perf_time_s": 0.2419,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3414,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2807,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3072,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3275,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3065,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2549,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ALG_06": {
-      "gpt_6_3_astra_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 18.663,
-        "perf_time_s": 0.359,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 19.885,
-        "perf_time_s": 0.3775,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3701,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.296,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3257,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2949,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2876,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3229,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ALG_07": {
-      "gpt_6_3_astra_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 15.12,
-        "perf_time_s": 0.1777,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 101.858,
-        "perf_time_s": 0.2032,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2062,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.378,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.1841,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2277,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.4035,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.525,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ALG_08": {
-      "gpt_6_3_astra_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 17.357,
-        "perf_time_s": 0.2306,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 39.01,
-        "perf_time_s": 0.3016,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2616,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2642,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3616,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2929,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "partial",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": false,
-        "latency_s": null,
-        "perf_time_s": 0.9811,
-        "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 0.967s"
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.7276,
-        "error_type": null,
-        "error_detail": ""
-      }
-    },
-    "ALG_09": {
-      "gpt_6_3_astra_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 19.443,
-        "perf_time_s": 0.1812,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "deepseek_v4_1_flash_1214_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": 69.374,
-        "perf_time_s": 0.2541,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "minimax_m4_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3761,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "gemini_4_neon_xhigh": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3473,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "glm_5_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3153,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "hunyuan_4": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.3951,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "kimi_k3_8_pro": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.2966,
-        "error_type": null,
-        "error_detail": ""
-      },
-      "step_5_max": {
-        "status": "pass",
-        "syntax_ok": true,
-        "basic_ok": true,
-        "edge_ok": true,
-        "perf_ok": true,
-        "latency_s": null,
-        "perf_time_s": 0.5861,
+        "perf_time_s": 0.5746,
         "error_type": null,
         "error_detail": ""
       }
@@ -1573,7 +1573,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.49,
-        "perf_time_s": 0.1468,
+        "perf_time_s": 0.1575,
         "error_type": null,
         "error_detail": ""
       },
@@ -1584,7 +1584,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 93.783,
-        "perf_time_s": 0.589,
+        "perf_time_s": 0.5609,
         "error_type": null,
         "error_detail": ""
       },
@@ -1595,7 +1595,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.5101,
+        "perf_time_s": 0.4909,
         "error_type": null,
         "error_detail": ""
       },
@@ -1606,7 +1606,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.4124,
+        "perf_time_s": 0.4029,
         "error_type": null,
         "error_detail": ""
       },
@@ -1617,7 +1617,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2358,
+        "perf_time_s": 0.2304,
         "error_type": null,
         "error_detail": ""
       },
@@ -1628,18 +1628,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.469,
+        "perf_time_s": 0.466,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3062,
+        "perf_time_s": 0.3177,
         "error_type": null,
         "error_detail": ""
       },
@@ -1650,7 +1650,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.7673,
+        "perf_time_s": 0.7733,
         "error_type": null,
         "error_detail": ""
       }
@@ -1663,7 +1663,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 74.963,
-        "perf_time_s": 0.2614,
+        "perf_time_s": 0.2608,
         "error_type": null,
         "error_detail": ""
       },
@@ -1674,7 +1674,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 351.717,
-        "perf_time_s": 0.3464,
+        "perf_time_s": 0.3546,
         "error_type": null,
         "error_detail": ""
       },
@@ -1685,7 +1685,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2917,
+        "perf_time_s": 0.2497,
         "error_type": null,
         "error_detail": ""
       },
@@ -1696,7 +1696,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2174,
+        "perf_time_s": 0.2127,
         "error_type": null,
         "error_detail": ""
       },
@@ -1707,7 +1707,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2014,
+        "perf_time_s": 0.2056,
         "error_type": null,
         "error_detail": ""
       },
@@ -1718,18 +1718,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2382,
+        "perf_time_s": 0.2284,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1927,
+        "perf_time_s": 0.1968,
         "error_type": null,
         "error_detail": ""
       },
@@ -1740,7 +1740,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2481,
+        "perf_time_s": 0.2443,
         "error_type": null,
         "error_detail": ""
       }
@@ -1753,7 +1753,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 34.765,
-        "perf_time_s": 0.2902,
+        "perf_time_s": 0.292,
         "error_type": null,
         "error_detail": ""
       },
@@ -1764,7 +1764,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 510.131,
-        "perf_time_s": 0.3133,
+        "perf_time_s": 0.3229,
         "error_type": null,
         "error_detail": ""
       },
@@ -1775,7 +1775,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1541,
+        "perf_time_s": 0.1385,
         "error_type": null,
         "error_detail": ""
       },
@@ -1786,7 +1786,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3169,
+        "perf_time_s": 0.3246,
         "error_type": null,
         "error_detail": ""
       },
@@ -1797,7 +1797,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3019,
+        "perf_time_s": 0.3005,
         "error_type": null,
         "error_detail": ""
       },
@@ -1808,18 +1808,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3091,
+        "perf_time_s": 0.3096,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3232,
+        "perf_time_s": 0.3204,
         "error_type": null,
         "error_detail": ""
       },
@@ -1843,7 +1843,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.561,
-        "perf_time_s": 0.091,
+        "perf_time_s": 0.0888,
         "error_type": null,
         "error_detail": ""
       },
@@ -1854,7 +1854,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 258.646,
-        "perf_time_s": 0.0762,
+        "perf_time_s": 0.0775,
         "error_type": null,
         "error_detail": ""
       },
@@ -1865,7 +1865,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0582,
+        "perf_time_s": 0.0569,
         "error_type": null,
         "error_detail": ""
       },
@@ -1876,7 +1876,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0846,
+        "perf_time_s": 0.0857,
         "error_type": null,
         "error_detail": ""
       },
@@ -1887,7 +1887,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0786,
+        "perf_time_s": 0.0761,
         "error_type": null,
         "error_detail": ""
       },
@@ -1898,18 +1898,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.088,
+        "perf_time_s": 0.0847,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0752,
+        "perf_time_s": 0.0734,
         "error_type": null,
         "error_detail": ""
       },
@@ -1920,7 +1920,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1204,
+        "perf_time_s": 0.1211,
         "error_type": null,
         "error_detail": ""
       }
@@ -1933,7 +1933,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 22.287,
-        "perf_time_s": 0.1134,
+        "perf_time_s": 0.1206,
         "error_type": null,
         "error_detail": ""
       },
@@ -1944,7 +1944,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 58.588,
-        "perf_time_s": 0.1175,
+        "perf_time_s": 0.1147,
         "error_type": null,
         "error_detail": ""
       },
@@ -1955,7 +1955,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1419,
+        "perf_time_s": 0.1259,
         "error_type": null,
         "error_detail": ""
       },
@@ -1966,7 +1966,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1817,
+        "perf_time_s": 0.1721,
         "error_type": null,
         "error_detail": ""
       },
@@ -1977,7 +1977,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1077,
+        "perf_time_s": 0.1119,
         "error_type": null,
         "error_detail": ""
       },
@@ -1988,18 +1988,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1186,
+        "perf_time_s": 0.1171,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1539,
+        "perf_time_s": 0.1571,
         "error_type": null,
         "error_detail": ""
       },
@@ -2010,7 +2010,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1904,
+        "perf_time_s": 0.1858,
         "error_type": null,
         "error_detail": ""
       }
@@ -2023,7 +2023,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 21.081,
-        "perf_time_s": 0.0196,
+        "perf_time_s": 0.0193,
         "error_type": null,
         "error_detail": ""
       },
@@ -2045,7 +2045,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0209,
+        "perf_time_s": 0.0212,
         "error_type": null,
         "error_detail": ""
       },
@@ -2056,7 +2056,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0189,
+        "perf_time_s": 0.0187,
         "error_type": null,
         "error_detail": ""
       },
@@ -2067,7 +2067,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0174,
+        "perf_time_s": 0.0183,
         "error_type": null,
         "error_detail": ""
       },
@@ -2078,18 +2078,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0175,
+        "perf_time_s": 0.0179,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0185,
+        "perf_time_s": 0.0187,
         "error_type": null,
         "error_detail": ""
       },
@@ -2100,7 +2100,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0205,
+        "perf_time_s": 0.0202,
         "error_type": null,
         "error_detail": ""
       }
@@ -2113,7 +2113,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 35.364,
-        "perf_time_s": 0.2561,
+        "perf_time_s": 0.2458,
         "error_type": null,
         "error_detail": ""
       },
@@ -2124,7 +2124,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 207.112,
-        "perf_time_s": 0.1098,
+        "perf_time_s": 0.1064,
         "error_type": null,
         "error_detail": ""
       },
@@ -2135,7 +2135,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0842,
+        "perf_time_s": 0.0848,
         "error_type": null,
         "error_detail": ""
       },
@@ -2146,7 +2146,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1202,
+        "perf_time_s": 0.1094,
         "error_type": null,
         "error_detail": ""
       },
@@ -2157,7 +2157,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1848,
+        "perf_time_s": 0.185,
         "error_type": null,
         "error_detail": ""
       },
@@ -2168,18 +2168,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1766,
+        "perf_time_s": 0.1779,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1071,
+        "perf_time_s": 0.1079,
         "error_type": null,
         "error_detail": ""
       },
@@ -2190,7 +2190,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1358,
+        "perf_time_s": 0.1322,
         "error_type": null,
         "error_detail": ""
       }
@@ -2203,7 +2203,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.317,
-        "perf_time_s": 0.0449,
+        "perf_time_s": 0.0406,
         "error_type": null,
         "error_detail": ""
       },
@@ -2214,7 +2214,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 157.048,
-        "perf_time_s": 0.0873,
+        "perf_time_s": 0.084,
         "error_type": null,
         "error_detail": ""
       },
@@ -2225,7 +2225,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0885,
+        "perf_time_s": 0.0825,
         "error_type": null,
         "error_detail": ""
       },
@@ -2236,7 +2236,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.089,
+        "perf_time_s": 0.0789,
         "error_type": null,
         "error_detail": ""
       },
@@ -2247,7 +2247,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0915,
+        "perf_time_s": 0.1002,
         "error_type": null,
         "error_detail": ""
       },
@@ -2258,18 +2258,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1105,
+        "perf_time_s": 0.1006,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1162,
+        "perf_time_s": 0.1095,
         "error_type": null,
         "error_detail": ""
       },
@@ -2280,7 +2280,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0826,
+        "perf_time_s": 0.081,
         "error_type": null,
         "error_detail": ""
       }
@@ -2293,7 +2293,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 25.064,
-        "perf_time_s": 0.0276,
+        "perf_time_s": 0.0227,
         "error_type": null,
         "error_detail": ""
       },
@@ -2304,9 +2304,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": 562.747,
-        "perf_time_s": 2.3831,
+        "perf_time_s": 2.2734,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 2.404s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 2.309s"
       },
       "minimax_m4_max": {
         "status": "partial",
@@ -2315,9 +2315,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.1663,
+        "perf_time_s": 3.8946,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.163s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.891s"
       },
       "gemini_4_neon_xhigh": {
         "status": "partial",
@@ -2326,9 +2326,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.8199,
+        "perf_time_s": 3.8251,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.817s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.822s"
       },
       "glm_5_4": {
         "status": "partial",
@@ -2337,9 +2337,9 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.9312,
+        "perf_time_s": 4.2436,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.928s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.240s"
       },
       "hunyuan_4": {
         "status": "partial",
@@ -2348,20 +2348,20 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 4.1079,
+        "perf_time_s": 3.9356,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.104s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.932s"
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "partial",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 3.811,
+        "perf_time_s": 3.7933,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.808s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.790s"
       },
       "step_5_max": {
         "status": "pass",
@@ -2370,7 +2370,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0278,
+        "perf_time_s": 0.0256,
         "error_type": null,
         "error_detail": ""
       }
@@ -2383,7 +2383,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 46.284,
-        "perf_time_s": 0.1596,
+        "perf_time_s": 0.1387,
         "error_type": null,
         "error_detail": ""
       },
@@ -2394,7 +2394,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 174.128,
-        "perf_time_s": 0.141,
+        "perf_time_s": 0.1467,
         "error_type": null,
         "error_detail": ""
       },
@@ -2405,7 +2405,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1472,
+        "perf_time_s": 0.1392,
         "error_type": null,
         "error_detail": ""
       },
@@ -2416,7 +2416,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1443,
+        "perf_time_s": 0.1479,
         "error_type": null,
         "error_detail": ""
       },
@@ -2427,7 +2427,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.137,
+        "perf_time_s": 0.1389,
         "error_type": null,
         "error_detail": ""
       },
@@ -2438,18 +2438,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1382,
+        "perf_time_s": 0.1389,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1361,
+        "perf_time_s": 0.1372,
         "error_type": null,
         "error_detail": ""
       },
@@ -2460,7 +2460,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0563,
+        "perf_time_s": 0.0588,
         "error_type": null,
         "error_detail": ""
       }
@@ -2473,7 +2473,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 10.698,
-        "perf_time_s": 0.0322,
+        "perf_time_s": 0.0282,
         "error_type": null,
         "error_detail": ""
       },
@@ -2484,7 +2484,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 244.069,
-        "perf_time_s": 0.0398,
+        "perf_time_s": 0.0351,
         "error_type": null,
         "error_detail": ""
       },
@@ -2495,7 +2495,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0341,
+        "perf_time_s": 0.0349,
         "error_type": null,
         "error_detail": ""
       },
@@ -2506,7 +2506,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0361,
+        "perf_time_s": 0.0368,
         "error_type": null,
         "error_detail": ""
       },
@@ -2517,7 +2517,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0329,
+        "perf_time_s": 0.0368,
         "error_type": null,
         "error_detail": ""
       },
@@ -2528,18 +2528,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.04,
+        "perf_time_s": 0.0396,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0342,
+        "perf_time_s": 0.0335,
         "error_type": null,
         "error_detail": ""
       },
@@ -2550,7 +2550,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0333,
+        "perf_time_s": 0.0323,
         "error_type": null,
         "error_detail": ""
       }
@@ -2563,7 +2563,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 14.155,
-        "perf_time_s": 0.0644,
+        "perf_time_s": 0.0641,
         "error_type": null,
         "error_detail": ""
       },
@@ -2574,7 +2574,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 184.655,
-        "perf_time_s": 0.0813,
+        "perf_time_s": 0.0739,
         "error_type": null,
         "error_detail": ""
       },
@@ -2585,7 +2585,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0835,
+        "perf_time_s": 0.0855,
         "error_type": null,
         "error_detail": ""
       },
@@ -2596,7 +2596,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.067,
+        "perf_time_s": 0.0705,
         "error_type": null,
         "error_detail": ""
       },
@@ -2607,7 +2607,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0643,
+        "perf_time_s": 0.0678,
         "error_type": null,
         "error_detail": ""
       },
@@ -2618,18 +2618,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0704,
+        "perf_time_s": 0.0716,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0677,
+        "perf_time_s": 0.0645,
         "error_type": null,
         "error_detail": ""
       },
@@ -2640,7 +2640,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0787,
+        "perf_time_s": 0.0789,
         "error_type": null,
         "error_detail": ""
       }
@@ -2653,7 +2653,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 142.445,
-        "perf_time_s": 0.0162,
+        "perf_time_s": 0.0138,
         "error_type": null,
         "error_detail": ""
       },
@@ -2664,7 +2664,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 565.607,
-        "perf_time_s": 0.0263,
+        "perf_time_s": 0.0242,
         "error_type": null,
         "error_detail": ""
       },
@@ -2675,7 +2675,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0213,
+        "perf_time_s": 0.0211,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: AttributeError: '_ParseError' object has no attribute 'msg'"
       },
@@ -2686,7 +2686,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0206,
+        "perf_time_s": 0.0216,
         "error_type": null,
         "error_detail": ""
       },
@@ -2697,7 +2697,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0209,
+        "perf_time_s": 0.0227,
         "error_type": null,
         "error_detail": ""
       },
@@ -2708,18 +2708,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0196,
+        "perf_time_s": 0.02,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0197,
+        "perf_time_s": 0.0203,
         "error_type": null,
         "error_detail": ""
       },
@@ -2730,7 +2730,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0224,
+        "perf_time_s": 0.0249,
         "error_type": null,
         "error_detail": ""
       }
@@ -2743,7 +2743,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.493,
-        "perf_time_s": 0.0256,
+        "perf_time_s": 0.0225,
         "error_type": null,
         "error_detail": ""
       },
@@ -2754,7 +2754,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 216.344,
-        "perf_time_s": 0.0267,
+        "perf_time_s": 0.0226,
         "error_type": null,
         "error_detail": ""
       },
@@ -2765,7 +2765,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0278,
+        "perf_time_s": 0.0272,
         "error_type": null,
         "error_detail": ""
       },
@@ -2776,7 +2776,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0262,
+        "perf_time_s": 0.0291,
         "error_type": null,
         "error_detail": ""
       },
@@ -2787,7 +2787,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0249,
+        "perf_time_s": 0.0259,
         "error_type": null,
         "error_detail": ""
       },
@@ -2798,18 +2798,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0266,
+        "perf_time_s": 0.0273,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0559,
+        "perf_time_s": 0.0555,
         "error_type": null,
         "error_detail": ""
       },
@@ -2820,7 +2820,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.026,
+        "perf_time_s": 0.0308,
         "error_type": null,
         "error_detail": ""
       }
@@ -2833,7 +2833,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 49.957,
-        "perf_time_s": 0.1542,
+        "perf_time_s": 0.148,
         "error_type": null,
         "error_detail": ""
       },
@@ -2844,7 +2844,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": 447.899,
-        "perf_time_s": 0.1784,
+        "perf_time_s": 0.1602,
         "error_type": "runtime_error",
         "error_detail": "�������������쳣: KeyError: 'remaining_tenant'"
       },
@@ -2855,7 +2855,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1292,
+        "perf_time_s": 0.126,
         "error_type": null,
         "error_detail": ""
       },
@@ -2866,7 +2866,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1301,
+        "perf_time_s": 0.1288,
         "error_type": null,
         "error_detail": ""
       },
@@ -2877,7 +2877,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.8238,
+        "perf_time_s": 0.8466,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       },
@@ -2888,18 +2888,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1486,
+        "perf_time_s": 0.1425,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1324,
+        "perf_time_s": 0.1288,
         "error_type": null,
         "error_detail": ""
       },
@@ -2910,7 +2910,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1248,
+        "perf_time_s": 0.1326,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -2923,7 +2923,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 24.722,
-        "perf_time_s": 0.0723,
+        "perf_time_s": 0.0708,
         "error_type": null,
         "error_detail": ""
       },
@@ -2934,7 +2934,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 246.34,
-        "perf_time_s": 0.0327,
+        "perf_time_s": 0.0335,
         "error_type": null,
         "error_detail": ""
       },
@@ -2945,7 +2945,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0631,
+        "perf_time_s": 0.0618,
         "error_type": null,
         "error_detail": ""
       },
@@ -2956,7 +2956,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0656,
+        "perf_time_s": 0.0679,
         "error_type": null,
         "error_detail": ""
       },
@@ -2967,7 +2967,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0613,
+        "perf_time_s": 0.061,
         "error_type": null,
         "error_detail": ""
       },
@@ -2978,18 +2978,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.061,
+        "perf_time_s": 0.0603,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0594,
+        "perf_time_s": 0.0599,
         "error_type": null,
         "error_detail": ""
       },
@@ -3000,7 +3000,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0653,
+        "perf_time_s": 0.0666,
         "error_type": "runtime_error",
         "error_detail": "�������������쳣: UnboundLocalError: cannot access local variable 'expirations' where it is not associated with a value"
       }
@@ -3013,7 +3013,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 107.85,
-        "perf_time_s": 0.0273,
+        "perf_time_s": 0.0274,
         "error_type": null,
         "error_detail": ""
       },
@@ -3024,7 +3024,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 367.563,
-        "perf_time_s": 0.0385,
+        "perf_time_s": 0.0364,
         "error_type": null,
         "error_detail": ""
       },
@@ -3035,7 +3035,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0558,
+        "perf_time_s": 0.0569,
         "error_type": null,
         "error_detail": ""
       },
@@ -3046,7 +3046,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0727,
+        "perf_time_s": 0.0746,
         "error_type": null,
         "error_detail": ""
       },
@@ -3057,7 +3057,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1146,
+        "perf_time_s": 0.1222,
         "error_type": null,
         "error_detail": ""
       },
@@ -3068,18 +3068,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1005,
+        "perf_time_s": 0.0991,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0869,
+        "perf_time_s": 0.084,
         "error_type": null,
         "error_detail": ""
       },
@@ -3090,7 +3090,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1974,
+        "perf_time_s": 0.2016,
         "error_type": null,
         "error_detail": ""
       }
@@ -3103,7 +3103,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 32.826,
-        "perf_time_s": 0.0629,
+        "perf_time_s": 0.0605,
         "error_type": null,
         "error_detail": ""
       },
@@ -3114,7 +3114,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 586.978,
-        "perf_time_s": 0.0504,
+        "perf_time_s": 0.0466,
         "error_type": null,
         "error_detail": ""
       },
@@ -3125,7 +3125,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0652,
+        "perf_time_s": 0.0656,
         "error_type": null,
         "error_detail": ""
       },
@@ -3136,7 +3136,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0585,
+        "perf_time_s": 0.0594,
         "error_type": null,
         "error_detail": ""
       },
@@ -3147,7 +3147,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0914,
+        "perf_time_s": 0.0864,
         "error_type": null,
         "error_detail": ""
       },
@@ -3158,18 +3158,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0625,
+        "perf_time_s": 0.0635,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0568,
+        "perf_time_s": 0.0585,
         "error_type": null,
         "error_detail": ""
       },
@@ -3180,7 +3180,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0497,
+        "perf_time_s": 0.0488,
         "error_type": null,
         "error_detail": ""
       }
@@ -3193,7 +3193,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 552.389,
-        "perf_time_s": 0.0086,
+        "perf_time_s": 0.0083,
         "error_type": null,
         "error_detail": ""
       },
@@ -3204,7 +3204,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 882.941,
-        "perf_time_s": 0.0141,
+        "perf_time_s": 0.0139,
         "error_type": null,
         "error_detail": ""
       },
@@ -3215,7 +3215,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0069,
+        "perf_time_s": 0.0068,
         "error_type": null,
         "error_detail": ""
       },
@@ -3226,7 +3226,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0072,
+        "perf_time_s": 0.007,
         "error_type": null,
         "error_detail": ""
       },
@@ -3237,7 +3237,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0056,
+        "perf_time_s": 0.0057,
         "error_type": null,
         "error_detail": ""
       },
@@ -3248,18 +3248,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0078,
+        "perf_time_s": 0.0082,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0055,
+        "perf_time_s": 0.0054,
         "error_type": null,
         "error_detail": ""
       },
@@ -3283,7 +3283,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 76.428,
-        "perf_time_s": 0.0905,
+        "perf_time_s": 0.085,
         "error_type": null,
         "error_detail": ""
       },
@@ -3294,7 +3294,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 274.53,
-        "perf_time_s": 0.0849,
+        "perf_time_s": 0.073,
         "error_type": null,
         "error_detail": ""
       },
@@ -3305,7 +3305,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1249,
+        "perf_time_s": 0.1296,
         "error_type": null,
         "error_detail": ""
       },
@@ -3316,7 +3316,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0973,
+        "perf_time_s": 0.0971,
         "error_type": null,
         "error_detail": ""
       },
@@ -3327,7 +3327,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2153,
+        "perf_time_s": 0.175,
         "error_type": null,
         "error_detail": ""
       },
@@ -3338,20 +3338,20 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0989,
+        "perf_time_s": 0.0961,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "partial",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 0.6986,
+        "perf_time_s": 0.6941,
         "error_type": "perf_failed",
-        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.750s"
+        "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.685s"
       },
       "step_5_max": {
         "status": "partial",
@@ -3360,7 +3360,7 @@
         "edge_ok": true,
         "perf_ok": false,
         "latency_s": null,
-        "perf_time_s": 0.016,
+        "perf_time_s": 0.0154,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
       }
@@ -3373,7 +3373,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 14.888,
-        "perf_time_s": 0.0756,
+        "perf_time_s": 0.07,
         "error_type": null,
         "error_detail": ""
       },
@@ -3384,7 +3384,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 83.272,
-        "perf_time_s": 0.0661,
+        "perf_time_s": 0.0641,
         "error_type": null,
         "error_detail": ""
       },
@@ -3395,7 +3395,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0788,
+        "perf_time_s": 0.0829,
         "error_type": null,
         "error_detail": ""
       },
@@ -3406,7 +3406,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0851,
+        "perf_time_s": 0.0892,
         "error_type": null,
         "error_detail": ""
       },
@@ -3417,7 +3417,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0892,
+        "perf_time_s": 0.0799,
         "error_type": null,
         "error_detail": ""
       },
@@ -3428,18 +3428,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0644,
+        "perf_time_s": 0.0662,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0947,
+        "perf_time_s": 0.0917,
         "error_type": null,
         "error_detail": ""
       },
@@ -3450,7 +3450,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0899,
+        "perf_time_s": 0.0924,
         "error_type": null,
         "error_detail": ""
       }
@@ -3463,7 +3463,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 10.671,
-        "perf_time_s": 0.008,
+        "perf_time_s": 0.0066,
         "error_type": null,
         "error_detail": ""
       },
@@ -3474,7 +3474,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 52.016,
-        "perf_time_s": 0.0076,
+        "perf_time_s": 0.0064,
         "error_type": null,
         "error_detail": ""
       },
@@ -3485,7 +3485,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0066,
+        "perf_time_s": 0.0061,
         "error_type": null,
         "error_detail": ""
       },
@@ -3496,7 +3496,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0063,
+        "perf_time_s": 0.0065,
         "error_type": null,
         "error_detail": ""
       },
@@ -3507,7 +3507,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.006,
+        "perf_time_s": 0.0063,
         "error_type": null,
         "error_detail": ""
       },
@@ -3518,18 +3518,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0067,
+        "perf_time_s": 0.0069,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0062,
+        "perf_time_s": 0.0064,
         "error_type": null,
         "error_detail": ""
       },
@@ -3540,7 +3540,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0065,
+        "perf_time_s": 0.0063,
         "error_type": null,
         "error_detail": ""
       }
@@ -3553,7 +3553,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 9.63,
-        "perf_time_s": 0.3342,
+        "perf_time_s": 0.3165,
         "error_type": null,
         "error_detail": ""
       },
@@ -3564,7 +3564,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 92.49,
-        "perf_time_s": 0.3117,
+        "perf_time_s": 0.3196,
         "error_type": null,
         "error_detail": ""
       },
@@ -3575,7 +3575,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.023,
+        "perf_time_s": 0.0218,
         "error_type": null,
         "error_detail": ""
       },
@@ -3586,7 +3586,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3144,
+        "perf_time_s": 0.3567,
         "error_type": null,
         "error_detail": ""
       },
@@ -3597,7 +3597,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3281,
+        "perf_time_s": 0.3087,
         "error_type": null,
         "error_detail": ""
       },
@@ -3608,18 +3608,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3437,
+        "perf_time_s": 0.3213,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3072,
+        "perf_time_s": 0.3179,
         "error_type": null,
         "error_detail": ""
       },
@@ -3630,7 +3630,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.3281,
+        "perf_time_s": 0.3101,
         "error_type": null,
         "error_detail": ""
       }
@@ -3643,7 +3643,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 49.029,
-        "perf_time_s": 0.0035,
+        "perf_time_s": 0.0036,
         "error_type": null,
         "error_detail": ""
       },
@@ -3654,7 +3654,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 197.169,
-        "perf_time_s": 0.0038,
+        "perf_time_s": 0.0036,
         "error_type": null,
         "error_detail": ""
       },
@@ -3665,7 +3665,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0038,
+        "perf_time_s": 0.0042,
         "error_type": null,
         "error_detail": ""
       },
@@ -3676,7 +3676,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0032,
+        "perf_time_s": 0.0033,
         "error_type": null,
         "error_detail": ""
       },
@@ -3687,7 +3687,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0038,
+        "perf_time_s": 0.0035,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -3698,18 +3698,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0034,
+        "perf_time_s": 0.0039,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0033,
+        "perf_time_s": 0.0034,
         "error_type": null,
         "error_detail": ""
       },
@@ -3720,7 +3720,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0034,
+        "perf_time_s": 0.0035,
         "error_type": null,
         "error_detail": ""
       }
@@ -3733,7 +3733,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 12.01,
-        "perf_time_s": 0.1216,
+        "perf_time_s": 0.1194,
         "error_type": null,
         "error_detail": ""
       },
@@ -3744,7 +3744,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 42.152,
-        "perf_time_s": 0.096,
+        "perf_time_s": 0.1017,
         "error_type": null,
         "error_detail": ""
       },
@@ -3755,7 +3755,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1045,
+        "perf_time_s": 0.1179,
         "error_type": null,
         "error_detail": ""
       },
@@ -3766,7 +3766,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0966,
+        "perf_time_s": 0.0996,
         "error_type": null,
         "error_detail": ""
       },
@@ -3777,7 +3777,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1416,
+        "perf_time_s": 0.1327,
         "error_type": null,
         "error_detail": ""
       },
@@ -3788,18 +3788,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1027,
+        "perf_time_s": 0.1003,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1745,
+        "perf_time_s": 0.1788,
         "error_type": null,
         "error_detail": ""
       },
@@ -3810,7 +3810,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.109,
+        "perf_time_s": 0.1046,
         "error_type": null,
         "error_detail": ""
       }
@@ -3823,7 +3823,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 13.78,
-        "perf_time_s": 0.0178,
+        "perf_time_s": 0.0175,
         "error_type": null,
         "error_detail": ""
       },
@@ -3834,7 +3834,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 106.127,
-        "perf_time_s": 0.0163,
+        "perf_time_s": 0.0168,
         "error_type": null,
         "error_detail": ""
       },
@@ -3845,7 +3845,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0168,
+        "perf_time_s": 0.0161,
         "error_type": null,
         "error_detail": ""
       },
@@ -3856,7 +3856,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0174,
+        "perf_time_s": 0.0178,
         "error_type": null,
         "error_detail": ""
       },
@@ -3867,7 +3867,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0184,
+        "perf_time_s": 0.0173,
         "error_type": null,
         "error_detail": ""
       },
@@ -3878,18 +3878,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0233,
+        "perf_time_s": 0.0231,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0229,
+        "perf_time_s": 0.0222,
         "error_type": null,
         "error_detail": ""
       },
@@ -3900,7 +3900,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0138,
+        "perf_time_s": 0.0144,
         "error_type": null,
         "error_detail": ""
       }
@@ -3913,7 +3913,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 7.344,
-        "perf_time_s": 0.0488,
+        "perf_time_s": 0.0476,
         "error_type": null,
         "error_detail": ""
       },
@@ -3924,7 +3924,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 50.813,
-        "perf_time_s": 0.0541,
+        "perf_time_s": 0.0549,
         "error_type": null,
         "error_detail": ""
       },
@@ -3935,7 +3935,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0761,
+        "perf_time_s": 0.0718,
         "error_type": null,
         "error_detail": ""
       },
@@ -3946,7 +3946,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0568,
+        "perf_time_s": 0.0589,
         "error_type": null,
         "error_detail": ""
       },
@@ -3957,7 +3957,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1188,
+        "perf_time_s": 0.1185,
         "error_type": null,
         "error_detail": ""
       },
@@ -3968,18 +3968,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0749,
+        "perf_time_s": 0.076,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1066,
+        "perf_time_s": 0.1067,
         "error_type": null,
         "error_detail": ""
       },
@@ -3990,7 +3990,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.061,
+        "perf_time_s": 0.0588,
         "error_type": null,
         "error_detail": ""
       }
@@ -4003,7 +4003,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 46.587,
-        "perf_time_s": 0.0158,
+        "perf_time_s": 0.0139,
         "error_type": null,
         "error_detail": ""
       },
@@ -4014,7 +4014,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 520.332,
-        "perf_time_s": 0.013,
+        "perf_time_s": 0.0139,
         "error_type": null,
         "error_detail": ""
       },
@@ -4025,7 +4025,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0146,
+        "perf_time_s": 0.0156,
         "error_type": null,
         "error_detail": ""
       },
@@ -4036,7 +4036,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0148,
+        "perf_time_s": 0.0152,
         "error_type": null,
         "error_detail": ""
       },
@@ -4047,7 +4047,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.014,
+        "perf_time_s": 0.0153,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4058,18 +4058,18 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0123,
+        "perf_time_s": 0.0119,
         "error_type": "runtime_error",
         "error_detail": "�߽����������쳣: TypeError: unsupported operand type(s) for +: 'NoneType' and 'list'"
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0121,
+        "perf_time_s": 0.0119,
         "error_type": null,
         "error_detail": ""
       },
@@ -4080,7 +4080,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0195,
+        "perf_time_s": 0.0192,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       }
@@ -4093,7 +4093,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 241.811,
-        "perf_time_s": 0.0041,
+        "perf_time_s": 0.004,
         "error_type": null,
         "error_detail": ""
       },
@@ -4115,7 +4115,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1323,
+        "perf_time_s": 0.1396,
         "error_type": null,
         "error_detail": ""
       },
@@ -4126,7 +4126,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0284,
+        "perf_time_s": 0.0293,
         "error_type": null,
         "error_detail": ""
       },
@@ -4148,18 +4148,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0843,
+        "perf_time_s": 0.0854,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0487,
+        "perf_time_s": 0.0506,
         "error_type": null,
         "error_detail": ""
       },
@@ -4170,7 +4170,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0022,
+        "perf_time_s": 0.0019,
         "error_type": null,
         "error_detail": ""
       }
@@ -4183,7 +4183,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 72.414,
-        "perf_time_s": 0.01,
+        "perf_time_s": 0.0086,
         "error_type": null,
         "error_detail": ""
       },
@@ -4194,7 +4194,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 343.453,
-        "perf_time_s": 0.1598,
+        "perf_time_s": 0.1573,
         "error_type": null,
         "error_detail": ""
       },
@@ -4205,7 +4205,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1305,
+        "perf_time_s": 0.1284,
         "error_type": null,
         "error_detail": ""
       },
@@ -4216,7 +4216,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0164,
+        "perf_time_s": 0.0172,
         "error_type": null,
         "error_detail": ""
       },
@@ -4227,7 +4227,7 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1767,
+        "perf_time_s": 0.1737,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
@@ -4238,18 +4238,18 @@
         "edge_ok": false,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.197,
+        "perf_time_s": 0.1994,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1292,
+        "perf_time_s": 0.1285,
         "error_type": null,
         "error_detail": ""
       },
@@ -4260,7 +4260,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.2066,
+        "perf_time_s": 0.2097,
         "error_type": null,
         "error_detail": ""
       }
@@ -4273,7 +4273,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 15.418,
-        "perf_time_s": 0.0374,
+        "perf_time_s": 0.0378,
         "error_type": null,
         "error_detail": ""
       },
@@ -4284,7 +4284,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": 116.079,
-        "perf_time_s": 0.0447,
+        "perf_time_s": 0.0434,
         "error_type": null,
         "error_detail": ""
       },
@@ -4295,7 +4295,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0404,
+        "perf_time_s": 0.0389,
         "error_type": null,
         "error_detail": ""
       },
@@ -4306,7 +4306,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0496,
+        "perf_time_s": 0.05,
         "error_type": null,
         "error_detail": ""
       },
@@ -4317,7 +4317,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.1197,
+        "perf_time_s": 0.1115,
         "error_type": null,
         "error_detail": ""
       },
@@ -4328,18 +4328,18 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.0451,
+        "perf_time_s": 0.0435,
         "error_type": null,
         "error_detail": ""
       },
-      "kimi_k3_8_pro": {
+      "kimi_k3_1_pro": {
         "status": "pass",
         "syntax_ok": true,
         "basic_ok": true,
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.055,
+        "perf_time_s": 0.0553,
         "error_type": null,
         "error_detail": ""
       },
@@ -4350,7 +4350,7 @@
         "edge_ok": true,
         "perf_ok": true,
         "latency_s": null,
-        "perf_time_s": 0.047,
+        "perf_time_s": 0.0465,
         "error_type": null,
         "error_detail": ""
       }

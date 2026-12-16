@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16 16:10:54",
+  "generated_at": "2026-12-16 16:36:20",
   "snapshot": "2026 年 12 月",
   "total_questions": 40,
   "categories": [
@@ -249,9 +249,9 @@
       }
     },
     {
-      "id": "kimi_k3_8_pro",
-      "display": "Kimi K3.8-pro",
-      "version": "kimi_k3_8_pro",
+      "id": "kimi_k3_1_pro",
+      "display": "Kimi K3.1 Pro",
+      "version": "kimi_k3_1_pro",
       "mode": "API",
       "effort": "极致思考",
       "effort_raw": "极致思考",
