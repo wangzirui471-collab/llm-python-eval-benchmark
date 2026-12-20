@@ -76,10 +76,13 @@ check("McNemar exact p + Holm independently match", all_ok, f"min_p={minp[0]}, p
 check("no Holm-significant model pair", all(v[1] >= 0.05 for v in [(k, adj[k]) for k in adj]), f"min Holm p={min(adj.values())}")
 check("paper states no Holm significant", "Holm 校正后无任何模型对显著" in paper, "")
 
-# 4) Cochran Q independently (formula) + chi-square sf via independent series
-T = X.sum(axis=0); R = X.sum(axis=1)
-Q = (8 - 1) * (8 * int((T ** 2).sum()) - int(T.sum()) ** 2) / (8 * int(R.sum()) - int((R ** 2).sum()))
-# chi2 sf df=7 via math.comb series for integer df=7: Q(a=3.5,x=Q/2) series? use exact gamma series
+# 4) Cochran Q independently (40 questions as paired blocks, 8 models as groups) + exact within-question permutation
+T_model = X.sum(axis=1)
+b_question = X.sum(axis=0)
+Q = (8 - 1) * (8 * int((T_model ** 2).sum()) - int(T_model.sum()) ** 2) / (
+    8 * int(b_question.sum()) - int((b_question ** 2).sum())
+)
+# chi2 sf df=7 via exact gamma series
 def gamma_q(a, x):
     if x <= 0:
         return 1.0
@@ -102,8 +105,27 @@ def gamma_q(a, x):
         if abs(delta - 1) < 1e-15: break
     return max(0.0, min(1.0, math.exp(-x + a * math.log(x) - math.lgamma(a)) * h))
 pQ = gamma_q(7 / 2, Q / 2)
+# exact within-question permutation test
+fail_mat = 1 - X
+obs_sq = int((fail_mat.sum(axis=1) ** 2).sum())
+dist = {tuple([0] * 8): 1}
+tot_perm = 1
+for ki in [int(c) for c in fail_mat.sum(axis=0) if 0 < int(c) < 8]:
+    combos = list(itertools.combinations(range(8), ki))
+    tot_perm *= len(combos)
+    nd = {}
+    for st, cnt in dist.items():
+        for idxs in combos:
+            a = list(st)
+            for pos in idxs:
+                a[pos] += 1
+            k_st = tuple(sorted(a))
+            nd[k_st] = nd.get(k_st, 0) + cnt
+    dist = nd
+pQ_exact = sum(cnt for st, cnt in dist.items() if sum(v * v for v in st) >= obs_sq) / tot_perm
 check("Cochran Q matches report", abs(Q - stats["cochran_q"]["Q"]) < 1e-4, f"independent={Q:.4f}, report={stats['cochran_q']['Q']}")
-check("Cochran Q p matches report", abs(pQ - stats["cochran_q"]["p"]) / max(stats["cochran_q"]["p"], 1e-300) < 1e-6, f"independent={pQ:.4e}")
+check("Cochran Q chi2 p matches report", abs(pQ - stats["cochran_q"]["p"]) / max(stats["cochran_q"]["p"], 1e-300) < 1e-6, f"independent={pQ:.6f}")
+check("Cochran Q exact permutation p matches report", abs(pQ_exact - stats["cochran_q"]["p_exact_perm_raw"]) < 1e-9, f"independent={pQ_exact:.6f}")
 # sanity chi2 critical value check: Q(7,14.0671/2)
 check("chi2 p implementation sanity (approx p=0.05 at chi2=14.067)", abs(gamma_q(7/2, 14.0671/2) - 0.05) < 5e-4, f"approx={gamma_q(7/2,14.0671/2):.5f}")
 

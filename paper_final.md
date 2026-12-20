@@ -1,7 +1,7 @@
 # 面向复杂 Python 编程任务的大语言模型多维自动化评测方法与实证研究
 
 作者：王子睿
-作者单位：[请替换为真实学校、学院、省市及邮编]
+作者单位：广州华立学院 计算机工程学院，广东 广州 511325
 
 **摘　要**：针对代码生成评测中的数据污染风险、单指标片面、统计显著性缺失与复杂度验证不足等问题，构建面向复杂 Python 任务的多维自动化评测体系。题库含算法推理、缺陷修复、工程实践与对抗专题 4 类 40 道原创高难中文题，设置语法、基础、边界、性能四阶段独立判分与六维百分制评分。基于 8 个大语言模型 320 份真实作答，报告 Wilson 区间、Cochran Q 与 McNemar 检验、Bootstrap 排名、单题剔除与权重敏感性，并开展 BUG_08 的 250～16000 节点扩展实验。结果 298/320（93.1%）通过，GPT-6.3 Astra 为 40/40（100%），Gemini 4 Neon 为 39/40（97.5%）；失败集中于性能红线、边界条件与运行时异常，6 个模型在 BUG_08 上呈 O(n²) 退化；Holm 校正后模型对间无显著差异，权重与单题变动可改变中后段名次。仅 2 个模型留存逐题原始调用记录，判分为独立临时目录子进程隔离而非完整安全沙箱。
 
@@ -12,7 +12,7 @@
 **A Multi-Dimensional Automated Evaluation Method and Empirical Study of Large Language Models for Complex Python Programming Tasks**
 
 英文作者：WANG Zirui
-英文单位：[Please replace with the real school, college, city, province and postcode]
+英文单位：College of Computer Engineering, Guangzhou Huali College, Guangzhou 511325, China
 
 **Abstract**: To address data contamination, single-metric bias, missing statistical significance, and insufficient complexity validation in code-generation evaluation, this paper builds a multi-dimensional automated evaluation framework for complex Python tasks. The benchmark contains 40 original high-difficulty Chinese problems across Algorithm, BugFix, Engineering, and Adversarial categories, scored through four independent stages (syntax, basic, edge, and performance) and a six-dimensional percentage score. Using 320 real responses from eight large language models, we report Wilson intervals, Cochran's Q and McNemar tests, bootstrap ranking, leave-one-question-out analysis, and weight sensitivity; a scaling experiment on BUG_08 covers 250 to 16,000 nodes. Overall, 298/320 (93.1%) responses pass; GPT-6.3 Astra reaches 40/40 (100%) and Gemini 4 Neon reaches 39/40 (97.5%). Failures concentrate on performance thresholds, boundary conditions, and runtime exceptions, and six models degrade to O(n²) on BUG_08. After Holm correction, no model pair differs significantly, and weights or single items can change middle- and lower-tier ranks. Only two models retain per-question raw call records; scoring uses isolated temporary-directory subprocesses rather than a full security sandbox.
 
@@ -175,7 +175,7 @@ BUG_08 是性能红线失分的代表。该题要求修复嵌套工作流依赖�
 
 ### 4.3 统计显著性与排名稳健性（RQ3）
 
-表 2 的名次差距是否可靠需要统计检验。各模型 Wilson 95% 置信区间很宽：GPT-6.3 Astra 为 [91.24, 100.00]%（40/40），Gemini 4 Neon 为 [87.12, 99.56]%，MiniMax-M4 为 [83.50, 98.62]%，37/40 的 3 个模型为 [80.14, 97.42]%，35/40 的 GLM-5.4 与 Step-5 为 [73.89, 94.54]%，相邻名次区间大幅重叠（图 7a）。Cochran Q = 56.55（df = 7，p = 7.33×10⁻¹⁰）表明 8 个模型的边际通过率并非完全相同，但这主要由 GPT-6.3 Astra 全对而其余模型各有失分驱动；统计显著性只说明边际分布存在差异，并不等价于各模型对之间存在实际重要差异。进一步做 28 对双侧精确 McNemar 检验：最小原始 p 值出现在 GPT-6.3 Astra 对 GLM-5.4 与 Step-5（不一致对 5/0，p = 0.0625），**连原始 p 都未低于 0.05，Holm 校正后无任何模型对显著**；相邻名次差 1～2 题（2.5～5 个百分点）更不足以宣称优劣。
+表 2 的名次差距是否可靠需要统计检验。各模型 Wilson 95% 置信区间很宽：GPT-6.3 Astra 为 [91.24, 100.00]%（40/40），Gemini 4 Neon 为 [87.12, 99.56]%，MiniMax-M4 为 [83.50, 98.62]%，37/40 的 3 个模型为 [80.14, 97.42]%，35/40 的 GLM-5.4 与 Step-5 为 [73.89, 94.54]%，相邻名次区间大幅重叠（图 7a）。以 40 道题为配对单位、8 个模型为组别，Cochran Q = 11.1481（df = 7，卡方近似 p ≈ 0.1323），题内精确置换 p = 0.1424。在 0.05 显著性水平下未检出组间总体差异，这不代表各组等效。**更正说明（2026 年 12 月 18 日）** 原计算颠倒了配对单位与组别，现已更正检验结果及相应结论。进一步做 28 对双侧精确 McNemar 检验：最小原始 p 值出现在 GPT-6.3 Astra 对 GLM-5.4 与 Step-5（不一致对 5/0，p = 0.0625），**连原始 p 都未低于 0.05，Holm 校正后无任何模型对显著**；相邻名次差 1～2 题（2.5～5 个百分点）更不足以宣称优劣。
 
 Bootstrap（10,000 次题项重抽样）进一步量化了这种不确定性：按通过率，GPT-6.3 Astra 独占第 1 的概率为 63.9%，并列第 1 的概率为 100%（其他模型只有在重抽样未抽中其失败题时才能并列第 1）；按综合得分，GPT-6.3 Astra 与 Gemini 4 Neon 独占第 1 概率分别为 54.0% 与 46.0%，二者合计为 100%，未出现并列第 1 情况，但头名并不稳定（图 7b）。单题剔除显示，仅去掉 BUG_08 一题，Gemini 4 Neon 即与 GPT-6.3 Astra 同为 39/39 并列通过率第 1（综合得分口径下 Gemini 反而第 1），说明前两名通过率差距完全由 BUG_08 单题承载；剔除任一题都不会改变 GPT 全对事实，但会让更多模型在 39 题口径下与其并列。
 
@@ -278,4 +278,4 @@ DeepSeek-V4.1-Flash 的采集与用时需分两阶段说明：harness.log 证实
 
 [31] MILLER E. Adding error bars to evals: A statistical approach to language model evaluations: arXiv:2411.00640[R]. 2024.
 
-作者简介：王子睿（200×—），男，××省××市人，本科在读，主要研究方向为软件工程与大语言模型应用。
+作者简介：王子睿，男，广州华立学院计算机工程学院本科四年级学生。研究方向为大语言模型代码生成评测，涵盖功能正确性、运行性能与统计方法。联系邮箱：2120389738@qq.com

@@ -494,7 +494,7 @@ def build():
             author_bio = ln.strip()
             break
     if not author_bio:
-        author_bio = "作者简介：王子睿（××××—），×，本科在读，研究方向为大语言模型与代码生成评测，E-mail：××××@××.com。"
+        author_bio = "作者简介：王子睿，男，广州华立学院计算机工程学院本科四年级学生。研究方向为大语言模型代码生成评测，涵盖功能正确性、运行性能与统计方法。联系邮箱：2120389738@qq.com"
 
     doc = Document()
     normal = doc.styles["Normal"]
@@ -741,14 +741,14 @@ def validate() -> dict:
     meta_checks = {
         "中文标题": "面向复杂 Python 编程任务的大语言模型多维自动化评测方法与实证研究" in para_text,
         "中文作者": bool(re.search(r"^作者：王子睿", para_text, re.M)),
-        "中文作者单位占位": "请替换为真实学校、学院、省市及邮编" in para_text,
+        "中文作者单位": "广州华立学院 计算机工程学院，广东 广州 511325" in para_text,
         "英文标题": "A Multi-Dimensional Automated Evaluation Method" in all_text,
         "英文作者": "WANG Zirui" in all_text,
-        "英文单位占位": "Please replace with the real school" in all_text,
+        "英文单位": "College of Computer Engineering, Guangzhou Huali College" in all_text,
         "中图分类号": "中图分类号" in all_text and "TP311" in all_text,
         "文献标志码": "文献标志码" in all_text and re.search(r"文献标志码\W*A", all_text) is not None,
         "首页作者简介": "作者简介：王子睿" in sec.first_page_footer.paragraphs[0].text
-        and "软件工程与大语言模型应用" in sec.first_page_footer.paragraphs[0].text,
+        and "广州华立学院计算机工程学院本科四年级学生" in sec.first_page_footer.paragraphs[0].text,
     }
     missing_meta = [k for k, v in meta_checks.items() if not v]
     if missing_meta:

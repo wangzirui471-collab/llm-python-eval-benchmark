@@ -1,6 +1,6 @@
 {
-  "n_checks": 45,
-  "n_pass": 45,
+  "n_checks": 46,
+  "n_pass": 46,
   "all_pass": true,
   "checks": [
     {
@@ -111,12 +111,17 @@
     {
       "name": "Cochran Q matches report",
       "pass": true,
-      "detail": "independent=56.5544, report=56.5544"
+      "detail": "independent=11.1481, report=11.1481"
     },
     {
-      "name": "Cochran Q p matches report",
+      "name": "Cochran Q chi2 p matches report",
       "pass": true,
-      "detail": "independent=7.3296e-10"
+      "detail": "independent=0.132286"
+    },
+    {
+      "name": "Cochran Q exact permutation p matches report",
+      "pass": true,
+      "detail": "independent=0.142414"
     },
     {
       "name": "chi2 p implementation sanity (approx p=0.05 at chi2=14.067)",

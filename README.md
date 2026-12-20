@@ -3,9 +3,10 @@
 一套面向学术研究与论文展示的自动化编程评测工具集，围绕**算法推理**、**缺陷修复**、**工程实践**与**对抗专题**四大维度共 40 道高难题，在统一中文题面与输出约束、独立临时目录子进程隔离判分下，对比主流大语言模型的生成质量、边界鲁棒性与算法性能表现。
 
 - **在线论文展示站点**：https://wangzirui471-collab.github.io/llm-python-eval-benchmark/
-- **评测执行方式**：本文快照含 8 个模型、320 份作答。**调用方式：除 Gemini 4 Neon 采用本地 CLI 外，其余 7 个模型（GPT-6.3 Astra、DeepSeek-V4.1-Flash、MiniMax-M4、Hunyuan 4、Kimi K3.1 Pro、GLM-5.4、Step-5）全部通过 API 调用**；其中 DeepSeek-V4.1-Flash 前 11 题经 `api.deepseek.com` 官方直连，其余 29 题经 OpenCode Go API 网关。数据留存：仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 `meta.json` 与原始响应，其余 6 个模型仅有 40 份作答 `.py` 与整轮用时注记，未留存逐题日志或完整接口参数，Token 按输入输出量预测并标注为预测值。判分在独立临时目录中以 `python -I` 子进程执行（进程级隔离，**不是** Docker/容器级完整安全沙箱），四阶段独立校验。
+- **评测执行方式与采集口径对应说明**：本文快照含 8 个模型、320 份作答。**调用方式：除 Gemini 4 Neon 采用本地 CLI 外，其余 7 个模型（GPT-6.3 Astra、DeepSeek-V4.1-Flash、MiniMax-M4、Hunyuan 4、Kimi K3.1 Pro、GLM-5.4、Step-5）全部通过 API 调用**；其中 DeepSeek-V4.1-Flash 前 11 题经 `api.deepseek.com` 官方直连，其余 29 题经 OpenCode Go API 网关。数据留存与口径说明：仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 `meta.json` 与原始响应；**本仓库与展示站中标注的其余六组调用方式与档位来自整轮实验人工登记记录，因缺乏逐题原始调用日志，严格投稿论文采取保守证据口径，仅对留存逐题日志的两组做接口级核验**。其余 6 个模型仅有 40 份作答 `.py` 与整轮用时注记，Token 按输入输出量预测并标注为预测值。判分在独立临时目录中以 `python -I` 子进程执行（进程级隔离，**不是** Docker/容器级完整安全沙箱），四阶段独立校验。
 - **数据快照与用时口径**：2026 年 12 月；DeepSeek-V4.1-Flash 计分用时按前 11 题直接 API 活动跨度 559.641 s 外推 40 题得 2035.06 s（33 分 55 秒，平均 50.88 s/题）；原始含网关节点的三段会话跨度 6300 s 与逐题 `meta.json` 请求延迟均值 242.74 s（前 11 题 81.72 s、后 29 题 303.82 s）保留追溯（详见 `reports/01`、`reports/07`、`reports/11`）。
-- **论文与图表材料**：`paper_final.docx`（期刊排版成稿）、`paper_final.md`（Markdown 源稿）与 `paper_figures/`（7 张 300 DPI 图表）；整改审计见 `reports/`。
+- **2026 年 12 月 18 日 / 20 日统计更正记录**：旧稿第 4.3 节 Cochran Q 检验因在代码中颠倒了配对单位（40 道题）与组别（8 个模型）曾误算（历史误算值 56.55，已更正）。已于 2026 年 12 月 18 日更正线上网页，并于 2026 年 12 月 20 日同步修正本仓库统计脚本 `analyze_stats.py`、审计/验收报告与成稿文档。正确结果为 **Cochran Q = 11.1481（df = 7，卡方近似 p ≈ 0.1323，题内精确置换 p = 0.1424）**，在 0.05 显著性水平下**未检出组间总体差异**（这不代表各组等效）。
+- **论文材料与版本衔接说明**：已更正的线上旧稿全文网页见 [`docs/paper_final_revised.html`](https://wangzirui471-collab.github.io/llm-python-eval-benchmark/paper_final_revised.html)；仓库内已同步更正的旧稿修订版文档包括 `paper_final.md`、`paper_final_revised.docx`、`paper_final_revised.pdf`、`paper_final.docx`、`paper_final.pdf` 与 `paper_figures/`（7 张 300 DPI 图表），整改审计见 `reports/` 与 `audit_report.md`。另有一篇基于同批 320 份作答重新聚焦“性能约束与单题效应”并补充跨系统重复计时的新投稿论文。
 
 ---
 

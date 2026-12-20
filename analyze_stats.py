@@ -153,15 +153,60 @@ out["mcnemar"] = pair_records
 out["mcnemar_significant"] = [r for r in pair_records if r["significant_0.05"]]
 out["mcnemar_min_p"] = min(pair_records, key=lambda r: r["p_exact"])
 
-# 3) Cochran Q
+# 3) Cochran Q (40 questions as paired blocks, 8 models as groups/treatments)
 k = len(MODELS)
 n = len(QIDS)
-T = X.sum(axis=0)  # question totals
-R = X.sum(axis=1)  # model totals
-Qstat = (k - 1) * (k * int((T ** 2).sum()) - int(T.sum()) ** 2) / (k * int(R.sum()) - int((R ** 2).sum()))
+T_model = X.sum(axis=1)     # model totals (length k=8)
+b_question = X.sum(axis=0)  # question pass counts (length n=40)
+Qstat = (k - 1) * (k * int((T_model ** 2).sum()) - int(T_model.sum()) ** 2) / (
+    k * int(b_question.sum()) - int((b_question ** 2).sum())
+)
 df = k - 1
 pQ = chi2_sf(Qstat, df)
-out["cochran_q"] = {"Q": round(Qstat, 4), "df": df, "p": pQ, "T_question_counts": {QIDS[i]: int(T[i]) for i in range(n)}}
+
+
+def cochran_q_exact_permutation(mat: np.ndarray) -> tuple[float, int, int]:
+    """题内精确置换检验：固定每题失败组数 k_i，在每道分歧题内对模型等可能分配失败，
+    逐题合并排序后的失败计数向量，以失败数平方和不小于观测值的排列占比求精确尾概率。"""
+    k_groups = mat.shape[0]
+    fail_mat = 1 - mat
+    obs_fail = fail_mat.sum(axis=1)
+    obs_sq = int((obs_fail ** 2).sum())
+    fail_per_q = [int(c) for c in fail_mat.sum(axis=0) if 0 < int(c) < k_groups]
+    dist: dict[tuple[int, ...], int] = {tuple([0] * k_groups): 1}
+    total_perms = 1
+    for ki in fail_per_q:
+        combos = list(itertools.combinations(range(k_groups), ki))
+        total_perms *= len(combos)
+        next_dist: dict[tuple[int, ...], int] = {}
+        for state, cnt in dist.items():
+            for idxs in combos:
+                arr = list(state)
+                for pos in idxs:
+                    arr[pos] += 1
+                key = tuple(sorted(arr))
+                next_dist[key] = next_dist.get(key, 0) + cnt
+        dist = next_dist
+    ge_perms = sum(cnt for state, cnt in dist.items() if sum(v * v for v in state) >= obs_sq)
+    return ge_perms / total_perms, ge_perms, total_perms
+
+
+pQ_exact, exact_ge, exact_total = cochran_q_exact_permutation(X)
+out["cochran_q"] = {
+    "Q": round(Qstat, 4),
+    "df": df,
+    "p": pQ,
+    "p_chi2_approx": round(pQ, 4),
+    "p_exact_perm": round(pQ_exact, 4),
+    "p_exact_perm_raw": pQ_exact,
+    "exact_perm_ge_count": exact_ge,
+    "exact_perm_total_count": exact_total,
+    "significant_0.05": bool(pQ_exact < 0.05),
+    "T_model_counts": {MODELS[j]: int(T_model[j]) for j in range(k)},
+    "b_question_counts": {QIDS[i]: int(b_question[i]) for i in range(n)},
+    "T_question_counts": {QIDS[i]: int(b_question[i]) for i in range(n)},
+    "correction_note": "2026-12-18 线上网页先更正、2026-12-20 全仓脚本与文档同步更正（历史误算值 56.55 系颠倒配对单位与组别所致，已更正）。",
+}
 # Friedman equivalent check
 # 4) Bootstrap (resample 40 questions with replacement, 10,000)
 rng = np.random.default_rng(20261216)
@@ -407,11 +452,12 @@ for mid in MODELS:
 L.append("\n注：Wilson 区间按二项比例公式；Bootstrap 区间为对 40 道题有放回重抽样 10,000 次（固定随机种子 20261216）所得 2.5%–97.5% 分位。区间较宽反映 40 题样本下的抽样不确定性，模型间 1 题差距（2.5 个百分点）通常不具统计显著性。\n")
 
 L.append("## 2 配对 McNemar 精确检验与 Cochran Q 检验\n")
-L.append(f"- **Cochran Q 检验**（8 个模型在 40 题上的通过/未通过是否为同一分布）：Q = {out['cochran_q']['Q']:.4f}，df = {out['cochran_q']['df']}，p = {out['cochran_q']['p']:.4g}。")
-if out['cochran_q']['p'] >= 0.05:
-    L.append("- 结论：在 0.05 水平下未检出整体差异；受限于 40 题且大部分题全员通过（29/40），检验功效很低。")
+L.append(f"- **Cochran Q 检验**（以 40 道题为配对单位、8 个模型为组别）：Q = {out['cochran_q']['Q']:.4f}，df = {out['cochran_q']['df']}，卡方近似 p ≈ {out['cochran_q']['p']:.4f}，题内精确置换 p = {out['cochran_q']['p_exact_perm_raw']:.4f}。")
+if out['cochran_q']['p_exact_perm_raw'] >= 0.05:
+    L.append("- 结论：在 0.05 显著性水平下未检出组间总体差异（这不代表各组等效）；受限于 40 题且大部分题全员通过（29/40），检验功效有限。")
 else:
-    L.append("- 结论：在 0.05 水平下检出模型间整体通过模式存在差异。")
+    L.append("- 结论：在 0.05 显著性水平下检出模型间整体通过模式存在差异。")
+L.append("- 更正记录：2026-12-18 线上网页先更正、2026-12-20 全仓脚本与文档同步更正（原误算值 56.55 系颠倒配对单位与组别所致，已更正）。")
 L.append(f"- **McNemar 精确检验**：28 个模型对，仅对不一致对数 (b,c) 进行双侧精确二项检验，并用 Holm 法控制族错误率。最小原始 p 值出现在 {DISPLAY[out['mcnemar_min_p']['a']]} vs {DISPLAY[out['mcnemar_min_p']['b']]}（不一致对 {out['mcnemar_min_p']['a_only']}/{out['mcnemar_min_p']['b_only']}，p={out['mcnemar_min_p']['p_exact']:.4g}，Holm p={out['mcnemar_min_p']['p_holm']:.4g}）。")
 if out["mcnemar_significant"]:
     for r in out["mcnemar_significant"]:
@@ -481,7 +527,7 @@ L.append(f"- 内部一致性：KR-20 = {out['reliability']['kr20']}，奇偶折�
 
 (REP / "05_统计分析与稳健性报告.md").write_text("\n".join(L), encoding="utf-8")
 print("written reports/05_统计分析与稳健性报告.md")
-print("Cochran Q", round(Qstat, 3), "p", pQ)
+print("Cochran Q", round(Qstat, 4), "df", df, "p_chi2", round(pQ, 6), "p_exact_perm", round(pQ_exact, 6))
 print("min mcnemar", out["mcnemar_min_p"])
 print("bootstrap rank1 pass", [(DISPLAY[m], boot_summary[m]["prob_rank1_pass"]) for m in MODELS])
 print("KR20", out["reliability"])

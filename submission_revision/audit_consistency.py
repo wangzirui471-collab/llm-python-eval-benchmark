@@ -132,7 +132,7 @@ add("DeepSeek raw 6300 and latency 242.74 retained", "6300" in paper and "242.74
 add("harness endpoint audit 69/29/41", tt["harness_log_audit"]["endpoint_counts"] == {"api.deepseek.com": 69, "opencode.ai": 29, "api.openai.com": 41}, tt["harness_log_audit"]["endpoint_counts"])
 add("paper API/CLI 7+1 statement", "除 Gemini 4 Neon 采用本地 CLI 外" in paper and "均通过 API 调用" in paper, "")
 # stats
-add("Cochran Q=56.55 df7 p=7.33e-10", "56.55" in paper and "7.33×10⁻¹⁰" in paper and abs(stats["cochran_q"]["Q"] - 56.5544) < 1e-3, "")
+add("Cochran Q=11.1481 df7 chi2 p≈0.1323 exact perm p=0.1424", "11.1481" in paper and "0.1323" in paper and "0.1424" in paper and abs(stats["cochran_q"]["Q"] - 11.1481) < 1e-3 and abs(stats["cochran_q"]["p_exact_perm"] - 0.1424) < 1e-4, "")
 add("McNemar min p 0.0625 / Holm no significant", "0.0625" in paper and "Holm 校正后无任何模型对显著" in paper and abs(stats["mcnemar_min_p"]["p_exact"] - 0.0625) < 1e-9, "")
 add("bootstrap 63.9 / 100 / 54.0 / 46.0", all(s in paper for s in ["63.9", "54.0%", "46.0%"]) and abs(stats["bootstrap"]["models"]["gpt_6_3_astra_max"]["prob_rank1_pass"] - 0.6394) < 1e-4, "")
 add("weight scenarios match paper values", all(s in paper for s in ["98.12", "95.96", "97.70", "100.00", "92.50", "87.50"]), "")

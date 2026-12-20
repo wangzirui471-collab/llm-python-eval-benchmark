@@ -595,7 +595,7 @@
       "detail": ""
     },
     {
-      "name": "Cochran Q=56.55 df7 p=7.33e-10",
+      "name": "Cochran Q=11.1481 df7 chi2 p≈0.1323 exact perm p=0.1424",
       "pass": true,
       "detail": ""
     },
