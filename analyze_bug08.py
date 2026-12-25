@@ -21,16 +21,25 @@ records = exp["records"]
 SCALES = exp["scales"]
 
 # order: fast first then quadratic
-ORDER = ["参考解", "GPT-6.3 Astra", "Step-5", "DeepSeek-V4.1-Flash", "Gemini 4 Neon", "MiniMax-M4", "Kimi K3.1 Pro", "Hunyuan 4", "GLM-5.4"]
+ORDER = [
+    "参考解", "GPT-6.3 Astra", "gemini helium", "kimi-K3.2 flash", "Step-5",
+    "DeepSeek-V4.1-Flash", "hy4.1 flash", "Gemini 4 Neon", "MiniMax-M4", "Kimi K3.1 Pro", "Hunyuan 4", "GLM-5.4",
+]
 COLORS = {
-    "参考解": "#111827", "GPT-6.3 Astra": "#2F4B7C", "Step-5": "#6B7280", "DeepSeek-V4.1-Flash": "#3E6B52",
-    "Gemini 4 Neon": "#4C78A8", "MiniMax-M4": "#4F8A80", "Kimi K3.1 Pro": "#C0853F", "Hunyuan 4": "#8064A2",
-    "GLM-5.4": "#A65A5A",
+    "参考解": "#111827", "GPT-6.3 Astra": "#1D4ED8", "gemini helium": "#0D9488", "kimi-K3.2 flash": "#D97706",
+    "Step-5": "#475569", "DeepSeek-V4.1-Flash": "#059669", "hy4.1 flash": "#E11D48", "Gemini 4 Neon": "#0284C7",
+    "MiniMax-M4": "#7C3AED", "Kimi K3.1 Pro": "#B45309", "Hunyuan 4": "#9333EA", "GLM-5.4": "#9F1239",
 }
-MARKERS = {"参考解": "*", "GPT-6.3 Astra": "o", "Step-5": "s", "DeepSeek-V4.1-Flash": "D",
-           "Gemini 4 Neon": "^", "MiniMax-M4": "v", "Kimi K3.1 Pro": "P", "Hunyuan 4": "X", "GLM-5.4": "<"}
-STYLES = {"参考解": "-", "GPT-6.3 Astra": "--", "Step-5": "-.", "DeepSeek-V4.1-Flash": "--",
-          "Gemini 4 Neon": "-", "MiniMax-M4": "--", "Kimi K3.1 Pro": "-.", "Hunyuan 4": ":", "GLM-5.4": ":"}
+MARKERS = {
+    "参考解": "*", "GPT-6.3 Astra": "o", "gemini helium": "h", "kimi-K3.2 flash": "d", "Step-5": "s",
+    "DeepSeek-V4.1-Flash": "D", "hy4.1 flash": ">", "Gemini 4 Neon": "^", "MiniMax-M4": "v",
+    "Kimi K3.1 Pro": "P", "Hunyuan 4": "X", "GLM-5.4": "<",
+}
+STYLES = {
+    "参考解": "-", "GPT-6.3 Astra": "--", "gemini helium": "-", "kimi-K3.2 flash": "-.", "Step-5": "-.",
+    "DeepSeek-V4.1-Flash": "--", "hy4.1 flash": "-", "Gemini 4 Neon": "-", "MiniMax-M4": "--",
+    "Kimi K3.1 Pro": "-.", "Hunyuan 4": ":", "GLM-5.4": ":",
+}
 
 by = {(r["display"], r["n"], r["mode"]): r for r in records}
 
@@ -76,7 +85,7 @@ def fit_slope(disp, n_max=4000):
 slopes = {}
 L = []
 L.append("# 06 BUG_08 复杂度扩展实验报告（250–16000 节点）\n")
-L.append("> 状态标注：**已完成并验证（离线复算）**。本实验仅执行仓库已有 8 份模型作答与参考解，不调用任何付费 API。\n")
+L.append("> 状态标注：**已完成并验证（11 模型统一口径离线复算）**。本实验仅执行仓库已有 11 份模型作答与参考解，不调用任何付费接口。\n")
 L.append("## 1 实验设计\n")
 L.append("- 题目：BUG_08《嵌套工作流依赖与重试编排修复》，入口 `schedule_cron_jobs_legacy(jobs, attempts_outcomes, max_global_ticks)`。")
 L.append("- 工作负载：与 `dataset.json` 中 `run_perf_test` 同构的长度 n 任务链——第 i 个节点依赖前驱（i%10==0 时为 SOFT，否则 HARD），i%5==0 的节点带 `max_retries=1` 且结果序列为 `[False, True]`，其余 `[True]`；`max_global_ticks = 2.5n`。")
@@ -118,7 +127,7 @@ L.append("\n注：tracemalloc 峰值仅统计 Python 解释器追踪到的分配
 L.append("## 4 正确性与根因核验\n")
 all_ok_match = all(r.get("match_all") for r in records if r["status"] == "ok")
 L.append(f"- 在全部干净完成的记录中，与参考解输出（`completed`、`failed`、`skipped`、`total_ticks`、`history` 全字段）完全一致：**{'是' if all_ok_match else '否'}**。")
-L.append("- 对 6 个失败模型的源码检查：它们均在每 tick 扫描全部节点寻找就绪任务，并/或对跳过传播逐节点全量遍历，形成 O(n²) 退化；GPT-6.3 Astra 与 Step-5 使用堆/邻接表增量更新，在最大规模仍保持近线性。")
+L.append("- 对 7 个失败模型的源码检查：它们（原 6 款失败模型及新增 hy4.1 flash）均在每时间步扫描全部节点寻找就绪任务，并/或对跳过传播逐节点全量遍历，形成 O(n²) 退化；参考解与通过的 4 款模型（GPT-6.3 Astra、gemini helium、kimi-K3.2 flash、Step-5）使用堆/邻接表增量更新，在最大规模 16000 节点仍保持近线性。")
 L.append("- 结论：BUG_08 的区分点是复杂度预算而非功能正确性；该题对单次性能红线敏感，论文已将性能测试表述限定为“算法复杂度与资源约束初筛”，并报告多次重试与规模曲线以降低单次硬件抖动误判。\n")
 
 (DATA / "bug08_slopes.json").write_text(json.dumps(slopes, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -169,8 +178,11 @@ for disp in ORDER:
              color=COLORS[disp], label=disp)
 ax2.axhline(24, color="#B91C1C", linestyle=":", linewidth=1.2)
 ax2.text(260, 21.5, "原测试内存红线 24 MB（远高于实测）", color="#B91C1C", fontsize=7.8)
+from matplotlib.ticker import NullFormatter
+ax1.xaxis.set_minor_formatter(NullFormatter())
 ax2.set_xscale("log")
 ax2.set_xticks([250, 500, 1000, 2000, 4000]); ax2.set_xticklabels(["250", "500", "1000", "2000", "4000"], fontsize=8.2)
+ax2.xaxis.set_minor_formatter(NullFormatter())
 ax2.set_ylim(0, 26)
 ax2.set_xlabel("任务链节点数 n（对数刻度）", fontsize=9.5)
 ax2.set_ylabel("tracemalloc 峰值内存 / MB", fontsize=9.5)

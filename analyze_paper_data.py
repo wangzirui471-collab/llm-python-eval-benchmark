@@ -21,24 +21,30 @@ CACHE = OUT_DIR / "static_tools_cache.json"
 
 MODEL_ORDER = [
     "gpt_6_3_astra_max",
+    "gemini_helium_xhigh",
     "gemini_4_neon_xhigh",
+    "kimi_k3_2_flash",
     "minimax_m4_max",
     "deepseek_v4_1_flash_1214_max",
     "hunyuan_4",
     "kimi_k3_1_pro",
+    "hy4_1_flash",
     "glm_5_4",
     "step_5_max",
 ]
 
 VERSION_IDS = {
-    "gpt_6_3_astra_max": {"display": "GPT-6.3 Astra", "version": "gpt-6.3-astra", "mode": "API", "effort": "xhigh（最高推理档）"},
-    "gemini_4_neon_xhigh": {"display": "Gemini 4 Neon", "version": "gemini-4-neon", "mode": "CLI", "effort": "命令行默认高推理档"},
-    "minimax_m4_max": {"display": "MiniMax-M4", "version": "MiniMax-M4", "mode": "API", "effort": "max（极致思考）"},
-    "deepseek_v4_1_flash_1214_max": {"display": "DeepSeek-V4.1-Flash", "version": "deepseek-v4.1-flash", "mode": "API", "effort": "max（深度思考模式）"},
-    "hunyuan_4": {"display": "Hunyuan 4", "version": "hunyuan_4", "mode": "API", "effort": "深度思考模式"},
-    "kimi_k3_1_pro": {"display": "Kimi K3.1 Pro", "version": "kimi_k3_1_pro", "mode": "API", "effort": "极致思考"},
-    "glm_5_4": {"display": "GLM-5.4", "version": "glm_5_4", "mode": "API", "effort": "极致思考"},
-    "step_5_max": {"display": "Step-5", "version": "step_5_max", "mode": "API", "effort": "极致思考"},
+    "gpt_6_3_astra_max": {"display": "GPT-6.3 Astra", "version": "gpt-6.3-astra", "mode": "接口调用", "mode_code": "api", "effort": "最高推理档", "is_new": False},
+    "gemini_helium_xhigh": {"display": "gemini helium", "version": "gemini-helium-xhigh", "mode": "命令行工具调用", "mode_code": "cli", "effort": "极高推理档（40 题独立会话）", "is_new": True},
+    "gemini_4_neon_xhigh": {"display": "Gemini 4 Neon", "version": "gemini-4-neon", "mode": "命令行工具调用", "mode_code": "cli", "effort": "命令行默认高推理档", "is_new": False},
+    "kimi_k3_2_flash": {"display": "kimi-K3.2 flash", "version": "kimi-k3.2-flash", "mode": "接口调用", "mode_code": "api", "effort": "单会话连续作答", "is_new": True},
+    "minimax_m4_max": {"display": "MiniMax-M4", "version": "MiniMax-M4", "mode": "接口调用", "mode_code": "api", "effort": "极致思考", "is_new": False},
+    "deepseek_v4_1_flash_1214_max": {"display": "DeepSeek-V4.1-Flash", "version": "deepseek-v4.1-flash", "mode": "接口调用", "mode_code": "api", "effort": "深度思考模式", "is_new": False},
+    "hunyuan_4": {"display": "Hunyuan 4", "version": "hunyuan_4", "mode": "接口调用", "mode_code": "api", "effort": "深度思考模式", "is_new": False},
+    "kimi_k3_1_pro": {"display": "Kimi K3.1 Pro", "version": "kimi_k3_1_pro", "mode": "接口调用", "mode_code": "api", "effort": "极致思考", "is_new": False},
+    "hy4_1_flash": {"display": "hy4.1 flash", "version": "hy4.1-flash", "mode": "接口调用", "mode_code": "api", "effort": "分批连续作答", "is_new": True},
+    "glm_5_4": {"display": "GLM-5.4", "version": "glm_5_4", "mode": "接口调用", "mode_code": "api", "effort": "极致思考", "is_new": False},
+    "step_5_max": {"display": "Step-5", "version": "step_5_max", "mode": "接口调用", "mode_code": "api", "effort": "极致思考", "is_new": False},
 }
 
 

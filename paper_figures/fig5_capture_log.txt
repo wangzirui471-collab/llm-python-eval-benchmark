@@ -1,16 +1,11 @@
 {
-  "method": "matplotlib-heatmap",
+  "method": "matplotlib-heatmap-11models",
   "output": "fig5_web_heatmap.png",
-  "rows": 11,
-  "cols": 8,
+  "rows": 12,
+  "cols": 11,
   "final_size": [
-    2940,
-    1710
-  ],
-  "aspect": 1.719,
-  "dpi_metadata": [
-    300,
-    300
+    3480,
+    1860
   ],
   "row_ids": [
     "ALG_03",
@@ -19,6 +14,7 @@
     "ENG_02",
     "ENG_04",
     "ENG_05",
+    "ENG_08",
     "ENG_09",
     "ADV_03",
     "ADV_07",
@@ -27,11 +23,14 @@
   ],
   "models": [
     "gpt_6_3_astra_max",
+    "gemini_helium_xhigh",
     "gemini_4_neon_xhigh",
+    "kimi_k3_2_flash",
     "minimax_m4_max",
     "kimi_k3_1_pro",
     "hunyuan_4",
     "deepseek_v4_1_flash_1214_max",
+    "hy4_1_flash",
     "glm_5_4",
     "step_5_max"
   ]

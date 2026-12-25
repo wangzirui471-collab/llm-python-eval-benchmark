@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-静态网站打包脚本：将当前前端页面与评测数据导出至 docs/ 目录，用于公开静态网站托管。
+静态网站打包脚本：将当前前端页面、11 模型评测数据与论文网页/高清配图同步导出至 docs/ 目录。
 
 用法：
     python export_static_site.py
@@ -22,6 +22,7 @@ import web_server
 ROOT = Path(__file__).resolve().parent
 WEB_DIR = ROOT / "web"
 DOCS_DIR = ROOT / "docs"
+FIG_SRC = ROOT / "paper_figures"
 
 
 def _write_json(path: Path, data: Any) -> None:
@@ -33,7 +34,7 @@ def export_site(force_rescore: bool = False) -> list[Path]:
     if not WEB_DIR.is_dir():
         raise FileNotFoundError("未找到 web 前端目录")
 
-    # 1. 获取真实汇总与演示样例汇总（不读取 .env 与运行日志）
+    # 1. 获取真实汇总与演示样例汇总
     summary_real = web_server._get_real_summary(force_eval=force_rescore)
     summary_demo = web_server._build_demo_summary()
     summary_demo["has_real_results"] = bool(summary_real.get("has_real_results", False))
@@ -50,15 +51,18 @@ def export_site(force_rescore: bool = False) -> list[Path]:
         if detail_demo is not None:
             questions_demo[qid] = detail_demo
 
-    # 3. 重建 docs/ 目录
+    # 3. 安全重建 docs/，保留已有的 paper_final_revised.html（若存在）
+    saved_paper_html = None
+    existing_paper = DOCS_DIR / "paper_final_revised.html"
+    if existing_paper.is_file():
+        saved_paper_html = existing_paper.read_text(encoding="utf-8")
+
     if DOCS_DIR.exists():
         shutil.rmtree(DOCS_DIR)
     data_dir = DOCS_DIR / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    # 禁止静态托管服务器按 Jekyll 规则忽略或改写文件
-    nojekyll = DOCS_DIR / ".nojekyll"
-    nojekyll.write_text("", encoding="utf-8")
+    (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     # 4. 复制静态样式与脚本，并为首页注入纯静态运行标记
     shutil.copy2(WEB_DIR / "styles.css", DOCS_DIR / "styles.css")
@@ -69,10 +73,18 @@ def export_site(force_rescore: bool = False) -> list[Path]:
     marker_new = '<html lang="zh-CN" data-static="true">'
     if marker_old not in index_html:
         raise ValueError("index.html 缺少预期的语言根标签")
-    static_html = index_html.replace(marker_old, marker_new, 1)
-    (DOCS_DIR / "index.html").write_text(static_html, encoding="utf-8")
+    (DOCS_DIR / "index.html").write_text(index_html.replace(marker_old, marker_new, 1), encoding="utf-8")
 
-    # 5. 写出四份静态数据文件
+    # 5. 同步论文高清配图与网页版论文
+    if FIG_SRC.is_dir():
+        dst_figs = DOCS_DIR / "paper_figures"
+        dst_figs.mkdir(parents=True, exist_ok=True)
+        for png in FIG_SRC.glob("*.png"):
+            shutil.copy2(png, dst_figs / png.name)
+    if saved_paper_html is not None:
+        (DOCS_DIR / "paper_final_revised.html").write_text(saved_paper_html, encoding="utf-8")
+
+    # 6. 写出四份静态数据文件
     _write_json(data_dir / "summary_real.json", summary_real)
     _write_json(data_dir / "summary_demo.json", summary_demo)
     _write_json(data_dir / "questions_real.json", questions_real)

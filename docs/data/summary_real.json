@@ -1,6 +1,6 @@
 {
   "is_demo": false,
-  "generated_at": "2026-12-16 19:47:00",
+  "generated_at": "2026-12-25 10:47:33",
   "has_real_results": true,
   "total_questions": 40,
   "categories": [
@@ -72,7 +72,542 @@
         "runtime_error": 0,
         "api_error": 0
       },
-      "access_mode": "api"
+      "access_mode": "api",
+      "is_new": false,
+      "composite": 98.06,
+      "composite_raw": 98.062651,
+      "robust_score": 100.0,
+      "speed_score": 75.78,
+      "functional_passed": 40,
+      "functional_pass_rate": 100.0,
+      "median_perf_time_s": 0.0844,
+      "total_perf_time_s": 4.37,
+      "failed_questions": []
+    },
+    {
+      "id": "gemini_helium_xhigh",
+      "label": "gemini helium（命令行极高推理）",
+      "mode": "cli",
+      "model_ref": "gemini-helium-xhigh",
+      "effort": "极高推理（40 题独立会话）",
+      "access_mode": "cli",
+      "acquisition_path": "cli_isolated_per_question_sessions",
+      "acquisition_evidence_level": "per_question_meta_and_raw",
+      "is_new": true,
+      "total": 40,
+      "completed": 40,
+      "passed": 40,
+      "pass_rate": 100.0,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 100.0,
+      "avg_latency_s": 79.68,
+      "avg_time_per_q_s": 79.68,
+      "avg_completion_tokens": null,
+      "total_time_s": 3187.245,
+      "total_time_label": "53 分 07 秒",
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 173.1,
+        "avg_nonempty_lines": 154.7,
+        "comment_ratio": 0.0,
+        "avg_defs": 5.72,
+        "avg_classes": 0.45,
+        "tech_counts": {
+          "堆/优先队列": 6,
+          "双端队列": 5,
+          "正则解析": 5,
+          "并发/异步": 4,
+          "二分查找": 3,
+          "二进制结构": 3,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 100.0,
+        "Engineering": 100.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 100.0,
+        "Extreme": 100.0
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 0,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      },
+      "composite": 93.58,
+      "composite_raw": 93.578793,
+      "robust_score": 100.0,
+      "speed_score": 19.73,
+      "functional_passed": 40,
+      "functional_pass_rate": 100.0,
+      "median_perf_time_s": 0.0683,
+      "total_perf_time_s": 4.5,
+      "failed_questions": []
+    },
+    {
+      "id": "gemini_4_neon_xhigh",
+      "label": "Gemini 4 Neon（极高推理）",
+      "mode": "cli",
+      "model_ref": "gemini-4-neon",
+      "effort": "高（命令行默认）",
+      "acquisition_path": "cli_independent_session",
+      "acquisition_evidence_level": "note_only",
+      "total": 40,
+      "completed": 40,
+      "passed": 39,
+      "pass_rate": 97.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 97.5,
+      "avg_latency_s": null,
+      "avg_time_per_q_s": 15.72,
+      "avg_completion_tokens": null,
+      "total_time_s": 629.0,
+      "total_time_label": "10 分 29 秒",
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 111.5,
+        "avg_nonempty_lines": 100.8,
+        "comment_ratio": 0.82,
+        "avg_defs": 4.08,
+        "avg_classes": 0.25,
+        "tech_counts": {
+          "双端队列": 9,
+          "正则解析": 6,
+          "二进制结构": 4,
+          "堆/优先队列": 4,
+          "并发/异步": 3,
+          "二分查找": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 100.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 100.0,
+        "Extreme": 95.8
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      },
+      "access_mode": "cli",
+      "is_new": false,
+      "composite": 97.85,
+      "composite_raw": 97.85,
+      "robust_score": 98.75,
+      "speed_score": 100.0,
+      "functional_passed": 40,
+      "functional_pass_rate": 100.0,
+      "median_perf_time_s": 0.0872,
+      "total_perf_time_s": 9.34,
+      "failed_questions": [
+        {
+          "id": "BUG_08",
+          "title": "嵌套工作流依赖与重试编排修复",
+          "category": "BugFix",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.894s",
+          "perf_time_s": 3.8968
+        }
+      ]
+    },
+    {
+      "id": "kimi_k3_2_flash",
+      "label": "kimi-K3.2 flash（接口调用）",
+      "mode": "api",
+      "model_ref": "kimi-k3.2-flash",
+      "effort": "单会话连续作答",
+      "access_mode": "api",
+      "acquisition_path": "single_session_api_batch",
+      "acquisition_evidence_level": "note_only",
+      "is_new": true,
+      "total": 40,
+      "completed": 40,
+      "passed": 38,
+      "pass_rate": 95.0,
+      "syntax_rate": 100.0,
+      "basic_rate": 97.5,
+      "edge_rate": 100.0,
+      "perf_rate": 97.5,
+      "avg_latency_s": 48.04,
+      "avg_time_per_q_s": 48.04,
+      "avg_completion_tokens": null,
+      "total_time_s": 1921.727,
+      "total_time_label": "32 分 02 秒",
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 135.8,
+        "avg_nonempty_lines": 123.1,
+        "comment_ratio": 1.3,
+        "avg_defs": 4.88,
+        "avg_classes": 0.4,
+        "tech_counts": {
+          "双端队列": 8,
+          "正则解析": 6,
+          "堆/优先队列": 5,
+          "并发/异步": 3,
+          "二分查找": 2,
+          "二进制结构": 2,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "by_category": {
+        "Algorithm": 80.0,
+        "BugFix": 100.0,
+        "Engineering": 100.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 93.8,
+        "Extreme": 95.8
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      },
+      "composite": 90.47,
+      "composite_raw": 90.468478,
+      "robust_score": 98.75,
+      "speed_score": 32.73,
+      "functional_passed": 39,
+      "functional_pass_rate": 97.5,
+      "median_perf_time_s": 0.0799,
+      "total_perf_time_s": 9.61,
+      "failed_questions": [
+        {
+          "id": "ALG_03",
+          "title": "带事务与审计的栈式解释器",
+          "category": "Algorithm",
+          "difficulty": "Hard",
+          "error_type": "runtime_error",
+          "error_detail": "基础用例运行异常: IndexError: pop from empty list",
+          "perf_time_s": 0.1411
+        },
+        {
+          "id": "ALG_08",
+          "title": "三态异斥与度数反演树规划",
+          "category": "Algorithm",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "性能测试耗时 2.35 秒，超过 2 秒上限",
+          "perf_time_s": 2.3457
+        }
+      ]
+    },
+    {
+      "id": "minimax_m4_max",
+      "label": "MiniMax-M4（极致思考）",
+      "mode": "api",
+      "model_ref": "MiniMax-M4",
+      "effort": "极致思考",
+      "acquisition_path": "api_via_workbuddy_client",
+      "acquisition_evidence_level": "note_only",
+      "total": 40,
+      "completed": 40,
+      "passed": 38,
+      "pass_rate": 95.0,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 97.5,
+      "perf_rate": 97.5,
+      "avg_latency_s": null,
+      "avg_time_per_q_s": 69.47,
+      "avg_completion_tokens": null,
+      "total_time_s": 2779.0,
+      "total_time_label": "46 分 19 秒",
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 143.1,
+        "avg_nonempty_lines": 126.6,
+        "comment_ratio": 1.5,
+        "avg_defs": 6.03,
+        "avg_classes": 0.55,
+        "tech_counts": {
+          "正则解析": 5,
+          "双端队列": 4,
+          "堆/优先队列": 3,
+          "并发/异步": 3,
+          "二分查找": 1,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1,
+          "缓存/记忆化": 1
+        }
+      },
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 90.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 93.8,
+        "Extreme": 95.8
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      },
+      "access_mode": "api",
+      "is_new": false,
+      "composite": 89.51,
+      "composite_raw": 89.510723,
+      "robust_score": 97.5,
+      "speed_score": 22.63,
+      "functional_passed": 39,
+      "functional_pass_rate": 97.5,
+      "median_perf_time_s": 0.0916,
+      "total_perf_time_s": 9.47,
+      "failed_questions": [
+        {
+          "id": "BUG_08",
+          "title": "嵌套工作流依赖与重试编排修复",
+          "category": "BugFix",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.173s",
+          "perf_time_s": 4.1767
+        },
+        {
+          "id": "ENG_02",
+          "title": "TOML子集解析与模式校验",
+          "category": "Engineering",
+          "difficulty": "Hard",
+          "error_type": "runtime_error",
+          "error_detail": "�߽����������쳣: AttributeError: '_ParseError' object has no attribute 'msg'",
+          "perf_time_s": 0.0227
+        }
+      ]
+    },
+    {
+      "id": "kimi_k3_1_pro",
+      "label": "Kimi K3.1 Pro（极致思考）",
+      "mode": "api",
+      "model_ref": "kimi_k3_1_pro",
+      "effort": "极致思考",
+      "acquisition_path": "api_via_workbuddy_client",
+      "acquisition_evidence_level": "note_only",
+      "total": 40,
+      "completed": 40,
+      "passed": 37,
+      "pass_rate": 92.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 100.0,
+      "perf_rate": 92.5,
+      "avg_latency_s": null,
+      "avg_time_per_q_s": 34.98,
+      "avg_completion_tokens": null,
+      "total_time_s": 1399.0,
+      "total_time_label": "23 分 19 秒",
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 102.6,
+        "avg_nonempty_lines": 96.3,
+        "comment_ratio": 0.0,
+        "avg_defs": 4.6,
+        "avg_classes": 0.42,
+        "tech_counts": {
+          "双端队列": 5,
+          "正则解析": 5,
+          "堆/优先队列": 3,
+          "并发/异步": 3,
+          "二分查找": 2,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "by_category": {
+        "Algorithm": 90.0,
+        "BugFix": 90.0,
+        "Engineering": 90.0,
+        "Adversarial": 100.0
+      },
+      "by_difficulty": {
+        "Hard": 100.0,
+        "Extreme": 87.5
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 0,
+        "perf_failed": 3,
+        "timeout": 0,
+        "runtime_error": 0,
+        "api_error": 0
+      },
+      "access_mode": "api",
+      "is_new": false,
+      "composite": 89.15,
+      "composite_raw": 89.146855,
+      "robust_score": 96.25,
+      "speed_score": 44.96,
+      "functional_passed": 40,
+      "functional_pass_rate": 100.0,
+      "median_perf_time_s": 0.1129,
+      "total_perf_time_s": 12.26,
+      "failed_questions": [
+        {
+          "id": "ALG_08",
+          "title": "三态异斥与度数反演树规划",
+          "category": "Algorithm",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: ��ʱ����: 1.065s",
+          "perf_time_s": 1.0249
+        },
+        {
+          "id": "BUG_08",
+          "title": "嵌套工作流依赖与重试编排修复",
+          "category": "BugFix",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 3.933s",
+          "perf_time_s": 3.937
+        },
+        {
+          "id": "ENG_09",
+          "title": "布尔查询与BM25检索引擎",
+          "category": "Engineering",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 0.635s",
+          "perf_time_s": 0.5951
+        }
+      ]
+    },
+    {
+      "id": "hunyuan_4",
+      "label": "Hunyuan 4（极致思考）",
+      "mode": "api",
+      "model_ref": "hunyuan_4",
+      "effort": "极致思考",
+      "acquisition_path": "api_via_workbuddy_client",
+      "acquisition_evidence_level": "note_only",
+      "total": 40,
+      "completed": 40,
+      "passed": 37,
+      "pass_rate": 92.5,
+      "syntax_rate": 100.0,
+      "basic_rate": 100.0,
+      "edge_rate": 95.0,
+      "perf_rate": 97.5,
+      "avg_latency_s": null,
+      "avg_time_per_q_s": 40.15,
+      "avg_completion_tokens": null,
+      "total_time_s": 1606.0,
+      "total_time_label": "26 分 46 秒",
+      "style_stats": {
+        "files": 40,
+        "avg_lines": 119.7,
+        "avg_nonempty_lines": 110.5,
+        "comment_ratio": 0.32,
+        "avg_defs": 5.83,
+        "avg_classes": 0.42,
+        "tech_counts": {
+          "双端队列": 9,
+          "正则解析": 6,
+          "堆/优先队列": 3,
+          "并发/异步": 3,
+          "二分查找": 2,
+          "二进制结构": 1,
+          "十进制精度": 1,
+          "弱引用": 1
+        }
+      },
+      "by_category": {
+        "Algorithm": 100.0,
+        "BugFix": 90.0,
+        "Engineering": 100.0,
+        "Adversarial": 80.0
+      },
+      "by_difficulty": {
+        "Hard": 93.8,
+        "Extreme": 91.7
+      },
+      "error_counts": {
+        "syntax_error": 0,
+        "assertion_failed": 0,
+        "edge_failed": 1,
+        "perf_failed": 1,
+        "timeout": 0,
+        "runtime_error": 1,
+        "api_error": 0
+      },
+      "access_mode": "api",
+      "is_new": false,
+      "composite": 88.68,
+      "composite_raw": 88.68325,
+      "robust_score": 96.25,
+      "speed_score": 39.17,
+      "functional_passed": 38,
+      "functional_pass_rate": 95.0,
+      "median_perf_time_s": 0.1026,
+      "total_perf_time_s": 9.94,
+      "failed_questions": [
+        {
+          "id": "BUG_08",
+          "title": "嵌套工作流依赖与重试编排修复",
+          "category": "BugFix",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.019s",
+          "perf_time_s": 4.0222
+        },
+        {
+          "id": "ADV_07",
+          "title": "归档清单路径穿越校验",
+          "category": "Adversarial",
+          "difficulty": "Hard",
+          "error_type": "runtime_error",
+          "error_detail": "�߽����������쳣: TypeError: unsupported operand type(s) for +: 'NoneType' and 'list'",
+          "perf_time_s": 0.0133
+        },
+        {
+          "id": "ADV_09",
+          "title": "弱引用观察者事件总线",
+          "category": "Adversarial",
+          "difficulty": "Extreme",
+          "error_type": "edge_failed",
+          "error_detail": "�߽�����δͨ��: �߽�������������",
+          "perf_time_s": 0.1959
+        }
+      ]
     },
     {
       "id": "deepseek_v4_1_flash_1214_max",
@@ -134,104 +669,83 @@
       },
       "total_time_raw_s": 6300.0,
       "total_time_basis": "estimated_from_first_11_direct_api",
-      "access_mode": "api"
-    },
-    {
-      "id": "minimax_m4_max",
-      "label": "MiniMax-M4（极致思考）",
-      "mode": "api",
-      "model_ref": "MiniMax-M4",
-      "effort": "极致思考",
-      "acquisition_path": "api_via_workbuddy_client",
-      "acquisition_evidence_level": "note_only",
-      "total": 40,
-      "completed": 40,
-      "passed": 38,
-      "pass_rate": 95.0,
-      "syntax_rate": 100.0,
-      "basic_rate": 100.0,
-      "edge_rate": 97.5,
-      "perf_rate": 97.5,
-      "avg_latency_s": null,
-      "avg_time_per_q_s": 69.47,
-      "avg_completion_tokens": null,
-      "total_time_s": 2779.0,
-      "total_time_label": "46 分 19 秒",
-      "style_stats": {
-        "files": 40,
-        "avg_lines": 143.1,
-        "avg_nonempty_lines": 126.6,
-        "comment_ratio": 1.5,
-        "avg_defs": 6.03,
-        "avg_classes": 0.55,
-        "tech_counts": {
-          "正则解析": 5,
-          "双端队列": 4,
-          "堆/优先队列": 3,
-          "并发/异步": 3,
-          "二分查找": 1,
-          "二进制结构": 1,
-          "十进制精度": 1,
-          "弱引用": 1,
-          "缓存/记忆化": 1
+      "access_mode": "api",
+      "is_new": false,
+      "composite": 88.02,
+      "composite_raw": 88.022654,
+      "robust_score": 96.25,
+      "speed_score": 30.91,
+      "functional_passed": 38,
+      "functional_pass_rate": 95.0,
+      "median_perf_time_s": 0.1077,
+      "total_perf_time_s": 7.94,
+      "failed_questions": [
+        {
+          "id": "BUG_08",
+          "title": "嵌套工作流依赖与重试编排修复",
+          "category": "BugFix",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 2.253s",
+          "perf_time_s": 2.1226
+        },
+        {
+          "id": "ENG_04",
+          "title": "分层滑窗与全局熔断限流器",
+          "category": "Engineering",
+          "difficulty": "Hard",
+          "error_type": "runtime_error",
+          "error_detail": "�������������쳣: KeyError: 'remaining_tenant'",
+          "perf_time_s": 0.2242
+        },
+        {
+          "id": "ADV_08",
+          "title": "抗回溯灾难扩展通配匹配器",
+          "category": "Adversarial",
+          "difficulty": "Extreme",
+          "error_type": "runtime_error",
+          "error_detail": "�߽����������쳣: ValueError: ",
+          "perf_time_s": 0.0041
         }
-      },
-      "by_category": {
-        "Algorithm": 100.0,
-        "BugFix": 90.0,
-        "Engineering": 90.0,
-        "Adversarial": 100.0
-      },
-      "by_difficulty": {
-        "Hard": 93.8,
-        "Extreme": 95.8
-      },
-      "error_counts": {
-        "syntax_error": 0,
-        "assertion_failed": 0,
-        "edge_failed": 0,
-        "perf_failed": 1,
-        "timeout": 0,
-        "runtime_error": 1,
-        "api_error": 0
-      },
-      "access_mode": "api"
+      ]
     },
     {
-      "id": "gemini_4_neon_xhigh",
-      "label": "Gemini 4 Neon（极高推理）",
-      "mode": "cli",
-      "model_ref": "gemini-4-neon",
-      "effort": "高（命令行默认）",
-      "acquisition_path": "cli_independent_session",
+      "id": "hy4_1_flash",
+      "label": "hy4.1 flash（接口调用）",
+      "mode": "api",
+      "model_ref": "hy4.1-flash",
+      "effort": "分批连续作答",
+      "access_mode": "api",
+      "acquisition_path": "batch_api_session",
       "acquisition_evidence_level": "note_only",
+      "is_new": true,
       "total": 40,
       "completed": 40,
-      "passed": 39,
-      "pass_rate": 97.5,
+      "passed": 35,
+      "pass_rate": 87.5,
       "syntax_rate": 100.0,
-      "basic_rate": 100.0,
-      "edge_rate": 100.0,
-      "perf_rate": 97.5,
+      "basic_rate": 95.0,
+      "edge_rate": 92.5,
+      "perf_rate": 95.0,
       "avg_latency_s": null,
-      "avg_time_per_q_s": 15.72,
+      "avg_time_per_q_s": 24.3,
       "avg_completion_tokens": null,
-      "total_time_s": 629.0,
-      "total_time_label": "10 分 29 秒",
+      "total_time_s": 972.0,
+      "total_time_label": "16 分 12 秒",
       "style_stats": {
         "files": 40,
-        "avg_lines": 111.5,
-        "avg_nonempty_lines": 100.8,
-        "comment_ratio": 0.82,
-        "avg_defs": 4.08,
-        "avg_classes": 0.25,
+        "avg_lines": 125.8,
+        "avg_nonempty_lines": 116.5,
+        "comment_ratio": 0.0,
+        "avg_defs": 6.12,
+        "avg_classes": 0.47,
         "tech_counts": {
           "双端队列": 9,
           "正则解析": 6,
-          "二进制结构": 4,
-          "堆/优先队列": 4,
+          "堆/优先队列": 3,
           "并发/异步": 3,
-          "二分查找": 1,
+          "二分查找": 2,
+          "二进制结构": 2,
           "十进制精度": 1,
           "弱引用": 1
         }
@@ -239,23 +753,77 @@
       "by_category": {
         "Algorithm": 100.0,
         "BugFix": 90.0,
-        "Engineering": 100.0,
-        "Adversarial": 100.0
+        "Engineering": 80.0,
+        "Adversarial": 80.0
       },
       "by_difficulty": {
-        "Hard": 100.0,
-        "Extreme": 95.8
+        "Hard": 87.5,
+        "Extreme": 87.5
       },
       "error_counts": {
         "syntax_error": 0,
-        "assertion_failed": 0,
-        "edge_failed": 0,
+        "assertion_failed": 2,
+        "edge_failed": 2,
         "perf_failed": 1,
         "timeout": 0,
         "runtime_error": 0,
         "api_error": 0
       },
-      "access_mode": "cli"
+      "composite": 86.43,
+      "composite_raw": 86.426955,
+      "robust_score": 93.75,
+      "speed_score": 64.71,
+      "functional_passed": 36,
+      "functional_pass_rate": 90.0,
+      "median_perf_time_s": 0.1361,
+      "total_perf_time_s": 10.08,
+      "failed_questions": [
+        {
+          "id": "BUG_08",
+          "title": "嵌套工作流依赖与重试编排修复",
+          "category": "BugFix",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "性能红线未达标: AssertionError: too slow: 2.346s",
+          "perf_time_s": 2.3484
+        },
+        {
+          "id": "ENG_02",
+          "title": "TOML子集解析与模式校验",
+          "category": "Engineering",
+          "difficulty": "Hard",
+          "error_type": "assertion_failed",
+          "error_detail": "基础用例未通过: 结果与预期不一致",
+          "perf_time_s": 0.0223
+        },
+        {
+          "id": "ENG_08",
+          "title": "沙箱配置模板依赖图解析求值",
+          "category": "Engineering",
+          "difficulty": "Extreme",
+          "error_type": "edge_failed",
+          "error_detail": "边界用例未通过: 边界条件处理有误",
+          "perf_time_s": 0.0082
+        },
+        {
+          "id": "ADV_07",
+          "title": "归档清单路径穿越校验",
+          "category": "Adversarial",
+          "difficulty": "Hard",
+          "error_type": "assertion_failed",
+          "error_detail": "基础用例未通过: 结果与预期不一致",
+          "perf_time_s": 0.0076
+        },
+        {
+          "id": "ADV_09",
+          "title": "弱引用观察者事件总线",
+          "category": "Adversarial",
+          "difficulty": "Extreme",
+          "error_type": "edge_failed",
+          "error_detail": "边界用例未通过: 边界条件处理有误",
+          "perf_time_s": 0.2208
+        }
+      ]
     },
     {
       "id": "glm_5_4",
@@ -315,127 +883,63 @@
         "runtime_error": 0,
         "api_error": 0
       },
-      "access_mode": "api"
-    },
-    {
-      "id": "hunyuan_4",
-      "label": "Hunyuan 4（极致思考）",
-      "mode": "api",
-      "model_ref": "hunyuan_4",
-      "effort": "极致思考",
-      "acquisition_path": "api_via_workbuddy_client",
-      "acquisition_evidence_level": "note_only",
-      "total": 40,
-      "completed": 40,
-      "passed": 37,
-      "pass_rate": 92.5,
-      "syntax_rate": 100.0,
-      "basic_rate": 100.0,
-      "edge_rate": 95.0,
-      "perf_rate": 97.5,
-      "avg_latency_s": null,
-      "avg_time_per_q_s": 40.15,
-      "avg_completion_tokens": null,
-      "total_time_s": 1606.0,
-      "total_time_label": "26 分 46 秒",
-      "style_stats": {
-        "files": 40,
-        "avg_lines": 119.7,
-        "avg_nonempty_lines": 110.5,
-        "comment_ratio": 0.32,
-        "avg_defs": 5.83,
-        "avg_classes": 0.42,
-        "tech_counts": {
-          "双端队列": 9,
-          "正则解析": 6,
-          "堆/优先队列": 3,
-          "并发/异步": 3,
-          "二分查找": 2,
-          "二进制结构": 1,
-          "十进制精度": 1,
-          "弱引用": 1
+      "access_mode": "api",
+      "is_new": false,
+      "composite": 83.68,
+      "composite_raw": 83.683269,
+      "robust_score": 93.75,
+      "speed_score": 30.42,
+      "functional_passed": 36,
+      "functional_pass_rate": 90.0,
+      "median_perf_time_s": 0.1231,
+      "total_perf_time_s": 10.6,
+      "failed_questions": [
+        {
+          "id": "BUG_08",
+          "title": "嵌套工作流依赖与重试编排修复",
+          "category": "BugFix",
+          "difficulty": "Extreme",
+          "error_type": "perf_failed",
+          "error_detail": "���ܺ���δ���: AssertionError: too slow: 4.051s",
+          "perf_time_s": 4.0553
+        },
+        {
+          "id": "ENG_04",
+          "title": "分层滑窗与全局熔断限流器",
+          "category": "Engineering",
+          "difficulty": "Hard",
+          "error_type": "assertion_failed",
+          "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��",
+          "perf_time_s": 0.8148
+        },
+        {
+          "id": "ADV_03",
+          "title": "异步公平读写锁",
+          "category": "Adversarial",
+          "difficulty": "Extreme",
+          "error_type": "edge_failed",
+          "error_detail": "�߽�����δͨ��: �߽�������������",
+          "perf_time_s": 0.0037
+        },
+        {
+          "id": "ADV_07",
+          "title": "归档清单路径穿越校验",
+          "category": "Adversarial",
+          "difficulty": "Hard",
+          "error_type": "edge_failed",
+          "error_detail": "�߽�����δͨ��: �߽�������������",
+          "perf_time_s": 0.0182
+        },
+        {
+          "id": "ADV_09",
+          "title": "弱引用观察者事件总线",
+          "category": "Adversarial",
+          "difficulty": "Extreme",
+          "error_type": "edge_failed",
+          "error_detail": "�߽�����δͨ��: �߽�������������",
+          "perf_time_s": 0.1829
         }
-      },
-      "by_category": {
-        "Algorithm": 100.0,
-        "BugFix": 90.0,
-        "Engineering": 100.0,
-        "Adversarial": 80.0
-      },
-      "by_difficulty": {
-        "Hard": 93.8,
-        "Extreme": 91.7
-      },
-      "error_counts": {
-        "syntax_error": 0,
-        "assertion_failed": 0,
-        "edge_failed": 1,
-        "perf_failed": 1,
-        "timeout": 0,
-        "runtime_error": 1,
-        "api_error": 0
-      },
-      "access_mode": "api"
-    },
-    {
-      "id": "kimi_k3_1_pro",
-      "label": "Kimi K3.1 Pro（极致思考）",
-      "mode": "api",
-      "model_ref": "kimi_k3_1_pro",
-      "effort": "极致思考",
-      "acquisition_path": "api_via_workbuddy_client",
-      "acquisition_evidence_level": "note_only",
-      "total": 40,
-      "completed": 40,
-      "passed": 37,
-      "pass_rate": 92.5,
-      "syntax_rate": 100.0,
-      "basic_rate": 100.0,
-      "edge_rate": 100.0,
-      "perf_rate": 92.5,
-      "avg_latency_s": null,
-      "avg_time_per_q_s": 34.98,
-      "avg_completion_tokens": null,
-      "total_time_s": 1399.0,
-      "total_time_label": "23 分 19 秒",
-      "style_stats": {
-        "files": 40,
-        "avg_lines": 102.6,
-        "avg_nonempty_lines": 96.3,
-        "comment_ratio": 0.0,
-        "avg_defs": 4.6,
-        "avg_classes": 0.42,
-        "tech_counts": {
-          "双端队列": 5,
-          "正则解析": 5,
-          "堆/优先队列": 3,
-          "并发/异步": 3,
-          "二分查找": 2,
-          "二进制结构": 1,
-          "十进制精度": 1,
-          "弱引用": 1
-        }
-      },
-      "by_category": {
-        "Algorithm": 90.0,
-        "BugFix": 90.0,
-        "Engineering": 90.0,
-        "Adversarial": 100.0
-      },
-      "by_difficulty": {
-        "Hard": 100.0,
-        "Extreme": 87.5
-      },
-      "error_counts": {
-        "syntax_error": 0,
-        "assertion_failed": 0,
-        "edge_failed": 0,
-        "perf_failed": 3,
-        "timeout": 0,
-        "runtime_error": 0,
-        "api_error": 0
-      },
-      "access_mode": "api"
+      ]
     },
     {
       "id": "step_5_max",
@@ -495,7 +999,63 @@
         "runtime_error": 1,
         "api_error": 0
       },
-      "access_mode": "api"
+      "access_mode": "api",
+      "is_new": false,
+      "composite": 83.63,
+      "composite_raw": 83.627534,
+      "robust_score": 95.0,
+      "speed_score": 27.84,
+      "functional_passed": 35,
+      "functional_pass_rate": 87.5,
+      "median_perf_time_s": 0.1024,
+      "total_perf_time_s": 7.38,
+      "failed_questions": [
+        {
+          "id": "ALG_03",
+          "title": "带事务与审计的栈式解释器",
+          "category": "Algorithm",
+          "difficulty": "Hard",
+          "error_type": "assertion_failed",
+          "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��",
+          "perf_time_s": 0.1374
+        },
+        {
+          "id": "ENG_04",
+          "title": "分层滑窗与全局熔断限流器",
+          "category": "Engineering",
+          "difficulty": "Hard",
+          "error_type": "assertion_failed",
+          "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��",
+          "perf_time_s": 0.1289
+        },
+        {
+          "id": "ENG_05",
+          "title": "分片LRU-TTL缓存模拟器",
+          "category": "Engineering",
+          "difficulty": "Extreme",
+          "error_type": "runtime_error",
+          "error_detail": "�������������쳣: UnboundLocalError: cannot access local variable 'expirations' where it is not associated with a value",
+          "perf_time_s": 0.0804
+        },
+        {
+          "id": "ENG_09",
+          "title": "布尔查询与BM25检索引擎",
+          "category": "Engineering",
+          "difficulty": "Extreme",
+          "error_type": "assertion_failed",
+          "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��",
+          "perf_time_s": 0.0147
+        },
+        {
+          "id": "ADV_07",
+          "title": "归档清单路径穿越校验",
+          "category": "Adversarial",
+          "difficulty": "Hard",
+          "error_type": "edge_failed",
+          "error_detail": "�߽�����δͨ��: �߽�������������",
+          "perf_time_s": 0.0189
+        }
+      ]
     }
   ],
   "questions": [
@@ -869,6 +1429,39 @@
         "perf_time_s": 0.1541,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 43.738,
+        "perf_time_s": 0.1364,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 296.677,
+        "perf_time_s": 1.1334,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4873,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_02": {
@@ -957,6 +1550,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.5052,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 62.14,
+        "perf_time_s": 0.3449,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.164,
+        "perf_time_s": 0.4653,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4012,
         "error_type": null,
         "error_detail": ""
       }
@@ -1049,6 +1675,39 @@
         "perf_time_s": 0.1374,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 98.203,
+        "perf_time_s": 0.0965,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 17.845,
+        "perf_time_s": 0.1411,
+        "error_type": "runtime_error",
+        "error_detail": "基础用例运行异常: IndexError: pop from empty list"
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.171,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_04": {
@@ -1137,6 +1796,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.3469,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 83.379,
+        "perf_time_s": 0.1929,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.558,
+        "perf_time_s": 0.269,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3366,
         "error_type": null,
         "error_detail": ""
       }
@@ -1229,6 +1921,39 @@
         "perf_time_s": 0.2582,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 64.769,
+        "perf_time_s": 0.2703,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.212,
+        "perf_time_s": 0.3611,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.344,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_06": {
@@ -1317,6 +2042,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.3445,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 42.051,
+        "perf_time_s": 0.4251,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 20.635,
+        "perf_time_s": 0.5176,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3061,
         "error_type": null,
         "error_detail": ""
       }
@@ -1409,6 +2167,39 @@
         "perf_time_s": 0.5332,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 85.876,
+        "perf_time_s": 0.2027,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 30.232,
+        "perf_time_s": 0.7546,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2162,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_08": {
@@ -1497,6 +2288,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 1.0052,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 81.278,
+        "perf_time_s": 0.2301,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": 37.694,
+        "perf_time_s": 2.3457,
+        "error_type": "perf_failed",
+        "error_detail": "性能测试耗时 2.35 秒，超过 2 秒上限"
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.326,
         "error_type": null,
         "error_detail": ""
       }
@@ -1589,6 +2413,39 @@
         "perf_time_s": 0.5735,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 79.074,
+        "perf_time_s": 0.241,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.495,
+        "perf_time_s": 0.3943,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.4207,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ALG_10": {
@@ -1677,6 +2534,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.7934,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 89.778,
+        "perf_time_s": 0.1709,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 55.111,
+        "perf_time_s": 0.5491,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.657,
         "error_type": null,
         "error_detail": ""
       }
@@ -1769,6 +2659,39 @@
         "perf_time_s": 0.252,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 123.793,
+        "perf_time_s": 0.3999,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 77.182,
+        "perf_time_s": 0.2437,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2467,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_02": {
@@ -1857,6 +2780,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.3467,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 53.589,
+        "perf_time_s": 0.3345,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.407,
+        "perf_time_s": 0.3171,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3183,
         "error_type": null,
         "error_detail": ""
       }
@@ -1949,6 +2905,39 @@
         "perf_time_s": 0.1188,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 63.481,
+        "perf_time_s": 0.0901,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.358,
+        "perf_time_s": 0.0808,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0829,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_04": {
@@ -2037,6 +3026,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.1756,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 41.24,
+        "perf_time_s": 0.1451,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.395,
+        "perf_time_s": 0.135,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1282,
         "error_type": null,
         "error_detail": ""
       }
@@ -2129,6 +3151,39 @@
         "perf_time_s": 0.0199,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 60.78,
+        "perf_time_s": 0.0193,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.418,
+        "perf_time_s": 0.0208,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0193,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_06": {
@@ -2217,6 +3272,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.1318,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 68.894,
+        "perf_time_s": 0.1068,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 377.785,
+        "perf_time_s": 0.0502,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2834,
         "error_type": null,
         "error_detail": ""
       }
@@ -2309,6 +3397,39 @@
         "perf_time_s": 0.0764,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 34.299,
+        "perf_time_s": 0.0644,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 53.743,
+        "perf_time_s": 0.0861,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1196,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "BUG_08": {
@@ -2399,6 +3520,39 @@
         "perf_time_s": 0.0238,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 65.127,
+        "perf_time_s": 0.0263,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 119.448,
+        "perf_time_s": 0.032,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": false,
+        "latency_s": null,
+        "perf_time_s": 2.3484,
+        "error_type": "perf_failed",
+        "error_detail": "性能红线未达标: AssertionError: too slow: 2.346s"
       }
     },
     "BUG_09": {
@@ -2487,6 +3641,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.0533,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 38.667,
+        "perf_time_s": 0.1375,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.782,
+        "perf_time_s": 0.144,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1705,
         "error_type": null,
         "error_detail": ""
       }
@@ -2579,6 +3766,39 @@
         "perf_time_s": 0.0329,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 56.481,
+        "perf_time_s": 0.0378,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.385,
+        "perf_time_s": 0.0392,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0425,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_01": {
@@ -2667,6 +3887,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.0783,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 85.922,
+        "perf_time_s": 0.0677,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 294.364,
+        "perf_time_s": 0.0772,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0733,
         "error_type": null,
         "error_detail": ""
       }
@@ -2759,6 +4012,39 @@
         "perf_time_s": 0.0212,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 111.592,
+        "perf_time_s": 0.0196,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 48.345,
+        "perf_time_s": 0.0292,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0223,
+        "error_type": "assertion_failed",
+        "error_detail": "基础用例未通过: 结果与预期不一致"
       }
     },
     "ENG_03": {
@@ -2847,6 +4133,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.0237,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 49.507,
+        "perf_time_s": 0.0258,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.901,
+        "perf_time_s": 0.0404,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0269,
         "error_type": null,
         "error_detail": ""
       }
@@ -2939,6 +4258,39 @@
         "perf_time_s": 0.1289,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 87.676,
+        "perf_time_s": 0.1478,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.447,
+        "perf_time_s": 0.1402,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.9058,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_05": {
@@ -3029,6 +4381,39 @@
         "perf_time_s": 0.0804,
         "error_type": "runtime_error",
         "error_detail": "�������������쳣: UnboundLocalError: cannot access local variable 'expirations' where it is not associated with a value"
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 129.805,
+        "perf_time_s": 0.0341,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.412,
+        "perf_time_s": 0.073,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0624,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_06": {
@@ -3117,6 +4502,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.2272,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 137.823,
+        "perf_time_s": 0.0237,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.38,
+        "perf_time_s": 0.0524,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.063,
         "error_type": null,
         "error_detail": ""
       }
@@ -3209,6 +4627,39 @@
         "perf_time_s": 0.0504,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 72.29,
+        "perf_time_s": 0.0701,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 76.382,
+        "perf_time_s": 0.065,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0696,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_08": {
@@ -3299,6 +4750,39 @@
         "perf_time_s": 0.0045,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 184.137,
+        "perf_time_s": 0.0127,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 45.835,
+        "perf_time_s": 0.007,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0082,
+        "error_type": "edge_failed",
+        "error_detail": "边界用例未通过: 边界条件处理有误"
       }
     },
     "ENG_09": {
@@ -3389,6 +4873,39 @@
         "perf_time_s": 0.0147,
         "error_type": "assertion_failed",
         "error_detail": "��������δͨ��: �����Ԥ�ڲ�һ��"
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 111.486,
+        "perf_time_s": 0.0905,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.509,
+        "perf_time_s": 0.2959,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3592,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ENG_10": {
@@ -3477,6 +4994,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.0932,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 36.437,
+        "perf_time_s": 0.0689,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 14.895,
+        "perf_time_s": 0.0789,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.079,
         "error_type": null,
         "error_detail": ""
       }
@@ -3569,6 +5119,39 @@
         "perf_time_s": 0.0074,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 30.808,
+        "perf_time_s": 0.0045,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 155.284,
+        "perf_time_s": 0.0076,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0071,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_02": {
@@ -3657,6 +5240,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.311,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 50.551,
+        "perf_time_s": 0.0345,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.427,
+        "perf_time_s": 0.3234,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.3411,
         "error_type": null,
         "error_detail": ""
       }
@@ -3749,6 +5365,39 @@
         "perf_time_s": 0.0033,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 105.568,
+        "perf_time_s": 0.0036,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.435,
+        "perf_time_s": 0.0038,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0039,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_04": {
@@ -3837,6 +5486,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.1117,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 39.605,
+        "perf_time_s": 0.0664,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 64.365,
+        "perf_time_s": 0.0632,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.1049,
         "error_type": null,
         "error_detail": ""
       }
@@ -3929,6 +5611,39 @@
         "perf_time_s": 0.0132,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 42.743,
+        "perf_time_s": 0.0164,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.883,
+        "perf_time_s": 0.0168,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0202,
+        "error_type": null,
+        "error_detail": ""
       }
     },
     "ADV_06": {
@@ -4017,6 +5732,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.0588,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 52.311,
+        "perf_time_s": 0.0489,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 25.293,
+        "perf_time_s": 0.0563,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0691,
         "error_type": null,
         "error_detail": ""
       }
@@ -4109,6 +5857,39 @@
         "perf_time_s": 0.0189,
         "error_type": "edge_failed",
         "error_detail": "�߽�����δͨ��: �߽�������������"
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 94.194,
+        "perf_time_s": 0.0128,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.497,
+        "perf_time_s": 0.0147,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "fail",
+        "syntax_ok": true,
+        "basic_ok": false,
+        "edge_ok": false,
+        "perf_ok": false,
+        "latency_s": null,
+        "perf_time_s": 0.0076,
+        "error_type": "assertion_failed",
+        "error_detail": "基础用例未通过: 结果与预期不一致"
       }
     },
     "ADV_08": {
@@ -4197,6 +5978,39 @@
         "perf_ok": true,
         "latency_s": null,
         "perf_time_s": 0.003,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 258.611,
+        "perf_time_s": 0.0111,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 77.108,
+        "perf_time_s": 0.0039,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.144,
         "error_type": null,
         "error_detail": ""
       }
@@ -4289,6 +6103,39 @@
         "perf_time_s": 0.2044,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 129.545,
+        "perf_time_s": 0.0165,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 23.912,
+        "perf_time_s": 0.1301,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "partial",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": false,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.2208,
+        "error_type": "edge_failed",
+        "error_detail": "边界用例未通过: 边界条件处理有误"
       }
     },
     "ADV_10": {
@@ -4379,7 +6226,92 @@
         "perf_time_s": 0.0462,
         "error_type": null,
         "error_detail": ""
+      },
+      "gemini_helium_xhigh": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 39.997,
+        "perf_time_s": 0.0531,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "kimi_k3_2_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": 0.527,
+        "perf_time_s": 0.0555,
+        "error_type": null,
+        "error_detail": ""
+      },
+      "hy4_1_flash": {
+        "status": "pass",
+        "syntax_ok": true,
+        "basic_ok": true,
+        "edge_ok": true,
+        "perf_ok": true,
+        "latency_s": null,
+        "perf_time_s": 0.0643,
+        "error_type": null,
+        "error_detail": ""
       }
+    }
+  },
+  "stats_overview": {
+    "k_models": 11,
+    "api_models": 9,
+    "cli_models": 2,
+    "total_responses": 440,
+    "total_passed": 411,
+    "overall_pass_rate": 93.41,
+    "total_functional_passed": 421,
+    "overall_functional_pass_rate": 95.68,
+    "all_pass_questions_count": 28,
+    "divergent_questions_count": 12,
+    "cochran_q": {
+      "Q": 17.5926,
+      "df": 10,
+      "p_chi2_approx": 0.0622,
+      "p_perm_mc": 0.0633,
+      "n_perm": 500000,
+      "significant_0.05": false
+    },
+    "mcnemar": {
+      "total_pairs": 55,
+      "significant_holm_count": 0,
+      "min_p_exact": 0.0625,
+      "min_p_holm": 1.0,
+      "min_p_pair": "GPT-6.3 Astra 对比 hy4.1 flash"
+    },
+    "category_avg": {
+      "Algorithm": 96.36,
+      "BugFix": 93.64,
+      "Engineering": 91.82,
+      "Adversarial": 91.82
+    },
+    "difficulty_avg": {
+      "Hard": 93.75,
+      "Extreme": 93.18
+    },
+    "error_totals": {
+      "perf_failed": 10,
+      "runtime_error": 6,
+      "edge_failed": 7,
+      "assertion_failed": 6
+    },
+    "stage_totals": {
+      "syntax_passed": 440,
+      "basic_passed": 431,
+      "edge_passed": 425,
+      "perf_passed": 428,
+      "functional_passed": 421,
+      "full_passed": 411,
+      "total_responses": 440
     }
   }
 }

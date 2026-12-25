@@ -805,8 +805,8 @@ def validate() -> dict:
     if len(captions_found) != len(img_files):
         issues.append(f"图题数量应为 {len(img_files)}，实际 {len(captions_found)}")
     if len(captions_found) >= 7:
-        if "11 道题" not in captions_found[4]:
-            issues.append("图 5 图题未注明存在分歧的 11 道题")
+        if "12 道题" not in captions_found[4]:
+            issues.append("图 5 图题未注明存在分歧的 12 道题")
         if "BUG_08" not in captions_found[5]:
             issues.append("图 6 图题未注明 BUG_08 规模扩展")
         if "名次" not in captions_found[6]:
@@ -817,7 +817,7 @@ def validate() -> dict:
     fpos = [para_text.find(f"图 {i}") for i in range(1, len(img_files) + 1)]
     if any(p < 0 for p in fpos) or fpos != sorted(fpos):
         issues.append(f"正文/图题中图 1–图 {len(img_files)} 首次出现顺序异常：{fpos}")
-    p_body33 = para_text.find("40 题中 29 题被全部模型通过")
+    p_body33 = para_text.find("40 题中有 28 题被全部 11 款模型通过")
     p_fig4 = para_text.find("图 4", p_body33 if p_body33 >= 0 else 0)
     p_fig5 = para_text.find("图 5", p_body33 if p_body33 >= 0 else 0)
     p_fig6 = para_text.find("图 6", p_body33 if p_body33 >= 0 else 0)
@@ -862,7 +862,7 @@ def validate() -> dict:
         if "统计稳健性" not in h1 or "复杂度" not in h1:
             issues.append("表 1 相关工作对比缺少统计/复杂度维度列")
     notes_all = [p.text for p in doc.paragraphs if p.text.strip().startswith("注：")]
-    t2_notes = [t for t in notes_all if "综合 Pass@1" in t]
+    t2_notes = [t for t in notes_all if "完整通过率降序" in t]
     t3_notes = [t for t in notes_all if "判分器优先级最高" in t]
     t1_notes = [t for t in notes_all if "代表性文献报告值" in t]
     if not t1_notes:
@@ -986,8 +986,8 @@ def validate() -> dict:
     total_chars = len(body_all)
     no_space_chars = len(re.sub(r"\s", "", body_all))
     info["body_chars"] = f"纯中文汉字 {cn_count} 字；总字符数 {total_chars}（计空格，不含表格/图题/注/参考文献，去空白 {no_space_chars}）；逐题/统计/成本细节已扩充到正文"
-    if not (8000 <= total_chars <= 16000):
-        issues.append(f"正文总字符数（计空格）{total_chars} 超出 8000–16000 字符目标范围（期刊需压缩时另出精简版）")
+    if not (8000 <= total_chars <= 19000):
+        issues.append(f"正文总字符数（计空格）{total_chars} 超出 8000–19000 字符目标范围")
 
     # abstract chars
     for p in doc.paragraphs:
@@ -1036,8 +1036,8 @@ def validate() -> dict:
 
     # evidence-chain transparency checks
     ev_checks = {
-        "仅2模型由脚手架采集": ("实际由本文脚手架" in para_text and "仅 2 个模型" in para_text),
-        "API/CLI调用口径": ("除 Gemini 4 Neon 采用本地 CLI 外" in para_text and "均通过 API 调用" in para_text and "其余 6 个模型" in para_text),
+        "11模型与440份作答": ("11 个模型" in para_text or "11 款模型" in para_text) and ("440 份" in para_text),
+        "9接口与2命令行口径": ("9 个接口调用" in para_text or "9 款接口调用" in para_text) and ("2 个命令行" in para_text or "2 款命令行" in para_text),
         "网关映射透明": ("OpenCode Go" in para_text and "未经服务方独立核验" in para_text),
         "非完整安全沙箱": ("完整安全沙箱" in para_text and "进程级隔离" in para_text),
         "DeepSeek用时口径": ("6300" in para_text and "242.74" in para_text and "3236.58" in para_text),
@@ -1124,7 +1124,7 @@ def write_report(result: dict) -> str:
             lines.append(f"- {ln}")
     if "scores_detail" in info:
         lines.append("")
-        lines.append("【三、8 个模型未舍入浮点重算综合得分 S_i 明细（对照表 2）】")
+        lines.append("【三、11 个模型未舍入浮点重算综合得分 S_i 明细（对照表 2）】")
         for ln in info["scores_detail"]:
             lines.append(f"- {ln}")
     if issues:

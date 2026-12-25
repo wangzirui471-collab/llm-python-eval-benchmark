@@ -35,5 +35,20 @@
   "step_5_max": {
     "total_time_s": 2259,
     "total_time_label": "37 分 39 秒"
+  },
+  "gemini_helium_xhigh": {
+    "total_time_s": 3187.245,
+    "total_time_label": "53 分 07 秒",
+    "evidence": "2026-12-25 40 题独立子会话逐题实测计时表（单题均值 79.681 秒）"
+  },
+  "kimi_k3_2_flash": {
+    "total_time_s": 1921.727,
+    "total_time_label": "32 分 02 秒",
+    "evidence": "2026-12-25 40 题定稿时间间隔明细（单题均值 48.043 秒）"
+  },
+  "hy4_1_flash": {
+    "total_time_s": 972.0,
+    "total_time_label": "16 分 12 秒",
+    "evidence": "2026-12-25 40 题分批做题时间记录（10:09:47 ~ 10:25:59，单题均值 24.300 秒）"
   }
 }

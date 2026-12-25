@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>主流大语言模型编程能力多维自动化评测研究</title>
+  <title>主流大语言模型编程能力多维自动化评测研究（11 模型统一口径）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23ffffff' font-family='sans-serif'%3E评%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -12,13 +13,14 @@
       <div class="brand" id="brandHome" role="button" tabindex="0">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">模型编程能力评测</span>
+        <span class="brand-badge">11 模型 · 440 份作答</span>
       </div>
 
       <nav class="nav-tabs" aria-label="主视图导航">
         <button class="nav-tab is-active" data-view="overview">实验总览</button>
-        <button class="nav-tab" data-view="problems">论文题目</button>
+        <button class="nav-tab" data-view="matrix">逐题热力图</button>
         <button class="nav-tab" data-view="analysis">多维剖析</button>
-        <button class="nav-tab" data-view="matrix">逐题矩阵</button>
+        <button class="nav-tab" data-view="problems">论文题目</button>
         <button class="nav-tab" data-view="review">代码审阅</button>
       </nav>
 
@@ -28,6 +30,7 @@
           <button class="seg-btn" id="btnModeDemo" data-mode="demo">演示样例</button>
         </div>
         <button class="action-btn" id="btnRescore" title="重新运行本地自动化判分">重新评测</button>
+        <a class="action-btn action-btn-subtle" href="./paper_final_revised.html" title="阅读完整中文论文">阅读论文</a>
         <button class="action-btn action-btn-subtle" id="btnPrint" title="打印或另存为学术文档">打印页</button>
       </div>
     </div>
@@ -36,55 +39,365 @@
   <div class="notice-bar is-hidden" id="demoBanner" role="status">
     <div class="container notice-inner">
       <span class="notice-dot" aria-hidden="true"></span>
-      <span id="demoBannerText">当前展示的是基于现有真实题库生成的演示样例数据，仅供论文版式与图表效果预览。运行评测后，请切换至「真实数据」并点击「重新评测」。</span>
-      <button class="link-btn" id="btnSwitchRealFromBanner">查看真实数据</button>
+      <span id="demoBannerText">当前展示的是演示样例数据。</span>
+      <button class="link-btn" id="btnSwitchRealFromBanner">切换真实数据</button>
     </div>
   </div>
 
   <main class="container page-main">
-    <!-- 研究标题与核心摘要区 -->
+    <!-- 研究标题与核心总览区 -->
     <section class="paper-hero">
       <div class="hero-top">
         <div>
           <h1 class="paper-title">主流大语言模型编程能力多维自动化评测研究</h1>
           <p class="paper-subtitle" id="heroSubtitle">
-            基于统一中文题面与输出约束、独立临时目录子进程隔离判分（非完整安全沙箱），从算法推理、缺陷修复、工程实践与对抗专题四个维度开展定量对比分析。
+            基于统一中文题面与独立临时目录子进程隔离判分（进程级隔离），覆盖 11 款主流模型（9 款接口调用 + 2 款命令行工具调用）、40 道高难原创题与 440 份真实作答。
           </p>
         </div>
         <div class="hero-meta" id="heroMeta">数据更新时间：加载中</div>
       </div>
 
-      <div class="kpi-strip" id="kpiStrip">
+      <!-- 六格总览核心指标卡 -->
+      <div class="kpi-strip kpi-strip-6" id="kpiStrip">
         <div class="kpi-cell">
-          <div class="kpi-label">评测题库规模</div>
-          <div class="kpi-value" id="kpiTotal">--</div>
-          <div class="kpi-note" id="kpiTotalNote">覆盖多个核心维度</div>
+          <div class="kpi-label">参评模型与作答</div>
+          <div class="kpi-value" id="kpiModels">--</div>
+          <div class="kpi-note" id="kpiModelsNote">加载中</div>
         </div>
         <div class="kpi-cell">
-          <div class="kpi-label">综合表现领先</div>
+          <div class="kpi-label">总完整通过率</div>
+          <div class="kpi-value kpi-accent-green" id="kpiOverallPass">--</div>
+          <div class="kpi-note" id="kpiOverallPassNote">四阶段全部通过</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">总功能通过率</div>
+          <div class="kpi-value kpi-accent-blue" id="kpiFuncPass">--</div>
+          <div class="kpi-note" id="kpiFuncPassNote">基础与边界用例均通过</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">满分榜首模型</div>
           <div class="kpi-value kpi-value-text" id="kpiLeader">--</div>
-          <div class="kpi-note" id="kpiLeaderNote">按全部用例通过率排序</div>
+          <div class="kpi-note" id="kpiLeaderNote">完整通过 40/40 题</div>
         </div>
         <div class="kpi-cell">
-          <div class="kpi-label">最高综合通过率</div>
-          <div class="kpi-value" id="kpiBestRate">--</div>
-          <div class="kpi-note" id="kpiBestNote">语法、基础、边界、性能四阶段全部达标</div>
+          <div class="kpi-label">分歧拉分题</div>
+          <div class="kpi-value" id="kpiDivergent">--</div>
+          <div class="kpi-note" id="kpiDivergentNote">其余题目全员通过</div>
         </div>
         <div class="kpi-cell">
-          <div class="kpi-label">全模型平均单题用时</div>
-          <div class="kpi-value" id="kpiAvgLatency">--</div>
-          <div class="kpi-note" id="kpiLatencyNote">按计分总用时 ÷ 40 题（DeepSeek 为前 11 题 API 外推）</div>
+          <div class="kpi-label">配对统计结论</div>
+          <div class="kpi-value kpi-value-sm" id="kpiStatsConclusion">--</div>
+          <div class="kpi-note" id="kpiStatsNote">50 万次题内置换与 55 对校正</div>
+        </div>
+      </div>
+
+      <!-- 本次 11 模型扩容亮点提示条 -->
+      <div class="expansion-banner" id="expansionBanner">
+        <div class="expansion-badge">11 模型扩容亮点</div>
+        <div class="expansion-items" id="expansionItems">
+          <div class="exp-item"><strong>gemini helium</strong>（命令行工具）：<strong>40/40 满分并列第 1</strong>，彻底攻克前代唯一短板，代码压测中位耗时全榜最快（0.068 秒）。</div>
+          <div class="exp-item"><strong>kimi-K3.2 flash</strong>（接口调用）：<strong>38/40 并列第 4</strong>（六维 90.47），缺陷修复、工程实践与对抗专题三类全部满分。</div>
+          <div class="exp-item"><strong>hy4.1 flash</strong>（接口调用）：<strong>35/40 并列第 9</strong>（六维 86.43 居同分首位），算法推理满分，整轮仅 16 分 12 秒居全榜第 3 快。</div>
         </div>
       </div>
     </section>
 
-    <!-- 视图五：论文题目（完整题面、分类筛选、一键复制/打印友好） -->
+    <!-- 视图一：实验总览（交互式主成绩榜 + 分类分难度色阶矩阵 + 统计检验与核心图表） -->
+    <section class="view-section is-active" id="view-overview">
+      <!-- 主成绩排行榜（核心交互表格） -->
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">表 1　11 款模型综合成绩排行榜（交互式可排序与展开查错）</h2>
+            <p class="block-desc">默认按完整通过率降序、同分按六维综合分降序排列，明确标注并列名次。点击右侧「错题数」胶囊可原地展开该模型每一道未通过题的中文错因，点击题号直达代码对照。</p>
+          </div>
+          <div class="block-tools">
+            <button class="mini-btn" id="btnCopyTableMd">复制表格文本</button>
+            <button class="mini-btn" id="btnCopyTableTex">复制排版源码</button>
+          </div>
+        </div>
+
+        <!-- 交互式筛选、排序、视图切换工具栏 -->
+        <div class="table-toolbar" id="leaderboardToolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">排序方式</span>
+            <div class="pill-group" id="sortPills" role="group" aria-label="排序方式">
+              <button class="pill-btn is-active" data-sort="pass_rate">完整通过率</button>
+              <button class="pill-btn" data-sort="composite">六维综合分</button>
+              <button class="pill-btn" data-sort="total_time_s">整轮用时快→慢</button>
+              <button class="pill-btn" data-sort="median_perf_time_s">代码性能快→慢</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">模型筛选</span>
+            <div class="pill-group" id="filterPills" role="group" aria-label="模型筛选">
+              <button class="pill-btn is-active" data-filter="all">全部 11 模型</button>
+              <button class="pill-btn" data-filter="api">仅接口调用（9）</button>
+              <button class="pill-btn" data-filter="cli">仅命令行工具（2）</button>
+              <button class="pill-btn" data-filter="new">仅本次新增（3）</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">表格视图</span>
+            <div class="pill-group" id="densityPills" role="group" aria-label="视图切换">
+              <button class="pill-btn is-active" data-viewmode="compact">精简对比</button>
+              <button class="pill-btn" data-viewmode="full">全维明细</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap table-wrap-sticky">
+          <table class="leaderboard-table" id="summaryTable">
+            <thead id="summaryTableHead"></thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+        <p class="table-footnote" id="summaryTableFootnote">
+          口径说明：完整通过要求单题同时通过语法、基础、边界与性能四阶段校验（独立统计、不短路）。整轮用时为 40 题总时长，DeepSeek-V4.1-Flash 采用前 11 题官方直连跨度外推估算（33 分 55 秒，原始网关记录 6300 秒保留追溯）；代码性能中位耗时取 40 题性能压测实测耗时的中位数，越小代表生成代码运行越快。
+        </p>
+      </div>
+
+      <!-- 分类别与分难度色阶对比矩阵表 -->
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">表 2　11 款模型分类别与分难度色阶对比矩阵</h2>
+            <p class="block-desc">直观呈现各模型在四大题型（每类 10 题）与两档难度（困难 16 题、极难 24 题）的得分分布，底部附 11 模型类平均汇总行，一眼辨识强项与偏科。</p>
+          </div>
+          <div class="matrix-legend">
+            <span class="legend-item"><i class="swatch swatch-heat-full"></i>满分全通</span>
+            <span class="legend-item"><i class="swatch swatch-heat-warn"></i>缺 1 题</span>
+            <span class="legend-item"><i class="swatch swatch-heat-low"></i>缺 2 题及以上</span>
+          </div>
+        </div>
+
+        <div class="table-wrap table-wrap-sticky">
+          <table class="heatmap-matrix-table" id="catDiffMatrixTable">
+            <thead>
+              <tr>
+                <th class="sticky-col col-left">受测模型</th>
+                <th>算法推理<small>10 题</small></th>
+                <th>缺陷修复<small>10 题</small></th>
+                <th>工程实践<small>10 题</small></th>
+                <th>对抗专题<small>10 题</small></th>
+                <th>困难题<small>16 题</small></th>
+                <th>极难题<small>24 题</small></th>
+                <th>综合通过率<small>40 题</small></th>
+              </tr>
+            </thead>
+            <tbody id="catDiffMatrixBody"></tbody>
+            <tfoot id="catDiffMatrixFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- 统计检验与评测方法说明卡片 -->
+      <div class="method-grid" aria-label="统计检验与评测方法">
+        <div class="method-card">
+          <span class="method-kicker">配对总体差异检验</span>
+          <h3 id="statCardCochranTitle">11 模型边缘趋势、未达总体显著</h3>
+          <p id="statCardCochranDesc">以 40 道题为配对区组、11 模型为比较组别，配对检验统计量 Q = 17.5926（自由度 10），卡方近似概率 p = 0.0622，50 万次题内置换概率 p = 0.0633，在 0.05 水平下尚未检出总体显著差异。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-kicker">两两多重检验校正</span>
+          <h3 id="statCardMcnemarTitle">55 对配对比较均无统计显著差异</h3>
+          <p id="statCardMcnemarDesc">全部 55 对模型精确配对检验中，最小原始概率为 0.0625（满分模型对比 35/40 模型，不一致对 5/0），经霍尔姆多重校正后无任何模型对低于 0.05，应以梯队与多维画像而非微弱名次差解读结果。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-kicker">调用口径与隔离判分</span>
+          <h3>9 接口调用 + 2 命令行 · 独立进程隔离</h3>
+          <p>全部 11 模型使用同一份中文题面与纯标准库约束，每题在独立临时目录以独立子进程执行语法、基础、边界、性能四阶段不短路判分（进程级隔离，非容器级安全沙箱）。</p>
+        </div>
+        <div class="method-card">
+          <span class="method-kicker">单题效应与天花板</span>
+          <h3 id="statCardCeilingTitle">28 题全员通过 · 12 题拉开差距</h3>
+          <p id="statCardCeilingDesc">40 题中有 28 题被全部 11 款模型通过，仅 12 题存在分歧；困难题（93.75%）与极难题（93.18%）均值仅差 0.57 个百分点，单个性能高难缺陷题对前排次序影响极大。</p>
+        </div>
+      </div>
+
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 1　11 款模型完整通过率排行榜</h3>
+            <p class="figure-caption">按完整通过率降序、同分按六维综合分降序排列；条形长度表示一次性通过四阶段测试的比例，右侧标注实际通过题数与六维得分。</p>
+          </div>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartCategory" data-filename="图1_11模型综合通过率排行榜">高清图</button>
+            <button class="mini-btn" data-export-svg="chartCategory" data-filename="图1_11模型综合通过率排行榜">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartCategory"></div>
+      </figure>
+
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 2　11 款模型多维编程能力色阶图</h3>
+            <p class="figure-caption">覆盖完整通过、四大题型、边界稳健、性能达标与六维综合分八个关键维度（单位：% 或分）。</p>
+          </div>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartRadar" data-filename="图2_11模型多维能力热力图">高清图</button>
+            <button class="mini-btn" data-export-svg="chartRadar" data-filename="图2_11模型多维能力热力图">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartRadar"></div>
+      </figure>
+    </section>
+
+    <!-- 视图二：11 模型 × 40 题全景热力矩阵 -->
+    <section class="view-section" id="view-matrix">
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">11 款模型 × 40 题全景通过状态热力图</h2>
+            <p class="block-desc">固定左侧题号与中文题名列及顶部模型表头，11 列宽度均衡。悬停单元格直接查看实测耗时与中文失败原因，点击任意单元格打开完整题面与代码对照抽屉。</p>
+          </div>
+          <div class="matrix-legend matrix-legend-rich">
+            <span class="legend-item"><i class="swatch swatch-m-pass"></i>完整通过</span>
+            <span class="legend-item"><i class="swatch swatch-m-perf"></i>性能超时</span>
+            <span class="legend-item"><i class="swatch swatch-m-runtime"></i>运行异常</span>
+            <span class="legend-item"><i class="swatch swatch-m-edge"></i>边界失败</span>
+            <span class="legend-item"><i class="swatch swatch-m-assert"></i>基础断言失败</span>
+          </div>
+        </div>
+
+        <div class="matrix-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">范围快捷切换</span>
+            <div class="pill-group" id="matrixScopePills">
+              <button class="pill-btn is-active" data-mscope="divergent">仅看分歧题（12 题）</button>
+              <button class="pill-btn" data-mscope="all">全部 40 题</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">题型筛选</span>
+            <div class="pill-group" id="matrixCatPills">
+              <button class="pill-btn is-active" data-mcat="all">全部题型</button>
+              <button class="pill-btn" data-mcat="Algorithm">算法推理</button>
+              <button class="pill-btn" data-mcat="BugFix">缺陷修复</button>
+              <button class="pill-btn" data-mcat="Engineering">工程实践</button>
+              <button class="pill-btn" data-mcat="Adversarial">对抗专题</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <label class="filter-field filter-field-inline">
+              <span>难度</span>
+              <select id="filterDifficulty">
+                <option value="all">全部难度</option>
+              </select>
+            </label>
+            <span class="filter-count" id="matrixCount">共 0 题</span>
+          </div>
+        </div>
+
+        <div class="table-wrap table-wrap-matrix">
+          <table class="matrix-table matrix-table-11" id="matrixTable">
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图三：多维剖析（难度衰减 + 耗时效率前沿 + 错误归因 + 代码风格画像） -->
+    <section class="view-section" id="view-analysis">
+      <div class="chart-grid-two">
+        <figure class="figure-box">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">图 3　困难题与极难题通过率对比</h3>
+              <p class="figure-caption">空心圆点表示困难题通过率，实心彩色圆点表示极难题通过率；连线越短说明高难场景下表现越稳健。</p>
+            </div>
+            <div class="figure-actions">
+              <button class="mini-btn" data-export-png="chartDifficulty" data-filename="图3_难度梯度对比">高清图</button>
+              <button class="mini-btn" data-export-svg="chartDifficulty" data-filename="图3_难度梯度对比">矢量图</button>
+            </div>
+          </div>
+          <div class="chart-canvas" id="chartDifficulty"></div>
+        </figure>
+
+        <figure class="figure-box">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">图 4　完整通过率与整轮总用时效率前沿</h3>
+              <p class="figure-caption">横轴为整轮作答总用时（分钟），纵轴为完整通过率；越靠近左上角说明速度越快且准确率越高。</p>
+            </div>
+            <div class="figure-actions">
+              <button class="mini-btn" data-export-png="chartScatter" data-filename="图4_耗时与通过率效率前沿">高清图</button>
+              <button class="mini-btn" data-export-svg="chartScatter" data-filename="图4_耗时与通过率效率前沿">矢量图</button>
+            </div>
+          </div>
+          <div class="chart-canvas" id="chartScatter"></div>
+        </figure>
+      </div>
+
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 5　全部未通过用例的首要错因分布（共 29 条）</h3>
+            <p class="figure-caption">统计各模型未通过题目中各类失效原因的构成，用于精准识别短板。</p>
+          </div>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartErrors" data-filename="图5_错误归因分布图">高清图</button>
+            <button class="mini-btn" data-export-svg="chartErrors" data-filename="图5_错误归因分布图">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartErrors"></div>
+      </figure>
+
+      <div class="block">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title">表 3　11 款模型调用方式、用时效率与代码风格画像</h2>
+            <p class="block-desc">综合对比 9 款接口调用与 2 款命令行工具调用模型的整轮用时、平均单题用时、代码篇幅、注释密度、函数/类定义数与常用实现技巧。</p>
+          </div>
+        </div>
+        <div class="table-wrap table-wrap-sticky">
+          <table class="three-line-table" id="styleTable">
+            <thead>
+              <tr>
+                <th class="sticky-col col-left">受测模型</th>
+                <th>调用方式</th>
+                <th>实验档位与方式</th>
+                <th class="col-num">单题均时（秒）</th>
+                <th>整轮总用时</th>
+                <th class="col-num">平均代码行数</th>
+                <th class="col-num">注释密度</th>
+                <th class="col-num">平均函数/类数</th>
+                <th class="col-left">高频编码技巧</th>
+              </tr>
+            </thead>
+            <tbody id="styleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <figure class="figure-box figure-wide">
+        <div class="figure-head">
+          <div>
+            <h3 class="figure-title">图 6　11 款模型答题速度对比（平均单题用时）</h3>
+            <p class="figure-caption">按“整轮计分总用时 ÷ 40 题”计算，越短表示整轮吞吐速度越快。</p>
+          </div>
+          <div class="figure-actions">
+            <button class="mini-btn" data-export-png="chartSpeed" data-filename="图6_11模型答题速度对比">高清图</button>
+            <button class="mini-btn" data-export-svg="chartSpeed" data-filename="图6_11模型答题速度对比">矢量图</button>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartSpeed"></div>
+      </figure>
+    </section>
+
+    <!-- 视图四：论文题目 -->
     <section class="view-section" id="view-problems">
       <div class="block">
         <div class="block-head">
           <div>
-            <h2 class="block-title">评测题目集（40 题）</h2>
-            <p class="block-desc">覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度。每题完整展示函数签名、类型注解、业务规则与边界约束，支持按类别/难度筛选与一键复制，便于论文写作与附录核对。</p>
+            <h2 class="block-title">评测题目集（40 道高难原创中文题）</h2>
+            <p class="block-desc">覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度。每题展示完整函数签名、类型约定、业务规则与边界约束，支持一键筛选与复制。</p>
           </div>
           <div class="block-tools">
             <button class="mini-btn" id="btnExpandProblems">全部展开</button>
@@ -119,229 +432,7 @@
       </div>
     </section>
 
-    <!-- 视图一：实验总览（论文三线表 + 分维度对比 + 能力雷达） -->
-    <section class="view-section is-active" id="view-overview">
-      <div class="method-grid" aria-label="评测方法与测试方式">
-        <div class="method-card">
-          <span class="method-kicker">自动化评测脚手架</span>
-          <h3>全部 API 调用 · Gemini 为本地 CLI</h3>
-          <p>8 个模型中，除 Gemini 4 Neon 采用本地 CLI 调用外，其余 7 个模型（GPT-6.3 Astra、DeepSeek-V4.1-Flash、MiniMax-M4、Kimi K3.1 Pro、Hunyuan 4、GLM-5.4、Step-5）全部通过 API 调用；其中 DeepSeek-V4.1-Flash 前 11 题经官方 API、其余 29 题经 OpenCode Go API 网关。仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 meta 与原始响应，其余 6 个模型仅保留 40 份作答与整轮用时记录（无逐题原始日志）。其余六组模型的调用方式与思考档位标注来自整轮实验人工登记，未留存逐题原始调用日志；严格投稿论文仅按留存逐题日志口径核验。</p>
-        </div>
-        <div class="method-card">
-          <span class="method-kicker">控制变量</span>
-          <h3>统一中文题面 · 零样本单轮</h3>
-          <p>所有模型使用同一份中文题面与输出约束（零样本、单轮、仅标准库）；调用方式为 7 个 API 模型 + Gemini 4 Neon 本地 CLI。仅 GPT-6.3 Astra 与 DeepSeek-V4.1-Flash 留存逐题 meta 与原始响应，其余 6 个模型仅有 40 份作答与整轮用时记录。</p>
-        </div>
-        <div class="method-card">
-          <span class="method-kicker">隔离判分</span>
-          <h3>独立临时目录子进程四阶段判分</h3>
-          <p>每题在独立临时目录中以 <code>python -I</code> 子进程执行语法、基础、边界、性能四阶段独立统计（不短路），性能含时间红线与峰值内存检查并自动归因失败类型。该机制是进程级隔离，不是容器级完整安全沙箱（未实现网络/文件隔离与硬性 CPU/内存配额）。</p>
-        </div>
-        <div class="method-card">
-          <span class="method-kicker">题库构成</span>
-          <h3>40 题 · 四类 × 4 Hard + 6 Extreme</h3>
-          <p>覆盖算法推理、缺陷修复、工程实践、对抗专题四个维度，共 40 道原创高难中文题。实测 29/40 题被全部模型通过、Hard 与 Extreme 通过率仅差约 1 个百分点，存在天花板效应；题库固定为 40 题不再扩充，后续重点是补齐 6 模型原始日志与判分隔离。</p>
-        </div>
-      </div>
-      <p class="method-note">指标口径参考主流评测榜单的常见方法论：一次性 Pass@1、Wilson 95% 置信区间、分维度/分难度拆解、速度—准确率效率前沿、分阶段通过率与错误归因，并补充答题方式、速度与代码风格画像。判分在独立临时目录中通过 <code>python -I</code> 子进程执行（进程级隔离，非完整安全沙箱；未实现网络/文件隔离与硬性 CPU/内存容器配额）。DeepSeek-V4.1-Flash 前 11 题经官方直连（活动跨度 559.641 s），其余 29 题经 OpenCode Go 网关；计分用时按前 11 题直接 API 跨度外推 40 题为 2035.06 s（33 分 55 秒，50.88 s/题），原始三段会话 6300 s 与逐题延迟均值 242.74 s 保留追溯（详见整改报告 01/07/11）。</p>
-
-      <div class="block">
-        <div class="block-head">
-          <div>
-            <h2 class="block-title">表 1　各模型综合评测结果对比（论文标准三线表）</h2>
-            <p class="block-desc">按综合通过率降序排列；粗体表示该项指标最优。综合通过率要求单题同时通过语法、常规、极端边界与性能四阶段测试（独立统计、不短路）。</p>
-          </div>
-          <div class="block-tools">
-            <button class="mini-btn" id="btnCopyTableMd">复制表格文本</button>
-            <button class="mini-btn" id="btnCopyTableTex">复制排版源码</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="three-line-table" id="summaryTable">
-            <thead>
-              <tr>
-                <th class="col-rank">排名</th>
-                <th class="col-left">受测模型</th>
-                <th>调用方式</th>
-                <th>完成题数</th>
-                <th>综合通过率</th>
-                <th>基础通过率</th>
-                <th>边界通过率</th>
-                <th>性能达标率</th>
-                <th>语法正确率</th>
-                <th>平均单题用时（秒）</th>
-                <th>总用时</th>
-              </tr>
-            </thead>
-            <tbody id="summaryTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <figure class="figure-box figure-wide">
-        <div class="figure-head">
-          <div>
-            <h3 class="figure-title">图 1　各模型综合通过率排行榜</h3>
-            <p class="figure-caption">按综合通过率降序排列；条形长度表示一次性通过 40 题全部四阶段测试（语法、基础、边界、性能）的比例（单位：%），右侧标注实际得分与完成题数。</p>
-          </div>
-          <div class="figure-actions">
-            <button class="mini-btn" data-export-png="chartCategory" data-filename="图1_综合通过率排行榜">高清图</button>
-            <button class="mini-btn" data-export-svg="chartCategory" data-filename="图1_综合通过率排行榜">矢量图</button>
-          </div>
-        </div>
-        <div class="chart-canvas" id="chartCategory"></div>
-      </figure>
-
-      <figure class="figure-box figure-wide">
-        <div class="figure-head">
-          <div>
-            <h3 class="figure-title">图 2　多维编程能力热力矩阵</h3>
-            <p class="figure-caption">行按综合通过率排序，列覆盖综合、算法推理、缺陷修复、工程实践、对抗专题、边界鲁棒、性能达标与语法规范八个维度（单位：%）。</p>
-          </div>
-          <div class="figure-actions">
-            <button class="mini-btn" data-export-png="chartRadar" data-filename="图2_多维能力热力矩阵">高清图</button>
-            <button class="mini-btn" data-export-svg="chartRadar" data-filename="图2_多维能力热力矩阵">矢量图</button>
-          </div>
-        </div>
-        <div class="chart-canvas" id="chartRadar"></div>
-      </figure>
-    </section>
-
-    <!-- 视图二：多维剖析（难度衰减 + 耗时效率前沿 + 错误归因） -->
-    <section class="view-section" id="view-analysis">
-      <div class="chart-grid-two">
-        <figure class="figure-box">
-          <div class="figure-head">
-            <div>
-              <h3 class="figure-title">图 3　不同难度梯度通过率对比</h3>
-              <p class="figure-caption">哑铃图：浅色圆点表示困难（Hard）通过率，彩色圆点表示极难（Extreme）通过率；连线越短说明高难场景下通过率衰减越小。</p>
-            </div>
-            <div class="figure-actions">
-              <button class="mini-btn" data-export-png="chartDifficulty" data-filename="图3_难度梯度对比">高清图</button>
-              <button class="mini-btn" data-export-svg="chartDifficulty" data-filename="图3_难度梯度对比">矢量图</button>
-            </div>
-          </div>
-          <div class="chart-canvas" id="chartDifficulty"></div>
-        </figure>
-
-        <figure class="figure-box">
-          <div class="figure-head">
-            <div>
-              <h3 class="figure-title">图 4　综合通过率与作答总用时效率前沿</h3>
-              <p class="figure-caption">横轴为整轮作答总用时（分钟），纵轴为综合通过率；越靠近左上角代表在更短时间内取得更高通过率。</p>
-            </div>
-            <div class="figure-actions">
-              <button class="mini-btn" data-export-png="chartScatter" data-filename="图4_耗时与通过率散点图">高清图</button>
-              <button class="mini-btn" data-export-svg="chartScatter" data-filename="图4_耗时与通过率散点图">矢量图</button>
-            </div>
-          </div>
-          <div class="chart-canvas" id="chartScatter"></div>
-        </figure>
-      </div>
-
-      <figure class="figure-box figure-wide">
-        <div class="figure-head">
-          <div>
-            <h3 class="figure-title">图 5　未通过用例的错误类型归因分布</h3>
-            <p class="figure-caption">统计各模型未满分题目中各类失效原因的占比，用于定位模型短板。</p>
-          </div>
-          <div class="figure-actions">
-            <button class="mini-btn" data-export-png="chartErrors" data-filename="图5_错误归因分布图">高清图</button>
-            <button class="mini-btn" data-export-svg="chartErrors" data-filename="图5_错误归因分布图">矢量图</button>
-          </div>
-        </div>
-        <div class="chart-canvas chart-canvas-short" id="chartErrors"></div>
-      </figure>
-
-      <div class="block">
-        <div class="block-head">
-          <div>
-            <h2 class="block-title">表 2　答题方式、速度与代码风格画像</h2>
-            <p class="block-desc">从调用方式（7 个 API + Gemini 本地 CLI）、推理档位、计分总用时与平均单题用时、代码篇幅、注释密度、平均定义数及常用答题技巧等维度比较模型的作答风格；平均单题用时按“计分总用时 ÷ 40”计算（DeepSeek 为前 11 题 API 跨度外推的 33 分 55 秒，原始 6300 s 保留追溯）。</p>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="three-line-table" id="styleTable">
-            <thead>
-              <tr>
-                <th class="col-left">受测模型</th>
-                <th>调用方式</th>
-                <th>推理档位</th>
-                <th>平均单题用时（秒）</th>
-                <th>整轮总用时</th>
-                <th>平均代码行数</th>
-                <th>注释密度</th>
-                <th>平均定义数（函数/类）</th>
-                <th class="col-left">常用答题技巧</th>
-              </tr>
-            </thead>
-            <tbody id="styleTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <figure class="figure-box figure-wide">
-        <div class="figure-head">
-          <div>
-            <h3 class="figure-title">图 6　答题速度对比（平均单题用时）</h3>
-            <p class="figure-caption">按“计分总用时 ÷ 40 题”计算的平均单题用时（DeepSeek 为前 11 题 API 跨度外推），用时越短表示作答速度越快（未完成模型不参与速度排名）。</p>
-          </div>
-          <div class="figure-actions">
-            <button class="mini-btn" data-export-png="chartSpeed" data-filename="图6_答题速度对比">高清图</button>
-            <button class="mini-btn" data-export-svg="chartSpeed" data-filename="图6_答题速度对比">矢量图</button>
-          </div>
-        </div>
-        <div class="chart-canvas chart-canvas-short" id="chartSpeed"></div>
-      </figure>
-    </section>
-
-    <!-- 视图三：逐题热力矩阵 -->
-    <section class="view-section" id="view-matrix">
-      <div class="block">
-        <div class="block-head">
-          <div>
-            <h2 class="block-title">逐题通过状态矩阵</h2>
-            <p class="block-desc">点击任意一行或单元格，即可打开该题的题目说明、参考实现与各模型生成代码对照。</p>
-          </div>
-          <div class="matrix-legend">
-            <span class="legend-item"><i class="swatch swatch-pass"></i>全部通过</span>
-            <span class="legend-item"><i class="swatch swatch-partial"></i>部分通过</span>
-            <span class="legend-item"><i class="swatch swatch-fail"></i>未通过</span>
-            <span class="legend-item"><i class="swatch swatch-pending"></i>待评测</span>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <label class="filter-field">
-            <span>题目类别</span>
-            <select id="filterCategory">
-              <option value="all">全部类别</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>难度等级</span>
-            <select id="filterDifficulty">
-              <option value="all">全部难度</option>
-            </select>
-          </label>
-          <label class="filter-check">
-            <input type="checkbox" id="filterDivergent" />
-            <span>仅看存在结果分歧的题目</span>
-          </label>
-          <span class="filter-count" id="matrixCount">共 0 题</span>
-        </div>
-
-        <div class="table-wrap">
-          <table class="matrix-table" id="matrixTable">
-            <thead id="matrixHead"></thead>
-            <tbody id="matrixBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 视图四：代码与题库审阅 -->
+    <!-- 视图五：代码与题库审阅 -->
     <section class="view-section" id="view-review">
       <div class="review-layout">
         <aside class="review-sidebar">
@@ -353,7 +444,7 @@
         </aside>
 
         <section class="review-main" id="reviewMain">
-          <div class="empty-hint">请从左侧列表选择一道题目查看详细规约与各模型代码对比。</div>
+          <div class="empty-hint">请从左侧列表选择一道题目查看详细规约与 11 款模型代码对比。</div>
         </section>
       </div>
     </section>
@@ -378,8 +469,8 @@
 
   <footer class="page-footer">
     <div class="container footer-inner">
-      <span>主流大语言模型编程能力多维自动化评测系统</span>
-      <span>实验数据本地隔离运行，支持直接导出论文三线表与高清矢量插图 · <a href="./paper_final_revised.html">论文全文（V1.0 修订版）</a></span>
+      <span>作者：王子睿 · 广州华立学院计算机工程学院（广东广州 511325）</span>
+      <span>11 模型 · 440 份真实作答本地隔离实测 · <a href="./paper_final_revised.html">论文全文（11 模型修订版）</a></span>
     </div>
   </footer>
 

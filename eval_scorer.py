@@ -66,7 +66,7 @@ try:
 except BaseException as e:
     report["error_type"] = "syntax_or_import" if isinstance(e, SyntaxError) else "runtime_error"
     report["error_detail"] = _short_err(e)
-    print("__EVAL_JSON__" + json.dumps(report, ensure_ascii=False))
+    print("__EVAL_JSON__" + json.dumps(report, ensure_ascii=True))
     sys.exit(0)
 
 test_ns = {}
@@ -140,25 +140,31 @@ print("__EVAL_JSON__" + json.dumps(report, ensure_ascii=False))
 MODEL_DISPLAY_NAMES = {
     "gpt_6_3_astra_max": "GPT-6.3 Astra（最高推理）",
     "gpt_6_3_max": "GPT-6.3 Max",
-    "deepseek_v4_1_flash_1214_max": "DeepSeek-V4.1-Flash（最高推理）",
-    "deepseek_v4_1_flash": "DeepSeek-V4.1-Flash",
-    "minimax_m4_max": "MiniMax-M4（极致思考）",
-    "minimax_m4": "MiniMax-M4",
+    "gemini_helium_xhigh": "gemini helium（命令行极高推理）",
     "gemini_4_neon_xhigh": "Gemini 4 Neon（极高推理）",
     "gemini_neon": "Gemini Neon",
+    "kimi_k3_2_flash": "kimi-K3.2 flash（接口调用）",
+    "minimax_m4_max": "MiniMax-M4（极致思考）",
+    "minimax_m4": "MiniMax-M4",
+    "deepseek_v4_1_flash_1214_max": "DeepSeek-V4.1-Flash（最高推理）",
+    "deepseek_v4_1_flash": "DeepSeek-V4.1-Flash",
     "hunyuan_4": "Hunyuan 4（极致思考）",
     "kimi_k3_1_pro": "Kimi K3.1 Pro（极致思考）",
     "glm_5_4": "GLM-5.4（极致思考）",
     "step_5_max": "Step-5（极致思考）",
+    "hy4_1_flash": "hy4.1 flash（接口调用）",
 }
 
-# 本批实测已作答模型均使用各模型最高档“极致思考”，对应各自的推理上限
+# 本批实测已作答模型对应各自的推理上限或实验档位
 MODEL_EFFORT_LABELS = {
     "minimax_m4_max": "极致思考",
     "hunyuan_4": "极致思考",
     "kimi_k3_1_pro": "极致思考",
     "glm_5_4": "极致思考",
     "step_5_max": "极致思考",
+    "gemini_helium_xhigh": "极高推理（40 题独立会话）",
+    "kimi_k3_2_flash": "单会话连续作答",
+    "hy4_1_flash": "分批连续作答",
 }
 
 
@@ -365,7 +371,7 @@ def evaluate_workspace(root: Path) -> dict[str, Any]:
         rec = acq_status.get(name) if isinstance(acq_status.get(name), dict) else {}
         path = rec.get("acquisition_path") or "unknown"
         full = bool(rec.get("per_question_meta")) and bool(rec.get("raw_responses"))
-        default_mode = "cli" if name == "gemini_4_neon_xhigh" else "api"
+        default_mode = "cli" if name in ("gemini_4_neon_xhigh", "gemini_helium_xhigh") else "api"
         return {
             "access_mode": rec.get("access_mode") or default_mode,
             "acquisition_path": path,

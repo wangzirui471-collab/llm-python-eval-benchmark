@@ -62,5 +62,29 @@
     "mypy_errors_per_file": 2.77,
     "bandit_issues_per_file": 0.1,
     "bandit_issues_total": 4
+  },
+  "gemini_helium_xhigh": {
+    "files": 40,
+    "pylint_total_per_file": 8.68,
+    "pylint_warn_err_per_file": 0.2,
+    "mypy_errors_per_file": 1.3,
+    "bandit_issues_per_file": 0.12,
+    "bandit_issues_total": 5
+  },
+  "kimi_k3_2_flash": {
+    "files": 40,
+    "pylint_total_per_file": 9.35,
+    "pylint_warn_err_per_file": 0.47,
+    "mypy_errors_per_file": 3.02,
+    "bandit_issues_per_file": 0.0,
+    "bandit_issues_total": 0
+  },
+  "hy4_1_flash": {
+    "files": 40,
+    "pylint_total_per_file": 7.78,
+    "pylint_warn_err_per_file": 0.5,
+    "mypy_errors_per_file": 1.52,
+    "bandit_issues_per_file": 0.03,
+    "bandit_issues_total": 1
   }
 }
